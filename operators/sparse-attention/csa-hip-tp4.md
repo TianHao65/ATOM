@@ -1,96 +1,89 @@
 # gfx942 HIP sparse attention on DeepSeek-V4.1-Flash
 
+**PTL was `Enabled / VECTOR,F8` on all four serving GPUs (node 52, GPU 0–3).**
+The selected PTL readbacks matched across 201 snapshots. The isolated operator
+run used GPU 4 and the adapter check used GPU 1 on the same node, both with
+matching `Enabled / VECTOR,F8` readbacks before and after their runs.
+[Serving PTL telemetry](evidence/ptl-enabled/ptl-telemetry.json) ·
+[Single-GPU PTL evidence](evidence/ptl-enabled/operator-ptl.json)
+
 ## What
 
-Evaluate AITER's gfx942 two-source sparse attention on DeepSeek-V4.1-Flash. The
-HIP kernel reads the compressed and window KV sources, and fuses inverse RoPE
-into its BF16 output epilogue. The ATOM adapter passes its existing CSR
-indices, sink, KV pools, and active RoPE tables to the pinned kernel. It is
-enabled with `ATOM_DSV41_HIP_SPARSE_ATTN_LIB`. The previously tested AITER
-Ballot selector remains independently configurable.
+The ATOM adapter passes the compressed and window KV sources, CSR indices,
+sink and active RoPE tables to AITER's gfx942 HIP kernel. The kernel fuses
+inverse RoPE into the BF16 epilogue. Set `ATOM_DSV41_HIP_SPARSE_ATTN_LIB` to
+enable the adapter. The serving test also measures its interaction with the
+Ballot K512 selector.
 [AITER attention kernel](https://github.com/ROCm/aiter/commit/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550) ·
-[ATOM adapter patch](evidence/atom-adapter.patch) ·
-[AITER Ballot kernel](https://github.com/ROCm/aiter/commit/7f36447ac7a235d15d8de7b4598c2c167d85da67)
+[Ballot top-k report](../indexer-topk/indexer-topk-tp4.md) ·
+[ATOM adapter patch](evidence/atom-adapter.patch)
 
-The node 52 retest measured the 100K/150 TP4 C1 workload with a verified PTL
-configuration and two independent ATOM baseline starts.
-[Node 52 PTL-enabled results](#node-52-ptl-enabled-retest)
+In 100K/150 TP4 C1 serving, the repeated HIP-only arm reduced P50 E2E
+by **8.90%** and the repeated combined arm by
+**9.93%**. The two ATOM baseline starts differed by **0.29%**.
 
 ## Data
 
 | Parameter | Setting |
 |---|---|
-| Model | DeepSeek-V4.1-Flash-1017 `08c8657`, native online FP8 PTPC for FFN experts, BF16 KV, FP8 index cache, DSpark off |
-| Attention | TP4 with 16 local Q heads, one latent KV head, head dim 512, interleaved RoPE dim 64, sliding window 128, indexer K=512 |
+| Platform | Node 52 GPU 0–3, MI308X gfx942, 80 CUs, NUMA 0, TP4, C1, DSpark off |
+| Model | DeepSeek-V4.1-Flash-1017 `08c8657`, native online FP8 PTPC for FFN experts, BF16 KV, FP8 index cache |
+| Attention shape | 16 local Q heads, one latent KV head, D=512, RoPE=64, sliding window=128, indexer K=512 |
 | Layer schedule | 2 SWA-only layers, 18 ratio-2 CSA+SWA layers and 20 ratio-1 CSA+SWA layers |
-| Runtime | MI308X gfx942 (80 CUs), PyTorch 2.10.0, ROCm 7.2.4, AITER runtime `ad0d5e20`, ATOM overlay `b2b8a1b` based on `e26da2a` |
-| Serving workload | TP4 C1 with graph capture size 1, 100,000 input / 150 output tokens, 90K shared-prefix prime, 8 matched requests per start, profiler off |
-| Initial serving | Node 19 GPUs 4–7, image `7d2b9b52053b`, PTL readback `N/A` |
-| PTL-enabled serving retest | Node 52 GPUs 0–3, image `cfd987217fc4`, PTL `Enabled / VECTOR,F8` on all four GPUs |
-| Serving limits | Maximum model length 102,400, 64 sequence slots, 8,192-token Prefill chunks and 16-token pages |
-| Profiling | Separate 100,000 input / 24 output C1 request per arm, same prefix and prompt across arms |
-| Isolated operator | Node 52 GPU 4, image `cfd987217fc4`, synthetic BF16 Q and paged KV with the TP4 head shape and checkpoint RoPE, Decode batches 1/4/8 and bounded Prefill row sizes |
+| Runtime | Image `cfd987217fc4`, PyTorch 2.10.0, ROCm 7.2.4, AITER runtime `ad0d5e20`, ATOM overlay `b2b8a1b` |
+| Serving | 100,000 input / 150 output tokens, 90K prefix prime, 8 matched timed requests with the profiler off, graph capture size 1 |
+| Serving limits | Maximum model length 102,400, 64 sequence slots, 8,192-token Prefill chunks, 16-token pages |
+| Profiling | Separate 100,000 input / 24 output request with the same prefix and profile prompt across arms |
+| Isolated operator | Node 52 GPU 4, synthetic BF16 Q and paged KV with the TP4 head shape and checkpoint RoPE, Decode batches 1/4/8 and bounded Prefill row counts |
 
-The two libraries are built for `gfx942` and loaded into the same runtime for
-each enabled arm. The candidate uses the existing ATOM BF16 output projection
-with inverse RoPE already applied by the HIP epilogue.
-[Base ATOM revision](https://github.com/TianHao65/ATOM/commit/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f)
+The runner reads selected GPU identity, PTL state and format immediately
+before model-server launch. Separate read-only samples record PTL and GPU
+metrics during timing. Each arm uses an independent service start.
 
 ## Benchmarking and Profiling
 
-### Node 52 PTL-enabled retest
+### End-to-end serving
 
-Every timed request hit 89,984 cached tokens. The selected GPU BDFs, PTL state,
-and PTL format agreed across 201 read-only snapshots taken at startup, during
-measurement and profiling, and after cleanup.
-
-| Configuration, C1 | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) | P50 E2E change |
-|---|---:|---:|---:|---:|---:|
-| ATOM baseline | 79.82 | 616.38 | 7.691 | 1,770.17 | — |
-| ATOM baseline (independent repeat) | 80.93 | 621.28 | 7.570 | 1,765.00 | −0.29% |
-| Ballot top-k | 82.98 | 617.53 | 7.300 | 1,705.46 | −3.66% |
-| HIP sparse attention (repeat) | 88.03 | 528.22 | 7.249 | 1,612.64 | −8.90% |
-| HIP sparse attention + Ballot top-k (repeat) | 88.73 | 531.74 | 7.140 | 1,594.30 | −9.93% |
-
-Changes are relative to the first ATOM baseline. The timings from both
-optimized repeats include all eight requests. The detailed report records the
-long-tail requests in the first HIP-only start and the GPU overlap observed
-in the first combined start.
-[Full retest, initial runs, and Perfetto captures](csa-hip-tp4-ptl-enabled.md) ·
-[PTL snapshots and GPU telemetry](evidence/ptl-enabled/ptl-telemetry.json)
-
-### Node 19 end-to-end serving
-
-All four arms used the same eight prompts and each request hit 89,984 cached
-tokens. The table uses one independent server start per arm.
+The rows use the first ATOM start as their common baseline. The HIP-only and
+combined results come from independent repeats. Both repeats completed without
+sampled foreign GPU activity in the timed request windows. Each row includes
+all eight measured requests from its start.
 
 | Comparison, C1 | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) |
 |---|---:|---:|---:|---:|
-| ATOM baseline → HIP sparse attention | 68.94 → 74.25 (+7.70%) | 750.03 → 641.76 (−14.44%) | 8.974 → 8.606 (−4.10%) | 2086.26 → 1923.91 (−7.78%) |
-| ATOM baseline → Ballot top-k | 68.94 → 69.73 (+1.14%) | 750.03 → 749.65 (−0.05%) | 8.974 → 8.802 (−1.92%) | 2086.26 → 2062.70 (−1.13%) |
-| ATOM baseline → HIP sparse attention + Ballot top-k | 68.94 → 75.49 (+9.50%) | 750.03 → 643.06 (−14.26%) | 8.974 → 8.437 (−5.99%) | 2086.26 → 1900.36 (−8.91%) |
+| ATOM → HIP sparse attention (repeat) | 79.82 → 88.03 (+10.29%) | 616.38 → 528.22 (−14.30%) | 7.691 → 7.249 (−5.75%) | 1770.17 → 1612.64 (−8.90%) |
+| ATOM → HIP sparse attention + Ballot top-k (repeat) | 79.82 → 88.73 (+11.16%) | 616.38 → 531.74 (−13.73%) | 7.691 → 7.140 (−7.16%) | 1770.17 → 1594.30 (−9.93%) |
 
-The following rows measure each incremental change with the other optimization
-already enabled.
+Adding Ballot to the repeated HIP-attention configuration changed P50 E2E by
+**−1.14%** and P50 TPOT by
+**−1.50%**.
+Using the second ATOM start as the reference gives P50 E2E changes of
+**−8.63%** for HIP attention
+and **−9.67%** for both optimizations.
+[Paired timings and output hashes for all seven starts](evidence/ptl-enabled/serving.json) ·
+[Exact workload and enabled flags](evidence/ptl-enabled/benchmark-setup.json)
 
-| Comparison, C1 | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) |
-|---|---:|---:|---:|---:|
-| HIP sparse attention → HIP sparse attention + Ballot top-k | 74.25 → 75.49 (+1.67%) | 641.76 → 643.06 (+0.20%) | 8.606 → 8.437 (−1.96%) | 1923.91 → 1900.36 (−1.22%) |
-| Ballot top-k → HIP sparse attention + Ballot top-k | 69.73 → 75.49 (+8.26%) | 749.65 → 643.06 (−14.22%) | 8.802 → 8.437 (−4.14%) | 2062.70 → 1900.36 (−7.87%) |
+### ATOM baseline repeat
 
-Mean E2E moved from 2,169.310 ms to 2,013.248 ms with HIP sparse attention
-alone and to 1,980.698 ms with both optimizations. For the HIP-only comparison,
-mean TTFT accounted for 101.142 ms of the 156.061 ms mean E2E reduction.
-[Matched request timings](evidence/serving.json) · [Exact configuration](evidence/benchmark-setup.json)
+Both current baseline starts used the same eight prompts and each prompt hit
+89,984 cached tokens. They bracketed the first four-arm comparison. P50 E2E
+changed by **−0.29%** across the two starts.
+
+| Node 52 baseline | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) |
+|---|---:|---:|---:|
+| First start | 616.38 | 7.691 | 1,770.17 |
+| Independent repeat | 621.28 | 7.570 | 1,765.00 |
+
+The four ranks in the first baseline ran 59 Triton CSA Prefill calls each.
+Their summed kernel times ranged from **171.37 to 171.87 ms**.
+[All-rank GPU measurements](evidence/ptl-enabled/model-gpu-work.json)
 
 ### Isolated sparse attention and inverse RoPE
 
-The ATOM column includes its separate inverse RoPE launch. Timing uses the median
-of eight alternating GPU-event rounds, each with 200 graph replays for Decode
-or 10 eager calls for Prefill. Decode rows sum per-case medians weighted by the
-38 CSA+SWA and 2 SWA-only layers. The Prefill row weights both encoder buckets
-(8,192 and 1,952 live rows, the latter padded to 2,048) and the decoder's bounded
-replay (19 × 128 rows plus one final query).
+Timing uses the median of eight alternating GPU-event rounds, each with 200
+graph replays for Decode or 10 eager calls for Prefill. The Decode rows weight
+38 CSA+SWA and 2 SWA-only layers. The Prefill sum weights the 8,192-row and
+1,952-live-row encoder chunks and the decoder's bounded replay.
 
 | Shape and phase | ATOM Triton + inverse RoPE | AITER HIP fused | Latency change |
 |---|---:|---:|---:|
@@ -99,98 +92,116 @@ replay (19 × 128 rows plus one final query).
 | Decode C8, µs/step | 1,155.03 | 926.07 | −19.82% |
 | Prefill layer-weighted sum, ms | 103.33 | 84.16 | −18.55% |
 
-[Per-shape timings and numerical checks](evidence/microbench.json) ·
-[Operator benchmark script](evidence/bench_atom_sparse_attention.py)
+[Per-shape timings](evidence/microbench.json) ·
+[Operator benchmark](evidence/bench_atom_sparse_attention.py)
 
-### Node 19 rank 0 100K/24 profile
+### First-start incidents
 
-Both arms executed 60 sparse-attention calls across two Prefill chunks and
-40 calls per Decode replay. The HIP epilogue absorbed the separate inverse
-RoPE launch in all four ranks. The attention row sums both split stages when
-present. Graph span runs from the first GPU event in a replay to the last.
+The first HIP-only start recorded a 5.973 s TTFT on seed 1005 and a
+29.411 s gap between streamed chunks on seed 1006. That run's complete
+eight-request E2E mean was 6,343.678 ms and throughput was 23.63 tok/s.
+Twelve of the fifteen sampled points in the long streaming gap had 0% GFX
+activity on all four GPUs. The PTL state and format readbacks matched and
+no external GPU process was observed during the gap. The exact server
+stall location remains unresolved.
+
+In the first combined start, an external GPU 1 queue was observed during
+requests 1005 and 1006 and in the profiling stage. The source timings remain
+in the record, including the full first-run throughput.
+[First-start observations](evidence/ptl-enabled/first-start-anomalies.json)
+
+| First start, all eight requests | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) | Output tok/s |
+|---|---:|---:|---:|---:|
+| HIP sparse attention, two long-tail requests | 530.88 | 7.507 | 1,665.78 | 23.63 |
+| HIP sparse attention + Ballot, observed GPU overlap | 530.98 | 7.011 | 1,576.65 | 88.66 |
+
+### Rank 0 profile
+
+The original 100K/24 traces compare the first ATOM and HIP-attention starts.
+Both arms executed 60 attention calls across two Prefill chunks and 40 calls
+per Decode graph. The HIP path fused inverse RoPE, including in split combine.
 
 | Metric | ATOM baseline → AITER HIP sparse attention |
-|---|---|
-| Prefill attention and inverse RoPE, sum of both chunks | 219.528 → 111.475 ms (−49.22%) |
-| Prefill main-stream span, sum of both chunks | 698.440 → 589.338 ms (−15.62%) |
-| Decode attention and inverse RoPE, p50 per replay | 1.085 → 0.644 ms (−40.66%) |
-| Decode GPU graph span, p50 per replay | 9.379 → 8.895 ms (−5.17%) |
+|---|---:|
+| Prefill attention and inverse RoPE, sum of both chunks | 172.748 → 85.542 ms (−50.48%) |
+| Prefill main-stream span, sum of both chunks | 571.766 → 484.327 ms (−15.29%) |
+| Decode attention and inverse RoPE, P50 per replay | 0.914 → 0.535 ms (−41.52%) |
+| Decode GPU graph span, P50 per replay | 7.862 → 7.473 ms (−4.95%) |
 
-[Per-phase and per-replay measurements](evidence/attention-profile.json)
+[Per-phase and per-replay measurements](evidence/ptl-enabled/attention-profile.json)
 
-The screenshots show the third attention call in model order, attributed to
-layer 2, for the 8,192-row Prefill chunk at context 98,048 and Decode replay 13.
-The capture manifest records the original hashes, Perfetto's importer
-diagnostics and the verified slice positions.
-[Original trace capture manifest](evidence/perfetto/capture-manifest.json)
+The screenshots select the third attention call in model order, attributed to
+layer 2, for the 8,192-token Prefill chunk at context 98,048 and for Decode graph
+replay 13. The native import diagnostics and original file hashes are recorded
+in the capture manifest.
+[Capture manifest](evidence/ptl-enabled/perfetto/capture-manifest.json)
 
 #### Prefill
 
 **Before**
 
-![Prefill before](evidence/perfetto/prefill-before.png)
+![Prefill before](evidence/ptl-enabled/perfetto/prefill-before.png)
 
-[Open prefill before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0d332af529c8c393d0690766a0b3f771d946a25f%2Foperators%2Fsparse-attention%2Fevidence%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4889936191290589&visEnd=4889936201903968&table=slice&ts=4889936191990589&dur=9172218)
+[Open prefill before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F7493e71bc5f1d6de74c330e2219ba24d5b2770d6%2Foperators%2Fsparse-attention%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4893160007673825&visEnd=4893160017673825&table=slice&ts=4893160008373825&dur=7095186)
 
 **After**
 
-![Prefill after](evidence/perfetto/prefill-after.png)
+![Prefill after](evidence/ptl-enabled/perfetto/prefill-after.png)
 
-[Open prefill after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0d332af529c8c393d0690766a0b3f771d946a25f%2Foperators%2Fsparse-attention%2Fevidence%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4890310127326592&visEnd=4890310137939971&table=slice&ts=4890310128026592&dur=4720846)
+[Open prefill after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F7493e71bc5f1d6de74c330e2219ba24d5b2770d6%2Foperators%2Fsparse-attention%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4893511663713152&visEnd=4893511673713152&table=slice&ts=4893511664413152&dur=3565254)
 
 #### Decode
 
 **Before**
 
-![Decode before](evidence/perfetto/decode-before.png)
+![Decode before](evidence/ptl-enabled/perfetto/decode-before.png)
 
-[Open decode before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0d332af529c8c393d0690766a0b3f771d946a25f%2Foperators%2Fsparse-attention%2Fevidence%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4889936938189665&visEnd=4889936938349665&table=slice&ts=4889936938214665&dur=13519)
+[Open decode before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F7493e71bc5f1d6de74c330e2219ba24d5b2770d6%2Foperators%2Fsparse-attention%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4893160652889972&visEnd=4893160653049972&table=slice&ts=4893160652914972&dur=11599)
 
 **After**
 
-![Decode after](evidence/perfetto/decode-after.png)
+![Decode after](evidence/ptl-enabled/perfetto/decode-after.png)
 
-[Open decode after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0d332af529c8c393d0690766a0b3f771d946a25f%2Foperators%2Fsparse-attention%2Fevidence%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4890310761038157&visEnd=4890310761198157&table=slice&ts=4890310761063157&dur=11079)
+[Open decode after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F7493e71bc5f1d6de74c330e2219ba24d5b2770d6%2Foperators%2Fsparse-attention%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4893512224201804&visEnd=4893512224361804&table=slice&ts=4893512224226804&dur=9039)
 
 ### GPU work by kernel family
 
-The 100K/24 rank-0 capture includes both Prefill chunks and all 24 Decode graphs.
-Shares use summed kernel, copy and fill durations, including overlap between
-streams. The projections row includes remaining shared kernel families, such as
-generic GEMMs, normalization and the LM head.
+The 100K/24 rank-0 baseline and HIP-only traces sum GPU kernel and copy
+times over both Prefill chunks and 24 Decode graphs, including overlap between
+streams. The projections row includes generic GEMMs and other common kernels.
 
-| Family | ATOM baseline, ms (share) | HIP sparse attention + Ballot, ms (share) |
+| Family | ATOM baseline, ms (share) | HIP sparse attention, ms (share) |
 |---|---:|---:|
-| Projections and other GPU work | 217.51 (23.31%) | 217.28 (26.86%) |
-| MoE routing and expert kernels | 167.22 (17.92%) | 167.11 (20.65%) |
-| mHC | 127.14 (13.62%) | 127.29 (15.73%) |
-| Sparse attention and inverse RoPE | 245.58 (26.32%) | 126.81 (15.67%) |
-| Indexer scoring and selection | 100.52 (10.77%) | 96.38 (11.91%) |
-| TP collectives | 68.34 (7.32%) | 66.76 (8.25%) |
-| Embedding and Engram kernels | 5.32 (0.57%) | 5.33 (0.66%) |
-| Device copies and fills | 1.29 (0.14%) | 1.81 (0.22%) |
-| Sampling kernels | 0.31 (0.03%) | 0.31 (0.04%) |
-| **Total** | **933.23 (100%)** | **809.08 (100%)** |
+| Sparse attention and inverse RoPE | 194.69 (25.02%) | 98.37 (14.62%) |
+| Projections and other GPU work | 179.22 (23.03%) | 178.27 (26.49%) |
+| MoE routing and expert kernels | 145.43 (18.69%) | 145.07 (21.56%) |
+| mHC | 103.88 (13.35%) | 103.70 (15.41%) |
+| Indexer scoring and selection | 75.12 (9.65%) | 74.88 (11.13%) |
+| TP collectives | 72.95 (9.38%) | 66.10 (9.82%) |
+| Embedding and Engram kernels | 4.37 (0.56%) | 4.73 (0.70%) |
+| Device copies and fills | 2.14 (0.28%) | 1.58 (0.23%) |
+| Sampling kernels | 0.28 (0.04%) | 0.27 (0.04%) |
+| **Total** | **778.07 (100%)** | **672.97 (100%)** |
 
-[GPU work across all ranks and arms](evidence/model-gpu-work.json)
+The separate combined-repeat profile recorded two Lamport all-reduce
+events lasting 4.141 s and 1.568 s. The serving repeat used the profiler off.
+[All-rank GPU measurements](evidence/ptl-enabled/model-gpu-work.json)
 
 ## Validation
 
-- All 18 isolated cases passed the BF16 comparison. The largest absolute error
-  with fused inverse RoPE was 0.001465 at an acceptance threshold of 0.02. All
-  padded output rows were exactly zero. [Isolated validation](evidence/microbench.json)
-- Six eager tests exercised the actual ATOM adapter. The four split cases
-  also matched exactly under graph replay, including empty CSR and padded
-  Decode rows. The two unsplit Prefill cases reached a maximum absolute error
-  of 0.0004883. [Adapter validation](evidence/adapter-validation.json)
-- The four serving smoke checks and all 32 timed requests completed. Across
-  the 16 original rank traces, each HIP arm rank executed 59 unsplit calls
-  and 961 split-stage/combine pairs with fused inverse RoPE. Each Ballot arm
-  rank ran 192 stable K512 selector calls. [Dispatch counts and trace hashes](evidence/dispatch.json)
-- Compared with the baseline, greedy SSE output hashes matched 2/8 prompts
-  for HIP attention alone, 1/8 for Ballot alone, and 2/8 for the combined arm.
-  Task-level accuracy remains unmeasured. [Paired outputs](evidence/serving.json)
-- GPU ownership sampling found zero foreign processes on the serving
-  allocation. Each owned container exited and the port was released. The
-  read-only PTL query on node 19 returned `N/A` for state and format throughout
-  the samples. [Resource observations](evidence/serving.json)
+- All seven service starts passed the prompt smoke check and completed all
+  56 timed requests. Every timed request hit 89,984 cached tokens and
+  generated exactly 150 tokens. [Timed results](evidence/ptl-enabled/serving.json)
+- All owned serving containers exited and the test port was released.
+  [PTL snapshots and cleanup](evidence/ptl-enabled/ptl-telemetry.json)
+- All 24 original rank traces matched the capture hashes. Every HIP arm rank
+  executed 59 unsplit and 961 split-stage/combine calls. Each Ballot arm
+  rank executed 192 stable K512 selectors. [Dispatch evidence](evidence/ptl-enabled/dispatch.json)
+- All 18 isolated BF16 cases passed. The largest absolute error with fused
+  inverse RoPE was 0.001465 at a threshold of 0.02, and all padded output
+  rows were zero. [Isolated validation](evidence/microbench.json)
+- The six actual adapter cases passed in eager mode. The four split cases
+  matched exactly under graph replay. The two unsplit Prefill cases reached
+  a maximum absolute error of 0.0004883. [Adapter validation](evidence/adapter-validation.json)
+- The two original ATOM starts had 0/8 identical greedy SSE output hashes.
+  Model-level accuracy remains unmeasured. [Paired outputs](evidence/ptl-enabled/serving.json)

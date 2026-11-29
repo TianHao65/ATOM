@@ -1,84 +1,130 @@
-# Stable K512 indexer top-k on MI308X
+# Ballot indexer top-k on DeepSeek-V4.1-Flash
+
+**PTL was verified as `Enabled / VECTOR,F8` on all four MI308X GPUs, node 52
+GPU 0–3.** Read-only checks matched PCI BDF, state, and format before server
+launch, during serving and profiling, and after cleanup. [PTL audit](evidence/ptl-enabled/audit.json)
 
 ## What
 
-The ATOM adapter sends stable K=512 selection for the gfx942 FP8 paged index cache to the AITER Ballot kernel in non-tentative, single-token Decode. Ballot uses wave ballots and popcount to reduce LDS atomic contention during radix counting. The ATOM baseline uses AITER FlyDSL for the 16,384-column rows and HIP radix selection for longer rows. Set `ATOM_DSV41_BALLOT_TOPK_LIB` to the shared library built with `hipcc -O3 --offload-arch=gfx942 -std=c++17 -shared -fPIC`. [ATOM adapter](https://github.com/TianHao65/ATOM/commit/e309e005dfa83dd323dfb959b040d0af8bb6bceb) · [AITER Ballot kernel](https://github.com/ROCm/aiter/commit/7f36447ac7a235d15d8de7b4598c2c167d85da67)
+The ATOM adapter routes stable K=512 indexer selection on the gfx942 FP8
+paged index cache to AITER Ballot during non-tentative, single-token Decode.
+Ballot uses wave ballots and popcount during radix counting. The baseline uses
+AITER FlyDSL for 16,384-column rows and HIP radix selection for longer rows.
+The Ballot arm loads the pinned library through `ATOM_DSV41_BALLOT_TOPK_LIB`.
+Both arms use ATOM Triton sparse attention. [ATOM adapter](https://github.com/TianHao65/ATOM/commit/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f) · [AITER Ballot kernel](https://github.com/ROCm/aiter/commit/7f36447ac7a235d15d8de7b4598c2c167d85da67)
 
 ## Data
 
 | Parameter | Setting |
 |---|---|
-| Model and serving topology | DeepSeek-V4.1-Flash-1017 `08c8657`, TP4 Base, native FP8 PTPC, C1 |
-| Device and runtime | PTL52 MI308X (gfx942), image `cfd987217fc4`, PyTorch 2.10.0, ROCm 7.2.4, AITER `ad0d5e20` |
-| Isolated selector | One GPU, batch 1, `next_n=1`, `k=512`, `stable=True`, FP32 logits `[1, physical columns]`, int32 output `[1, 512]` |
-| Isolated inputs | Both arms use the same logits from a synthetic FP8 paged MQA scorer with 8-token pages. The table lists physical and live columns at the 100K input boundary. |
-| End-to-end | 100,000 input / 150 output tokens, 8 matched requests per arm, separate server starts, 90K shared-prefix warmup, 89,984 cached tokens per request, profiler off |
-| Profiling | Separate 100,000 input / 24 output run per arm with 24 Decode graph replays per rank |
-
-Both server arms used the same image and source tree, tested at `e26da2a`. The AITER Ballot arm enabled the Ballot library. The delivery notes list TP4 ATOM launchers. SGLang revision `baa9befa` contains the paged top-k v2 selector referenced in the table. [Tested commit](https://github.com/TianHao65/ATOM/commit/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f) · [SGLang top-k v2 dispatch](https://github.com/sgl-project/sglang/blob/baa9befa381511cd4d56f83980951e5a45fffc6d/python/sglang/srt/layers/attention/dsv4/indexer.py#L446)
+| Model and topology | DeepSeek-V4.1-Flash-1017 `08c8657`, TP4 Base, C1, DSpark off |
+| Model formats | Native FP8 PTPC for FFN experts, BF16 KV cache, FP8 paged index cache |
+| Runtime | Image `cfd987217fc4`, ROCm 7.2.4, PyTorch 2.10.0, AITER `ad0d5e20`, tested ATOM overlay `b2b8a1b` |
+| Serving | 100,000 input / 150 output tokens, eight matched requests per start, batch-1 Decode graph, profiler off |
+| Profile | Separate matched 100,000 input / 24 output request per arm, two Prefill chunks and 24 Decode graph replays per rank |
+| Prefix cache | 90,000-token shared prefix prime, 89,984 cached tokens for each measured request |
+| Selector shape | Batch 1, `next_n=1`, `stable=True`, FP32 logits, int32 output `[1, 512]` |
 
 ## Benchmarking and Profiling
 
-### Isolated selector
+### 100K/150 serving
 
-Each arm warms up with three eager calls and one CUDA graph replay. Latencies are the medians of eight GPU-event means over 200 replays per arm and shape, with alternating arm order and one selector call per replay. Timing includes split scratch zeroing. The weighted sum uses ATOM’s observed calls per Decode step.
+Each arm had an independent server start. Every official request contributes
+to its row. GPU guards sampled no foreign process in the timed request windows.
 
-| Physical columns | Live columns | Calls per step | ATOM baseline (µs) | SGLang paged top-k v2 (µs) | AITER Ballot (µs) | AITER Ballot speedup vs baseline |
-|---:|---:|---:|---:|---:|---:|---:|
-| 16,384 | 16,384 | 4 | 26.77 | | 16.31 | 1.64× |
-| 51,200 | 50,000 | 3 | 46.54 | | 22.90 | 2.03× |
-| 102,400 | 100,000 | 1 | 78.47 | | 27.24 | 2.88× |
-| **Weighted µs/step** | | **8** | **325.15** | | **161.20** | **2.02×** |
+| Comparison, C1 | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) |
+|---|---:|---:|---:|---:|
+| ATOM baseline → AITER Ballot | 79.82 → 82.98 (+3.96%) | 616.38 → 617.53 (+0.19%) | 7.691 → 7.300 (−5.08%) | 1,770.17 → 1,705.46 (−3.66%) |
 
-The isolated weighted sum fell by **50.42%**. [Per-round data](indexer-topk-tp4.json)
+The independent PTL-enabled ATOM control recorded **1,765.00 ms** P50 E2E,
+a **0.29%** difference from the first ATOM start. [Matched request evidence](evidence/ptl-enabled/audit.json)
 
-### End-to-end A/B
+### 100K/24 selector profile
 
-| Concurrency | Output tokens/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (ms) |
-|---:|---:|---:|---:|---:|
-| 1 | 81.43 → 82.13 (+0.85%) | 617.42 → 614.19 (−0.52%) | 7.582 → 7.487 (−1.25%) | 1,768.28 → 1,745.47 (−1.29%) |
+Each rank executed eight K512 selectors per Decode graph. The Ballot arm
+used seven unsplit calls and one split call. Prefill used 12 HIP radix calls
+per rank over both chunks in each arm. The table uses rank 0 GPU kernel
+durations across the 24 Decode replays. Physical widths for the call groups
+are inferred from the scorer and selector order and configured index geometry.
 
-Six of eight requests finished faster with Ballot. Median paired ETE delta was −16.38 ms. Mean TTFT rose from 705.31 to 706.51 ms (+0.17%).
+| Inferred physical columns | Calls per replay | ATOM P50 (µs/call) | AITER Ballot P50 (µs/call) |
+|---:|---:|---:|---:|
+| 16,384 | 4 | 24.419 | 20.379 |
+| 51,200 | 3 | 59.879 | 38.399 |
+| 102,400 | 1 | 93.920 | 59.639 |
 
-### Rank 0 trace
-
-| Metric | ATOM baseline → AITER Ballot |
+| Rank 0 graph measurement | ATOM baseline → AITER Ballot |
 |---|---:|
-| P50 Decode K512 GPU work (µs/step) | 387.89 → 238.75 (−38.45%) |
-| P50 Decode GPU graph span (ms/step) | 7.911 → 7.773 (−1.74%) |
-| Prefill main-stream span, sum of two chunks (ms) | 569.41 → 569.60 (+0.03%) |
+| P50 sum of eight K512 kernels (µs/replay) | 367.59 → 245.23 |
+| P50 span of the entire Decode graph (ms/replay) | 7.862 → 7.744 |
 
-All four ranks ran seven unsplit and one split Ballot K512 call per Decode replay. Rank 0 screenshots show the 8,192-token Prefill chunk at context 98,048 and Decode graph 13 at batch 1. The selected 102,400-column Decode call is attributed to layer 20 by scorer and selector order. Each Perfetto link selects the slice in the original trace. Press `F` to zoom. [Capture manifest and full trace SHA-256](../../perfetto/capture-manifest.json)
+The K512 sum covers the tagged selector kernels. The Ballot 100K/24 profiled
+request overlapped a sampled external KFD compute queue on GPU 2 (rank 2) at
+03:42:37.712 UTC. The profile timings are observations from those captures.
+The serving table uses its own timing window. [Trace hashes, selector statistics and guard sample](evidence/ptl-enabled/audit.json)
 
-### Prefill
+The rank 0 screenshots show the 8,192-row Prefill radix selector at context
+98,048 and the first 51,200-column K512 call in Decode graph replay 13.
+The Decode call is attributed to layer 2 from model order.
+[Trace hashes and verified slice positions](evidence/ptl-enabled/perfetto/capture-manifest.json)
 
-**Before**
-
-![Prefill before](../../perfetto/prefill-before.png)
-
-[Open prefill before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F59cb8fa6db2481f2008cc042050d1b891f1e03c0%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4635122885262156&visEnd=4635122891262156&table=slice&ts=4635122886262156&dur=4887456)
-
-**After**
-
-![Prefill after](../../perfetto/prefill-after.png)
-
-[Open prefill after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F59cb8fa6db2481f2008cc042050d1b891f1e03c0%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4635417096235593&visEnd=4635417102235593&table=slice&ts=4635417097235593&dur=4910534)
-
-### Decode
+#### Prefill
 
 **Before**
 
-![Decode before](../../perfetto/decode-before.png)
+![Prefill before](evidence/ptl-enabled/perfetto/prefill-before.png)
 
-[Open decode before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F59cb8fa6db2481f2008cc042050d1b891f1e03c0%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4635123508072716&visEnd=4635123508312716&table=slice&ts=4635123508117716&dur=101759)
+[Open prefill before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F7493e71bc5f1d6de74c330e2219ba24d5b2770d6%2Foperators%2Fsparse-attention%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4893160001808163&visEnd=4893160007808163&table=slice&ts=4893160002808163&dur=4939698)
 
 **After**
 
-![Decode after](../../perfetto/decode-after.png)
+![Prefill after](evidence/ptl-enabled/perfetto/prefill-after.png)
 
-[Open decode after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F59cb8fa6db2481f2008cc042050d1b891f1e03c0%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4635417716984717&visEnd=4635417717224717&table=slice&ts=4635417717029717&dur=42319)
+[Open prefill after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F2e428f1df085b8cb79401ad19157645d3e9e2a74%2Foperators%2Findexer-topk%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4893931528141212&visEnd=4893931534141212&table=slice&ts=4893931529141212&dur=4902337)
+
+#### Decode
+
+**Before**
+
+![Decode before](evidence/ptl-enabled/perfetto/decode-before.png)
+
+[Open decode before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F7493e71bc5f1d6de74c330e2219ba24d5b2770d6%2Foperators%2Fsparse-attention%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-before.trace.json.gz&visStart=4893160652791652&visEnd=4893160653031652&table=slice&ts=4893160652836652&dur=62279)
+
+**After**
+
+![Decode after](evidence/ptl-enabled/perfetto/decode-after.png)
+
+[Open decode after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F2e428f1df085b8cb79401ad19157645d3e9e2a74%2Foperators%2Findexer-topk%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-after.trace.json.gz&visStart=4893932145648394&visEnd=4893932145888394&table=slice&ts=4893932145693394&dur=34079)
+
+### Whole-model baseline profile
+
+The baseline 100K/24 rank 0 profile sums GPU kernel, copy and fill durations
+over both Prefill chunks and 24 Decode graphs, including stream overlap. Generic
+GEMMs, normalization and other shared kernels are grouped under projections
+and other GPU work.
+
+| Kernel family | GPU work (ms) | Share |
+|---|---:|---:|
+| Sparse attention and inverse RoPE | 194.69 | 25.02% |
+| Projections and other GPU work | 179.22 | 23.03% |
+| MoE routing and expert kernels | 145.43 | 18.69% |
+| mHC | 103.88 | 13.35% |
+| Indexer scoring and selection | 75.12 | 9.65% |
+| TP collectives | 72.95 | 9.38% |
+| Embedding and Engram kernels | 4.37 | 0.56% |
+| Device copies and fills | 2.14 | 0.28% |
+| Sampling kernels | 0.28 | 0.04% |
+| **Total** | **778.07** | **100%** |
+
+[Baseline kernel-family evidence](evidence/ptl-enabled/audit.json)
 
 ## Validation
 
-- Both operators matched the stable reference on all three shapes with FP8 scorer, repeated-score and all-zero inputs. The reference breaks ties by lowest index, and high-scoring padded columns are excluded.
-- An instrumented serving run found identical indices in all **39,904** K512 comparisons on identical live lengths and logits. The timed A/B matched all eight prompts, cache hits and output lengths. SSE text hashes matched **3/8** across server starts, and the cause of those differences remains open.
+- All eight serving request pairs matched prompt hashes, cache-hit counts and
+  output lengths. Greedy SSE output hashes matched on 1/8 pairs. Model-level
+  accuracy remains unmeasured.
+- Trace hashes were checked for all four ranks in both arms. Every Decode graph
+  contained the expected eight scoring calls, one K2048 block-ranking call,
+  four candidate lifts and 40 MoE routing top-k calls.
+- Cleanup records confirm release of the owned containers and test port.
+  [Paired request and trace audit](evidence/ptl-enabled/audit.json)
