@@ -1,0 +1,428 @@
+[
+  {
+    "phase": "prefill",
+    "side": "before",
+    "arm": "baseline",
+    "rank": 0,
+    "source": "../../../../sparse-attention/evidence/ptl-enabled/perfetto/rank0-before.trace.json.gz",
+    "source_sha256": "51c6a9a3eeab7c0b41621d75e706e9c5232153156db7a8711ac9a699953087a1",
+    "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "step": null,
+    "selected": [
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 4893160002808163,
+        "dur_ns": 4939698,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 439,
+        "grid": [
+          8192,
+          1,
+          1
+        ]
+      }
+    ],
+    "window_start_ns": 4893160001808163,
+    "window_end_ns": 4893160007808163,
+    "area_events": [
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 4893160002808163,
+        "dur_ns": 4939698,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 439,
+        "grid": [
+          8192,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_start_ns": 4893160002808163,
+    "area_end_ns": 4893160007747861,
+    "rows": [
+      {
+        "id": 4953,
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts": "4893160002808163",
+        "dur": "4939698",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 28
+      }
+    ],
+    "slice_count": 48063,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "4893160001808163",
+      "end": "4893160007808163"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "118862ec75517da23d5872317ef471578536e1c949c423464065d902b3c40f56",
+    "gpu_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "verified_ptl_readbacks": 27,
+    "profile_request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "started_utc": "2026-11-27T03:29:45.913965+00:00",
+      "finished_utc": "2026-11-27T03:29:46.748196+00:00"
+    },
+    "sampled_foreign_gpu_queue_during_profile_request": []
+  },
+  {
+    "phase": "decode",
+    "side": "before",
+    "arm": "baseline",
+    "rank": 0,
+    "source": "../../../../sparse-attention/evidence/ptl-enabled/perfetto/rank0-before.trace.json.gz",
+    "source_sha256": "51c6a9a3eeab7c0b41621d75e706e9c5232153156db7a8711ac9a699953087a1",
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "step": 13,
+    "selected": [
+      {
+        "layer": 2,
+        "physical_cols": 51200,
+        "scope": "inferred",
+        "kind": "hip_radix",
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 4893160652836652,
+        "dur_ns": 62279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6255,
+        "grid": null
+      }
+    ],
+    "window_start_ns": 4893160652791652,
+    "window_end_ns": 4893160653031652,
+    "area_events": [
+      {
+        "layer": 2,
+        "physical_cols": 51200,
+        "scope": "inferred",
+        "kind": "hip_radix",
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 4893160652836652,
+        "dur_ns": 62279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6255,
+        "grid": null
+      }
+    ],
+    "area_start_ns": 4893160652836652,
+    "area_end_ns": 4893160652898931,
+    "rows": [
+      {
+        "id": 33927,
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts": "4893160652836652",
+        "dur": "62279",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 28
+      }
+    ],
+    "slice_count": 48063,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "4893160652791652",
+      "end": "4893160653031652"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "dcd34a38a40f58729b3dc70783809e438ffb84f90a3791b8bd4b8d749b4624d1",
+    "gpu_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "verified_ptl_readbacks": 27,
+    "profile_request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "started_utc": "2026-11-27T03:29:45.913965+00:00",
+      "finished_utc": "2026-11-27T03:29:46.748196+00:00"
+    },
+    "sampled_foreign_gpu_queue_during_profile_request": []
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "arm": "ballot",
+    "rank": 0,
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "fc64bcd4bd1020c0319a02128eac3896a5f87d3edcbc18c812f838f0a2352b2f",
+    "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "step": null,
+    "selected": [
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 4893931529141212,
+        "dur_ns": 4902337,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 439,
+        "grid": [
+          8192,
+          1,
+          1
+        ]
+      }
+    ],
+    "window_start_ns": 4893931528141212,
+    "window_end_ns": 4893931534141212,
+    "area_events": [
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 4893931529141212,
+        "dur_ns": 4902337,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 439,
+        "grid": [
+          8192,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_start_ns": 4893931529141212,
+    "area_end_ns": 4893931534043549,
+    "rows": [
+      {
+        "id": 4663,
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts": "4893931529141212",
+        "dur": "4902337",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 30
+      }
+    ],
+    "slice_count": 48091,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "4893931528141212",
+      "end": "4893931534141212"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "20754e5e8d0edc15989c26ab15d2cf2f471a8ffb89bacc5ab365a19f1abb798b",
+    "gpu_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "verified_ptl_readbacks": 26,
+    "profile_request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "started_utc": "2026-11-27T03:42:37.439340+00:00",
+      "finished_utc": "2026-11-27T03:42:38.239541+00:00"
+    },
+    "sampled_foreign_gpu_queue_during_profile_request": [
+      {
+        "utc": "2026-11-27T03:42:37.711843+00:00",
+        "gpu_indices_with_foreign_compute_queues": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "phase": "decode",
+    "side": "after",
+    "arm": "ballot",
+    "rank": 0,
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "fc64bcd4bd1020c0319a02128eac3896a5f87d3edcbc18c812f838f0a2352b2f",
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "step": 13,
+    "selected": [
+      {
+        "layer": 2,
+        "physical_cols": 51200,
+        "scope": "inferred",
+        "kind": "ballot",
+        "name": "void topk_ballot_kernel<512, 25, false>(float const*, int const*, int*, float*, int, int, int)",
+        "ts_ns": 4893932145693394,
+        "dur_ns": 34079,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6237,
+        "grid": null
+      }
+    ],
+    "window_start_ns": 4893932145648394,
+    "window_end_ns": 4893932145888394,
+    "area_events": [
+      {
+        "layer": 2,
+        "physical_cols": 51200,
+        "scope": "inferred",
+        "kind": "ballot",
+        "name": "void topk_ballot_kernel<512, 25, false>(float const*, int const*, int*, float*, int, int, int)",
+        "ts_ns": 4893932145693394,
+        "dur_ns": 34079,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6237,
+        "grid": null
+      }
+    ],
+    "area_start_ns": 4893932145693394,
+    "area_end_ns": 4893932145727473,
+    "rows": [
+      {
+        "id": 33921,
+        "name": "void topk_ballot_kernel<512, 25, false>(float const*, int const*, int*, float*, int, int, int)",
+        "ts": "4893932145693394",
+        "dur": "34079",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 30
+      }
+    ],
+    "slice_count": 48091,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "4893932145648394",
+      "end": "4893932145888394"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "7f50e022383a950af0a67d94c5ada07b046ba1c157aeac4e2970f91b87cac3b4",
+    "gpu_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "verified_ptl_readbacks": 26,
+    "profile_request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "started_utc": "2026-11-27T03:42:37.439340+00:00",
+      "finished_utc": "2026-11-27T03:42:38.239541+00:00"
+    },
+    "sampled_foreign_gpu_queue_during_profile_request": [
+      {
+        "utc": "2026-11-27T03:42:37.711843+00:00",
+        "gpu_indices_with_foreign_compute_queues": [
+          2
+        ]
+      }
+    ]
+  }
+]
