@@ -1,0 +1,342 @@
+[
+  {
+    "phase": "decode-gateup",
+    "side": "before",
+    "arm": "baseline",
+    "rank": 0,
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "cd19eab4dda3354063c24601b4d51734c3c90e6c6d56001c08cb5511b8b3e903",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "step": 13,
+    "layer": 20,
+    "layer_attribution": "Inferred from the ordered 40 Gate/Up and Down pairs in the correlated Decode graph",
+    "selected": [
+      {
+        "name": "moe_2stage_gateup_batch1_0",
+        "ts_ns": 5094095902112813,
+        "dur_ns": 18439,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6253
+      }
+    ],
+    "area_events": [
+      {
+        "name": "moe_2stage_gateup_batch1_0",
+        "ts_ns": 5094095902112813,
+        "dur_ns": 18439,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6253
+      }
+    ],
+    "selected_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "profiled_request_external_gpu_samples": [],
+    "window_start_ns": 5094095902082813,
+    "window_end_ns": 5094095902202813,
+    "rows": [
+      {
+        "id": 34572,
+        "name": "moe_2stage_gateup_batch1_0",
+        "ts": "5094095902112813",
+        "dur": "18439",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 30
+      }
+    ],
+    "slice_count": 48061,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5094095902082813",
+      "end": "5094095902202813"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-gateup-before.png",
+    "screenshot_sha256": "aba37de07a80906da8567fa43a748e564bf0d88fc63c28d1a6a60e0eed90a951",
+    "service_worker_modal_closed": true
+  },
+  {
+    "phase": "decode-gateup",
+    "side": "after",
+    "arm": "candidate",
+    "rank": 0,
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "254a49df8ba777b1f0be5656e5449be194a7bf638e3155439ca0818c7bdbabb9",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "step": 13,
+    "layer": 20,
+    "layer_attribution": "Inferred from the ordered 40 Gate/Up and Down pairs in the correlated Decode graph",
+    "selected": [
+      {
+        "name": "a8w4_gateup_decode_0",
+        "ts_ns": 5094567641549531,
+        "dur_ns": 15679,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 7515
+      }
+    ],
+    "area_events": [
+      {
+        "name": "a8w4_gateup_decode_0",
+        "ts_ns": 5094567641549531,
+        "dur_ns": 15679,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 7515
+      }
+    ],
+    "selected_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "profiled_request_external_gpu_samples": [],
+    "window_start_ns": 5094567641519531,
+    "window_end_ns": 5094567641639531,
+    "rows": [
+      {
+        "id": 39134,
+        "name": "a8w4_gateup_decode_0",
+        "ts": "5094567641549531",
+        "dur": "15679",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 52623,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5094567641519531",
+      "end": "5094567641639531"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-gateup-after.png",
+    "screenshot_sha256": "1db1c625fb7a14ff6cd31700496a8bf12e249a8818ff51dfc49fc1f79dc3809a",
+    "service_worker_modal_closed": true
+  },
+  {
+    "phase": "decode-down",
+    "side": "before",
+    "arm": "baseline",
+    "rank": 0,
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "cd19eab4dda3354063c24601b4d51734c3c90e6c6d56001c08cb5511b8b3e903",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "step": 13,
+    "layer": 20,
+    "layer_attribution": "Inferred from the ordered 40 Gate/Up and Down pairs in the correlated Decode graph",
+    "selected": [
+      {
+        "name": "moe_2stage_down_batch1_0",
+        "ts_ns": 5094095902131253,
+        "dur_ns": 10159,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6253
+      }
+    ],
+    "area_events": [
+      {
+        "name": "moe_2stage_down_batch1_0",
+        "ts_ns": 5094095902131253,
+        "dur_ns": 10159,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 6253
+      }
+    ],
+    "selected_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "profiled_request_external_gpu_samples": [],
+    "window_start_ns": 5094095902101253,
+    "window_end_ns": 5094095902221253,
+    "rows": [
+      {
+        "id": 34573,
+        "name": "moe_2stage_down_batch1_0",
+        "ts": "5094095902131253",
+        "dur": "10159",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 30
+      }
+    ],
+    "slice_count": 48061,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5094095902101253",
+      "end": "5094095902221253"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-down-before.png",
+    "screenshot_sha256": "28a102b6b6f1e82b50102caead8d3edd6073fc026fc4daa04d2a37051c55c6a1",
+    "service_worker_modal_closed": true
+  },
+  {
+    "phase": "decode-down",
+    "side": "after",
+    "arm": "candidate",
+    "rank": 0,
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "254a49df8ba777b1f0be5656e5449be194a7bf638e3155439ca0818c7bdbabb9",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "step": 13,
+    "layer": 20,
+    "layer_attribution": "Inferred from the ordered 40 Gate/Up and Down pairs in the correlated Decode graph",
+    "selected": [
+      {
+        "name": "a8w4_down_decode_0",
+        "ts_ns": 5094567641565211,
+        "dur_ns": 12439,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 7515
+      }
+    ],
+    "area_events": [
+      {
+        "name": "a8w4_down_decode_0",
+        "ts_ns": 5094567641565211,
+        "dur_ns": 12439,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 7515
+      }
+    ],
+    "selected_ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "profiled_request_external_gpu_samples": [],
+    "window_start_ns": 5094567641535211,
+    "window_end_ns": 5094567641655211,
+    "rows": [
+      {
+        "id": 39135,
+        "name": "a8w4_down_decode_0",
+        "ts": "5094567641565211",
+        "dur": "12439",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 52623,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5094567641535211",
+      "end": "5094567641655211"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-down-after.png",
+    "screenshot_sha256": "e399efbe28bbac5595892468037a6740e58d364610e560a147dcde164463145e",
+    "service_worker_modal_closed": true
+  }
+]
