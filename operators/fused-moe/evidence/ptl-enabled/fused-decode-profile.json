@@ -1,0 +1,3870 @@
+{
+  "baseline": {
+    "attempt": "baseline/attempt-01",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "mode": "",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "profiled_request_utc": {
+      "started_utc": "2026-11-29T11:18:41.184965+00:00",
+      "finished_utc": "2026-11-29T11:18:41.993704+00:00"
+    },
+    "ownership": {
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "selected_prelaunch_readback": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "selected_post_cleanup_readback": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "profiling_ptl_samples": 8,
+      "profiled_request_in_window_samples": 1,
+      "profiled_request_external_gpu_samples": [],
+      "profiling_phase_external_gpu_samples": []
+    },
+    "ranks": [
+      {
+        "rank": 0,
+        "source_sha256": "cd19eab4dda3354063c24601b4d51734c3c90e6c6d56001c08cb5511b8b3e903",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094095229050399,
+            "gpu_span_end_ns": 5094095658696181,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 0
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094095658766182,
+            "gpu_span_end_ns": 5094095800122537,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20,
+              "moe_2stage_gateup_splitk_0": 19,
+              "moe_2stage_down_splitk_0": 19,
+              "moe_2stage_gateup_batch1_0": 1,
+              "moe_2stage_down_batch1_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 0
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 5503,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743006,
+            "down_ns": 421880,
+            "gateup_and_down_ns": 1164886,
+            "native_decode_span_ns": 8028236,
+            "gpu_span_start_ns": 5094095800223137,
+            "gpu_span_end_ns": 5094095808251373
+          },
+          {
+            "step": 2,
+            "graph_correlation": 5571,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 742085,
+            "down_ns": 416243,
+            "gateup_and_down_ns": 1158328,
+            "native_decode_span_ns": 8025556,
+            "gpu_span_start_ns": 5094095808345812,
+            "gpu_span_end_ns": 5094095816371368
+          },
+          {
+            "step": 3,
+            "graph_correlation": 5631,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 742725,
+            "down_ns": 418402,
+            "gateup_and_down_ns": 1161127,
+            "native_decode_span_ns": 8035237,
+            "gpu_span_start_ns": 5094095816474007,
+            "gpu_span_end_ns": 5094095824509244
+          },
+          {
+            "step": 4,
+            "graph_correlation": 5691,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 740644,
+            "down_ns": 413283,
+            "gateup_and_down_ns": 1153927,
+            "native_decode_span_ns": 8009436,
+            "gpu_span_start_ns": 5094095824606523,
+            "gpu_span_end_ns": 5094095832615959
+          },
+          {
+            "step": 5,
+            "graph_correlation": 5751,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 740443,
+            "down_ns": 418402,
+            "gateup_and_down_ns": 1158845,
+            "native_decode_span_ns": 8031436,
+            "gpu_span_start_ns": 5094095832713078,
+            "gpu_span_end_ns": 5094095840744514
+          },
+          {
+            "step": 6,
+            "graph_correlation": 5811,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 740240,
+            "down_ns": 419680,
+            "gateup_and_down_ns": 1159920,
+            "native_decode_span_ns": 8026436,
+            "gpu_span_start_ns": 5094095840838914,
+            "gpu_span_end_ns": 5094095848865350
+          },
+          {
+            "step": 7,
+            "graph_correlation": 5871,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 739485,
+            "down_ns": 414361,
+            "gateup_and_down_ns": 1153846,
+            "native_decode_span_ns": 8014116,
+            "gpu_span_start_ns": 5094095848963389,
+            "gpu_span_end_ns": 5094095856977505
+          },
+          {
+            "step": 8,
+            "graph_correlation": 5931,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 739003,
+            "down_ns": 414322,
+            "gateup_and_down_ns": 1153325,
+            "native_decode_span_ns": 8044306,
+            "gpu_span_start_ns": 5094095857071665,
+            "gpu_span_end_ns": 5094095865115971
+          },
+          {
+            "step": 9,
+            "graph_correlation": 5991,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743003,
+            "down_ns": 415680,
+            "gateup_and_down_ns": 1158683,
+            "native_decode_span_ns": 8013236,
+            "gpu_span_start_ns": 5094095865215091,
+            "gpu_span_end_ns": 5094095873228327
+          },
+          {
+            "step": 10,
+            "graph_correlation": 6051,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 739922,
+            "down_ns": 413762,
+            "gateup_and_down_ns": 1153684,
+            "native_decode_span_ns": 8045996,
+            "gpu_span_start_ns": 5094095873328206,
+            "gpu_span_end_ns": 5094095881374202
+          },
+          {
+            "step": 11,
+            "graph_correlation": 6133,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 742442,
+            "down_ns": 414803,
+            "gateup_and_down_ns": 1157245,
+            "native_decode_span_ns": 8051636,
+            "gpu_span_start_ns": 5094095881471442,
+            "gpu_span_end_ns": 5094095889523078
+          },
+          {
+            "step": 12,
+            "graph_correlation": 6193,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 740243,
+            "down_ns": 416284,
+            "gateup_and_down_ns": 1156527,
+            "native_decode_span_ns": 8028356,
+            "gpu_span_start_ns": 5094095889618997,
+            "gpu_span_end_ns": 5094095897647353
+          },
+          {
+            "step": 13,
+            "graph_correlation": 6253,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 738164,
+            "down_ns": 413763,
+            "gateup_and_down_ns": 1151927,
+            "native_decode_span_ns": 8035836,
+            "gpu_span_start_ns": 5094095897745553,
+            "gpu_span_end_ns": 5094095905781389
+          },
+          {
+            "step": 14,
+            "graph_correlation": 6313,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 738805,
+            "down_ns": 412201,
+            "gateup_and_down_ns": 1151006,
+            "native_decode_span_ns": 8022516,
+            "gpu_span_start_ns": 5094095905879188,
+            "gpu_span_end_ns": 5094095913901704
+          },
+          {
+            "step": 15,
+            "graph_correlation": 6373,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 739563,
+            "down_ns": 412281,
+            "gateup_and_down_ns": 1151844,
+            "native_decode_span_ns": 8030436,
+            "gpu_span_start_ns": 5094095914000664,
+            "gpu_span_end_ns": 5094095922031100
+          },
+          {
+            "step": 16,
+            "graph_correlation": 6433,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 741801,
+            "down_ns": 413521,
+            "gateup_and_down_ns": 1155322,
+            "native_decode_span_ns": 8028614,
+            "gpu_span_start_ns": 5094095922128859,
+            "gpu_span_end_ns": 5094095930157473
+          },
+          {
+            "step": 17,
+            "graph_correlation": 6493,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744160,
+            "down_ns": 412720,
+            "gateup_and_down_ns": 1156880,
+            "native_decode_span_ns": 8029236,
+            "gpu_span_start_ns": 5094095930255553,
+            "gpu_span_end_ns": 5094095938284789
+          },
+          {
+            "step": 18,
+            "graph_correlation": 6553,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 741605,
+            "down_ns": 412442,
+            "gateup_and_down_ns": 1154047,
+            "native_decode_span_ns": 8045356,
+            "gpu_span_start_ns": 5094095938384468,
+            "gpu_span_end_ns": 5094095946429824
+          },
+          {
+            "step": 19,
+            "graph_correlation": 6613,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 737964,
+            "down_ns": 413962,
+            "gateup_and_down_ns": 1151926,
+            "native_decode_span_ns": 8042476,
+            "gpu_span_start_ns": 5094095946523704,
+            "gpu_span_end_ns": 5094095954566180
+          },
+          {
+            "step": 20,
+            "graph_correlation": 6673,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 739565,
+            "down_ns": 414204,
+            "gateup_and_down_ns": 1153769,
+            "native_decode_span_ns": 8030516,
+            "gpu_span_start_ns": 5094095954664739,
+            "gpu_span_end_ns": 5094095962695255
+          },
+          {
+            "step": 21,
+            "graph_correlation": 6733,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 741685,
+            "down_ns": 413720,
+            "gateup_and_down_ns": 1155405,
+            "native_decode_span_ns": 8049756,
+            "gpu_span_start_ns": 5094095962792255,
+            "gpu_span_end_ns": 5094095970842011
+          },
+          {
+            "step": 22,
+            "graph_correlation": 6793,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 742486,
+            "down_ns": 412242,
+            "gateup_and_down_ns": 1154728,
+            "native_decode_span_ns": 8034396,
+            "gpu_span_start_ns": 5094095970939650,
+            "gpu_span_end_ns": 5094095978974046
+          },
+          {
+            "step": 23,
+            "graph_correlation": 6881,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 741365,
+            "down_ns": 411520,
+            "gateup_and_down_ns": 1152885,
+            "native_decode_span_ns": 8027996,
+            "gpu_span_start_ns": 5094095979072526,
+            "gpu_span_end_ns": 5094095987100522
+          },
+          {
+            "step": 24,
+            "graph_correlation": 6941,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 740402,
+            "down_ns": 414601,
+            "gateup_and_down_ns": 1155003,
+            "native_decode_span_ns": 8049490,
+            "gpu_span_start_ns": 5094095987199001,
+            "gpu_span_end_ns": 5094095995248491
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "moe_2stage_gateup_batch1_0",
+          "down": "moe_2stage_down_batch1_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 740.5435,
+          "down": 414.083,
+          "gateup_and_down": 1154.8655,
+          "native_decode_span": 8030.476
+        },
+        "selected": {
+          "gateup": {
+            "name": "moe_2stage_gateup_batch1_0",
+            "ts_ns": 5094095902112813,
+            "dur_ns": 18439,
+            "pid": 2,
+            "tid": 3,
+            "correlation": 6253
+          },
+          "down": {
+            "name": "moe_2stage_down_batch1_0",
+            "ts_ns": 5094095902131253,
+            "dur_ns": 10159,
+            "pid": 2,
+            "tid": 3,
+            "correlation": 6253
+          }
+        },
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_111842_273.pt.trace.json.gz",
+        "published_trace": "perfetto/rank0-before.trace.json.gz"
+      },
+      {
+        "rank": 1,
+        "source_sha256": "31eb511bd7cc66e456742af778f55a3c5b57faca354ececfbfcdd7c41eed4b97",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094095229043944,
+            "gpu_span_end_ns": 5094095658663370,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 0
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094095658735611,
+            "gpu_span_end_ns": 5094095800122530,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20,
+              "moe_2stage_gateup_splitk_0": 19,
+              "moe_2stage_down_splitk_0": 19,
+              "moe_2stage_gateup_batch1_0": 1,
+              "moe_2stage_down_batch1_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 0
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 5503,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744125,
+            "down_ns": 416843,
+            "gateup_and_down_ns": 1160968,
+            "native_decode_span_ns": 8026675,
+            "gpu_span_start_ns": 5094095800224690,
+            "gpu_span_end_ns": 5094095808251365
+          },
+          {
+            "step": 2,
+            "graph_correlation": 5571,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746680,
+            "down_ns": 410202,
+            "gateup_and_down_ns": 1156882,
+            "native_decode_span_ns": 8021116,
+            "gpu_span_start_ns": 5094095808350205,
+            "gpu_span_end_ns": 5094095816371321
+          },
+          {
+            "step": 3,
+            "graph_correlation": 5631,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743843,
+            "down_ns": 415483,
+            "gateup_and_down_ns": 1159326,
+            "native_decode_span_ns": 8034036,
+            "gpu_span_start_ns": 5094095816475160,
+            "gpu_span_end_ns": 5094095824509196
+          },
+          {
+            "step": 4,
+            "graph_correlation": 5691,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747403,
+            "down_ns": 412841,
+            "gateup_and_down_ns": 1160244,
+            "native_decode_span_ns": 8008036,
+            "gpu_span_start_ns": 5094095824608236,
+            "gpu_span_end_ns": 5094095832616272
+          },
+          {
+            "step": 5,
+            "graph_correlation": 5751,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744125,
+            "down_ns": 414082,
+            "gateup_and_down_ns": 1158207,
+            "native_decode_span_ns": 8031396,
+            "gpu_span_start_ns": 5094095832713151,
+            "gpu_span_end_ns": 5094095840744547
+          },
+          {
+            "step": 6,
+            "graph_correlation": 5811,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743924,
+            "down_ns": 414525,
+            "gateup_and_down_ns": 1158449,
+            "native_decode_span_ns": 8022316,
+            "gpu_span_start_ns": 5094095840843107,
+            "gpu_span_end_ns": 5094095848865423
+          },
+          {
+            "step": 7,
+            "graph_correlation": 5871,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745321,
+            "down_ns": 409362,
+            "gateup_and_down_ns": 1154683,
+            "native_decode_span_ns": 8015356,
+            "gpu_span_start_ns": 5094095848962182,
+            "gpu_span_end_ns": 5094095856977538
+          },
+          {
+            "step": 8,
+            "graph_correlation": 5931,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744641,
+            "down_ns": 409682,
+            "gateup_and_down_ns": 1154323,
+            "native_decode_span_ns": 8039284,
+            "gpu_span_start_ns": 5094095857076658,
+            "gpu_span_end_ns": 5094095865115942
+          },
+          {
+            "step": 9,
+            "graph_correlation": 5991,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744363,
+            "down_ns": 413280,
+            "gateup_and_down_ns": 1157643,
+            "native_decode_span_ns": 8013836,
+            "gpu_span_start_ns": 5094095865214262,
+            "gpu_span_end_ns": 5094095873228098
+          },
+          {
+            "step": 10,
+            "graph_correlation": 6051,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745083,
+            "down_ns": 413362,
+            "gateup_and_down_ns": 1158445,
+            "native_decode_span_ns": 8048276,
+            "gpu_span_start_ns": 5094095873325857,
+            "gpu_span_end_ns": 5094095881374133
+          },
+          {
+            "step": 11,
+            "graph_correlation": 6133,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745122,
+            "down_ns": 413242,
+            "gateup_and_down_ns": 1158364,
+            "native_decode_span_ns": 8054476,
+            "gpu_span_start_ns": 5094095881468613,
+            "gpu_span_end_ns": 5094095889523089
+          },
+          {
+            "step": 12,
+            "graph_correlation": 6193,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744321,
+            "down_ns": 410403,
+            "gateup_and_down_ns": 1154724,
+            "native_decode_span_ns": 8025036,
+            "gpu_span_start_ns": 5094095889622168,
+            "gpu_span_end_ns": 5094095897647204
+          },
+          {
+            "step": 13,
+            "graph_correlation": 6253,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745760,
+            "down_ns": 409921,
+            "gateup_and_down_ns": 1155681,
+            "native_decode_span_ns": 8035996,
+            "gpu_span_start_ns": 5094095897745284,
+            "gpu_span_end_ns": 5094095905781280
+          },
+          {
+            "step": 14,
+            "graph_correlation": 6313,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744761,
+            "down_ns": 408922,
+            "gateup_and_down_ns": 1153683,
+            "native_decode_span_ns": 8021836,
+            "gpu_span_start_ns": 5094095905879839,
+            "gpu_span_end_ns": 5094095913901675
+          },
+          {
+            "step": 15,
+            "graph_correlation": 6373,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744682,
+            "down_ns": 408920,
+            "gateup_and_down_ns": 1153602,
+            "native_decode_span_ns": 8030676,
+            "gpu_span_start_ns": 5094095914000475,
+            "gpu_span_end_ns": 5094095922031151
+          },
+          {
+            "step": 16,
+            "graph_correlation": 6433,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746402,
+            "down_ns": 409602,
+            "gateup_and_down_ns": 1156004,
+            "native_decode_span_ns": 8029816,
+            "gpu_span_start_ns": 5094095922127590,
+            "gpu_span_end_ns": 5094095930157406
+          },
+          {
+            "step": 17,
+            "graph_correlation": 6493,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745240,
+            "down_ns": 409560,
+            "gateup_and_down_ns": 1154800,
+            "native_decode_span_ns": 8028076,
+            "gpu_span_start_ns": 5094095930256846,
+            "gpu_span_end_ns": 5094095938284922
+          },
+          {
+            "step": 18,
+            "graph_correlation": 6553,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744284,
+            "down_ns": 411243,
+            "gateup_and_down_ns": 1155527,
+            "native_decode_span_ns": 8046716,
+            "gpu_span_start_ns": 5094095938383121,
+            "gpu_span_end_ns": 5094095946429837
+          },
+          {
+            "step": 19,
+            "graph_correlation": 6613,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743083,
+            "down_ns": 409962,
+            "gateup_and_down_ns": 1153045,
+            "native_decode_span_ns": 8040716,
+            "gpu_span_start_ns": 5094095946525517,
+            "gpu_span_end_ns": 5094095954566233
+          },
+          {
+            "step": 20,
+            "graph_correlation": 6673,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744002,
+            "down_ns": 409043,
+            "gateup_and_down_ns": 1153045,
+            "native_decode_span_ns": 8026036,
+            "gpu_span_start_ns": 5094095954669432,
+            "gpu_span_end_ns": 5094095962695468
+          },
+          {
+            "step": 21,
+            "graph_correlation": 6733,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746204,
+            "down_ns": 410524,
+            "gateup_and_down_ns": 1156728,
+            "native_decode_span_ns": 8046556,
+            "gpu_span_start_ns": 5094095962795508,
+            "gpu_span_end_ns": 5094095970842064
+          },
+          {
+            "step": 22,
+            "graph_correlation": 6793,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746563,
+            "down_ns": 411044,
+            "gateup_and_down_ns": 1157607,
+            "native_decode_span_ns": 8032836,
+            "gpu_span_start_ns": 5094095970941263,
+            "gpu_span_end_ns": 5094095978974099
+          },
+          {
+            "step": 23,
+            "graph_correlation": 6881,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744964,
+            "down_ns": 412164,
+            "gateup_and_down_ns": 1157128,
+            "native_decode_span_ns": 8031476,
+            "gpu_span_start_ns": 5094095979069179,
+            "gpu_span_end_ns": 5094095987100655
+          },
+          {
+            "step": 24,
+            "graph_correlation": 6941,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747082,
+            "down_ns": 409083,
+            "gateup_and_down_ns": 1156165,
+            "native_decode_span_ns": 8048493,
+            "gpu_span_start_ns": 5094095987199894,
+            "gpu_span_end_ns": 5094095995248387
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "moe_2stage_gateup_batch1_0",
+          "down": "moe_2stage_down_batch1_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 744.8625,
+          "down": 410.4635,
+          "gateup_and_down": 1156.4465,
+          "native_decode_span": 8031.036
+        },
+        "selected": {},
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_111842_269.pt.trace.json.gz"
+      },
+      {
+        "rank": 2,
+        "source_sha256": "831f5f83eed6c01bf9ac444b182898b05088d86d325133711c83fc5d92a05ac3",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094095229301506,
+            "gpu_span_end_ns": 5094095658720554,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 0
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094095658791235,
+            "gpu_span_end_ns": 5094095800122515,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20,
+              "moe_2stage_gateup_splitk_0": 19,
+              "moe_2stage_down_splitk_0": 19,
+              "moe_2stage_gateup_batch1_0": 1,
+              "moe_2stage_down_batch1_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 0
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 5507,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747122,
+            "down_ns": 416760,
+            "gateup_and_down_ns": 1163882,
+            "native_decode_span_ns": 8025795,
+            "gpu_span_start_ns": 5094095800225555,
+            "gpu_span_end_ns": 5094095808251350
+          },
+          {
+            "step": 2,
+            "graph_correlation": 5571,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746764,
+            "down_ns": 412363,
+            "gateup_and_down_ns": 1159127,
+            "native_decode_span_ns": 8024116,
+            "gpu_span_start_ns": 5094095808347190,
+            "gpu_span_end_ns": 5094095816371306
+          },
+          {
+            "step": 3,
+            "graph_correlation": 5631,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746805,
+            "down_ns": 413881,
+            "gateup_and_down_ns": 1160686,
+            "native_decode_span_ns": 8036196,
+            "gpu_span_start_ns": 5094095816472945,
+            "gpu_span_end_ns": 5094095824509141
+          },
+          {
+            "step": 4,
+            "graph_correlation": 5691,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 741964,
+            "down_ns": 410641,
+            "gateup_and_down_ns": 1152605,
+            "native_decode_span_ns": 8006956,
+            "gpu_span_start_ns": 5094095824609060,
+            "gpu_span_end_ns": 5094095832616016
+          },
+          {
+            "step": 5,
+            "graph_correlation": 5751,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745401,
+            "down_ns": 418001,
+            "gateup_and_down_ns": 1163402,
+            "native_decode_span_ns": 8028956,
+            "gpu_span_start_ns": 5094095832715616,
+            "gpu_span_end_ns": 5094095840744572
+          },
+          {
+            "step": 6,
+            "graph_correlation": 5811,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746244,
+            "down_ns": 413040,
+            "gateup_and_down_ns": 1159284,
+            "native_decode_span_ns": 8020596,
+            "gpu_span_start_ns": 5094095840844731,
+            "gpu_span_end_ns": 5094095848865327
+          },
+          {
+            "step": 7,
+            "graph_correlation": 5871,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 748044,
+            "down_ns": 409123,
+            "gateup_and_down_ns": 1157167,
+            "native_decode_span_ns": 8011996,
+            "gpu_span_start_ns": 5094095848965487,
+            "gpu_span_end_ns": 5094095856977483
+          },
+          {
+            "step": 8,
+            "graph_correlation": 5931,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744482,
+            "down_ns": 410283,
+            "gateup_and_down_ns": 1154765,
+            "native_decode_span_ns": 8038571,
+            "gpu_span_start_ns": 5094095857077082,
+            "gpu_span_end_ns": 5094095865115653
+          },
+          {
+            "step": 9,
+            "graph_correlation": 6009,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745883,
+            "down_ns": 410400,
+            "gateup_and_down_ns": 1156283,
+            "native_decode_span_ns": 8016076,
+            "gpu_span_start_ns": 5094095865211893,
+            "gpu_span_end_ns": 5094095873227969
+          },
+          {
+            "step": 10,
+            "graph_correlation": 6069,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747804,
+            "down_ns": 410121,
+            "gateup_and_down_ns": 1157925,
+            "native_decode_span_ns": 8048836,
+            "gpu_span_start_ns": 5094095873325168,
+            "gpu_span_end_ns": 5094095881374004
+          },
+          {
+            "step": 11,
+            "graph_correlation": 6129,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747643,
+            "down_ns": 414720,
+            "gateup_and_down_ns": 1162363,
+            "native_decode_span_ns": 8052956,
+            "gpu_span_start_ns": 5094095881469924,
+            "gpu_span_end_ns": 5094095889522880
+          },
+          {
+            "step": 12,
+            "graph_correlation": 6189,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743840,
+            "down_ns": 409482,
+            "gateup_and_down_ns": 1153322,
+            "native_decode_span_ns": 8024596,
+            "gpu_span_start_ns": 5094095889622599,
+            "gpu_span_end_ns": 5094095897647195
+          },
+          {
+            "step": 13,
+            "graph_correlation": 6249,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743520,
+            "down_ns": 412120,
+            "gateup_and_down_ns": 1155640,
+            "native_decode_span_ns": 8033316,
+            "gpu_span_start_ns": 5094095897747755,
+            "gpu_span_end_ns": 5094095905781071
+          },
+          {
+            "step": 14,
+            "graph_correlation": 6309,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743041,
+            "down_ns": 410400,
+            "gateup_and_down_ns": 1153441,
+            "native_decode_span_ns": 8024036,
+            "gpu_span_start_ns": 5094095905877350,
+            "gpu_span_end_ns": 5094095913901386
+          },
+          {
+            "step": 15,
+            "graph_correlation": 6369,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744167,
+            "down_ns": 410680,
+            "gateup_and_down_ns": 1154847,
+            "native_decode_span_ns": 8032876,
+            "gpu_span_start_ns": 5094095913998066,
+            "gpu_span_end_ns": 5094095922030942
+          },
+          {
+            "step": 16,
+            "graph_correlation": 6429,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747323,
+            "down_ns": 410721,
+            "gateup_and_down_ns": 1158044,
+            "native_decode_span_ns": 8028757,
+            "gpu_span_start_ns": 5094095922128421,
+            "gpu_span_end_ns": 5094095930157178
+          },
+          {
+            "step": 17,
+            "graph_correlation": 6489,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747001,
+            "down_ns": 412720,
+            "gateup_and_down_ns": 1159721,
+            "native_decode_span_ns": 8026996,
+            "gpu_span_start_ns": 5094095930257618,
+            "gpu_span_end_ns": 5094095938284614
+          },
+          {
+            "step": 18,
+            "graph_correlation": 6549,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744523,
+            "down_ns": 409882,
+            "gateup_and_down_ns": 1154405,
+            "native_decode_span_ns": 8044836,
+            "gpu_span_start_ns": 5094095938384813,
+            "gpu_span_end_ns": 5094095946429649
+          },
+          {
+            "step": 19,
+            "graph_correlation": 6609,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747120,
+            "down_ns": 410323,
+            "gateup_and_down_ns": 1157443,
+            "native_decode_span_ns": 8039836,
+            "gpu_span_start_ns": 5094095946526209,
+            "gpu_span_end_ns": 5094095954566045
+          },
+          {
+            "step": 20,
+            "graph_correlation": 6669,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744840,
+            "down_ns": 410122,
+            "gateup_and_down_ns": 1154962,
+            "native_decode_span_ns": 8026036,
+            "gpu_span_start_ns": 5094095954669124,
+            "gpu_span_end_ns": 5094095962695160
+          },
+          {
+            "step": 21,
+            "graph_correlation": 6729,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747323,
+            "down_ns": 410122,
+            "gateup_and_down_ns": 1157445,
+            "native_decode_span_ns": 8045716,
+            "gpu_span_start_ns": 5094095962796000,
+            "gpu_span_end_ns": 5094095970841716
+          },
+          {
+            "step": 22,
+            "graph_correlation": 6817,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746441,
+            "down_ns": 413841,
+            "gateup_and_down_ns": 1160282,
+            "native_decode_span_ns": 8032196,
+            "gpu_span_start_ns": 5094095970941515,
+            "gpu_span_end_ns": 5094095978973711
+          },
+          {
+            "step": 23,
+            "graph_correlation": 6877,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747160,
+            "down_ns": 411921,
+            "gateup_and_down_ns": 1159081,
+            "native_decode_span_ns": 8030036,
+            "gpu_span_start_ns": 5094095979070311,
+            "gpu_span_end_ns": 5094095987100347
+          },
+          {
+            "step": 24,
+            "graph_correlation": 6937,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745880,
+            "down_ns": 412044,
+            "gateup_and_down_ns": 1157924,
+            "native_decode_span_ns": 8050564,
+            "gpu_span_start_ns": 5094095987197906,
+            "gpu_span_end_ns": 5094095995248470
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "moe_2stage_gateup_batch1_0",
+          "down": "moe_2stage_down_batch1_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 746.3425,
+          "down": 410.7005,
+          "gateup_and_down": 1157.6845,
+          "native_decode_span": 8029.496
+        },
+        "selected": {},
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_111842_268.pt.trace.json.gz"
+      },
+      {
+        "rank": 3,
+        "source_sha256": "71ac5f75fa03faf23360ab0a7cb81204dc2562b294fdd0f0221de133ae086554",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094095229047613,
+            "gpu_span_end_ns": 5094095658662137,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 0
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094095658732338,
+            "gpu_span_end_ns": 5094095800122550,
+            "moe_kernel_counts": {
+              "moe_2stage_gateup_prefill_1x4_0": 20,
+              "moe_2stage_down_prefill_1x4_0": 20,
+              "moe_2stage_gateup_splitk_0": 19,
+              "moe_2stage_down_splitk_0": 19,
+              "moe_2stage_gateup_batch1_0": 1,
+              "moe_2stage_down_batch1_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 0
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 5509,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746884,
+            "down_ns": 415760,
+            "gateup_and_down_ns": 1162644,
+            "native_decode_span_ns": 8025756,
+            "gpu_span_start_ns": 5094095800225630,
+            "gpu_span_end_ns": 5094095808251386
+          },
+          {
+            "step": 2,
+            "graph_correlation": 5573,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745563,
+            "down_ns": 407324,
+            "gateup_and_down_ns": 1152887,
+            "native_decode_span_ns": 8019556,
+            "gpu_span_start_ns": 5094095808351585,
+            "gpu_span_end_ns": 5094095816371141
+          },
+          {
+            "step": 3,
+            "graph_correlation": 5633,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747365,
+            "down_ns": 410363,
+            "gateup_and_down_ns": 1157728,
+            "native_decode_span_ns": 8032637,
+            "gpu_span_start_ns": 5094095816476540,
+            "gpu_span_end_ns": 5094095824509177
+          },
+          {
+            "step": 4,
+            "graph_correlation": 5693,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744962,
+            "down_ns": 407843,
+            "gateup_and_down_ns": 1152805,
+            "native_decode_span_ns": 8007556,
+            "gpu_span_start_ns": 5094095824608696,
+            "gpu_span_end_ns": 5094095832616252
+          },
+          {
+            "step": 5,
+            "graph_correlation": 5753,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745324,
+            "down_ns": 412642,
+            "gateup_and_down_ns": 1157966,
+            "native_decode_span_ns": 8031756,
+            "gpu_span_start_ns": 5094095832712731,
+            "gpu_span_end_ns": 5094095840744487
+          },
+          {
+            "step": 6,
+            "graph_correlation": 5813,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746646,
+            "down_ns": 408880,
+            "gateup_and_down_ns": 1155526,
+            "native_decode_span_ns": 8020956,
+            "gpu_span_start_ns": 5094095840844407,
+            "gpu_span_end_ns": 5094095848865363
+          },
+          {
+            "step": 7,
+            "graph_correlation": 5873,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 740763,
+            "down_ns": 405164,
+            "gateup_and_down_ns": 1145927,
+            "native_decode_span_ns": 8010276,
+            "gpu_span_start_ns": 5094095848967122,
+            "gpu_span_end_ns": 5094095856977398
+          },
+          {
+            "step": 8,
+            "graph_correlation": 5933,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 742081,
+            "down_ns": 408842,
+            "gateup_and_down_ns": 1150923,
+            "native_decode_span_ns": 8040761,
+            "gpu_span_start_ns": 5094095857075198,
+            "gpu_span_end_ns": 5094095865115959
+          },
+          {
+            "step": 9,
+            "graph_correlation": 6009,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743563,
+            "down_ns": 408360,
+            "gateup_and_down_ns": 1151923,
+            "native_decode_span_ns": 8015356,
+            "gpu_span_start_ns": 5094095865212879,
+            "gpu_span_end_ns": 5094095873228235
+          },
+          {
+            "step": 10,
+            "graph_correlation": 6069,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744844,
+            "down_ns": 405802,
+            "gateup_and_down_ns": 1150646,
+            "native_decode_span_ns": 8049276,
+            "gpu_span_start_ns": 5094095873324954,
+            "gpu_span_end_ns": 5094095881374230
+          },
+          {
+            "step": 11,
+            "graph_correlation": 6129,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743163,
+            "down_ns": 405841,
+            "gateup_and_down_ns": 1149004,
+            "native_decode_span_ns": 8050356,
+            "gpu_span_start_ns": 5094095881472790,
+            "gpu_span_end_ns": 5094095889523146
+          },
+          {
+            "step": 12,
+            "graph_correlation": 6189,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744801,
+            "down_ns": 406602,
+            "gateup_and_down_ns": 1151403,
+            "native_decode_span_ns": 8024396,
+            "gpu_span_start_ns": 5094095889622985,
+            "gpu_span_end_ns": 5094095897647381
+          },
+          {
+            "step": 13,
+            "graph_correlation": 6249,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 740120,
+            "down_ns": 408281,
+            "gateup_and_down_ns": 1148401,
+            "native_decode_span_ns": 8033716,
+            "gpu_span_start_ns": 5094095897747701,
+            "gpu_span_end_ns": 5094095905781417
+          },
+          {
+            "step": 14,
+            "graph_correlation": 6309,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744321,
+            "down_ns": 406041,
+            "gateup_and_down_ns": 1150362,
+            "native_decode_span_ns": 8024036,
+            "gpu_span_start_ns": 5094095905877816,
+            "gpu_span_end_ns": 5094095913901852
+          },
+          {
+            "step": 15,
+            "graph_correlation": 6369,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743485,
+            "down_ns": 404120,
+            "gateup_and_down_ns": 1147605,
+            "native_decode_span_ns": 8031396,
+            "gpu_span_start_ns": 5094095913999852,
+            "gpu_span_end_ns": 5094095922031248
+          },
+          {
+            "step": 16,
+            "graph_correlation": 6429,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744603,
+            "down_ns": 405002,
+            "gateup_and_down_ns": 1149605,
+            "native_decode_span_ns": 8028644,
+            "gpu_span_start_ns": 5094095922128567,
+            "gpu_span_end_ns": 5094095930157211
+          },
+          {
+            "step": 17,
+            "graph_correlation": 6489,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744001,
+            "down_ns": 404480,
+            "gateup_and_down_ns": 1148481,
+            "native_decode_span_ns": 8026956,
+            "gpu_span_start_ns": 5094095930257811,
+            "gpu_span_end_ns": 5094095938284767
+          },
+          {
+            "step": 18,
+            "graph_correlation": 6549,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 745963,
+            "down_ns": 407202,
+            "gateup_and_down_ns": 1153165,
+            "native_decode_span_ns": 8039356,
+            "gpu_span_start_ns": 5094095938390206,
+            "gpu_span_end_ns": 5094095946429562
+          },
+          {
+            "step": 19,
+            "graph_correlation": 6609,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747240,
+            "down_ns": 407043,
+            "gateup_and_down_ns": 1154283,
+            "native_decode_span_ns": 8035956,
+            "gpu_span_start_ns": 5094095946529962,
+            "gpu_span_end_ns": 5094095954565918
+          },
+          {
+            "step": 20,
+            "graph_correlation": 6669,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 747080,
+            "down_ns": 406482,
+            "gateup_and_down_ns": 1153562,
+            "native_decode_span_ns": 8024476,
+            "gpu_span_start_ns": 5094095954670637,
+            "gpu_span_end_ns": 5094095962695113
+          },
+          {
+            "step": 21,
+            "graph_correlation": 6757,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 744282,
+            "down_ns": 409522,
+            "gateup_and_down_ns": 1153804,
+            "native_decode_span_ns": 8045476,
+            "gpu_span_start_ns": 5094095962796393,
+            "gpu_span_end_ns": 5094095970841869
+          },
+          {
+            "step": 22,
+            "graph_correlation": 6817,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 746841,
+            "down_ns": 404001,
+            "gateup_and_down_ns": 1150842,
+            "native_decode_span_ns": 8035236,
+            "gpu_span_start_ns": 5094095970938628,
+            "gpu_span_end_ns": 5094095978973864
+          },
+          {
+            "step": 23,
+            "graph_correlation": 6877,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 743640,
+            "down_ns": 404440,
+            "gateup_and_down_ns": 1148080,
+            "native_decode_span_ns": 8029836,
+            "gpu_span_start_ns": 5094095979070344,
+            "gpu_span_end_ns": 5094095987100180
+          },
+          {
+            "step": 24,
+            "graph_correlation": 6937,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 742320,
+            "down_ns": 406043,
+            "gateup_and_down_ns": 1148363,
+            "native_decode_span_ns": 8050870,
+            "gpu_span_start_ns": 5094095987197499,
+            "gpu_span_end_ns": 5094095995248369
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "moe_2stage_gateup_batch1_0",
+          "down": "moe_2stage_down_batch1_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 744.702,
+          "down": 406.8225,
+          "gateup_and_down": 1151.163,
+          "native_decode_span": 8030.616
+        },
+        "selected": {},
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_111842_267.pt.trace.json.gz"
+      }
+    ]
+  },
+  "candidate": {
+    "attempt": "candidate/attempt-01",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "mode": "a8w4_fused",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "profiled_request_utc": {
+      "started_utc": "2026-11-29T11:26:32.915690+00:00",
+      "finished_utc": "2026-11-29T11:26:33.732728+00:00"
+    },
+    "ownership": {
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "selected_prelaunch_readback": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "selected_post_cleanup_readback": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "profiling_ptl_samples": 9,
+      "profiled_request_in_window_samples": 1,
+      "profiled_request_external_gpu_samples": [],
+      "profiling_phase_external_gpu_samples": []
+    },
+    "ranks": [
+      {
+        "rank": 0,
+        "source_sha256": "254a49df8ba777b1f0be5656e5449be194a7bf638e3155439ca0818c7bdbabb9",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094566959162607,
+            "gpu_span_end_ns": 5094567395346611,
+            "moe_kernel_counts": {
+              "a8w4_gateup_prefill_0": 20,
+              "a8w4_down_prefill_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 20
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094567395429612,
+            "gpu_span_end_ns": 5094567540113088,
+            "moe_kernel_counts": {
+              "a8w4_gateup_stream_0": 39,
+              "a8w4_down_prefill_0": 20,
+              "a8w4_down_stream_0": 19,
+              "a8w4_gateup_decode_0": 1,
+              "a8w4_down_decode_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 39
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 6777,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624202,
+            "down_ns": 498643,
+            "gateup_and_down_ns": 1122845,
+            "native_decode_span_ns": 7967116,
+            "gpu_span_start_ns": 5094567540217648,
+            "gpu_span_end_ns": 5094567548184764
+          },
+          {
+            "step": 2,
+            "graph_correlation": 6841,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623484,
+            "down_ns": 499723,
+            "gateup_and_down_ns": 1123207,
+            "native_decode_span_ns": 7975596,
+            "gpu_span_start_ns": 5094567548293283,
+            "gpu_span_end_ns": 5094567556268879
+          },
+          {
+            "step": 3,
+            "graph_correlation": 6901,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622522,
+            "down_ns": 500002,
+            "gateup_and_down_ns": 1122524,
+            "native_decode_span_ns": 7974475,
+            "gpu_span_start_ns": 5094567556365958,
+            "gpu_span_end_ns": 5094567564340433
+          },
+          {
+            "step": 4,
+            "graph_correlation": 6961,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622363,
+            "down_ns": 499561,
+            "gateup_and_down_ns": 1121924,
+            "native_decode_span_ns": 7978675,
+            "gpu_span_start_ns": 5094567564437873,
+            "gpu_span_end_ns": 5094567572416548
+          },
+          {
+            "step": 5,
+            "graph_correlation": 7021,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620043,
+            "down_ns": 499321,
+            "gateup_and_down_ns": 1119364,
+            "native_decode_span_ns": 7979875,
+            "gpu_span_start_ns": 5094567572513428,
+            "gpu_span_end_ns": 5094567580493303
+          },
+          {
+            "step": 6,
+            "graph_correlation": 7081,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621442,
+            "down_ns": 498123,
+            "gateup_and_down_ns": 1119565,
+            "native_decode_span_ns": 7971115,
+            "gpu_span_start_ns": 5094567580589223,
+            "gpu_span_end_ns": 5094567588560338
+          },
+          {
+            "step": 7,
+            "graph_correlation": 7155,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622725,
+            "down_ns": 500003,
+            "gateup_and_down_ns": 1122728,
+            "native_decode_span_ns": 7983116,
+            "gpu_span_start_ns": 5094567588653537,
+            "gpu_span_end_ns": 5094567596636653
+          },
+          {
+            "step": 8,
+            "graph_correlation": 7215,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620481,
+            "down_ns": 499163,
+            "gateup_and_down_ns": 1119644,
+            "native_decode_span_ns": 7998200,
+            "gpu_span_start_ns": 5094567596734172,
+            "gpu_span_end_ns": 5094567604732372
+          },
+          {
+            "step": 9,
+            "graph_correlation": 7275,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622922,
+            "down_ns": 498923,
+            "gateup_and_down_ns": 1121845,
+            "native_decode_span_ns": 7985835,
+            "gpu_span_start_ns": 5094567604827652,
+            "gpu_span_end_ns": 5094567612813487
+          },
+          {
+            "step": 10,
+            "graph_correlation": 7335,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620843,
+            "down_ns": 499562,
+            "gateup_and_down_ns": 1120405,
+            "native_decode_span_ns": 8000316,
+            "gpu_span_start_ns": 5094567612906486,
+            "gpu_span_end_ns": 5094567620906802
+          },
+          {
+            "step": 11,
+            "graph_correlation": 7395,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624324,
+            "down_ns": 498682,
+            "gateup_and_down_ns": 1123006,
+            "native_decode_span_ns": 8016156,
+            "gpu_span_start_ns": 5094567621001001,
+            "gpu_span_end_ns": 5094567629017157
+          },
+          {
+            "step": 12,
+            "graph_correlation": 7455,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622404,
+            "down_ns": 499762,
+            "gateup_and_down_ns": 1122166,
+            "native_decode_span_ns": 8014636,
+            "gpu_span_start_ns": 5094567629110516,
+            "gpu_span_end_ns": 5094567637125152
+          },
+          {
+            "step": 13,
+            "graph_correlation": 7515,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620243,
+            "down_ns": 499322,
+            "gateup_and_down_ns": 1119565,
+            "native_decode_span_ns": 7980836,
+            "gpu_span_start_ns": 5094567637227671,
+            "gpu_span_end_ns": 5094567645208507
+          },
+          {
+            "step": 14,
+            "graph_correlation": 7575,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621043,
+            "down_ns": 496601,
+            "gateup_and_down_ns": 1117644,
+            "native_decode_span_ns": 7998836,
+            "gpu_span_start_ns": 5094567645304146,
+            "gpu_span_end_ns": 5094567653302982
+          },
+          {
+            "step": 15,
+            "graph_correlation": 7635,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620363,
+            "down_ns": 496682,
+            "gateup_and_down_ns": 1117045,
+            "native_decode_span_ns": 7977596,
+            "gpu_span_start_ns": 5094567653401061,
+            "gpu_span_end_ns": 5094567661378657
+          },
+          {
+            "step": 16,
+            "graph_correlation": 7695,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 619960,
+            "down_ns": 500484,
+            "gateup_and_down_ns": 1120444,
+            "native_decode_span_ns": 7992317,
+            "gpu_span_start_ns": 5094567661472336,
+            "gpu_span_end_ns": 5094567669464653
+          },
+          {
+            "step": 17,
+            "graph_correlation": 7755,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621683,
+            "down_ns": 496761,
+            "gateup_and_down_ns": 1118444,
+            "native_decode_span_ns": 7999715,
+            "gpu_span_start_ns": 5094567669561293,
+            "gpu_span_end_ns": 5094567677561008
+          },
+          {
+            "step": 18,
+            "graph_correlation": 7815,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620603,
+            "down_ns": 498723,
+            "gateup_and_down_ns": 1119326,
+            "native_decode_span_ns": 7986315,
+            "gpu_span_start_ns": 5094567677657968,
+            "gpu_span_end_ns": 5094567685644283
+          },
+          {
+            "step": 19,
+            "graph_correlation": 7903,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 619724,
+            "down_ns": 502282,
+            "gateup_and_down_ns": 1122006,
+            "native_decode_span_ns": 7988596,
+            "gpu_span_start_ns": 5094567685744802,
+            "gpu_span_end_ns": 5094567693733398
+          },
+          {
+            "step": 20,
+            "graph_correlation": 7963,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621844,
+            "down_ns": 494921,
+            "gateup_and_down_ns": 1116765,
+            "native_decode_span_ns": 7996036,
+            "gpu_span_start_ns": 5094567693830437,
+            "gpu_span_end_ns": 5094567701826473
+          },
+          {
+            "step": 21,
+            "graph_correlation": 8023,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623883,
+            "down_ns": 497402,
+            "gateup_and_down_ns": 1121285,
+            "native_decode_span_ns": 7966876,
+            "gpu_span_start_ns": 5094567701923672,
+            "gpu_span_end_ns": 5094567709890548
+          },
+          {
+            "step": 22,
+            "graph_correlation": 8083,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621002,
+            "down_ns": 496202,
+            "gateup_and_down_ns": 1117204,
+            "native_decode_span_ns": 7987476,
+            "gpu_span_start_ns": 5094567709987387,
+            "gpu_span_end_ns": 5094567717974863
+          },
+          {
+            "step": 23,
+            "graph_correlation": 8143,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621643,
+            "down_ns": 496323,
+            "gateup_and_down_ns": 1117966,
+            "native_decode_span_ns": 7978315,
+            "gpu_span_start_ns": 5094567718072142,
+            "gpu_span_end_ns": 5094567726050457
+          },
+          {
+            "step": 24,
+            "graph_correlation": 8203,
+            "gpu_track": [
+              2,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621601,
+            "down_ns": 497243,
+            "gateup_and_down_ns": 1118844,
+            "native_decode_span_ns": 7988582,
+            "gpu_span_start_ns": 5094567726148417,
+            "gpu_span_end_ns": 5094567734136999
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "a8w4_gateup_decode_0",
+          "down": "a8w4_down_decode_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 621.622,
+          "down": 498.823,
+          "gateup_and_down": 1120.0245,
+          "native_decode_span": 7986.075
+        },
+        "selected": {
+          "gateup": {
+            "name": "a8w4_gateup_decode_0",
+            "ts_ns": 5094567641549531,
+            "dur_ns": 15679,
+            "pid": 2,
+            "tid": 3,
+            "correlation": 7515
+          },
+          "down": {
+            "name": "a8w4_down_decode_0",
+            "ts_ns": 5094567641565211,
+            "dur_ns": 12439,
+            "pid": 2,
+            "tid": 3,
+            "correlation": 7515
+          }
+        },
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_112634_012.pt.trace.json.gz",
+        "published_trace": "perfetto/rank0-after.trace.json.gz"
+      },
+      {
+        "rank": 1,
+        "source_sha256": "3d0b2232fe9d2ddfa7637c9e99b794c692b62a029f97c529eb9448a547b06916",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094566959160160,
+            "gpu_span_end_ns": 5094567395361915,
+            "moe_kernel_counts": {
+              "a8w4_gateup_prefill_0": 20,
+              "a8w4_down_prefill_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 20
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094567395443356,
+            "gpu_span_end_ns": 5094567540112809,
+            "moe_kernel_counts": {
+              "a8w4_gateup_stream_0": 39,
+              "a8w4_down_prefill_0": 20,
+              "a8w4_down_stream_0": 19,
+              "a8w4_gateup_decode_0": 1,
+              "a8w4_down_decode_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 39
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 6777,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624202,
+            "down_ns": 496443,
+            "gateup_and_down_ns": 1120645,
+            "native_decode_span_ns": 7970996,
+            "gpu_span_start_ns": 5094567540213489,
+            "gpu_span_end_ns": 5094567548184485
+          },
+          {
+            "step": 2,
+            "graph_correlation": 6841,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622043,
+            "down_ns": 499801,
+            "gateup_and_down_ns": 1121844,
+            "native_decode_span_ns": 7984076,
+            "gpu_span_start_ns": 5094567548284884,
+            "gpu_span_end_ns": 5094567556268960
+          },
+          {
+            "step": 3,
+            "graph_correlation": 6901,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620563,
+            "down_ns": 501322,
+            "gateup_and_down_ns": 1121885,
+            "native_decode_span_ns": 7974355,
+            "gpu_span_start_ns": 5094567556366239,
+            "gpu_span_end_ns": 5094567564340594
+          },
+          {
+            "step": 4,
+            "graph_correlation": 6961,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620682,
+            "down_ns": 500281,
+            "gateup_and_down_ns": 1120963,
+            "native_decode_span_ns": 7977875,
+            "gpu_span_start_ns": 5094567564438594,
+            "gpu_span_end_ns": 5094567572416469
+          },
+          {
+            "step": 5,
+            "graph_correlation": 7021,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622803,
+            "down_ns": 497081,
+            "gateup_and_down_ns": 1119884,
+            "native_decode_span_ns": 7979875,
+            "gpu_span_start_ns": 5094567572513269,
+            "gpu_span_end_ns": 5094567580493144
+          },
+          {
+            "step": 6,
+            "graph_correlation": 7081,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 619083,
+            "down_ns": 496641,
+            "gateup_and_down_ns": 1115724,
+            "native_decode_span_ns": 7967795,
+            "gpu_span_start_ns": 5094567580592384,
+            "gpu_span_end_ns": 5094567588560179
+          },
+          {
+            "step": 7,
+            "graph_correlation": 7155,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620403,
+            "down_ns": 499883,
+            "gateup_and_down_ns": 1120286,
+            "native_decode_span_ns": 7977276,
+            "gpu_span_start_ns": 5094567588659258,
+            "gpu_span_end_ns": 5094567596636534
+          },
+          {
+            "step": 8,
+            "graph_correlation": 7215,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621641,
+            "down_ns": 499004,
+            "gateup_and_down_ns": 1120645,
+            "native_decode_span_ns": 7997399,
+            "gpu_span_start_ns": 5094567596734813,
+            "gpu_span_end_ns": 5094567604732212
+          },
+          {
+            "step": 9,
+            "graph_correlation": 7275,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620562,
+            "down_ns": 500282,
+            "gateup_and_down_ns": 1120844,
+            "native_decode_span_ns": 7985355,
+            "gpu_span_start_ns": 5094567604828092,
+            "gpu_span_end_ns": 5094567612813447
+          },
+          {
+            "step": 10,
+            "graph_correlation": 7335,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620683,
+            "down_ns": 497244,
+            "gateup_and_down_ns": 1117927,
+            "native_decode_span_ns": 7998116,
+            "gpu_span_start_ns": 5094567612908446,
+            "gpu_span_end_ns": 5094567620906562
+          },
+          {
+            "step": 11,
+            "graph_correlation": 7395,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620563,
+            "down_ns": 499603,
+            "gateup_and_down_ns": 1120166,
+            "native_decode_span_ns": 8011316,
+            "gpu_span_start_ns": 5094567621005521,
+            "gpu_span_end_ns": 5094567629016837
+          },
+          {
+            "step": 12,
+            "graph_correlation": 7455,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622203,
+            "down_ns": 498403,
+            "gateup_and_down_ns": 1120606,
+            "native_decode_span_ns": 8013956,
+            "gpu_span_start_ns": 5094567629110956,
+            "gpu_span_end_ns": 5094567637124912
+          },
+          {
+            "step": 13,
+            "graph_correlation": 7515,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622723,
+            "down_ns": 499642,
+            "gateup_and_down_ns": 1122365,
+            "native_decode_span_ns": 7988635,
+            "gpu_span_start_ns": 5094567637219592,
+            "gpu_span_end_ns": 5094567645208227
+          },
+          {
+            "step": 14,
+            "graph_correlation": 7575,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623003,
+            "down_ns": 498522,
+            "gateup_and_down_ns": 1121525,
+            "native_decode_span_ns": 7996676,
+            "gpu_span_start_ns": 5094567645306226,
+            "gpu_span_end_ns": 5094567653302902
+          },
+          {
+            "step": 15,
+            "graph_correlation": 7635,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622084,
+            "down_ns": 499282,
+            "gateup_and_down_ns": 1121366,
+            "native_decode_span_ns": 7977276,
+            "gpu_span_start_ns": 5094567653401101,
+            "gpu_span_end_ns": 5094567661378377
+          },
+          {
+            "step": 16,
+            "graph_correlation": 7695,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624001,
+            "down_ns": 498283,
+            "gateup_and_down_ns": 1122284,
+            "native_decode_span_ns": 7991226,
+            "gpu_span_start_ns": 5094567661473256,
+            "gpu_span_end_ns": 5094567669464482
+          },
+          {
+            "step": 17,
+            "graph_correlation": 7755,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621122,
+            "down_ns": 501241,
+            "gateup_and_down_ns": 1122363,
+            "native_decode_span_ns": 8001315,
+            "gpu_span_start_ns": 5094567669559562,
+            "gpu_span_end_ns": 5094567677560877
+          },
+          {
+            "step": 18,
+            "graph_correlation": 7815,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624045,
+            "down_ns": 499041,
+            "gateup_and_down_ns": 1123086,
+            "native_decode_span_ns": 7985395,
+            "gpu_span_start_ns": 5094567677658877,
+            "gpu_span_end_ns": 5094567685644272
+          },
+          {
+            "step": 19,
+            "graph_correlation": 7903,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621964,
+            "down_ns": 497723,
+            "gateup_and_down_ns": 1119687,
+            "native_decode_span_ns": 7993636,
+            "gpu_span_start_ns": 5094567685739751,
+            "gpu_span_end_ns": 5094567693733387
+          },
+          {
+            "step": 20,
+            "graph_correlation": 7963,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622483,
+            "down_ns": 495243,
+            "gateup_and_down_ns": 1117726,
+            "native_decode_span_ns": 7994156,
+            "gpu_span_start_ns": 5094567693832106,
+            "gpu_span_end_ns": 5094567701826262
+          },
+          {
+            "step": 21,
+            "graph_correlation": 8023,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621083,
+            "down_ns": 496924,
+            "gateup_and_down_ns": 1118007,
+            "native_decode_span_ns": 7968636,
+            "gpu_span_start_ns": 5094567701921821,
+            "gpu_span_end_ns": 5094567709890457
+          },
+          {
+            "step": 22,
+            "graph_correlation": 8083,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621401,
+            "down_ns": 499963,
+            "gateup_and_down_ns": 1121364,
+            "native_decode_span_ns": 7989836,
+            "gpu_span_start_ns": 5094567709985056,
+            "gpu_span_end_ns": 5094567717974892
+          },
+          {
+            "step": 23,
+            "graph_correlation": 8143,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 619761,
+            "down_ns": 497522,
+            "gateup_and_down_ns": 1117283,
+            "native_decode_span_ns": 7977316,
+            "gpu_span_start_ns": 5094567718073091,
+            "gpu_span_end_ns": 5094567726050407
+          },
+          {
+            "step": 24,
+            "graph_correlation": 8203,
+            "gpu_track": [
+              3,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620441,
+            "down_ns": 497283,
+            "gateup_and_down_ns": 1117724,
+            "native_decode_span_ns": 7989831,
+            "gpu_span_start_ns": 5094567726147006,
+            "gpu_span_end_ns": 5094567734136837
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "a8w4_gateup_decode_0",
+          "down": "a8w4_down_decode_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 621.521,
+          "down": 498.763,
+          "gateup_and_down": 1120.645,
+          "native_decode_span": 7987.015
+        },
+        "selected": {},
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_112634_014.pt.trace.json.gz"
+      },
+      {
+        "rank": 2,
+        "source_sha256": "7a10f419f4d648fa24f4b94f768cdbe400cc1c6d71c14b3de222ba072ca77c02",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094566959165994,
+            "gpu_span_end_ns": 5094567395350140,
+            "moe_kernel_counts": {
+              "a8w4_gateup_prefill_0": 20,
+              "a8w4_down_prefill_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 20
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094567395433862,
+            "gpu_span_end_ns": 5094567540112715,
+            "moe_kernel_counts": {
+              "a8w4_gateup_stream_0": 39,
+              "a8w4_down_prefill_0": 20,
+              "a8w4_down_stream_0": 19,
+              "a8w4_gateup_decode_0": 1,
+              "a8w4_down_decode_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 39
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 6777,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621644,
+            "down_ns": 500241,
+            "gateup_and_down_ns": 1121885,
+            "native_decode_span_ns": 7970876,
+            "gpu_span_start_ns": 5094567540213635,
+            "gpu_span_end_ns": 5094567548184511
+          },
+          {
+            "step": 2,
+            "graph_correlation": 6841,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620523,
+            "down_ns": 495002,
+            "gateup_and_down_ns": 1115525,
+            "native_decode_span_ns": 7979996,
+            "gpu_span_start_ns": 5094567548288870,
+            "gpu_span_end_ns": 5094567556268866
+          },
+          {
+            "step": 3,
+            "graph_correlation": 6901,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622643,
+            "down_ns": 497722,
+            "gateup_and_down_ns": 1120365,
+            "native_decode_span_ns": 7975555,
+            "gpu_span_start_ns": 5094567556364825,
+            "gpu_span_end_ns": 5094567564340380
+          },
+          {
+            "step": 4,
+            "graph_correlation": 6961,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622404,
+            "down_ns": 496961,
+            "gateup_and_down_ns": 1119365,
+            "native_decode_span_ns": 7980635,
+            "gpu_span_start_ns": 5094567564435700,
+            "gpu_span_end_ns": 5094567572416335
+          },
+          {
+            "step": 5,
+            "graph_correlation": 7021,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 619362,
+            "down_ns": 495241,
+            "gateup_and_down_ns": 1114603,
+            "native_decode_span_ns": 7980835,
+            "gpu_span_start_ns": 5094567572512175,
+            "gpu_span_end_ns": 5094567580493010
+          },
+          {
+            "step": 6,
+            "graph_correlation": 7093,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621361,
+            "down_ns": 493482,
+            "gateup_and_down_ns": 1114843,
+            "native_decode_span_ns": 7967395,
+            "gpu_span_start_ns": 5094567580592650,
+            "gpu_span_end_ns": 5094567588560045
+          },
+          {
+            "step": 7,
+            "graph_correlation": 7153,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 619202,
+            "down_ns": 495643,
+            "gateup_and_down_ns": 1114845,
+            "native_decode_span_ns": 7977155,
+            "gpu_span_start_ns": 5094567588659325,
+            "gpu_span_end_ns": 5094567596636480
+          },
+          {
+            "step": 8,
+            "graph_correlation": 7213,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620922,
+            "down_ns": 498124,
+            "gateup_and_down_ns": 1119046,
+            "native_decode_span_ns": 7996360,
+            "gpu_span_start_ns": 5094567596735919,
+            "gpu_span_end_ns": 5094567604732279
+          },
+          {
+            "step": 9,
+            "graph_correlation": 7273,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622043,
+            "down_ns": 499321,
+            "gateup_and_down_ns": 1121364,
+            "native_decode_span_ns": 7982955,
+            "gpu_span_start_ns": 5094567604830439,
+            "gpu_span_end_ns": 5094567612813394
+          },
+          {
+            "step": 10,
+            "graph_correlation": 7333,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624285,
+            "down_ns": 495883,
+            "gateup_and_down_ns": 1120168,
+            "native_decode_span_ns": 7993435,
+            "gpu_span_start_ns": 5094567612913114,
+            "gpu_span_end_ns": 5094567620906549
+          },
+          {
+            "step": 11,
+            "graph_correlation": 7393,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 625404,
+            "down_ns": 499721,
+            "gateup_and_down_ns": 1125125,
+            "native_decode_span_ns": 8010316,
+            "gpu_span_start_ns": 5094567621006548,
+            "gpu_span_end_ns": 5094567629016864
+          },
+          {
+            "step": 12,
+            "graph_correlation": 7453,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623044,
+            "down_ns": 494961,
+            "gateup_and_down_ns": 1118005,
+            "native_decode_span_ns": 8006715,
+            "gpu_span_start_ns": 5094567629118384,
+            "gpu_span_end_ns": 5094567637125099
+          },
+          {
+            "step": 13,
+            "graph_correlation": 7513,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 628083,
+            "down_ns": 498723,
+            "gateup_and_down_ns": 1126806,
+            "native_decode_span_ns": 7984435,
+            "gpu_span_start_ns": 5094567637223859,
+            "gpu_span_end_ns": 5094567645208294
+          },
+          {
+            "step": 14,
+            "graph_correlation": 7573,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622203,
+            "down_ns": 497763,
+            "gateup_and_down_ns": 1119966,
+            "native_decode_span_ns": 7995595,
+            "gpu_span_start_ns": 5094567645307254,
+            "gpu_span_end_ns": 5094567653302849
+          },
+          {
+            "step": 15,
+            "graph_correlation": 7633,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 625443,
+            "down_ns": 497963,
+            "gateup_and_down_ns": 1123406,
+            "native_decode_span_ns": 7975796,
+            "gpu_span_start_ns": 5094567653402608,
+            "gpu_span_end_ns": 5094567661378404
+          },
+          {
+            "step": 16,
+            "graph_correlation": 7693,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621481,
+            "down_ns": 495244,
+            "gateup_and_down_ns": 1116725,
+            "native_decode_span_ns": 7987347,
+            "gpu_span_start_ns": 5094567661477003,
+            "gpu_span_end_ns": 5094567669464350
+          },
+          {
+            "step": 17,
+            "graph_correlation": 7753,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620482,
+            "down_ns": 496521,
+            "gateup_and_down_ns": 1117003,
+            "native_decode_span_ns": 7996475,
+            "gpu_span_start_ns": 5094567669564270,
+            "gpu_span_end_ns": 5094567677560745
+          },
+          {
+            "step": 18,
+            "graph_correlation": 7813,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620605,
+            "down_ns": 495961,
+            "gateup_and_down_ns": 1116566,
+            "native_decode_span_ns": 7984595,
+            "gpu_span_start_ns": 5094567677659545,
+            "gpu_span_end_ns": 5094567685644140
+          },
+          {
+            "step": 19,
+            "graph_correlation": 7899,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622482,
+            "down_ns": 497563,
+            "gateup_and_down_ns": 1120045,
+            "native_decode_span_ns": 7991075,
+            "gpu_span_start_ns": 5094567685742140,
+            "gpu_span_end_ns": 5094567693733215
+          },
+          {
+            "step": 20,
+            "graph_correlation": 7959,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 618005,
+            "down_ns": 496042,
+            "gateup_and_down_ns": 1114047,
+            "native_decode_span_ns": 7997516,
+            "gpu_span_start_ns": 5094567693828614,
+            "gpu_span_end_ns": 5094567701826130
+          },
+          {
+            "step": 21,
+            "graph_correlation": 8019,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620604,
+            "down_ns": 495922,
+            "gateup_and_down_ns": 1116526,
+            "native_decode_span_ns": 7968236,
+            "gpu_span_start_ns": 5094567701922049,
+            "gpu_span_end_ns": 5094567709890285
+          },
+          {
+            "step": 22,
+            "graph_correlation": 8079,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620683,
+            "down_ns": 494044,
+            "gateup_and_down_ns": 1114727,
+            "native_decode_span_ns": 7986836,
+            "gpu_span_start_ns": 5094567709987924,
+            "gpu_span_end_ns": 5094567717974760
+          },
+          {
+            "step": 23,
+            "graph_correlation": 8139,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 626244,
+            "down_ns": 497561,
+            "gateup_and_down_ns": 1123805,
+            "native_decode_span_ns": 7978116,
+            "gpu_span_start_ns": 5094567718072119,
+            "gpu_span_end_ns": 5094567726050235
+          },
+          {
+            "step": 24,
+            "graph_correlation": 8199,
+            "gpu_track": [
+              4,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 620641,
+            "down_ns": 494923,
+            "gateup_and_down_ns": 1115564,
+            "native_decode_span_ns": 7986363,
+            "gpu_span_start_ns": 5094567726150154,
+            "gpu_span_end_ns": 5094567734136517
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "a8w4_gateup_decode_0",
+          "down": "a8w4_down_decode_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 621.5625,
+          "down": 496.2815,
+          "gateup_and_down": 1118.5255,
+          "native_decode_span": 7984.515
+        },
+        "selected": {},
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_112634_009.pt.trace.json.gz"
+      },
+      {
+        "rank": 3,
+        "source_sha256": "5c3e5c107b0cd9a0963460d4c999021f1687ff4dd4f275683206e0aacd9063f3",
+        "trace_base_time_ns": 1790857026000000000,
+        "prefill": [
+          {
+            "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "gpu_span_start_ns": 5094566959176203,
+            "gpu_span_end_ns": 5094567395345548,
+            "moe_kernel_counts": {
+              "a8w4_gateup_prefill_0": 20,
+              "a8w4_down_prefill_0": 20
+            },
+            "standalone_cktile_flatmm_calls": 20
+          },
+          {
+            "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "gpu_span_start_ns": 5094567395428109,
+            "gpu_span_end_ns": 5094567540112741,
+            "moe_kernel_counts": {
+              "a8w4_gateup_stream_0": 39,
+              "a8w4_down_prefill_0": 20,
+              "a8w4_down_stream_0": 19,
+              "a8w4_gateup_decode_0": 1,
+              "a8w4_down_decode_0": 1
+            },
+            "standalone_cktile_flatmm_calls": 39
+          }
+        ],
+        "decode": [
+          {
+            "step": 1,
+            "graph_correlation": 6777,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 625684,
+            "down_ns": 498601,
+            "gateup_and_down_ns": 1124285,
+            "native_decode_span_ns": 7970596,
+            "gpu_span_start_ns": 5094567540214021,
+            "gpu_span_end_ns": 5094567548184617
+          },
+          {
+            "step": 2,
+            "graph_correlation": 6841,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624483,
+            "down_ns": 497202,
+            "gateup_and_down_ns": 1121685,
+            "native_decode_span_ns": 7978796,
+            "gpu_span_start_ns": 5094567548290136,
+            "gpu_span_end_ns": 5094567556268932
+          },
+          {
+            "step": 3,
+            "graph_correlation": 6901,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 626082,
+            "down_ns": 497963,
+            "gateup_and_down_ns": 1124045,
+            "native_decode_span_ns": 7972436,
+            "gpu_span_start_ns": 5094567556368091,
+            "gpu_span_end_ns": 5094567564340527
+          },
+          {
+            "step": 4,
+            "graph_correlation": 6961,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 625122,
+            "down_ns": 499201,
+            "gateup_and_down_ns": 1124323,
+            "native_decode_span_ns": 7976275,
+            "gpu_span_start_ns": 5094567564440126,
+            "gpu_span_end_ns": 5094567572416401
+          },
+          {
+            "step": 5,
+            "graph_correlation": 7021,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622362,
+            "down_ns": 498282,
+            "gateup_and_down_ns": 1120644,
+            "native_decode_span_ns": 7977515,
+            "gpu_span_start_ns": 5094567572515481,
+            "gpu_span_end_ns": 5094567580492996
+          },
+          {
+            "step": 6,
+            "graph_correlation": 7081,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623601,
+            "down_ns": 498562,
+            "gateup_and_down_ns": 1122163,
+            "native_decode_span_ns": 7970435,
+            "gpu_span_start_ns": 5094567580589716,
+            "gpu_span_end_ns": 5094567588560151
+          },
+          {
+            "step": 7,
+            "graph_correlation": 7141,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622604,
+            "down_ns": 498721,
+            "gateup_and_down_ns": 1121325,
+            "native_decode_span_ns": 7977555,
+            "gpu_span_start_ns": 5094567588658991,
+            "gpu_span_end_ns": 5094567596636546
+          },
+          {
+            "step": 8,
+            "graph_correlation": 7217,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 626161,
+            "down_ns": 499924,
+            "gateup_and_down_ns": 1126085,
+            "native_decode_span_ns": 7997044,
+            "gpu_span_start_ns": 5094567596735066,
+            "gpu_span_end_ns": 5094567604732110
+          },
+          {
+            "step": 9,
+            "graph_correlation": 7277,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621763,
+            "down_ns": 500082,
+            "gateup_and_down_ns": 1121845,
+            "native_decode_span_ns": 7985675,
+            "gpu_span_start_ns": 5094567604827670,
+            "gpu_span_end_ns": 5094567612813345
+          },
+          {
+            "step": 10,
+            "graph_correlation": 7337,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 625924,
+            "down_ns": 497162,
+            "gateup_and_down_ns": 1123086,
+            "native_decode_span_ns": 7993675,
+            "gpu_span_start_ns": 5094567612912745,
+            "gpu_span_end_ns": 5094567620906420
+          },
+          {
+            "step": 11,
+            "graph_correlation": 7397,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624924,
+            "down_ns": 498641,
+            "gateup_and_down_ns": 1123565,
+            "native_decode_span_ns": 8009835,
+            "gpu_span_start_ns": 5094567621006900,
+            "gpu_span_end_ns": 5094567629016735
+          },
+          {
+            "step": 12,
+            "graph_correlation": 7457,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623564,
+            "down_ns": 494841,
+            "gateup_and_down_ns": 1118405,
+            "native_decode_span_ns": 8008995,
+            "gpu_span_start_ns": 5094567629115975,
+            "gpu_span_end_ns": 5094567637124970
+          },
+          {
+            "step": 13,
+            "graph_correlation": 7517,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622843,
+            "down_ns": 498602,
+            "gateup_and_down_ns": 1121445,
+            "native_decode_span_ns": 7986715,
+            "gpu_span_start_ns": 5094567637221490,
+            "gpu_span_end_ns": 5094567645208205
+          },
+          {
+            "step": 14,
+            "graph_correlation": 7577,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624244,
+            "down_ns": 498522,
+            "gateup_and_down_ns": 1122766,
+            "native_decode_span_ns": 7995675,
+            "gpu_span_start_ns": 5094567645307005,
+            "gpu_span_end_ns": 5094567653302680
+          },
+          {
+            "step": 15,
+            "graph_correlation": 7637,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623722,
+            "down_ns": 501842,
+            "gateup_and_down_ns": 1125564,
+            "native_decode_span_ns": 7978675,
+            "gpu_span_start_ns": 5094567653399640,
+            "gpu_span_end_ns": 5094567661378315
+          },
+          {
+            "step": 16,
+            "graph_correlation": 7697,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 624002,
+            "down_ns": 500243,
+            "gateup_and_down_ns": 1124245,
+            "native_decode_span_ns": 7989160,
+            "gpu_span_start_ns": 5094567661475154,
+            "gpu_span_end_ns": 5094567669464314
+          },
+          {
+            "step": 17,
+            "graph_correlation": 7757,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623122,
+            "down_ns": 501561,
+            "gateup_and_down_ns": 1124683,
+            "native_decode_span_ns": 7996795,
+            "gpu_span_start_ns": 5094567669564114,
+            "gpu_span_end_ns": 5094567677560909
+          },
+          {
+            "step": 18,
+            "graph_correlation": 7817,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 625524,
+            "down_ns": 496920,
+            "gateup_and_down_ns": 1122444,
+            "native_decode_span_ns": 7984115,
+            "gpu_span_start_ns": 5094567677660229,
+            "gpu_span_end_ns": 5094567685644344
+          },
+          {
+            "step": 19,
+            "graph_correlation": 7877,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622923,
+            "down_ns": 498362,
+            "gateup_and_down_ns": 1121285,
+            "native_decode_span_ns": 7988755,
+            "gpu_span_start_ns": 5094567685744464,
+            "gpu_span_end_ns": 5094567693733219
+          },
+          {
+            "step": 20,
+            "graph_correlation": 7937,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 623764,
+            "down_ns": 497723,
+            "gateup_and_down_ns": 1121487,
+            "native_decode_span_ns": 7993675,
+            "gpu_span_start_ns": 5094567693832459,
+            "gpu_span_end_ns": 5094567701826134
+          },
+          {
+            "step": 21,
+            "graph_correlation": 8025,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621483,
+            "down_ns": 497763,
+            "gateup_and_down_ns": 1119246,
+            "native_decode_span_ns": 7967396,
+            "gpu_span_start_ns": 5094567701922973,
+            "gpu_span_end_ns": 5094567709890369
+          },
+          {
+            "step": 22,
+            "graph_correlation": 8085,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 621324,
+            "down_ns": 494400,
+            "gateup_and_down_ns": 1115724,
+            "native_decode_span_ns": 7988476,
+            "gpu_span_start_ns": 5094567709986288,
+            "gpu_span_end_ns": 5094567717974764
+          },
+          {
+            "step": 23,
+            "graph_correlation": 8145,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622762,
+            "down_ns": 500483,
+            "gateup_and_down_ns": 1123245,
+            "native_decode_span_ns": 7976516,
+            "gpu_span_start_ns": 5094567718073763,
+            "gpu_span_end_ns": 5094567726050279
+          },
+          {
+            "step": 24,
+            "graph_correlation": 8205,
+            "gpu_track": [
+              5,
+              3
+            ],
+            "gateup_calls": 40,
+            "down_calls": 40,
+            "standalone_cktile_flatmm_calls": 0,
+            "gateup_ns": 622361,
+            "down_ns": 498763,
+            "gateup_and_down_ns": 1121124,
+            "native_decode_span_ns": 7990070,
+            "gpu_span_start_ns": 5094567726146878,
+            "gpu_span_end_ns": 5094567734136948
+          }
+        ],
+        "decode_symbols": {
+          "gateup": "a8w4_gateup_decode_0",
+          "down": "a8w4_down_decode_0"
+        },
+        "per_decode_replay_p50_us": {
+          "gateup": 623.6615,
+          "down": 498.5815,
+          "gateup_and_down": 1122.3035,
+          "native_decode_span": 7986.195
+        },
+        "selected": {},
+        "source_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261129_112634_019.pt.trace.json.gz"
+      }
+    ]
+  }
+}

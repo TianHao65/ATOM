@@ -1,0 +1,616 @@
+{
+  "source_result_sha256": "0061ae761933ecb23f4c0845ad03c775a26e95eeea9fb39c4d0f4ff627208a0e",
+  "launch_identity": {
+    "bdf": "0000:c8:00.0",
+    "benchmark_sha256": "6ba15b15f72a54cf48f7f3a819dfe1a2ea99ef9e481b1bf959da3fff718409ae",
+    "gpu": {
+      "kfd_node": 5,
+      "gpu_id": 50797,
+      "drm_render_minor": 152,
+      "numa_node": 0,
+      "physical_gpu_index": 3
+    },
+    "image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "jit_cache_sha256": "cf987ce96716c30bf6f957ef2198d38e69ebdd2a387bed21318e383182e4cbbf",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "pyhip_commit": "e20e1096cd5610f2d887dd2aa82572449cbdc750",
+    "site": "PTL52",
+    "source_sha256": {
+      "aiter-overlay/fused_moe.py": "2c2585a33ee6285064424023fd0e131c19148bd936f42fd8020ebd7d97922b1d",
+      "pyhip/src/pyhip/ops/moe/flydsl/moe_gemm_2stage/a8w4_decode.py": "d6c65362f3edbb6c0a31d7d9dda360e57c0493d58e952900ae198006e69c1907",
+      "pyhip/src/pyhip/ops/moe/flydsl/moe_a8w4.py": "17e5bb79062ac5b51e27ac37d8aed5b917ebf24ff906b0d4a1cc5f572ac5ad82"
+    }
+  },
+  "readbacks": {
+    "before_container": {
+      "started_unix": 1795950486.6430268,
+      "finished_unix": 1795950486.8444107,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    "before_launch": {
+      "started_unix": 1795950489.1780853,
+      "finished_unix": 1795950489.382695,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    "after_benchmark": {
+      "started_unix": 1795950507.9762619,
+      "finished_unix": 1795950508.1766298,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    "after_cleanup": {
+      "started_unix": 1795950509.2426789,
+      "finished_unix": 1795950509.4454324,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    }
+  },
+  "during": [
+    {
+      "started_unix": 1795950489.3973203,
+      "finished_unix": 1795950489.603335,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950489.6669743,
+      "finished_unix": 1795950489.8930566,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950489.957049,
+      "finished_unix": 1795950490.1707523,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950490.240609,
+      "finished_unix": 1795950490.447573,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950490.5113978,
+      "finished_unix": 1795950490.7255895,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950490.788717,
+      "finished_unix": 1795950490.990168,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950491.0530937,
+      "finished_unix": 1795950491.2531273,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950491.3162615,
+      "finished_unix": 1795950491.5166867,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950491.5807672,
+      "finished_unix": 1795950491.783846,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950491.8482065,
+      "finished_unix": 1795950492.0539825,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950492.1180303,
+      "finished_unix": 1795950492.3340688,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950492.3978157,
+      "finished_unix": 1795950492.6216419,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950492.6858654,
+      "finished_unix": 1795950492.8859928,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950492.949235,
+      "finished_unix": 1795950493.179328,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950493.242604,
+      "finished_unix": 1795950493.4404066,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950493.503776,
+      "finished_unix": 1795950493.7081203,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950493.7714632,
+      "finished_unix": 1795950493.9779887,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950494.0417142,
+      "finished_unix": 1795950494.2401602,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950494.3033023,
+      "finished_unix": 1795950494.5032187,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950494.5670907,
+      "finished_unix": 1795950494.77216,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950494.836823,
+      "finished_unix": 1795950495.0382812,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950495.1022582,
+      "finished_unix": 1795950495.303453,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950495.3670602,
+      "finished_unix": 1795950495.5730302,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950495.6371863,
+      "finished_unix": 1795950495.847104,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950495.913803,
+      "finished_unix": 1795950496.12973,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950496.1937618,
+      "finished_unix": 1795950496.4055233,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950496.469324,
+      "finished_unix": 1795950496.675457,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950496.7395494,
+      "finished_unix": 1795950496.940637,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950497.0047317,
+      "finished_unix": 1795950497.2066474,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950497.2707157,
+      "finished_unix": 1795950497.4724143,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950497.536187,
+      "finished_unix": 1795950497.7427065,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950497.8062952,
+      "finished_unix": 1795950498.0116534,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950498.075501,
+      "finished_unix": 1795950498.2754579,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950498.338741,
+      "finished_unix": 1795950498.5449486,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950498.6092377,
+      "finished_unix": 1795950498.8156483,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950498.8799438,
+      "finished_unix": 1795950499.0827072,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950499.1469994,
+      "finished_unix": 1795950499.346918,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950499.4104543,
+      "finished_unix": 1795950499.610519,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950499.6743517,
+      "finished_unix": 1795950499.896631,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950499.960635,
+      "finished_unix": 1795950500.1649776,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950500.2286913,
+      "finished_unix": 1795950500.431187,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950500.4947333,
+      "finished_unix": 1795950500.6958432,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950500.75968,
+      "finished_unix": 1795950500.9611855,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950501.0250888,
+      "finished_unix": 1795950501.2260733,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950501.2901082,
+      "finished_unix": 1795950501.4911659,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950501.5550938,
+      "finished_unix": 1795950501.7548368,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950501.818461,
+      "finished_unix": 1795950502.0224986,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950502.0867734,
+      "finished_unix": 1795950502.30069,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950502.3648825,
+      "finished_unix": 1795950502.57074,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950502.634992,
+      "finished_unix": 1795950502.8428903,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950502.9074247,
+      "finished_unix": 1795950503.1135778,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950503.1780498,
+      "finished_unix": 1795950503.3861623,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950503.4504547,
+      "finished_unix": 1795950503.6615329,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950503.7259574,
+      "finished_unix": 1795950503.9318538,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950503.9960523,
+      "finished_unix": 1795950504.1952994,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950504.2589343,
+      "finished_unix": 1795950504.459189,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950504.522911,
+      "finished_unix": 1795950504.725474,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950504.7898355,
+      "finished_unix": 1795950504.9919326,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950505.0556333,
+      "finished_unix": 1795950505.2593222,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950505.323421,
+      "finished_unix": 1795950505.525229,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950505.589046,
+      "finished_unix": 1795950505.7874753,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950505.8509657,
+      "finished_unix": 1795950506.063144,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950506.1271262,
+      "finished_unix": 1795950506.3314312,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950506.3968673,
+      "finished_unix": 1795950506.5993595,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950506.6635146,
+      "finished_unix": 1795950506.8626933,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950506.9262776,
+      "finished_unix": 1795950507.1269758,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950507.191301,
+      "finished_unix": 1795950507.3900816,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950507.454031,
+      "finished_unix": 1795950507.66113,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    },
+    {
+      "started_unix": 1795950507.7256417,
+      "finished_unix": 1795950507.926127,
+      "gpu": 3,
+      "bdf": "0000:c8:00.0",
+      "state": "Enabled",
+      "formats": "VECTOR,F8"
+    }
+  ],
+  "foreign_overlap_unix": [
+    1795950507.7112327
+  ],
+  "gpu_released": true
+}
