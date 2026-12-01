@@ -1,144 +1,148 @@
 # Fused A8W4 MoE on DeepSeek-V4.1-Flash-1017-FP4PTPC
 
-**PTL was `Enabled / VECTOR,F8` on all four serving GPUs (node 52, GPU 0–3)
-and on GPU 3 for the isolated probe.** The selected readbacks agreed across
-54 serving snapshots and the isolated run's before, timed and after snapshots.
-[Serving PTL records](evidence/ptl-enabled/serving.json) ·
-[Operator PTL records](evidence/ptl-enabled/fused-operator-ptl.json)
+**PTL was `Enabled / VECTOR,F8` on the selected MI308X GPUs.** The
+checkpoint-layer probe used node 52 GPUs 0–3. The serving test used GPUs 4–7
+on the same node. [Operator PTL and ownership records](evidence/mega-tp-m2/tp4-checkpoint.json)
 
 ## What
 
-Compare the original fused FP8 PTPC path and Luocheng's mixed-format fused
-A8W4 path at M=1. Both run through `aiter.fused_moe` with 385 expert slots and
-seven routes. The candidate loads routed MXFP4 weights and the FP8 PTPC shared
-expert in the same Gate/Up and Down kernels. The Down kernel reduces all
-seven routes to the rank-local output.
+Evaluate FlyDSL Mega MoE TP Roofline M2 on the model's MoE shape.
+For single-token Decode, M2 keeps routed weights in MXFP4, loads the FP8
+shared expert in the same path, and performs the TP4 output reduction in
+the Down kernel. The ATOM adapter keeps the existing router and bypasses
+the outer all-reduce once this path returns the completed TP4 output.
 [Original ATOM](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) ·
-[ATOM mixed-mode adapter](https://github.com/TianHao65/ATOM/commit/a8fdb897ad4c3996c385be135e946fb14d77fed2) ·
-[AITER overlay](https://github.com/TianHao65/ATOM/blob/d4cb9b4f1b407f9a70742f02626d5b5f941c5bc2/tools/dsv41_luocheng_a8w4/aiter-fused-shared.patch) ·
-[PyHIP mixed kernels](https://github.com/TianHao65/ATOM/blob/d4cb9b4f1b407f9a70742f02626d5b5f941c5bc2/tools/dsv41_luocheng_a8w4/pyhip-fused-shared.patch)
+[M2 source](https://github.com/luocheng25/aiter/commit/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb) ·
+[M2 design](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) ·
+[ATOM adapter patch](evidence/mega-tp-m2/atom-adapter.patch)
 
 ## Data
 
 | Parameter | Setting |
 |---|---|
 | Checkpoint | DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`, 40 backbone layers |
-| Matched fused Decode shape | M=1, H=5,120, global I=2,304, TP4 rank-local I=576, E=385, K=7 |
-| Operator activation | BF16 input and output, each `[1, 5120]` per rank |
-| Router | Six routed experts and shared expert ID 384, routing scale 1.5, SwiGLU clamp 10 |
-| Original ATOM | Routed and shared FP8 PTPC weights, per-channel scales, `ptpc_fp8` at load |
-| Mixed fused A8W4 | Routed E2M1 with E8M0 scales per 32 K, shared FP8 PTPC with per-channel scales, `ATOM_DSV41_LUOCHENG_MOE=a8w4_fused` |
-| Runtime | MI308X gfx942, image `cfd987217fc4`, ROCm 7.2.4, PyTorch 2.10.0, AITER `ad0d5e20`, ATOM port `d4cb9b4`, patched PyHIP `e20e109` |
-| Serving workload | TP4 C1, DSpark off, BF16 KV and FP8 index cache, 100,000 input / 150 output, 90K prefix prime, eight matched requests per start, graph capture size 1, profiler off |
-| Profiling | Separate 100,000 input / 24 output capture per arm |
+| Model shape | H=5,120, global I=2,304, local I=576, E=385, K=7 |
+| Experts and routing | TP4 with replicated expert IDs and sharded intermediate dimension. Six routed experts plus shared expert ID 384, routed scaling 1.5, SwiGLU clamp 10 |
+| Precision | BF16 operator input and output. Original loads all 385 experts as FP8 PTPC. M2 loads 384 routed experts as E2M1 MXFP4 with E8M0 scale per 32 elements and one FP8 PTPC shared expert |
+| Runtime | MI308X gfx942, 80 CUs per GPU, one-hop XGMI, image `cfd987217fc4`, ROCm 7.2.4, PyTorch 2.10.0, AITER core `ad0d5e20` |
+| Operator test | Actual checkpoint layer 20, four TP4 slices, identical seeded BF16 inputs and model router weights. Four seeds, seven alternating timing windows per seed, 300 graph replays per window |
+| ATOM adapter | `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2` reuses the mixed-format checkpoint loader from `d4cb9b4`, repacks the rank-local weights for M2, and marks the expert output as TP-reduced |
+| Serving workload | TP4 C1, DSpark off, BF16 KV and FP8 index cache, 100,000 input / 1,500 output, 90K prefix prime, eight requests per arm, graph capture M1, profiler off during timing |
 
-The fused operator and trace comparisons cover single-token Decode. The
-serving candidate uses its existing shared-expert fallback for multi-row
-Prefill.
 [Checkpoint configuration](https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/blob/97cc9b32c970864edce0f3fc186d3042b04e3a36/config.json)
 
 ## Benchmarking and Profiling
 
+### Checkpoint-layer TP4 operator
+
+Each timing covers the MoE from the routed inputs through TP4 reduction. The
+table uses the median of the worst rank in each GPU-event window. Decode
+pairs used the same process and FlyDSL 0.5.3. The original Prefill required
+its image-native FlyDSL 0.5.0 because its scale-fragment layout failed
+code generation on 0.5.3. The M2048 comparison uses sequential starts on
+the same GPUs with FlyDSL 0.5.0 and 0.5.3 respectively.
+
+| Input rows | Original ATOM + TP4 AR | M2 with TP4 AR | Latency change | M2 dispatch |
+|---|---:|---:|---:|---|
+| 1 | 32.99 µs | 24.94 µs | −24.41% | Mixed shared Down + TP |
+| 2 | 47.42 µs | 37.52 µs | −20.89% | Mixed shared Down + TP |
+| 4 | 83.48 µs | 57.26 µs | −31.42% | Paired routed slots and shared wave + TP |
+| 8 | 177.67 µs | 131.36 µs | −26.06% | Shared FP8 GEMMs on a side stream, followed by fused route sum + TP |
+| 2,048 | 2,164.88 µs | 1,578.12 µs | −27.10% | TP-aware Prefill Down followed by TP gather |
+
+At M1 the original uses the FP8 PTPC FlyDSL two-stage path and a separate
+Lamport all-reduce. The rank-0 capture shows these three kernels and M2's
+two GPU kernels, `a8w4_gateup_decode_swiglu` and
+`a8w4_down_decode_mixed_tp`. At M8 and in Prefill, the shared expert still
+contributes the seventh route to the same TP output and has its own internal
+FP8 GEMMs. The original selected `impl__flydsl_gfx942__16_16_16_False:default:0`
+for M1–8 and `impl__flydsl_gfx942__64_128_128_True:default:0` for M2048.
+[Operator timings, output checks and dispatch](evidence/mega-tp-m2/tp4-checkpoint.json) ·
+[Checkpoint probe](evidence/mega-tp-m2/bench_tp4_checkpoint.py)
+
 ### End-to-end serving
 
-The paired starts used identical prompts. All eight measured requests per
-arm hit 89,984 cached tokens. The GPU ownership guard observed no external
-process on the allocation. TTFT includes the multi-row Prefill path.
+The original completed all eight 100K/1.5K requests with 89,984 cached
+tokens each. The first M2 start failed its arithmetic smoke test. A
+second start failed during Prefill graph recording. Both stopped before
+the timed request set.
 
-| Comparison, TP4 C1 | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) |
+| TP4 C1, 100K/1.5K | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) |
 |---|---:|---:|---:|---:|
-| Original ATOM → Mixed fused A8W4 | 82.13 → 80.22 (−2.32%) | 612.40 → 625.84 (+2.19%) | 7.439 → 7.430 (−0.12%) | 1721.17 → 1756.68 (+2.06%) |
+| Original ATOM | 124.98 | 617.65 | 7.515 | 11,888.62 |
+| M2 | — | — | — | — |
 
-Mean TPOT across all eight requests was 7.447 → 7.577 (+1.75%)
-ms/token. Peak memory during weight loading and post-processing fell
-from **134.26 to 76.07 GB per rank**
-(**−43.34%**, units as logged by the server).
-[Matched timings, memory and runtime settings](evidence/ptl-enabled/serving.json)
+Peak GPU memory during weight loading and post-processing was 134.26 GB
+per rank for Original ATOM and 80.20 GB for the first M2 start, as logged
+by the servers.
 
-### Isolated fused M1 operator
+[Original serving results and PTL records](evidence/mega-tp-m2/original-serving.json) ·
+[First M2 smoke and watchdog outcome](evidence/mega-tp-m2/candidate-serving-smoke.json)
 
-The probe ran on node 52 GPU 3 using the checkpoint's layer-20 TP4 rank-0
-expert weights. Each pair shares the same BF16 input, seven expert IDs and
-routing weights. Timing covers the rank-local `aiter.fused_moe` call after
-routing. It takes the median of 28 GPU-event windows per arm across four
-seeds, seven alternating windows per seed and 1,000 graph replays per window.
+### Perfetto
 
-| Shape | Original ATOM fused FP8 | Mixed fused A8W4 | Latency change |
-|---|---:|---:|---:|
-| M1 / H5120 / I576 / E385 / K7 | 28.70 µs | 31.16 µs | +8.57% |
+The views show rank 0, layer 20, replay 2 of the checkpoint-layer probe.
+The M2048 original view comes from a profiling repeat. Its buffer and
+launch sequence illustrate dispatch. The latency table uses the original
+standalone run with fully matched routing and no sampled foreign process.
+[Original trace hashes and selections](evidence/mega-tp-m2/perfetto/capture-manifest.json)
 
-The original used the gfx942 FlyDSL default
-`impl__flydsl_gfx942__16_16_16_False:default:0` for the matched E385/K7 shape.
-The candidate dispatched `a8w4_gateup_decode_mixed` and
-`a8w4_down_decode_mixed`. Read-only PTL snapshots agree before, during and
-after the probe. The sampled foreign context arrived after all four timed
-seed windows.
-[Per-seed timings and routing](evidence/ptl-enabled/fused-operator.json) ·
-[Operator PTL records](evidence/ptl-enabled/fused-operator-ptl.json)
-
-### M1 Decode profile
-
-The matched 100K/24 capture recorded 24 Decode graph replays per rank.
-Each replay executed 40 fused Gate/Up and 40 fused Down calls in each arm.
-The standalone FP8 shared Down call count was zero in all M1 replays.
-The rank-0 kernel rows sum the relevant GPU durations per replay and report
-their P50. The native Decode span includes the rest of the forward.
-
-| Rank-0 P50 per Decode replay (ms) | Original ATOM → Mixed fused A8W4 |
-|---|---:|
-| Gate/Up GPU work | 0.741 → 0.622 (−16.06%) |
-| Down GPU work | 0.414 → 0.499 (+20.46%) |
-| Gate/Up and Down GPU work | 1.155 → 1.120 (−3.02%) |
-| Native Decode span | 8.030 → 7.986 (−0.55%) |
-
-The Gate/Up reduction offset the higher Down time across these replays.
-The isolated probe times the full rank-local fused call on seeded layer-20
-inputs. The profile table measures the two GPU stages across all 40 layers
-with model-generated routing. [All-rank profile audit](evidence/ptl-enabled/fused-decode-profile.json)
-
-The rank-0 views select Gate/Up and Down in Decode replay 13. Layer 20 is
-inferred from the order of the MoE pairs in the original traces.
-[Original trace hashes and slice positions](evidence/ptl-enabled/perfetto/capture-manifest.json)
-
-#### Gate/Up
+#### Prefill-sized M2048
 
 **Before**
 
-![Decode Gate/Up before](evidence/ptl-enabled/perfetto/decode-gateup-before.png)
+![Prefill-sized M2048 before](evidence/mega-tp-m2/perfetto/prefill-before.png)
 
-[Open Gate/Up before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0901a7f4c2e781204083d943c1abbd8709f80a55%2Foperators%2Ffused-moe%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-before.trace.json.gz&visStart=5094095902082813&visEnd=5094095902202813&table=slice&ts=5094095902112813&dur=18439)
+[Open prefill before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F72b2a3f1ccc62705eb54e16908f50cd84c4ca7f6%2Foperators%2Ffused-moe%2Fevidence%2Fmega-tp-m2%2Fperfetto%2Fm2048-original_fp8_ptpc-rank0.trace.json.gz&visStart=5235687073388852&visEnd=5235687076588852&table=slice&ts=5235687073930252&dur=898082)
 
 **After**
 
-![Decode Gate/Up after](evidence/ptl-enabled/perfetto/decode-gateup-after.png)
+![Prefill-sized M2048 after](evidence/mega-tp-m2/perfetto/prefill-after.png)
 
-[Open Gate/Up after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0901a7f4c2e781204083d943c1abbd8709f80a55%2Foperators%2Ffused-moe%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-after.trace.json.gz&visStart=5094567641519531&visEnd=5094567641639531&table=slice&ts=5094567641549531&dur=15679)
+[Open prefill after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F72b2a3f1ccc62705eb54e16908f50cd84c4ca7f6%2Foperators%2Ffused-moe%2Fevidence%2Fmega-tp-m2%2Fperfetto%2Fm2048-mega_moe_roofline_m2-rank0.trace.json.gz&visStart=5235635035818469&visEnd=5235635039018469&table=slice&ts=5235635036435710&dur=619241)
 
-#### Down
+#### Decode-sized M1
 
 **Before**
 
-![Decode Down before](evidence/ptl-enabled/perfetto/decode-down-before.png)
+![Decode-sized M1 before](evidence/mega-tp-m2/perfetto/decode-before.png)
 
-[Open Down before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0901a7f4c2e781204083d943c1abbd8709f80a55%2Foperators%2Ffused-moe%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-before.trace.json.gz&visStart=5094095902101253&visEnd=5094095902221253&table=slice&ts=5094095902131253&dur=10159)
+[Open decode before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F72b2a3f1ccc62705eb54e16908f50cd84c4ca7f6%2Foperators%2Ffused-moe%2Fevidence%2Fmega-tp-m2%2Fperfetto%2Fm1-original_fp8_ptpc-rank0.trace.json.gz&visStart=5235570159875993&visEnd=5235570159975993&table=slice&ts=5235570159895993&dur=15279)
 
 **After**
 
-![Decode Down after](evidence/ptl-enabled/perfetto/decode-down-after.png)
+![Decode-sized M1 after](evidence/mega-tp-m2/perfetto/decode-after.png)
 
-[Open Down after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F0901a7f4c2e781204083d943c1abbd8709f80a55%2Foperators%2Ffused-moe%2Fevidence%2Fptl-enabled%2Fperfetto%2Frank0-after.trace.json.gz&visStart=5094567641535211&visEnd=5094567641655211&table=slice&ts=5094567641565211&dur=12439)
+[Open decode after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F72b2a3f1ccc62705eb54e16908f50cd84c4ca7f6%2Foperators%2Ffused-moe%2Fevidence%2Fmega-tp-m2%2Fperfetto%2Fm1-mega_moe_roofline_m2-rank0.trace.json.gz&visStart=5235570268760428&visEnd=5235570268860428&table=slice&ts=5235570268780428&dur=13119)
+
+### Previous PTL-enabled result
+
+The earlier mixed-format implementation performed rank-local Gate/Up and
+Down. Its M1 probe was 28.70 → 31.16 µs (+8.57%). In the earlier TP4 C1
+100K/150 run, TTFT was 612.40 → 625.84 ms and TPOT was 7.439 → 7.430 ms/token
+(P50). The M2 operator table includes TP4 communication and uses a new
+paired Original ATOM measurement. [Previous test and original trace evidence](https://github.com/TianHao65/ATOM/blob/bf92d369f4f24143701413f41fd0467f6d6cce66/operators/fused-moe/luocheng-a8w4-moe.md)
 
 ## Validation
 
-- All four operator inputs passed the mixed output checks. Graph replay
-  reproduced eager output exactly and the masked rows returned zero.
-  Relative L2 error against the FP32 reference ranged from 1.45% to 1.67%
-  for the original path and 4.36% to 4.72% for the mixed path.
-  [Operator validation](evidence/ptl-enabled/fused-operator.json)
-- Both serving starts completed all eight timed requests. All prompt hashes
-  and cache hits matched. SSE output hashes matched on 0 of 8 pairs.
-  Model-level accuracy remains unmeasured. [Matched requests](evidence/ptl-enabled/serving.json)
-- All eight original rank trace hashes were verified. Each M1 Decode
-  replay used the expected fused Gate/Up and Down pair per layer. PTL
-  readbacks matched across both profile windows. The owned containers
-  and port were released. [All-rank profile audit](evidence/ptl-enabled/fused-decode-profile.json)
+- All four TP outputs were bit-identical to each other for the tested
+  inputs. M2's graph replay matched its eager output exactly.
+- M2 was compared against a TP4 FP32 reference using the same FP8 activation
+  rounding. Maximum relative L2 error was 0.17% for M1–4, 0.85% for M8, and
+  0.80% for M2048. Against the FP32 reference with unquantized activations,
+  maximum relative L2 error for M1–4 was 1.59% for Original ATOM and 4.50%
+  for M2. Original Decode eager and graph results differed bitwise.
+  [Per-seed numerical results](evidence/mega-tp-m2/tp4-checkpoint.json)
+- The first full-model integration loaded all 40 layers on each rank and
+  recorded the Decode graph. The arithmetic smoke request produced repeated
+  text. On shutdown, ranks 0 and 3 reported layer 20 watchdog flags for
+  `decode_tp` and `sum_tp` (mask 6). The first timed request had yet to
+  start. [Smoke outcome and cleanup](evidence/mega-tp-m2/candidate-serving-smoke.json)
+- The retry prepared the M1 and 128-row kernels before capture and checked
+  watchdogs across ranks after each startup stage. The first nonzero
+  flags appeared in the 1,024-token Prefill token-graph recording phase.
+  Ranks 1 and 3 reported layer 20 `sum_tp` (mask 4). The eager pass for
+  that bucket, the M1 Decode graph and the 3,072- and 2,048-token Prefill
+  buckets all had clear flags. The cause of the peer wait remains open.
+  [Retry checkpoints and cleanup](evidence/mega-tp-m2/candidate-serving-retry.json) ·
+  [Startup instrumentation patch](evidence/mega-tp-m2/startup-retry.patch)
