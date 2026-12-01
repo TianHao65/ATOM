@@ -1,16 +1,19 @@
 # Fused A8W4 MoE on DeepSeek-V4.1-Flash-1017-FP4PTPC
 
 **PTL was `Enabled / VECTOR,F8` on the selected MI308X GPUs.** The
-checkpoint-layer probe used node 52 GPUs 0–3. The serving test used GPUs 4–7
-on the same node. [Operator PTL and ownership records](evidence/mega-tp-m2/tp4-checkpoint.json)
+checkpoint-layer probe and the paired serving test used node 52 GPUs 0–3.
+The initial full-fusion serving trials used GPUs 4–7.
+[Operator PTL records](evidence/mega-tp-m2/tp4-checkpoint.json) ·
+[Paired serving PTL records](evidence/mega-tp-m2/ptl52-m2-ete-paired.json)
 
 ## What
 
 Evaluate FlyDSL Mega MoE TP Roofline M2 on the model's MoE shape.
 For single-token Decode, M2 keeps routed weights in MXFP4, loads the FP8
 shared expert in the same path, and performs the TP4 output reduction in
-the Down kernel. The ATOM adapter keeps the existing router and bypasses
-the outer all-reduce once this path returns the completed TP4 output.
+the Down kernel. The serving adapter keeps the existing router and uses
+M2 rank-local expert compute with ATOM TP all-reduce during Prefill. In
+Decode, the adapter uses the M2 fused TP output directly.
 [Original ATOM](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) ·
 [M2 source](https://github.com/luocheng25/aiter/commit/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb) ·
 [M2 design](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) ·
@@ -26,8 +29,8 @@ the outer all-reduce once this path returns the completed TP4 output.
 | Precision | BF16 operator input and output. Original loads all 385 experts as FP8 PTPC. M2 loads 384 routed experts as E2M1 MXFP4 with E8M0 scale per 32 elements and one FP8 PTPC shared expert |
 | Runtime | MI308X gfx942, 80 CUs per GPU, one-hop XGMI, image `cfd987217fc4`, ROCm 7.2.4, PyTorch 2.10.0, AITER core `ad0d5e20` |
 | Operator test | Actual checkpoint layer 20, four TP4 slices, identical seeded BF16 inputs and model router weights. Four seeds, seven alternating timing windows per seed, 300 graph replays per window |
-| ATOM adapter | `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2` reuses the mixed-format checkpoint loader from `d4cb9b4`, repacks the rank-local weights for M2, and marks the expert output as TP-reduced |
-| Serving workload | TP4 C1, DSpark off, BF16 KV and FP8 index cache, 100,000 input / 1,500 output, 90K prefix prime, eight requests per arm, graph capture M1, profiler off during timing |
+| ATOM adapter | `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2` reuses the mixed-format checkpoint loader from `d4cb9b4`. The serving candidate sets `ATOM_DSV41_M2_PREFILL_RANK_LOCAL=1` to select the TP reduction by phase |
+| Serving workload | TP4 C1, DSpark off, BF16 KV and FP8 index cache, 100,000 input / 1,500 output, 90K prefix prime, eight requests per arm, M1 Decode graph, Prefill graph buckets 256/512/1024/2048/3072, profiler off during timing |
 
 [Checkpoint configuration](https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/blob/97cc9b32c970864edce0f3fc186d3042b04e3a36/config.json)
 
@@ -62,22 +65,26 @@ for M1–8 and `impl__flydsl_gfx942__64_128_128_True:default:0` for M2048.
 
 ### End-to-end serving
 
-The original completed all eight 100K/1.5K requests with 89,984 cached
-tokens each. The first M2 start failed its arithmetic smoke test. A
-second start failed during Prefill graph recording. Both stopped before
-the timed request set.
+Original ATOM and the phase-adapted M2 each completed eight matched
+requests on GPUs 0–3 with 89,984 cached tokens per request. The starts
+used the same graph sizes and matched prompt hashes. Original ATOM ran
+on FlyDSL 0.5.0 and M2 on 0.5.3.
 
-| TP4 C1, 100K/1.5K | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (ms) |
+| TP4 C1, 100K/1.5K | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 E2E (s) |
 |---|---:|---:|---:|---:|
-| Original ATOM | 124.98 | 617.65 | 7.515 | 11,888.62 |
-| M2 | — | — | — | — |
+| Original ATOM → M2 with ATOM TP reduction in Prefill | 126.67 → 134.85 (+6.46%) | 613.67 → 594.47 (−3.13%) | 7.411 → 6.937 (−6.40%) | 11.727 → 10.988 (−6.30%) |
 
-Peak GPU memory during weight loading and post-processing was 134.26 GB
-per rank for Original ATOM and 80.20 GB for the first M2 start, as logged
-by the servers.
+Peak GPU memory during weight loading and post-processing was
+134.26 → 80.20 GB per rank (−40.27%) as logged by the servers.
+[Matched request timings and PTL](evidence/mega-tp-m2/ptl52-m2-ete-paired.json) ·
+[Middle-tier adapter patch](evidence/mega-tp-m2/m2-mid-rank-local.patch) ·
+[Prefill phase adapter patch](evidence/mega-tp-m2/m2-prefill-rank-local.patch)
 
-[Original serving results and PTL records](evidence/mega-tp-m2/original-serving.json) ·
-[First M2 smoke and watchdog outcome](evidence/mega-tp-m2/candidate-serving-smoke.json)
+Separate 100K/24 traces confirmed 8,192 eager Prefill rows followed by
+1,952 rows padded to the 2,048-token replay bucket in both arms. In every
+M1 Decode replay, each M2 rank executed 40
+`a8w4_down_decode_mixed_tp` calls. The images below use the checkpoint-layer
+probe. [Serving dispatch and trace hashes](evidence/mega-tp-m2/ptl52-m2-ete-profiles.json)
 
 ### Perfetto
 
@@ -125,6 +132,11 @@ paired Original ATOM measurement. [Previous test and original trace evidence](ht
 
 ## Validation
 
+- Both paired starts passed the arithmetic smoke test and completed eight
+  timing requests. The GPU ownership guard sampled zero external contexts
+  on the allocation. Both test containers released their GPU contexts and
+  port. Two of eight output hashes matched.
+  [Per-request and runtime evidence](evidence/mega-tp-m2/ptl52-m2-ete-paired.json)
 - All four TP outputs were bit-identical to each other for the tested
   inputs. M2's graph replay matched its eager output exactly.
 - M2 was compared against a TP4 FP32 reference using the same FP8 activation
@@ -146,3 +158,10 @@ paired Original ATOM measurement. [Previous test and original trace evidence](ht
   buckets all had clear flags. The cause of the peer wait remains open.
   [Retry checkpoints and cleanup](evidence/mega-tp-m2/candidate-serving-retry.json) ·
   [Startup instrumentation patch](evidence/mega-tp-m2/startup-retry.patch)
+- Omitting the 1,024-token bucket exposed a layer 20 `sum_tp` timeout during
+  256-token recording. A middle-tier-only adapter cleared the 1,024-token
+  stage and encountered a layer 39 `decode_tp` timeout during 256-token
+  recording. The ownership guard sampled foreign GPU contexts during the
+  startup of both diagnostic runs.
+  [Bucket omission attempt](evidence/mega-tp-m2/candidate-prefill-m256-failed.json) ·
+  [Middle-tier attempt](evidence/mega-tp-m2/candidate-mid-rank-local-prefill-m256-failed.json)
