@@ -95,5 +95,17 @@
   },
   "server_ready": false,
   "cleanup_verified": true,
-  "server_log_sha256": "2f92f5878973e38d77500e9e23b6f2f916a68ff92eefdc889c6a5f60b39a1807"
+  "server_log_sha256": "2f92f5878973e38d77500e9e23b6f2f916a68ff92eefdc889c6a5f60b39a1807",
+  "ownership_sample_at_shutdown": [
+    {
+      "time_unix": 1796093922.514764,
+      "runner_phase": "loading",
+      "context_count": 2,
+      "context_names": [
+        "ATOM::TP2",
+        "ATOM::TP3"
+      ],
+      "owner_attribution": "Two ATOM contexts were marked foreign by the guard during worker teardown at 02:58:42 UTC. Their ownership was not established in that sample."
+    }
+  ]
 }
