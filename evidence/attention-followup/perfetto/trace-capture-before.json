@@ -1,0 +1,533 @@
+{
+  "started_utc": "2026-12-02T02:36:35.841084+00:00",
+  "base_url": "http://127.0.0.1:28643",
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "source": "ATOM torch.profiler Kineto Chrome trace",
+  "phase": "profiled request separate from throughput measurements",
+  "workload": {
+    "concurrency": 1,
+    "tensor_parallel_size": 4,
+    "input_tokens": 100000,
+    "shared_prefix_tokens": 90000,
+    "output_tokens": 24,
+    "token_generator": "random.Random.randrange",
+    "prefix_seed": 42,
+    "suffix_seed": 30001000,
+    "token_id_range": [
+      16,
+      119999
+    ]
+  },
+  "prefix_prime": {
+    "phase": "trace_prefix_prime",
+    "started_utc": "2026-12-02T02:36:35.841105+00:00",
+    "finished_utc": "2026-12-02T02:36:39.494132+00:00",
+    "duration_seconds": 3.6530410423874855,
+    "input_tokens": 90000,
+    "output_tokens": 1,
+    "cached_tokens": 0,
+    "finish_reason": "length",
+    "input_ids_sha256": "96f1a8007f09c9888bfcac544ec06c738a409dee87089998abc6645c7f267ad1"
+  },
+  "profile_start": {
+    "status": "success",
+    "message": "Profiling started"
+  },
+  "request": {
+    "phase": "profiled_prefill_and_decode",
+    "started_utc": "2026-12-02T02:36:39.525043+00:00",
+    "finished_utc": "2026-12-02T02:36:40.195164+00:00",
+    "duration_seconds": 0.6701245969161391,
+    "input_tokens": 100000,
+    "output_tokens": 24,
+    "cached_tokens": 89984,
+    "finish_reason": "length",
+    "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e"
+  },
+  "profile_stop": {
+    "status": "success",
+    "message": "Profiling stopped. Trace files generated.",
+    "traces": [
+      {
+        "trace_dir": "/bench/results/trace/rank_0",
+        "elapsed": 0.4
+      }
+    ]
+  },
+  "method": "Matched the mode-specific FlyDSL routed expert gate/up and down GPU kernels to same-rank HIP launches and enclosing real C1 forward annotations. Per-forward GEMM durations sum matched gate/up and down events. The PTPC ledger independently identifies the online expert weight dtype.",
+  "expert_path": "a8w4",
+  "conversion": null,
+  "traces": [
+    {
+      "path": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_441.pt.trace.json.gz",
+      "rank": "rank_0",
+      "sha256": "46688e66fd3d08c0331bc051e494fd0b8f7630c58d79671c8fcae3f9e5f68b40",
+      "bytes": 1289262,
+      "forward_annotations": {
+        "prefill": 2,
+        "decode": 24
+      },
+      "gpu_kernel_events": 23325,
+      "selected_gpu_pids": [
+        2
+      ],
+      "expert_kernel_names": {
+        "a8w4_gateup_prefill_swiglu": 40,
+        "a8w4_down_prefill_0": 40,
+        "a8w4_gateup_stream_swiglu": 19,
+        "a8w4_down_stream_0": 19,
+        "a8w4_gateup_decode_swiglu": 961,
+        "a8w4_down_decode_0": 1,
+        "a8w4_down_decode_mixed_tp": 960
+      },
+      "unattributed_expert_kernels": 0,
+      "native_fp4_kernel_events": 0,
+      "phase_counts": {
+        "prefill": {
+          "gateup": 60,
+          "down": 60
+        },
+        "decode": {
+          "gateup": 960,
+          "down": 960
+        }
+      },
+      "phase_variants": {
+        "prefill": {
+          "gateup": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          },
+          "down": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          }
+        },
+        "decode": {
+          "gateup": {
+            "decode": 960
+          },
+          "down": {
+            "decode": 960
+          }
+        }
+      },
+      "matched_gemm_duration_us_per_forward": {
+        "prefill": {
+          "forwards": 2,
+          "gateup_p50": 21095.5695,
+          "down_p50": 13822.4235,
+          "sum_p50": 34917.993
+        },
+        "decode": {
+          "forwards": 24,
+          "gateup_p50": 460.3215,
+          "down_p50": 413.121,
+          "sum_p50": 873.6605
+        }
+      },
+      "representative_original_events": {
+        "prefill": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_prefill_swiglu",
+            "start_ns": 5321973575861029,
+            "duration_ns": 1576085,
+            "gpu_pid": 2,
+            "gpu_tid": 3,
+            "correlation": 220,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_prefill_0",
+            "start_ns": 5321973577483275,
+            "duration_ns": 1029923,
+            "gpu_pid": 2,
+            "gpu_tid": 3,
+            "correlation": 222,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          }
+        },
+        "decode": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_decode_swiglu",
+            "start_ns": 5321974025798896,
+            "duration_ns": 12119,
+            "gpu_pid": 2,
+            "gpu_tid": 3,
+            "correlation": 4909,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_decode_mixed_tp",
+            "start_ns": 5321974025811016,
+            "duration_ns": 10239,
+            "gpu_pid": 2,
+            "gpu_tid": 3,
+            "correlation": 4909,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          }
+        }
+      }
+    },
+    {
+      "path": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_437.pt.trace.json.gz",
+      "rank": "rank_1",
+      "sha256": "57b7395f4478ba383306018f5f0273519732245cc8eb5831acabb5df8d95aacc",
+      "bytes": 1287294,
+      "forward_annotations": {
+        "prefill": 2,
+        "decode": 24
+      },
+      "gpu_kernel_events": 23325,
+      "selected_gpu_pids": [
+        3
+      ],
+      "expert_kernel_names": {
+        "a8w4_gateup_prefill_swiglu": 40,
+        "a8w4_down_prefill_0": 40,
+        "a8w4_gateup_stream_swiglu": 19,
+        "a8w4_down_stream_0": 19,
+        "a8w4_gateup_decode_swiglu": 961,
+        "a8w4_down_decode_0": 1,
+        "a8w4_down_decode_mixed_tp": 960
+      },
+      "unattributed_expert_kernels": 0,
+      "native_fp4_kernel_events": 0,
+      "phase_counts": {
+        "prefill": {
+          "gateup": 60,
+          "down": 60
+        },
+        "decode": {
+          "gateup": 960,
+          "down": 960
+        }
+      },
+      "phase_variants": {
+        "prefill": {
+          "gateup": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          },
+          "down": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          }
+        },
+        "decode": {
+          "gateup": {
+            "decode": 960
+          },
+          "down": {
+            "decode": 960
+          }
+        }
+      },
+      "matched_gemm_duration_us_per_forward": {
+        "prefill": {
+          "forwards": 2,
+          "gateup_p50": 20943.83,
+          "down_p50": 13740.962,
+          "sum_p50": 34684.792
+        },
+        "decode": {
+          "forwards": 24,
+          "gateup_p50": 462.3205,
+          "down_p50": 399.221,
+          "sum_p50": 861.8825
+        }
+      },
+      "representative_original_events": {
+        "prefill": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_prefill_swiglu",
+            "start_ns": 5321973575859006,
+            "duration_ns": 1556725,
+            "gpu_pid": 3,
+            "gpu_tid": 3,
+            "correlation": 216,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_prefill_0",
+            "start_ns": 5321973577459092,
+            "duration_ns": 1000243,
+            "gpu_pid": 3,
+            "gpu_tid": 3,
+            "correlation": 218,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          }
+        },
+        "decode": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_decode_swiglu",
+            "start_ns": 5321974025800027,
+            "duration_ns": 11759,
+            "gpu_pid": 3,
+            "gpu_tid": 3,
+            "correlation": 4911,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_decode_mixed_tp",
+            "start_ns": 5321974025811787,
+            "duration_ns": 9439,
+            "gpu_pid": 3,
+            "gpu_tid": 3,
+            "correlation": 4911,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          }
+        }
+      }
+    },
+    {
+      "path": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_438.pt.trace.json.gz",
+      "rank": "rank_2",
+      "sha256": "551eddb8ee209bb87808780e51e0b53466b3346c3e600ca40cb66129859ed6cb",
+      "bytes": 1287733,
+      "forward_annotations": {
+        "prefill": 2,
+        "decode": 24
+      },
+      "gpu_kernel_events": 23325,
+      "selected_gpu_pids": [
+        4
+      ],
+      "expert_kernel_names": {
+        "a8w4_gateup_prefill_swiglu": 40,
+        "a8w4_down_prefill_0": 40,
+        "a8w4_gateup_stream_swiglu": 19,
+        "a8w4_down_stream_0": 19,
+        "a8w4_gateup_decode_swiglu": 961,
+        "a8w4_down_decode_0": 1,
+        "a8w4_down_decode_mixed_tp": 960
+      },
+      "unattributed_expert_kernels": 0,
+      "native_fp4_kernel_events": 0,
+      "phase_counts": {
+        "prefill": {
+          "gateup": 60,
+          "down": 60
+        },
+        "decode": {
+          "gateup": 960,
+          "down": 960
+        }
+      },
+      "phase_variants": {
+        "prefill": {
+          "gateup": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          },
+          "down": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          }
+        },
+        "decode": {
+          "gateup": {
+            "decode": 960
+          },
+          "down": {
+            "decode": 960
+          }
+        }
+      },
+      "matched_gemm_duration_us_per_forward": {
+        "prefill": {
+          "forwards": 2,
+          "gateup_p50": 21087.5725,
+          "down_p50": 13872.526,
+          "sum_p50": 34960.0985
+        },
+        "decode": {
+          "forwards": 24,
+          "gateup_p50": 457.781,
+          "down_p50": 395.321,
+          "sum_p50": 853.0025
+        }
+      },
+      "representative_original_events": {
+        "prefill": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_prefill_swiglu",
+            "start_ns": 5321973575859666,
+            "duration_ns": 1553045,
+            "gpu_pid": 4,
+            "gpu_tid": 3,
+            "correlation": 216,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_prefill_0",
+            "start_ns": 5321973577456112,
+            "duration_ns": 1034963,
+            "gpu_pid": 4,
+            "gpu_tid": 3,
+            "correlation": 218,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          }
+        },
+        "decode": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_decode_swiglu",
+            "start_ns": 5321974025799714,
+            "duration_ns": 11999,
+            "gpu_pid": 4,
+            "gpu_tid": 3,
+            "correlation": 4909,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_decode_mixed_tp",
+            "start_ns": 5321974025811714,
+            "duration_ns": 9639,
+            "gpu_pid": 4,
+            "gpu_tid": 3,
+            "correlation": 4909,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          }
+        }
+      }
+    },
+    {
+      "path": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_437.pt.trace.json.gz",
+      "rank": "rank_3",
+      "sha256": "874b3d87d383e6d20b9e9f04c75ed9da14ea81ca5f984e8c6183e2d09b9a5d21",
+      "bytes": 1290514,
+      "forward_annotations": {
+        "prefill": 2,
+        "decode": 24
+      },
+      "gpu_kernel_events": 23325,
+      "selected_gpu_pids": [
+        5
+      ],
+      "expert_kernel_names": {
+        "a8w4_gateup_prefill_swiglu": 40,
+        "a8w4_down_prefill_0": 40,
+        "a8w4_gateup_stream_swiglu": 19,
+        "a8w4_down_stream_0": 19,
+        "a8w4_gateup_decode_swiglu": 961,
+        "a8w4_down_decode_0": 1,
+        "a8w4_down_decode_mixed_tp": 960
+      },
+      "unattributed_expert_kernels": 0,
+      "native_fp4_kernel_events": 0,
+      "phase_counts": {
+        "prefill": {
+          "gateup": 60,
+          "down": 60
+        },
+        "decode": {
+          "gateup": 960,
+          "down": 960
+        }
+      },
+      "phase_variants": {
+        "prefill": {
+          "gateup": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          },
+          "down": {
+            "prefill": 40,
+            "stream": 19,
+            "decode": 1
+          }
+        },
+        "decode": {
+          "gateup": {
+            "decode": 960
+          },
+          "down": {
+            "decode": 960
+          }
+        }
+      },
+      "matched_gemm_duration_us_per_forward": {
+        "prefill": {
+          "forwards": 2,
+          "gateup_p50": 20913.3915,
+          "down_p50": 13748.8215,
+          "sum_p50": 34662.213
+        },
+        "decode": {
+          "forwards": 24,
+          "gateup_p50": 456.461,
+          "down_p50": 390.641,
+          "sum_p50": 847.342
+        }
+      },
+      "representative_original_events": {
+        "prefill": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_prefill_swiglu",
+            "start_ns": 5321973575865752,
+            "duration_ns": 1569565,
+            "gpu_pid": 5,
+            "gpu_tid": 3,
+            "correlation": 220,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_prefill_0",
+            "start_ns": 5321973577482198,
+            "duration_ns": 1006043,
+            "gpu_pid": 5,
+            "gpu_tid": 3,
+            "correlation": 222,
+            "hip_launch": "hipModuleLaunchKernel",
+            "phase_annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]"
+          }
+        },
+        "decode": {
+          "gateup": {
+            "gpu_event": "a8w4_gateup_decode_swiglu",
+            "start_ns": 5321974025798820,
+            "duration_ns": 11839,
+            "gpu_pid": 5,
+            "gpu_tid": 3,
+            "correlation": 4911,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          },
+          "down": {
+            "gpu_event": "a8w4_down_decode_mixed_tp",
+            "start_ns": 5321974025810660,
+            "duration_ns": 10479,
+            "gpu_pid": 5,
+            "gpu_tid": 3,
+            "correlation": 4911,
+            "hip_launch": "hipGraphLaunch",
+            "phase_annotation": "decode[bs=1 tok=1 d=1]"
+          }
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "errors": [],
+  "finished_utc": "2026-12-02T02:36:41.669928+00:00"
+}

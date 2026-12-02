@@ -1,0 +1,4184 @@
+{
+  "attribution": "Layer IDs are inferred from the HIP attention order and model schedule. The Indexer collective is the launch observed between row selection and layer attention.",
+  "basis": "Prefill reports original slice durations and their span. Decode sums per-replay GPU kernel durations over 40 layers and takes the median of 24 replays on each rank.",
+  "before": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "ranks": [
+      {
+        "rank": 0,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_441.pt.trace.json.gz",
+        "original_trace_sha256": "46688e66fd3d08c0331bc051e494fd0b8f7630c58d79671c8fcae3f9e5f68b40",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973600959566,
+                  "dur_ns": 12165887,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 400,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973613125454,
+                  "dur_ns": 4908858,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 401,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 17074746
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973704817482,
+                  "dur_ns": 12211967,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 953,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973717029450,
+                  "dur_ns": 3977894,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 954,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 16189862
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973813336757,
+                  "dur_ns": 12148966,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 1516,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973825485724,
+                  "dur_ns": 2936651,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 1517,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 15085618
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973923410104,
+                  "dur_ns": 3125651,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2293,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973926535756,
+                  "dur_ns": 1244684,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2294,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4370336
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973952637577,
+                  "dur_ns": 3132091,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2459,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973955769669,
+                  "dur_ns": 989843,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2460,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4121935
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973982337807,
+                  "dur_ns": 3208412,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2637,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973985546220,
+                  "dur_ns": 729482,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2638,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 3937895
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663282,
+            "wo_b_gemm_kernel_time_ns": 206882
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660765,
+            "wo_b_gemm_kernel_time_ns": 206642
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661042,
+            "wo_b_gemm_kernel_time_ns": 205640
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 659443,
+            "wo_b_gemm_kernel_time_ns": 205080
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660964,
+            "wo_b_gemm_kernel_time_ns": 206041
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 664082,
+            "wo_b_gemm_kernel_time_ns": 205601
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661645,
+            "wo_b_gemm_kernel_time_ns": 207040
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660607,
+            "wo_b_gemm_kernel_time_ns": 206880
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663363,
+            "wo_b_gemm_kernel_time_ns": 206360
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661723,
+            "wo_b_gemm_kernel_time_ns": 205320
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 659722,
+            "wo_b_gemm_kernel_time_ns": 206882
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660960,
+            "wo_b_gemm_kernel_time_ns": 206882
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661961,
+            "wo_b_gemm_kernel_time_ns": 206320
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660601,
+            "wo_b_gemm_kernel_time_ns": 204681
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 676443,
+            "wo_b_gemm_kernel_time_ns": 206921
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661926,
+            "wo_b_gemm_kernel_time_ns": 206520
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661803,
+            "wo_b_gemm_kernel_time_ns": 206161
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661442,
+            "wo_b_gemm_kernel_time_ns": 205880
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661480,
+            "wo_b_gemm_kernel_time_ns": 207040
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660965,
+            "wo_b_gemm_kernel_time_ns": 205802
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660483,
+            "wo_b_gemm_kernel_time_ns": 207081
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661124,
+            "wo_b_gemm_kernel_time_ns": 205920
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661442,
+            "wo_b_gemm_kernel_time_ns": 206760
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661082,
+            "wo_b_gemm_kernel_time_ns": 205440
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 661283.0,
+        "decode_median_wo_b_gemm_ns": 206340.0
+      },
+      {
+        "rank": 1,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_437.pt.trace.json.gz",
+        "original_trace_sha256": "57b7395f4478ba383306018f5f0273519732245cc8eb5831acabb5df8d95aacc",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973600949063,
+                  "dur_ns": 12129607,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 396,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973613078671,
+                  "dur_ns": 4904178,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 397,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 17033786
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973704809951,
+                  "dur_ns": 12149166,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 953,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973716959118,
+                  "dur_ns": 3946654,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 954,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 16095821
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973813193586,
+                  "dur_ns": 12144486,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 1516,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973825338073,
+                  "dur_ns": 2929051,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 1517,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 15073538
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973923376973,
+                  "dur_ns": 3051451,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2293,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973926428425,
+                  "dur_ns": 1240164,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2294,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4291616
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973952613247,
+                  "dur_ns": 3096611,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2459,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973955709859,
+                  "dur_ns": 982643,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2460,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4079255
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973982386298,
+                  "dur_ns": 3223972,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2637,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973985610271,
+                  "dur_ns": 711762,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2638,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 3935735
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 665806,
+            "wo_b_gemm_kernel_time_ns": 211121
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 665007,
+            "wo_b_gemm_kernel_time_ns": 206920
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667922,
+            "wo_b_gemm_kernel_time_ns": 205880
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 664523,
+            "wo_b_gemm_kernel_time_ns": 206201
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 665764,
+            "wo_b_gemm_kernel_time_ns": 206600
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666284,
+            "wo_b_gemm_kernel_time_ns": 207081
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 668562,
+            "wo_b_gemm_kernel_time_ns": 206961
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667086,
+            "wo_b_gemm_kernel_time_ns": 207281
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666522,
+            "wo_b_gemm_kernel_time_ns": 205922
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666003,
+            "wo_b_gemm_kernel_time_ns": 205881
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 664562,
+            "wo_b_gemm_kernel_time_ns": 206200
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666881,
+            "wo_b_gemm_kernel_time_ns": 206361
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666401,
+            "wo_b_gemm_kernel_time_ns": 206280
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663441,
+            "wo_b_gemm_kernel_time_ns": 207361
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 664923,
+            "wo_b_gemm_kernel_time_ns": 206681
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 665245,
+            "wo_b_gemm_kernel_time_ns": 206802
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667164,
+            "wo_b_gemm_kernel_time_ns": 206520
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 664445,
+            "wo_b_gemm_kernel_time_ns": 206160
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 664320,
+            "wo_b_gemm_kernel_time_ns": 206960
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 665445,
+            "wo_b_gemm_kernel_time_ns": 205641
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666764,
+            "wo_b_gemm_kernel_time_ns": 206961
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666282,
+            "wo_b_gemm_kernel_time_ns": 206801
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 665481,
+            "wo_b_gemm_kernel_time_ns": 205601
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667682,
+            "wo_b_gemm_kernel_time_ns": 207481
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 665904.5,
+        "decode_median_wo_b_gemm_ns": 206640.5
+      },
+      {
+        "rank": 2,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_438.pt.trace.json.gz",
+        "original_trace_sha256": "551eddb8ee209bb87808780e51e0b53466b3346c3e600ca40cb66129859ed6cb",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973600963203,
+                  "dur_ns": 12221647,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 396,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973613184851,
+                  "dur_ns": 4926338,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 397,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 17147986
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973704826258,
+                  "dur_ns": 12239046,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 951,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973717065305,
+                  "dur_ns": 3962454,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 952,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 16201501
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973813420669,
+                  "dur_ns": 12208166,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 1514,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973825628836,
+                  "dur_ns": 2933491,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 1515,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 15141658
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973923383655,
+                  "dur_ns": 3101051,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2291,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973926484707,
+                  "dur_ns": 1256324,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2292,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4357376
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973952598808,
+                  "dur_ns": 3110451,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2457,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973955709260,
+                  "dur_ns": 998123,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2458,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4108575
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973982383466,
+                  "dur_ns": 3235571,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2635,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973985619038,
+                  "dur_ns": 722882,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2636,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 3958454
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 662441,
+            "wo_b_gemm_kernel_time_ns": 212361
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661123,
+            "wo_b_gemm_kernel_time_ns": 211361
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661722,
+            "wo_b_gemm_kernel_time_ns": 212200
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661084,
+            "wo_b_gemm_kernel_time_ns": 211641
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 662684,
+            "wo_b_gemm_kernel_time_ns": 211120
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663645,
+            "wo_b_gemm_kernel_time_ns": 211441
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663364,
+            "wo_b_gemm_kernel_time_ns": 212042
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663362,
+            "wo_b_gemm_kernel_time_ns": 211564
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661964,
+            "wo_b_gemm_kernel_time_ns": 211800
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661165,
+            "wo_b_gemm_kernel_time_ns": 211521
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663004,
+            "wo_b_gemm_kernel_time_ns": 212120
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 662521,
+            "wo_b_gemm_kernel_time_ns": 212402
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663202,
+            "wo_b_gemm_kernel_time_ns": 210720
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661881,
+            "wo_b_gemm_kernel_time_ns": 211561
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661925,
+            "wo_b_gemm_kernel_time_ns": 212561
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 663805,
+            "wo_b_gemm_kernel_time_ns": 212041
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661964,
+            "wo_b_gemm_kernel_time_ns": 211761
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 662243,
+            "wo_b_gemm_kernel_time_ns": 212644
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661764,
+            "wo_b_gemm_kernel_time_ns": 212282
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 659685,
+            "wo_b_gemm_kernel_time_ns": 211921
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660803,
+            "wo_b_gemm_kernel_time_ns": 211442
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660243,
+            "wo_b_gemm_kernel_time_ns": 210401
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 660881,
+            "wo_b_gemm_kernel_time_ns": 211600
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 661523,
+            "wo_b_gemm_kernel_time_ns": 212280
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 661944.5,
+        "decode_median_wo_b_gemm_ns": 211780.5
+      },
+      {
+        "rank": 3,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_023640_437.pt.trace.json.gz",
+        "original_trace_sha256": "874b3d87d383e6d20b9e9f04c75ed9da14ea81ca5f984e8c6183e2d09b9a5d21",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973601022890,
+                  "dur_ns": 12184486,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 400,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973613207377,
+                  "dur_ns": 4894818,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 401,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 17079305
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973704783445,
+                  "dur_ns": 12212246,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 953,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973716995692,
+                  "dur_ns": 3953535,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 954,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 16165782
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973813356729,
+                  "dur_ns": 12131886,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 1516,
+                  "grid": [
+                    16384,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973825488616,
+                  "dur_ns": 2909890,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 1517,
+                  "grid": [
+                    8192,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 15041777
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973923387515,
+                  "dur_ns": 3113851,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2293,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973926501367,
+                  "dur_ns": 1244964,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2294,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4358816
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973952629789,
+                  "dur_ns": 3095931,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2459,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973955725721,
+                  "dur_ns": 982723,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2460,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 4078655
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5321973982307291,
+                  "dur_ns": 3178211,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2637,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5321973985485503,
+                  "dur_ns": 719202,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2638,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [],
+                "score_through_collective_span_ns": 3897414
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 668203,
+            "wo_b_gemm_kernel_time_ns": 208842
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667285,
+            "wo_b_gemm_kernel_time_ns": 208880
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666723,
+            "wo_b_gemm_kernel_time_ns": 207560
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666883,
+            "wo_b_gemm_kernel_time_ns": 207922
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 669323,
+            "wo_b_gemm_kernel_time_ns": 208001
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667605,
+            "wo_b_gemm_kernel_time_ns": 209002
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667766,
+            "wo_b_gemm_kernel_time_ns": 209280
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667683,
+            "wo_b_gemm_kernel_time_ns": 208320
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667805,
+            "wo_b_gemm_kernel_time_ns": 209001
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667484,
+            "wo_b_gemm_kernel_time_ns": 208843
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 669002,
+            "wo_b_gemm_kernel_time_ns": 208601
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 669281,
+            "wo_b_gemm_kernel_time_ns": 206081
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 669603,
+            "wo_b_gemm_kernel_time_ns": 207800
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 668481,
+            "wo_b_gemm_kernel_time_ns": 213801
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 668965,
+            "wo_b_gemm_kernel_time_ns": 208121
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 668644,
+            "wo_b_gemm_kernel_time_ns": 208081
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666963,
+            "wo_b_gemm_kernel_time_ns": 209402
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 668082,
+            "wo_b_gemm_kernel_time_ns": 209441
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 668322,
+            "wo_b_gemm_kernel_time_ns": 207521
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667765,
+            "wo_b_gemm_kernel_time_ns": 208801
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666683,
+            "wo_b_gemm_kernel_time_ns": 209483
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667964,
+            "wo_b_gemm_kernel_time_ns": 207961
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 666082,
+            "wo_b_gemm_kernel_time_ns": 208120
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "CK BF16 grouped BMM": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 667565,
+            "wo_b_gemm_kernel_time_ns": 209280
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 667785.5,
+        "decode_median_wo_b_gemm_ns": 208701.0
+      }
+    ]
+  },
+  "after": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "ranks": [
+      {
+        "rank": 0,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_031815_198.pt.trace.json.gz",
+        "original_trace_sha256": "b7fe21f1edc334424df0a007bf24123d4b2577b6ee467e161e021d9d3d989f42",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468415895743,
+                  "dur_ns": 2981049,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 400,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468418876793,
+                  "dur_ns": 1224683,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 401,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468420101477,
+                    "dur_ns": 398801,
+                    "pid": 2,
+                    "tid": 3,
+                    "correlation": 404,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4604535
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468507215916,
+                  "dur_ns": 3013169,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 959,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468510229086,
+                  "dur_ns": 1003323,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 960,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468511232410,
+                    "dur_ns": 335840,
+                    "pid": 2,
+                    "tid": 3,
+                    "correlation": 963,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4352334
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468603763205,
+                  "dur_ns": 2990570,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 1528,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468606753776,
+                  "dur_ns": 739321,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 1529,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468607493098,
+                    "dur_ns": 456561,
+                    "pid": 2,
+                    "tid": 3,
+                    "correlation": 1532,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4186454
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468702707185,
+                  "dur_ns": 840842,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2317,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468703548028,
+                  "dur_ns": 372761,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2318,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468703920790,
+                    "dur_ns": 51919,
+                    "pid": 2,
+                    "tid": 3,
+                    "correlation": 2321,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1265524
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468728901596,
+                  "dur_ns": 878802,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2489,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468729780399,
+                  "dur_ns": 305320,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2490,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468730085720,
+                    "dur_ns": 45239,
+                    "pid": 2,
+                    "tid": 3,
+                    "correlation": 2493,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1229363
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468755780927,
+                  "dur_ns": 895882,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2673,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468756676810,
+                  "dur_ns": 238480,
+                  "pid": 2,
+                  "tid": 3,
+                  "correlation": 2674,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468756915291,
+                    "dur_ns": 130479,
+                    "pid": 2,
+                    "tid": 3,
+                    "correlation": 2677,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1264843
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 459445,
+            "wo_b_gemm_kernel_time_ns": 212201
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461720,
+            "wo_b_gemm_kernel_time_ns": 214001
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461361,
+            "wo_b_gemm_kernel_time_ns": 213880
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 462162,
+            "wo_b_gemm_kernel_time_ns": 213001
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 460640,
+            "wo_b_gemm_kernel_time_ns": 212840
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 459722,
+            "wo_b_gemm_kernel_time_ns": 212922
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 462401,
+            "wo_b_gemm_kernel_time_ns": 213640
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 459082,
+            "wo_b_gemm_kernel_time_ns": 213681
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 459362,
+            "wo_b_gemm_kernel_time_ns": 213800
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 460322,
+            "wo_b_gemm_kernel_time_ns": 213801
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461121,
+            "wo_b_gemm_kernel_time_ns": 213800
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 462282,
+            "wo_b_gemm_kernel_time_ns": 213241
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 459123,
+            "wo_b_gemm_kernel_time_ns": 215561
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 458441,
+            "wo_b_gemm_kernel_time_ns": 213322
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 460601,
+            "wo_b_gemm_kernel_time_ns": 213321
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461042,
+            "wo_b_gemm_kernel_time_ns": 213323
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 460081,
+            "wo_b_gemm_kernel_time_ns": 213081
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 463802,
+            "wo_b_gemm_kernel_time_ns": 213603
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 458440,
+            "wo_b_gemm_kernel_time_ns": 217680
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 460960,
+            "wo_b_gemm_kernel_time_ns": 213720
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461042,
+            "wo_b_gemm_kernel_time_ns": 213562
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 462121,
+            "wo_b_gemm_kernel_time_ns": 213760
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 465320,
+            "wo_b_gemm_kernel_time_ns": 214360
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461482,
+            "wo_b_gemm_kernel_time_ns": 213240
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 461001.0,
+        "decode_median_wo_b_gemm_ns": 213621.5
+      },
+      {
+        "rank": 1,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_031815_195.pt.trace.json.gz",
+        "original_trace_sha256": "e96a79a3d4baa29d711730ce6715a80e9c3377ea774513649ba364f00ada9aa2",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468415862164,
+                  "dur_ns": 3039090,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 400,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468418901255,
+                  "dur_ns": 1238363,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 401,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468420139619,
+                    "dur_ns": 360320,
+                    "pid": 3,
+                    "tid": 3,
+                    "correlation": 404,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4637775
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468507131037,
+                  "dur_ns": 3054570,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 959,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468510185608,
+                  "dur_ns": 1002602,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 960,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468511188211,
+                    "dur_ns": 380041,
+                    "pid": 3,
+                    "tid": 3,
+                    "correlation": 963,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4437215
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468603705752,
+                  "dur_ns": 3040050,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 1528,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468606745803,
+                  "dur_ns": 737681,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 1529,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468607483485,
+                    "dur_ns": 465281,
+                    "pid": 3,
+                    "tid": 3,
+                    "correlation": 1532,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4243014
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468702701532,
+                  "dur_ns": 839642,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2317,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468703541175,
+                  "dur_ns": 364160,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2318,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468703905336,
+                    "dur_ns": 66120,
+                    "pid": 3,
+                    "tid": 3,
+                    "correlation": 2321,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1269924
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468728882702,
+                  "dur_ns": 884322,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2489,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468729767025,
+                  "dur_ns": 300040,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2490,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468730067066,
+                    "dur_ns": 63160,
+                    "pid": 3,
+                    "tid": 3,
+                    "correlation": 2493,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1247524
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468755809348,
+                  "dur_ns": 891842,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2673,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468756701191,
+                  "dur_ns": 221960,
+                  "pid": 3,
+                  "tid": 3,
+                  "correlation": 2674,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468756923152,
+                    "dur_ns": 121679,
+                    "pid": 3,
+                    "tid": 3,
+                    "correlation": 2677,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1235483
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461044,
+            "wo_b_gemm_kernel_time_ns": 207362
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456200,
+            "wo_b_gemm_kernel_time_ns": 206880
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 460201,
+            "wo_b_gemm_kernel_time_ns": 208162
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456245,
+            "wo_b_gemm_kernel_time_ns": 207322
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 457801,
+            "wo_b_gemm_kernel_time_ns": 208800
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455441,
+            "wo_b_gemm_kernel_time_ns": 207200
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455324,
+            "wo_b_gemm_kernel_time_ns": 207202
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456482,
+            "wo_b_gemm_kernel_time_ns": 207120
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 457881,
+            "wo_b_gemm_kernel_time_ns": 207881
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 457444,
+            "wo_b_gemm_kernel_time_ns": 209161
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455241,
+            "wo_b_gemm_kernel_time_ns": 207680
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455520,
+            "wo_b_gemm_kernel_time_ns": 207721
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455680,
+            "wo_b_gemm_kernel_time_ns": 209560
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455440,
+            "wo_b_gemm_kernel_time_ns": 209120
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 457241,
+            "wo_b_gemm_kernel_time_ns": 207721
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456281,
+            "wo_b_gemm_kernel_time_ns": 207401
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455521,
+            "wo_b_gemm_kernel_time_ns": 207361
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 454841,
+            "wo_b_gemm_kernel_time_ns": 207440
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455841,
+            "wo_b_gemm_kernel_time_ns": 212163
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455840,
+            "wo_b_gemm_kernel_time_ns": 207562
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 452281,
+            "wo_b_gemm_kernel_time_ns": 207920
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 457561,
+            "wo_b_gemm_kernel_time_ns": 206842
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 461603,
+            "wo_b_gemm_kernel_time_ns": 207880
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455161,
+            "wo_b_gemm_kernel_time_ns": 206960
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 456020.5,
+        "decode_median_wo_b_gemm_ns": 207621.0
+      },
+      {
+        "rank": 2,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_031815_197.pt.trace.json.gz",
+        "original_trace_sha256": "c8bcff2aa759d2d90ee7e59efcbc333579092fdd66b2aafc16a390751f2dc5f3",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468415950503,
+                  "dur_ns": 3150449,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 400,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468419100953,
+                  "dur_ns": 1288644,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 401,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468420389598,
+                    "dur_ns": 111959,
+                    "pid": 4,
+                    "tid": 3,
+                    "correlation": 404,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4551054
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468507265311,
+                  "dur_ns": 3119610,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 959,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468510384922,
+                  "dur_ns": 1030523,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 960,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468511415446,
+                    "dur_ns": 153039,
+                    "pid": 4,
+                    "tid": 3,
+                    "correlation": 963,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4303174
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468603897292,
+                  "dur_ns": 3159850,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 1532,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468607057143,
+                  "dur_ns": 781481,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 1533,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468607838625,
+                    "dur_ns": 111840,
+                    "pid": 4,
+                    "tid": 3,
+                    "correlation": 1536,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4053173
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468702688550,
+                  "dur_ns": 857682,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2315,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468703546233,
+                  "dur_ns": 380481,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2316,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468703926715,
+                    "dur_ns": 46039,
+                    "pid": 4,
+                    "tid": 3,
+                    "correlation": 2319,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1284204
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468728858920,
+                  "dur_ns": 872922,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2487,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468729731843,
+                  "dur_ns": 305400,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2488,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468730037244,
+                    "dur_ns": 92560,
+                    "pid": 4,
+                    "tid": 3,
+                    "correlation": 2491,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1270884
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468755839000,
+                  "dur_ns": 933962,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2671,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468756772963,
+                  "dur_ns": 227080,
+                  "pid": 4,
+                  "tid": 3,
+                  "correlation": 2672,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468757000044,
+                    "dur_ns": 45599,
+                    "pid": 4,
+                    "tid": 3,
+                    "correlation": 2675,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1206643
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456960,
+            "wo_b_gemm_kernel_time_ns": 209401
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 453801,
+            "wo_b_gemm_kernel_time_ns": 208522
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455880,
+            "wo_b_gemm_kernel_time_ns": 208922
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 454484,
+            "wo_b_gemm_kernel_time_ns": 208921
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455243,
+            "wo_b_gemm_kernel_time_ns": 209960
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456683,
+            "wo_b_gemm_kernel_time_ns": 209001
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 453722,
+            "wo_b_gemm_kernel_time_ns": 209880
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455762,
+            "wo_b_gemm_kernel_time_ns": 210400
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455560,
+            "wo_b_gemm_kernel_time_ns": 209161
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455200,
+            "wo_b_gemm_kernel_time_ns": 210040
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 453403,
+            "wo_b_gemm_kernel_time_ns": 209760
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456243,
+            "wo_b_gemm_kernel_time_ns": 210361
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 454443,
+            "wo_b_gemm_kernel_time_ns": 208760
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 454120,
+            "wo_b_gemm_kernel_time_ns": 208720
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 455080,
+            "wo_b_gemm_kernel_time_ns": 209201
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 457962,
+            "wo_b_gemm_kernel_time_ns": 209643
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 454161,
+            "wo_b_gemm_kernel_time_ns": 209240
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 452362,
+            "wo_b_gemm_kernel_time_ns": 209800
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 453085,
+            "wo_b_gemm_kernel_time_ns": 208882
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456161,
+            "wo_b_gemm_kernel_time_ns": 209600
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 456600,
+            "wo_b_gemm_kernel_time_ns": 209962
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 454722,
+            "wo_b_gemm_kernel_time_ns": 209560
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 457603,
+            "wo_b_gemm_kernel_time_ns": 209760
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 454241,
+            "wo_b_gemm_kernel_time_ns": 209480
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 455140.0,
+        "decode_median_wo_b_gemm_ns": 209520.0
+      },
+      {
+        "rank": 3,
+        "original_trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261202_031815_197.pt.trace.json.gz",
+        "original_trace_sha256": "e42cea9e30ce2c37b9e2928c109f0470d6b34a7183ebeb75792f1714669fe169",
+        "prefill": [
+          {
+            "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468415842049,
+                  "dur_ns": 3174890,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 396,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468419016940,
+                  "dur_ns": 1311843,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 397,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468420328784,
+                    "dur_ns": 172440,
+                    "pid": 5,
+                    "tid": 3,
+                    "correlation": 400,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4659175
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468507180909,
+                  "dur_ns": 3208130,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 955,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468510389040,
+                  "dur_ns": 1070243,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 956,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468511459284,
+                    "dur_ns": 109559,
+                    "pid": 5,
+                    "tid": 3,
+                    "correlation": 959,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4387934
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468603778265,
+                  "dur_ns": 3173930,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 1528,
+                  "grid": [
+                    4096,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468606952196,
+                  "dur_ns": 787641,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 1529,
+                  "grid": [
+                    2048,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468607739838,
+                    "dur_ns": 210080,
+                    "pid": 5,
+                    "tid": 3,
+                    "correlation": 1532,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 4171653
+              }
+            ]
+          },
+          {
+            "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+            "indexer_chains": [
+              {
+                "inferred_layer_id": 2,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468702682203,
+                  "dur_ns": 726362,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2311,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468703408566,
+                  "dur_ns": 317040,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2312,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468703725607,
+                    "dur_ns": 245960,
+                    "pid": 5,
+                    "tid": 3,
+                    "correlation": 2315,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1289364
+              },
+              {
+                "inferred_layer_id": 8,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468728889493,
+                  "dur_ns": 750482,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2483,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468729639976,
+                  "dur_ns": 259760,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2484,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468729899737,
+                    "dur_ns": 230559,
+                    "pid": 5,
+                    "tid": 3,
+                    "correlation": 2487,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1240803
+              },
+              {
+                "inferred_layer_id": 14,
+                "score": {
+                  "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+                  "ts_ns": 5324468755813885,
+                  "dur_ns": 803001,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2667,
+                  "grid": [
+                    1024,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "topk": {
+                  "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+                  "ts_ns": 5324468756616887,
+                  "dur_ns": 195680,
+                  "pid": 5,
+                  "tid": 3,
+                  "correlation": 2668,
+                  "grid": [
+                    512,
+                    1,
+                    1
+                  ],
+                  "block": [
+                    1024,
+                    1,
+                    1
+                  ]
+                },
+                "collectives": [
+                  {
+                    "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+                    "ts_ns": 5324468756812568,
+                    "dur_ns": 233040,
+                    "pid": 5,
+                    "tid": 3,
+                    "correlation": 2671,
+                    "grid": [
+                      24,
+                      1,
+                      1
+                    ],
+                    "block": [
+                      256,
+                      1,
+                      1
+                    ]
+                  }
+                ],
+                "score_through_collective_span_ns": 1231723
+              }
+            ]
+          }
+        ],
+        "decode": [
+          {
+            "replay": 1,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 452804,
+            "wo_b_gemm_kernel_time_ns": 207882
+          },
+          {
+            "replay": 2,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 451202,
+            "wo_b_gemm_kernel_time_ns": 207920
+          },
+          {
+            "replay": 3,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450721,
+            "wo_b_gemm_kernel_time_ns": 208041
+          },
+          {
+            "replay": 4,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450803,
+            "wo_b_gemm_kernel_time_ns": 208360
+          },
+          {
+            "replay": 5,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 452362,
+            "wo_b_gemm_kernel_time_ns": 206881
+          },
+          {
+            "replay": 6,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450002,
+            "wo_b_gemm_kernel_time_ns": 208121
+          },
+          {
+            "replay": 7,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 448641,
+            "wo_b_gemm_kernel_time_ns": 207801
+          },
+          {
+            "replay": 8,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450202,
+            "wo_b_gemm_kernel_time_ns": 207761
+          },
+          {
+            "replay": 9,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 449320,
+            "wo_b_gemm_kernel_time_ns": 208440
+          },
+          {
+            "replay": 10,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450640,
+            "wo_b_gemm_kernel_time_ns": 209640
+          },
+          {
+            "replay": 11,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450001,
+            "wo_b_gemm_kernel_time_ns": 207760
+          },
+          {
+            "replay": 12,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 451402,
+            "wo_b_gemm_kernel_time_ns": 208600
+          },
+          {
+            "replay": 13,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 449642,
+            "wo_b_gemm_kernel_time_ns": 207520
+          },
+          {
+            "replay": 14,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450440,
+            "wo_b_gemm_kernel_time_ns": 208360
+          },
+          {
+            "replay": 15,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450840,
+            "wo_b_gemm_kernel_time_ns": 209081
+          },
+          {
+            "replay": 16,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 449762,
+            "wo_b_gemm_kernel_time_ns": 207880
+          },
+          {
+            "replay": 17,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 452442,
+            "wo_b_gemm_kernel_time_ns": 208520
+          },
+          {
+            "replay": 18,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450042,
+            "wo_b_gemm_kernel_time_ns": 207280
+          },
+          {
+            "replay": 19,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 447882,
+            "wo_b_gemm_kernel_time_ns": 207801
+          },
+          {
+            "replay": 20,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 450042,
+            "wo_b_gemm_kernel_time_ns": 208400
+          },
+          {
+            "replay": 21,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 449564,
+            "wo_b_gemm_kernel_time_ns": 208042
+          },
+          {
+            "replay": 22,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 448400,
+            "wo_b_gemm_kernel_time_ns": 207200
+          },
+          {
+            "replay": 23,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 449282,
+            "wo_b_gemm_kernel_time_ns": 208321
+          },
+          {
+            "replay": 24,
+            "methods": {
+              "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization": 40
+            },
+            "wo_a_and_fp8_quant_kernel_time_ns": 452403,
+            "wo_b_gemm_kernel_time_ns": 208481
+          }
+        ],
+        "decode_median_wo_a_and_fp8_quant_ns": 450122.0,
+        "decode_median_wo_b_gemm_ns": 208041.5
+      }
+    ]
+  }
+}

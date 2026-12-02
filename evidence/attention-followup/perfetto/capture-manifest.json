@@ -1,0 +1,643 @@
+[
+  {
+    "side": "before",
+    "rank": 0,
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "46688e66fd3d08c0331bc051e494fd0b8f7630c58d79671c8fcae3f9e5f68b40",
+    "capture_receipt": "trace-capture-before.json",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "phase": "prefill",
+    "step": 1,
+    "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "layer_id": 2,
+    "layer_attribution": "Inferred from the third HIP attention call and checkpoint layer schedule.",
+    "query_tokens": 8192,
+    "context_tokens": 98048,
+    "indexer_all_gather_on_scoring_track": false,
+    "collective_events_on_other_tracks": [],
+    "area_events": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 5321973600959566,
+        "dur_ns": 12165887,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 400,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 5321973613125454,
+        "dur_ns": 4908858,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 401,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 5321973600959566,
+        "dur_ns": 12165887,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 400,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 5321973613125454,
+        "dur_ns": 4908858,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 401,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_start_ns": 5321973600959566,
+    "area_end_ns": 5321973618034312,
+    "area_ns": 17074746,
+    "window_start_ns": "5321973600459566",
+    "window_end_ns": "5321973618534312",
+    "rows": [
+      {
+        "id": 3527,
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts": "5321973600959566",
+        "dur": "12165887",
+        "track_id": 4
+      },
+      {
+        "id": 4601,
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts": "5321973613125454",
+        "dur": "4908858",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 28
+      }
+    ],
+    "slice_count": 45682,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5321973600459566",
+      "end": "5321973618534312"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "screenshot_sha256": "6ce4f7da7d23faf67c0242d74400a13557918bf1db1dcf680a1329fa5622b0d6",
+    "service_worker_modal_closed": false
+  },
+  {
+    "side": "after",
+    "rank": 0,
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "b7fe21f1edc334424df0a007bf24123d4b2577b6ee467e161e021d9d3d989f42",
+    "capture_receipt": "trace-capture-after.json",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "phase": "prefill",
+    "step": 1,
+    "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "layer_id": 2,
+    "layer_attribution": "Inferred from the third HIP attention call and checkpoint layer schedule.",
+    "query_tokens": 8192,
+    "context_tokens": 98048,
+    "indexer_all_gather_on_scoring_track": true,
+    "collective_events_on_other_tracks": [],
+    "area_events": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 5324468415895743,
+        "dur_ns": 2981049,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 400,
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 5324468418876793,
+        "dur_ns": 1224683,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 401,
+        "grid": [
+          2048,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 5324468420101477,
+        "dur_ns": 398801,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 404,
+        "grid": [
+          24,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 5324468415895743,
+        "dur_ns": 2981049,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 400,
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 5324468418876793,
+        "dur_ns": 1224683,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 401,
+        "grid": [
+          2048,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 5324468420101477,
+        "dur_ns": 398801,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 404,
+        "grid": [
+          24,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_start_ns": 5324468415895743,
+    "area_end_ns": 5324468420500278,
+    "area_ns": 4604535,
+    "window_start_ns": "5324468415395743",
+    "window_end_ns": "5324468433470489",
+    "rows": [
+      {
+        "id": 3562,
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts": "5324468415895743",
+        "dur": "2981049",
+        "track_id": 4
+      },
+      {
+        "id": 3828,
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts": "5324468418876793",
+        "dur": "1224683",
+        "track_id": 4
+      },
+      {
+        "id": 3938,
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts": "5324468420101477",
+        "dur": "398801",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 29
+      }
+    ],
+    "slice_count": 45800,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5324468415395743",
+      "end": "5324468433470489"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "screenshot_sha256": "4dc790cd643d0818966308a3333dfa03e711ff536b07024e0c34f7dbebf23fd9",
+    "service_worker_modal_closed": false
+  },
+  {
+    "side": "before",
+    "rank": 0,
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "46688e66fd3d08c0331bc051e494fd0b8f7630c58d79671c8fcae3f9e5f68b40",
+    "capture_receipt": "trace-capture-before.json",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "phase": "decode",
+    "step": 13,
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "layer_id": 0,
+    "layer_attribution": "Inferred from the first HIP attention split/combine in the graph replay.",
+    "query_tokens": 1,
+    "wo_a_path": "CK BF16 grouped BMM",
+    "area_events": [
+      {
+        "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x512_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA1024_LBSPPB1024_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1",
+        "ts_ns": 5321974110820217,
+        "dur_ns": 12719,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5637,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5321974110832937,
+        "dur_ns": 4519,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5637,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5321974110837457,
+        "dur_ns": 5279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5637,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x512_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA1024_LBSPPB1024_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1",
+        "ts_ns": 5321974110820217,
+        "dur_ns": 12719,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5637,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5321974110832937,
+        "dur_ns": 4519,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5637,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5321974110837457,
+        "dur_ns": 5279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5637,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_start_ns": 5321974110820217,
+    "area_end_ns": 5321974110842736,
+    "area_ns": 22519,
+    "window_start_ns": "5321974110805217",
+    "window_end_ns": "5321974110857736",
+    "rows": [
+      {
+        "id": 32393,
+        "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x512_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA1024_LBSPPB1024_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1",
+        "ts": "5321974110820217",
+        "dur": "12719",
+        "track_id": 4
+      },
+      {
+        "id": 32394,
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts": "5321974110832937",
+        "dur": "4519",
+        "track_id": 4
+      },
+      {
+        "id": 32395,
+        "name": "kernel_gemm_0",
+        "ts": "5321974110837457",
+        "dur": "5279",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 28
+      }
+    ],
+    "slice_count": 45682,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5321974110805217",
+      "end": "5321974110857736"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "screenshot_sha256": "98575bea108fd0b05189ac768fd7c822da95d29d01eda5aad9a6e3cc188aa964",
+    "service_worker_modal_closed": false
+  },
+  {
+    "side": "after",
+    "rank": 0,
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "b7fe21f1edc334424df0a007bf24123d4b2577b6ee467e161e021d9d3d989f42",
+    "capture_receipt": "trace-capture-after.json",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "phase": "decode",
+    "step": 13,
+    "annotation": "decode[bs=1 tok=1 d=1]",
+    "layer_id": 0,
+    "layer_attribution": "Inferred from the first HIP attention split/combine in the graph replay.",
+    "query_tokens": 1,
+    "wo_a_path": "Triton BF16 grouped GEMV with fused Split-K combine and FP8 quantization",
+    "area_events": [
+      {
+        "name": "_woa_m1_gemv",
+        "ts_ns": 5324468879457761,
+        "dur_ns": 6919,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5721,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_woa_m1_combine",
+        "ts_ns": 5324468879464681,
+        "dur_ns": 4599,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5721,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5324468879469281,
+        "dur_ns": 5279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5721,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "_woa_m1_gemv",
+        "ts_ns": 5324468879457761,
+        "dur_ns": 6919,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5721,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_woa_m1_combine",
+        "ts_ns": 5324468879464681,
+        "dur_ns": 4599,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5721,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5324468879469281,
+        "dur_ns": 5279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5721,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_start_ns": 5324468879457761,
+    "area_end_ns": 5324468879474560,
+    "area_ns": 16799,
+    "window_start_ns": "5324468879442761",
+    "window_end_ns": "5324468879495280",
+    "rows": [
+      {
+        "id": 32531,
+        "name": "_woa_m1_gemv",
+        "ts": "5324468879457761",
+        "dur": "6919",
+        "track_id": 4
+      },
+      {
+        "id": 32532,
+        "name": "_woa_m1_combine",
+        "ts": "5324468879464681",
+        "dur": "4599",
+        "track_id": 4
+      },
+      {
+        "id": 32533,
+        "name": "kernel_gemm_0",
+        "ts": "5324468879469281",
+        "dur": "5279",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 29
+      }
+    ],
+    "slice_count": 45800,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5324468879442761",
+      "end": "5324468879495280"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "screenshot_sha256": "b70d28b290784f2ae9eb6270ed52632ac583e557af25dc27c122dbcb4d91f5ee",
+    "service_worker_modal_closed": false
+  }
+]
