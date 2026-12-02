@@ -187,6 +187,49 @@ The separate combined-repeat profile recorded two Lamport all-reduce
 events lasting 4.141 s and 1.568 s. The serving repeat used the profiler off.
 [All-rank GPU measurements](evidence/ptl-enabled/model-gpu-work.json)
 
+## Decode split-count sweep
+
+**PTL was `Enabled / VECTOR,F8` on node 52 GPU 4.** This follow-up used an
+80-CU MI308X, the same HIP library as the combined serving run, and attention
+shapes and RoPE tables from DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`. The
+paired tests used one query row, 16 local query heads, head dimension 512,
+RoPE width 64, and BF16 Q and KV. Pure SWA read 128 keys. The two CSA ratios
+read 512 compressed keys and 128 SWA keys each. All calls fused inverse RoPE.
+
+| C1 Decode shape | KV slot layout | 1 split | 4 splits | 8 splits | 10 splits | 16 splits | 20 splits |
+|---|---|---:|---:|---:|---:|---:|---:|
+| SWA only | Compact | 19.648 | 10.282 | **9.007** | — | — | — |
+| SWA only | Wrapped ring | 19.623 | 10.295 | **8.925** | — | — | — |
+| Ratio-2 CSA + SWA | Compact | — | — | 15.973 | 14.183 | 13.389 | **11.892** |
+| Ratio-2 CSA + SWA | Paged | — | — | 15.958 | 14.202 | 13.360 | **11.825** |
+| Ratio-1 CSA + SWA | Compact | — | — | 15.964 | 14.192 | 13.423 | **11.883** |
+| Ratio-1 CSA + SWA | Paged | — | — | 15.969 | 14.295 | 13.438 | **11.831** |
+
+Times are GPU-event microseconds per call, including both split and combine
+when applicable. Each cell is the median of 12 alternating rounds with
+200 graph replays and eight calls per graph. The paged cases select distinct
+logical keys from a 100K context, mapped through shuffled 16-row pages. The
+SWA source uses a wrapped 128-row ring. Inputs are synthetic, and repeated
+replays keep the same rows and addresses within a case.
+
+The current schedule was fastest in all six cases. Four-way splitting slowed
+SWA by 14.2–15.4%, and 16-way splitting slowed CSA+SWA by 12.6–13.6%.
+The larger split schedules trade more FP32 partials for more parallel key
+processing. For these C1 shapes the current 8-way SWA and 20-way CSA+SWA
+schedule is retained. The serving experiment therefore uses the same CSA
+dispatch in both arms.
+
+All 22 schedule/shape combinations passed numerical checks. The largest
+absolute difference from the FP32 reference after BF16 output and inverse
+RoPE was 0.000977 under graph replay and 0.001953 with shortened CSR lists
+and masked entries, at a 0.02 threshold. Timing used separate output
+allocations to preserve Q across replays. The edge checks used the serving
+adapter's in-place output for split schedules. All 27 in-run guard samples
+confirmed the required PTL readback and no foreign GPU contexts. The owned
+container and GPU processes were released.
+[Measurements, settings and PTL receipts](evidence/decode-split-sweep/results.json) ·
+[Benchmark script](evidence/decode-split-sweep/bench_split.py)
+
 ## Validation
 
 - All seven service starts passed the prompt smoke check and completed all
@@ -205,3 +248,5 @@ events lasting 4.141 s and 1.568 s. The serving repeat used the profiler off.
   a maximum absolute error of 0.0004883. [Adapter validation](evidence/adapter-validation.json)
 - The two original ATOM starts had 0/8 identical greedy SSE output hashes.
   Model-level accuracy remains unmeasured. [Paired outputs](evidence/ptl-enabled/serving.json)
+
+[Attention follow-up 100K serving results](../../README.md#attention-follow-up-100k-serving)

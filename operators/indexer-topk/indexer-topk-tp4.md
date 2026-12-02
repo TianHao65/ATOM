@@ -128,3 +128,56 @@ and other GPU work.
   four candidate lifts and 40 MoE routing top-k calls.
 - Cleanup records confirm release of the owned containers and test port.
   [Paired request and trace audit](evidence/ptl-enabled/audit.json)
+
+## Prefill FP8 Indexer
+
+**PTL was `Enabled / VECTOR,F8`** on node 52 MI308X GPU 4 for the scorer sweep
+and GPU 4–7 for the TP4 run.
+
+### What
+
+The V4.1 Indexer is replicated across TP ranks. The candidate has each rank
+score one contiguous query-row partition against the full local FP8 key
+cache. An in-place RCCL all-gather assembles the stable K512 IDs in original
+query-row order. The serving adapter targets the two measured C1, ratio-2
+Prefill shapes in layers 2, 8, and 14. Both the score and the selector
+use the existing AITER kernels.
+
+### Data
+
+| Parameter | Setting |
+|---|---|
+| Target geometry | DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`, TP4 C1 Prefill |
+| Runtime | MI308X gfx942, image `cfd987217fc4`, AITER `ad0d5e20`, PyTorch 2.10.0, ROCm 7.2.4 |
+| Indexer geometry | 32 heads × 128 dims, FP8 E4M3FNUZ, FP32 logits, stable K512 int32 IDs |
+| Cache layout | 16-token model pages, eight compressed keys per preshuffled page, ratio 2 |
+| First chunk | 8,192 live rows, context 98,048, logits width 49,024 |
+| Final chunk | 1,952 live rows padded to 2,048, context 100,000, logits width 50,000 |
+| Timing | Eight alternating rounds × 12 eager calls after parity warmup with seeded synthetic FP8 inputs, causal row bounds, and permuted physical pages |
+
+### Benchmarking and Profiling
+
+The TP4 table reports the median of each round's slowest rank. Each rank
+scores 2,048 or 512 rows, respectively. Candidate times include all-gather
+into the 16 MiB or 4 MiB final ID tensor.
+
+| Prefill shape | Replicated score + K512 | TP4 row partition + all-gather | Change |
+|---|---:|---:|---:|
+| 8,192 live rows, 49,024 columns | 15.393 ms | 4.041 ms | −73.74% |
+| 1,952/2,048 rows, 50,000 columns | 3.712 ms | 1.064 ms | −71.35% |
+
+The single-GPU scorer sweep found `ChunkK=512` saved 1.81% and 1.84% against
+the default on the two shapes. `ChunkK=128` and `SplitKV=1/4/8` increased
+latency on both. The TP4 row-partition experiment uses the default scorer
+parameters. [Benchmark evidence](evidence/prefill-row-partition/results.json)
+
+### Validation
+
+All evaluated configurations matched stable K512 IDs exactly. All
+266 guard samples across both runs had qualifying PTL, and all pre-result
+samples had empty foreign-process lists. Two samples taken 2.04 s and 2.82 s
+after the TP4 results were written contained VRAM entries with unresolved
+ownership and empty compute-queue lists. Both containers were removed and
+their GPU processes were released. [Benchmark source](evidence/prefill-row-partition/bench_prefill_indexer.py) · [Run evidence](evidence/prefill-row-partition/results.json)
+
+[Attention follow-up 100K serving results](../../README.md#attention-follow-up-100k-serving)
