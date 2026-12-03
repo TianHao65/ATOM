@@ -84,6 +84,82 @@ and 1,952-live-row chunks and the decoder's bounded replay.
 
 [Per-shape timings](evidence/microbench.json) · [Operator benchmark](evidence/bench_atom_sparse_attention.py)
 
+### Prefill CSA kernel experiments
+
+Measured on 2026-12-03 with image `cfd987217fc4`, ROCm 7.2.4, and
+PyTorch 2.10.0. The HIP libraries used `-O3 --offload-arch=gfx942 -std=c++17 -shared -fPIC`.
+[Benchmark](evidence/prefill-csa-study/bench_prefill_csa.py) · [Paired-query kernel](evidence/prefill-csa-study/sparse_attn_v4_prefill_pair_gfx942.cu) · [Four-wave kernels](evidence/prefill-csa-study/prefill_4wave.cu) · [Continuous SWA kernel](evidence/prefill-csa-study/prefill_4wave_linear.cu)
+
+**PTL was `Enabled / VECTOR,F8` on node 52, GPU 4.** The test used one
+80-CU MI308X with the TP4 per-rank BF16 geometry from DeepSeek-V4.1-Flash-1017-FP4PTPC
+`97cc9b32`. Local Q has 16 heads of 512 dimensions with 64 inverse-RoPE
+dimensions, 512 compressed keys where applicable, and a 128-token sliding
+window. The first chunk has 8,192 queries through context 98,048. The second
+has 1,952 live queries in 2,048 allocated rows through context 100,000.
+Bounded replay uses 128 queries for 19 layers and one query for the last
+layer. Synthetic inputs use contiguous windows and permuted compressed KV
+pages with 16 tokens per page and a 40-row BF16 slot stride.
+[Benchmark and run audit](evidence/prefill-csa-study/run-877f34929260.json)
+
+Paired-query SWA loads the overlap of neighboring windows into shared LDS
+while retaining independent compressed-prefix walks. The other candidates
+specialize the existing four-wave kernel for 16 heads. One makes the wave
+and slot predicates uniform. The other also partitions KV LDS loads by each
+wave's output dimensions. The reference is AITER HIP `3dcbc414` with fused
+inverse RoPE. [Baseline source](https://github.com/ROCm/aiter/commit/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550)
+
+The table reports median GPU-event **µs per call** from eight alternating
+rounds. The aggregate uses the trace's 2/18 SWA/CSA layer weights for each
+chunk, plus the 19 bounded-replay calls and the final query. It is an
+isolated operator estimate. A rebuild of the reference source measured
+84.717 ms, matching the pinned baseline at the displayed precision.
+
+| Prefill shape | Pinned HIP | Paired-query SWA reuse | Uniform 16-head tiles | Per-wave LDS slices |
+|---|---:|---:|---:|---:|
+| 8,192 rows, SWA only | 855.90 | 1,002.07 | 850.96 | 850.43 |
+| 8,192 rows, CSA+SWA | 3,598.76 | 4,574.13 | 3,578.15 | 3,576.85 |
+| 1,952 of 2,048 rows, SWA only | 219.37 | 267.10 | 217.83 | 217.33 |
+| 1,952 of 2,048 rows, CSA+SWA | 884.03 | 1,158.30 | 877.43 | 877.27 |
+| 128-row bounded replay, CSA+SWA | 97.92 | 98.05 | 97.42 | 96.90 |
+| Final query, 128 current KV rows | 16.77 | 16.73 | 16.80 | 16.77 |
+| **60-call weighted GPU time (ms)** | 84.717 | 107.630 (+27.05%) | 84.243 (−0.56%) | 84.162 (−0.66%) |
+
+The paired-query code object used 227 VGPRs and 21 KiB LDS per 256-thread
+group. The pinned one-query kernel used 150 VGPRs and 20 KiB. Keeping two
+queries and two accumulators live increases register pressure and can
+reduce residency. The compressed-prefix work still runs independently
+for each query, so the sliding-window load reuse covers only part of the
+work. The code objects had zero VGPR spills. [Code-object and timing audit](evidence/prefill-csa-study/run-877f34929260.json)
+
+All candidates passed the independent FP32 sample checks, full-output
+comparisons, zero padding, and masked/duplicate CSR validation. Paired-query
+SWA was bitwise equal to the baseline in all tested cases. The one-query
+specializations' largest baseline difference was 0.0001221. The monitor
+recorded 36 qualifying PTL samples, zero foreign GPU contexts, and clean
+resource release. [Validation evidence](evidence/prefill-csa-study/run-877f34929260.json)
+
+#### Continuous sliding-window addresses
+
+The wave-local variant checks each 64–128-entry current-window CSR row
+once. For consecutive slots it computes KV addresses directly. Rows with
+missing, duplicate, or reordered slots use CSR loads. The compressed history
+keeps its original CSR traversal and online softmax order.
+
+| Independent launch | Pinned HIP | Paired-query SWA reuse | Uniform 16-head tiles | Per-wave LDS slices | Continuous SWA addresses |
+|---|---:|---:|---:|---:|---:|
+| Seed 20261204, repeat sweep | 84.650 ms | 107.553 ms (+27.06%) | 84.184 ms (-0.55%) | 84.122 ms (-0.62%) | — |
+| Seed 20261204, address calculation | 84.792 ms | — | — | 84.243 ms (-0.65%) | 83.296 ms (-1.76%) |
+| Seed 20261205, address calculation repeat | 84.866 ms | — | — | — | 83.433 ms (-1.69%) |
+
+These launches used 12 alternating rounds. Continuous SWA addresses
+passed the long-row tests with missing, repeated and reversed slots. The
+largest absolute difference from pinned HIP was 0.0002441. One teardown
+sample in the repeat sweep showed VRAM accounting with no compute queues
+0.924 s after the final timed invocation. All timed windows sampled no
+foreign compute, and every PTL readback qualified.
+[Repeat sweep](evidence/prefill-csa-study/run-4dffc803e827.json) · [Continuous SWA addresses](evidence/prefill-csa-study/run-dca3a6f0f27e.json) · [Address calculation repeat](evidence/prefill-csa-study/run-3b618e063c29.json)
+
+
 ### Decode split-count sweep
 
 Times are median GPU-event microseconds per call, including split and

@@ -1,0 +1,2809 @@
+{
+  "benchmark": {
+    "gpu": "AMD Instinct MI308X",
+    "arch": "gfx942:sramecc+:xnack-",
+    "compute_units": 80,
+    "hip": "7.2.53211",
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+    "libraries": {
+      "baseline": {
+        "path": "/experiment/operator/assets/libsparse_attn_v4_gfx942.so",
+        "sha256": "a0ef196c7d6655629d3c0105bb1b6224ac473352097bf2e3b3f9dbcbd8400273"
+      },
+      "shared_swa": {
+        "path": "/experiment/build/libprefill_pair.so",
+        "sha256": "fb7632e13fdd15236e32468ec02f223a3b65549cc9e31c39a009ad88311d25b9"
+      },
+      "uniform": {
+        "path": "/experiment/build/libprefill_uniform.so",
+        "sha256": "7ef520537f86992f238bb2ddb57c8f31e1ff148fa561b8a8c9a2eed7bf4b2c98"
+      },
+      "wave_slices": {
+        "path": "/experiment/build/libprefill_wave_slices.so",
+        "sha256": "ebaddee474ce789b6a3b1eada78313f2ff5c510befcdfcc233a2f473ef949c1d"
+      }
+    },
+    "upstream_helper_sha256": "a2db4e33f4e9c386651b6fc8bc7baebf0f192deff53eabfe7625df22ebfbb7b1",
+    "model_config_sha256": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+    "tp_shape": 4,
+    "heads_local": 16,
+    "head_dim": 512,
+    "rope_dim": 64,
+    "topk": 512,
+    "swa_window": 128,
+    "bf16_page_slot_stride": 40,
+    "page_tokens": 16,
+    "inputs": "Synthetic BF16 Q/KV and distinct logical Top-k positions with a permuted page map",
+    "timing": "Warm fixed buffers, alternating arm order, CUDA/HIP events, host setup excluded",
+    "seed": 20261204,
+    "rounds": 12,
+    "calls": 12,
+    "max_abs_error": 0.02,
+    "cases": [
+      {
+        "case": "first-swa",
+        "compression_ratio": 0,
+        "layer_weight": 2,
+        "window_history": false,
+        "source_first_position": 89856,
+        "context_end_exclusive": 98048,
+        "query_rows": 8192,
+        "live_query_rows": 8192,
+        "extend_source_rows": 8192,
+        "prefix_entries_by_capacity": 1048576,
+        "extend_entries_by_capacity": 1048576,
+        "prefix_live_entries": 0,
+        "extend_live_entries": 1040448,
+        "working_set_allocated_bytes": 688062536,
+        "splits": {
+          "baseline": 1,
+          "shared_swa": 1,
+          "uniform": 1,
+          "wave_slices": 1
+        },
+        "launch_mode": "eager",
+        "sampled_query_rows": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          11,
+          15,
+          16,
+          63,
+          126,
+          127,
+          128,
+          129,
+          4096,
+          8190,
+          8191
+        ],
+        "correctness": {
+          "baseline": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00390625,
+              "mean_abs": 0.0001020003910525702,
+              "bf16_exact_fraction": 0.6453399658203125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "shared_swa": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00390625,
+              "mean_abs": 0.0001020003910525702,
+              "bf16_exact_fraction": 0.6453399658203125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "uniform": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00390625,
+              "mean_abs": 0.0001020003910525702,
+              "bf16_exact_fraction": 0.6453399658203125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "wave_slices": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00390625,
+              "mean_abs": 0.0001020003910525702,
+              "bf16_exact_fraction": 0.6453399658203125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          }
+        },
+        "rounds": {
+          "baseline": [
+            {
+              "start_unix": 1796268807.385782,
+              "end_unix": 1796268807.396186,
+              "gpu_us": 863.1868362426758
+            },
+            {
+              "start_unix": 1796268807.4615867,
+              "end_unix": 1796268807.4719338,
+              "gpu_us": 861.0335191090902
+            },
+            {
+              "start_unix": 1796268807.471939,
+              "end_unix": 1796268807.4822907,
+              "gpu_us": 861.4201545715332
+            },
+            {
+              "start_unix": 1796268807.5475962,
+              "end_unix": 1796268807.557937,
+              "gpu_us": 860.4602018992106
+            },
+            {
+              "start_unix": 1796268807.557944,
+              "end_unix": 1796268807.5682838,
+              "gpu_us": 860.2601687113444
+            },
+            {
+              "start_unix": 1796268807.6391258,
+              "end_unix": 1796268807.649472,
+              "gpu_us": 860.8968257904053
+            },
+            {
+              "start_unix": 1796268807.6494834,
+              "end_unix": 1796268807.659822,
+              "gpu_us": 860.3001435597738
+            },
+            {
+              "start_unix": 1796268807.7251265,
+              "end_unix": 1796268807.7354605,
+              "gpu_us": 859.936793645223
+            },
+            {
+              "start_unix": 1796268807.7354653,
+              "end_unix": 1796268807.7458048,
+              "gpu_us": 859.7201506296793
+            },
+            {
+              "start_unix": 1796268807.811088,
+              "end_unix": 1796268807.8214216,
+              "gpu_us": 859.5268726348877
+            },
+            {
+              "start_unix": 1796268807.8214264,
+              "end_unix": 1796268807.8317592,
+              "gpu_us": 859.7435156504313
+            },
+            {
+              "start_unix": 1796268807.8970222,
+              "end_unix": 1796268807.9073591,
+              "gpu_us": 860.1702054341634
+            }
+          ],
+          "shared_swa": [
+            {
+              "start_unix": 1796268807.3962047,
+              "end_unix": 1796268807.4082997,
+              "gpu_us": 1006.0873826344808
+            },
+            {
+              "start_unix": 1796268807.4495127,
+              "end_unix": 1796268807.4615817,
+              "gpu_us": 1004.5541127522787
+            },
+            {
+              "start_unix": 1796268807.482295,
+              "end_unix": 1796268807.4943628,
+              "gpu_us": 1004.4540564219157
+            },
+            {
+              "start_unix": 1796268807.5355282,
+              "end_unix": 1796268807.547592,
+              "gpu_us": 1004.117488861084
+            },
+            {
+              "start_unix": 1796268807.5682888,
+              "end_unix": 1796268807.5803585,
+              "gpu_us": 1004.5274098714193
+            },
+            {
+              "start_unix": 1796268807.6269705,
+              "end_unix": 1796268807.6391203,
+              "gpu_us": 1008.3207289377848
+            },
+            {
+              "start_unix": 1796268807.659827,
+              "end_unix": 1796268807.671889,
+              "gpu_us": 1003.9741198221842
+            },
+            {
+              "start_unix": 1796268807.7130563,
+              "end_unix": 1796268807.7251217,
+              "gpu_us": 1004.1573842366537
+            },
+            {
+              "start_unix": 1796268807.7458093,
+              "end_unix": 1796268807.7578769,
+              "gpu_us": 1004.2574405670166
+            },
+            {
+              "start_unix": 1796268807.7990203,
+              "end_unix": 1796268807.8110833,
+              "gpu_us": 1003.9775371551514
+            },
+            {
+              "start_unix": 1796268807.8317637,
+              "end_unix": 1796268807.8438277,
+              "gpu_us": 1004.1007200876871
+            },
+            {
+              "start_unix": 1796268807.8849535,
+              "end_unix": 1796268807.8970177,
+              "gpu_us": 1004.1441122690836
+            }
+          ],
+          "uniform": [
+            {
+              "start_unix": 1796268807.4083066,
+              "end_unix": 1796268807.4186113,
+              "gpu_us": 857.2668234507242
+            },
+            {
+              "start_unix": 1796268807.4391968,
+              "end_unix": 1796268807.4495013,
+              "gpu_us": 857.4801286061605
+            },
+            {
+              "start_unix": 1796268807.494367,
+              "end_unix": 1796268807.5046637,
+              "gpu_us": 856.8333784739176
+            },
+            {
+              "start_unix": 1796268807.5252328,
+              "end_unix": 1796268807.535524,
+              "gpu_us": 856.3734690348307
+            },
+            {
+              "start_unix": 1796268807.580367,
+              "end_unix": 1796268807.5906556,
+              "gpu_us": 856.1667601267496
+            },
+            {
+              "start_unix": 1796268807.6112082,
+              "end_unix": 1796268807.626938,
+              "gpu_us": 1308.6527983347576
+            },
+            {
+              "start_unix": 1796268807.671894,
+              "end_unix": 1796268807.6821928,
+              "gpu_us": 857.0234775543213
+            },
+            {
+              "start_unix": 1796268807.7027562,
+              "end_unix": 1796268807.7130473,
+              "gpu_us": 856.2401135762533
+            },
+            {
+              "start_unix": 1796268807.7578816,
+              "end_unix": 1796268807.7681708,
+              "gpu_us": 855.9668064117432
+            },
+            {
+              "start_unix": 1796268807.7887256,
+              "end_unix": 1796268807.799016,
+              "gpu_us": 856.1367988586426
+            },
+            {
+              "start_unix": 1796268807.8438363,
+              "end_unix": 1796268807.8541224,
+              "gpu_us": 855.9401035308838
+            },
+            {
+              "start_unix": 1796268807.874663,
+              "end_unix": 1796268807.884949,
+              "gpu_us": 855.6468486785889
+            }
+          ],
+          "wave_slices": [
+            {
+              "start_unix": 1796268807.4186163,
+              "end_unix": 1796268807.4289017,
+              "gpu_us": 855.6801478068033
+            },
+            {
+              "start_unix": 1796268807.428908,
+              "end_unix": 1796268807.439192,
+              "gpu_us": 855.7401498158773
+            },
+            {
+              "start_unix": 1796268807.5046723,
+              "end_unix": 1796268807.5149424,
+              "gpu_us": 854.6367486317953
+            },
+            {
+              "start_unix": 1796268807.5149517,
+              "end_unix": 1796268807.5252285,
+              "gpu_us": 855.2067279815674
+            },
+            {
+              "start_unix": 1796268807.59066,
+              "end_unix": 1796268807.6009312,
+              "gpu_us": 854.7434012095133
+            },
+            {
+              "start_unix": 1796268807.6009362,
+              "end_unix": 1796268807.6112034,
+              "gpu_us": 854.3901443481445
+            },
+            {
+              "start_unix": 1796268807.6821978,
+              "end_unix": 1796268807.6924708,
+              "gpu_us": 854.8734982808431
+            },
+            {
+              "start_unix": 1796268807.6924763,
+              "end_unix": 1796268807.7027514,
+              "gpu_us": 855.0801277160645
+            },
+            {
+              "start_unix": 1796268807.7681754,
+              "end_unix": 1796268807.7784429,
+              "gpu_us": 854.2000452677408
+            },
+            {
+              "start_unix": 1796268807.7784536,
+              "end_unix": 1796268807.7887208,
+              "gpu_us": 854.0734450022379
+            },
+            {
+              "start_unix": 1796268807.854127,
+              "end_unix": 1796268807.864391,
+              "gpu_us": 854.0367285410563
+            },
+            {
+              "start_unix": 1796268807.864396,
+              "end_unix": 1796268807.8746586,
+              "gpu_us": 853.9801438649496
+            }
+          ]
+        },
+        "p50_gpu_us": {
+          "baseline": 860.2801561355591,
+          "shared_swa": 1004.2074124018352,
+          "uniform": 856.306791305542,
+          "wave_slices": 854.6900749206543
+        },
+        "p50_gpu_change_pct": {
+          "baseline": 0.0,
+          "shared_swa": 16.730277368341007,
+          "uniform": -0.4618687065694682,
+          "wave_slices": -0.649797763558313
+        }
+      },
+      {
+        "case": "first-csa",
+        "compression_ratio": 2,
+        "layer_weight": 18,
+        "window_history": false,
+        "source_first_position": 89856,
+        "context_end_exclusive": 98048,
+        "query_rows": 8192,
+        "live_query_rows": 8192,
+        "extend_source_rows": 8192,
+        "prefix_entries_by_capacity": 5242880,
+        "extend_entries_by_capacity": 1048576,
+        "prefix_live_entries": 4194304,
+        "extend_live_entries": 1040448,
+        "working_set_allocated_bytes": 955842632,
+        "splits": {
+          "baseline": 1,
+          "shared_swa": 1,
+          "uniform": 1,
+          "wave_slices": 1
+        },
+        "launch_mode": "eager",
+        "sampled_query_rows": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          11,
+          15,
+          16,
+          63,
+          126,
+          127,
+          128,
+          129,
+          4096,
+          8190,
+          8191
+        ],
+        "correctness": {
+          "baseline": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.8778744308510795e-05,
+              "bf16_exact_fraction": 0.58538818359375
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "shared_swa": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.8778744308510795e-05,
+              "bf16_exact_fraction": 0.58538818359375
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "uniform": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.8778744308510795e-05,
+              "bf16_exact_fraction": 0.58538818359375
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "wave_slices": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.8778744308510795e-05,
+              "bf16_exact_fraction": 0.58538818359375
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          }
+        },
+        "rounds": {
+          "baseline": [
+            {
+              "start_unix": 1796268808.3094647,
+              "end_unix": 1796268808.3586247,
+              "gpu_us": 4093.0840174357095
+            },
+            {
+              "start_unix": 1796268808.640745,
+              "end_unix": 1796268808.6840074,
+              "gpu_us": 3603.0381520589194
+            },
+            {
+              "start_unix": 1796268808.6840203,
+              "end_unix": 1796268808.7272758,
+              "gpu_us": 3602.967898050944
+            },
+            {
+              "start_unix": 1796268809.0144074,
+              "end_unix": 1796268809.0577385,
+              "gpu_us": 3605.6947708129883
+            },
+            {
+              "start_unix": 1796268809.0577574,
+              "end_unix": 1796268809.1009486,
+              "gpu_us": 3597.778002421061
+            },
+            {
+              "start_unix": 1796268809.3824923,
+              "end_unix": 1796268809.4256647,
+              "gpu_us": 3596.031824747721
+            },
+            {
+              "start_unix": 1796268809.4256794,
+              "end_unix": 1796268809.4688601,
+              "gpu_us": 3596.9250996907554
+            },
+            {
+              "start_unix": 1796268809.7547982,
+              "end_unix": 1796268809.7979858,
+              "gpu_us": 3597.3246892293296
+            },
+            {
+              "start_unix": 1796268809.7980018,
+              "end_unix": 1796268809.841197,
+              "gpu_us": 3597.7280934651694
+            },
+            {
+              "start_unix": 1796268810.122632,
+              "end_unix": 1796268810.1658165,
+              "gpu_us": 3597.4047978719077
+            },
+            {
+              "start_unix": 1796268810.165826,
+              "end_unix": 1796268810.2090151,
+              "gpu_us": 3597.7512995402017
+            },
+            {
+              "start_unix": 1796268810.4904385,
+              "end_unix": 1796268810.5336108,
+              "gpu_us": 3596.404711405436
+            }
+          ],
+          "shared_swa": [
+            {
+              "start_unix": 1796268808.3586662,
+              "end_unix": 1796268808.413726,
+              "gpu_us": 4582.102139790853
+            },
+            {
+              "start_unix": 1796268808.5858126,
+              "end_unix": 1796268808.6407366,
+              "gpu_us": 4574.625333150228
+            },
+            {
+              "start_unix": 1796268808.7272832,
+              "end_unix": 1796268808.78221,
+              "gpu_us": 4575.401941935222
+            },
+            {
+              "start_unix": 1796268808.9540606,
+              "end_unix": 1796268809.014368,
+              "gpu_us": 5022.302945454915
+            },
+            {
+              "start_unix": 1796268809.1009545,
+              "end_unix": 1796268809.1558816,
+              "gpu_us": 4575.845400492351
+            },
+            {
+              "start_unix": 1796268809.327613,
+              "end_unix": 1796268809.382483,
+              "gpu_us": 4570.78202565511
+            },
+            {
+              "start_unix": 1796268809.468868,
+              "end_unix": 1796268809.5237005,
+              "gpu_us": 4567.82881418864
+            },
+            {
+              "start_unix": 1796268809.6996987,
+              "end_unix": 1796268809.7547855,
+              "gpu_us": 4577.012062072754
+            },
+            {
+              "start_unix": 1796268809.8412025,
+              "end_unix": 1796268809.89605,
+              "gpu_us": 4569.2752202351885
+            },
+            {
+              "start_unix": 1796268810.067776,
+              "end_unix": 1796268810.1226265,
+              "gpu_us": 4569.49520111084
+            },
+            {
+              "start_unix": 1796268810.2090201,
+              "end_unix": 1796268810.2638807,
+              "gpu_us": 4570.382118225098
+            },
+            {
+              "start_unix": 1796268810.435602,
+              "end_unix": 1796268810.4904332,
+              "gpu_us": 4567.955334981282
+            }
+          ],
+          "uniform": [
+            {
+              "start_unix": 1796268808.4137444,
+              "end_unix": 1796268808.4567468,
+              "gpu_us": 3581.8913777669272
+            },
+            {
+              "start_unix": 1796268808.542786,
+              "end_unix": 1796268808.5857968,
+              "gpu_us": 3582.5745264689126
+            },
+            {
+              "start_unix": 1796268808.782233,
+              "end_unix": 1796268808.8252268,
+              "gpu_us": 3579.911231994629
+            },
+            {
+              "start_unix": 1796268808.9111354,
+              "end_unix": 1796268808.9540448,
+              "gpu_us": 3573.3213424682617
+            },
+            {
+              "start_unix": 1796268809.1558914,
+              "end_unix": 1796268809.1988125,
+              "gpu_us": 3575.371424357096
+            },
+            {
+              "start_unix": 1796268809.2846954,
+              "end_unix": 1796268809.3276002,
+              "gpu_us": 3573.744773864746
+            },
+            {
+              "start_unix": 1796268809.52371,
+              "end_unix": 1796268809.5666127,
+              "gpu_us": 3573.9447275797525
+            },
+            {
+              "start_unix": 1796268809.6524858,
+              "end_unix": 1796268809.699594,
+              "gpu_us": 3919.720013936361
+            },
+            {
+              "start_unix": 1796268809.8960593,
+              "end_unix": 1796268809.9389818,
+              "gpu_us": 3575.611432393392
+            },
+            {
+              "start_unix": 1796268810.0248568,
+              "end_unix": 1796268810.0677662,
+              "gpu_us": 3574.467976888021
+            },
+            {
+              "start_unix": 1796268810.263891,
+              "end_unix": 1796268810.3067842,
+              "gpu_us": 3573.0613072713218
+            },
+            {
+              "start_unix": 1796268810.3926625,
+              "end_unix": 1796268810.435592,
+              "gpu_us": 3575.651486714681
+            }
+          ],
+          "wave_slices": [
+            {
+              "start_unix": 1796268808.4567544,
+              "end_unix": 1796268808.499758,
+              "gpu_us": 3582.1145375569663
+            },
+            {
+              "start_unix": 1796268808.4997706,
+              "end_unix": 1796268808.5427792,
+              "gpu_us": 3582.517941792806
+            },
+            {
+              "start_unix": 1796268808.8252347,
+              "end_unix": 1796268808.8681726,
+              "gpu_us": 3576.3912200927734
+            },
+            {
+              "start_unix": 1796268808.86819,
+              "end_unix": 1796268808.911126,
+              "gpu_us": 3575.917879740397
+            },
+            {
+              "start_unix": 1796268809.1988192,
+              "end_unix": 1796268809.2417388,
+              "gpu_us": 3575.1612981160483
+            },
+            {
+              "start_unix": 1796268809.2417557,
+              "end_unix": 1796268809.2846868,
+              "gpu_us": 3575.8113861083984
+            },
+            {
+              "start_unix": 1796268809.566619,
+              "end_unix": 1796268809.6095388,
+              "gpu_us": 3575.261433919271
+            },
+            {
+              "start_unix": 1796268809.6095514,
+              "end_unix": 1796268809.6524754,
+              "gpu_us": 3575.477917989095
+            },
+            {
+              "start_unix": 1796268809.938987,
+              "end_unix": 1796268809.9819212,
+              "gpu_us": 3576.578140258789
+            },
+            {
+              "start_unix": 1796268809.9819329,
+              "end_unix": 1796268810.024852,
+              "gpu_us": 3575.2280553181968
+            },
+            {
+              "start_unix": 1796268810.3067906,
+              "end_unix": 1796268810.3497097,
+              "gpu_us": 3575.2480824788413
+            },
+            {
+              "start_unix": 1796268810.3497236,
+              "end_unix": 1796268810.3926551,
+              "gpu_us": 3575.537999471029
+            }
+          ]
+        },
+        "p50_gpu_us": {
+          "baseline": 3597.7396965026855,
+          "shared_swa": 4572.703679402669,
+          "uniform": 3575.491428375244,
+          "wave_slices": 3575.674692789714
+        },
+        "p50_gpu_change_pct": {
+          "baseline": 0.0,
+          "shared_swa": 27.09934751109795,
+          "uniform": -0.6183957152060993,
+          "wave_slices": -0.6133018387745159
+        }
+      },
+      {
+        "case": "final-swa",
+        "compression_ratio": 0,
+        "layer_weight": 2,
+        "window_history": true,
+        "source_first_position": 98048,
+        "context_end_exclusive": 100000,
+        "query_rows": 2048,
+        "live_query_rows": 1952,
+        "extend_source_rows": 2048,
+        "prefix_entries_by_capacity": 262144,
+        "extend_entries_by_capacity": 262144,
+        "prefix_live_entries": 8128,
+        "extend_live_entries": 241728,
+        "working_set_allocated_bytes": 172113992,
+        "splits": {
+          "baseline": 1,
+          "shared_swa": 1,
+          "uniform": 1,
+          "wave_slices": 1
+        },
+        "launch_mode": "eager",
+        "sampled_query_rows": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          11,
+          15,
+          16,
+          63,
+          126,
+          127,
+          128,
+          129,
+          976,
+          1950,
+          1951
+        ],
+        "correctness": {
+          "baseline": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.0009765625,
+              "mean_abs": 5.884227357455529e-05,
+              "bf16_exact_fraction": 0.5910873413085938
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "shared_swa": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.0009765625,
+              "mean_abs": 5.884227357455529e-05,
+              "bf16_exact_fraction": 0.5910873413085938
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "uniform": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.0009765625,
+              "mean_abs": 5.884227357455529e-05,
+              "bf16_exact_fraction": 0.5910873413085938
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "wave_slices": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.0009765625,
+              "mean_abs": 5.884227357455529e-05,
+              "bf16_exact_fraction": 0.5910873413085938
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          }
+        },
+        "rounds": {
+          "baseline": [
+            {
+              "start_unix": 1796268810.5854208,
+              "end_unix": 1796268810.5882115,
+              "gpu_us": 229.41424449284872
+            },
+            {
+              "start_unix": 1796268810.6052005,
+              "end_unix": 1796268810.6078432,
+              "gpu_us": 218.85758638381958
+            },
+            {
+              "start_unix": 1796268810.6078486,
+              "end_unix": 1796268810.610486,
+              "gpu_us": 218.5575763384501
+            },
+            {
+              "start_unix": 1796268810.6274357,
+              "end_unix": 1796268810.630073,
+              "gpu_us": 218.51758162180582
+            },
+            {
+              "start_unix": 1796268810.6300778,
+              "end_unix": 1796268810.6327162,
+              "gpu_us": 218.60416730244955
+            },
+            {
+              "start_unix": 1796268810.6496656,
+              "end_unix": 1796268810.6523042,
+              "gpu_us": 218.56083472569784
+            },
+            {
+              "start_unix": 1796268810.6523092,
+              "end_unix": 1796268810.654946,
+              "gpu_us": 218.54758262634277
+            },
+            {
+              "start_unix": 1796268810.6718962,
+              "end_unix": 1796268810.674534,
+              "gpu_us": 218.58092149098715
+            },
+            {
+              "start_unix": 1796268810.6745386,
+              "end_unix": 1796268810.6771789,
+              "gpu_us": 218.71083974838257
+            },
+            {
+              "start_unix": 1796268810.6941302,
+              "end_unix": 1796268810.6967688,
+              "gpu_us": 218.66083145141602
+            },
+            {
+              "start_unix": 1796268810.696773,
+              "end_unix": 1796268810.6994092,
+              "gpu_us": 218.46091747283936
+            },
+            {
+              "start_unix": 1796268810.716371,
+              "end_unix": 1796268810.719008,
+              "gpu_us": 218.54758262634277
+            }
+          ],
+          "shared_swa": [
+            {
+              "start_unix": 1796268810.588223,
+              "end_unix": 1796268810.591451,
+              "gpu_us": 267.6110863685608
+            },
+            {
+              "start_unix": 1796268810.6019685,
+              "end_unix": 1796268810.6051936,
+              "gpu_us": 267.50775178273517
+            },
+            {
+              "start_unix": 1796268810.6104906,
+              "end_unix": 1796268810.6137145,
+              "gpu_us": 267.46441920598346
+            },
+            {
+              "start_unix": 1796268810.6242063,
+              "end_unix": 1796268810.6274307,
+              "gpu_us": 267.0744260152181
+            },
+            {
+              "start_unix": 1796268810.632721,
+              "end_unix": 1796268810.6359441,
+              "gpu_us": 267.4078345298767
+            },
+            {
+              "start_unix": 1796268810.6464384,
+              "end_unix": 1796268810.6496613,
+              "gpu_us": 267.4044171969096
+            },
+            {
+              "start_unix": 1796268810.6549509,
+              "end_unix": 1796268810.6581712,
+              "gpu_us": 267.1744227409363
+            },
+            {
+              "start_unix": 1796268810.668673,
+              "end_unix": 1796268810.671892,
+              "gpu_us": 267.04774300257367
+            },
+            {
+              "start_unix": 1796268810.6771832,
+              "end_unix": 1796268810.6804059,
+              "gpu_us": 267.33442147572833
+            },
+            {
+              "start_unix": 1796268810.6909049,
+              "end_unix": 1796268810.694126,
+              "gpu_us": 267.23108688990277
+            },
+            {
+              "start_unix": 1796268810.6994133,
+              "end_unix": 1796268810.7026362,
+              "gpu_us": 267.31107632319134
+            },
+            {
+              "start_unix": 1796268810.7131443,
+              "end_unix": 1796268810.7163665,
+              "gpu_us": 267.2610878944397
+            }
+          ],
+          "uniform": [
+            {
+              "start_unix": 1796268810.591456,
+              "end_unix": 1796268810.5940819,
+              "gpu_us": 217.53424406051636
+            },
+            {
+              "start_unix": 1796268810.5993428,
+              "end_unix": 1796268810.6019642,
+              "gpu_us": 217.22092231114706
+            },
+            {
+              "start_unix": 1796268810.613719,
+              "end_unix": 1796268810.6163404,
+              "gpu_us": 217.29091803232828
+            },
+            {
+              "start_unix": 1796268810.6215823,
+              "end_unix": 1796268810.624202,
+              "gpu_us": 217.13425715764365
+            },
+            {
+              "start_unix": 1796268810.6359487,
+              "end_unix": 1796268810.6385715,
+              "gpu_us": 217.37750371297201
+            },
+            {
+              "start_unix": 1796268810.6438131,
+              "end_unix": 1796268810.646434,
+              "gpu_us": 217.24416812260947
+            },
+            {
+              "start_unix": 1796268810.6581755,
+              "end_unix": 1796268810.6607962,
+              "gpu_us": 217.2108292579651
+            },
+            {
+              "start_unix": 1796268810.6660438,
+              "end_unix": 1796268810.6686652,
+              "gpu_us": 217.26425488789877
+            },
+            {
+              "start_unix": 1796268810.6804104,
+              "end_unix": 1796268810.6830308,
+              "gpu_us": 217.17417240142822
+            },
+            {
+              "start_unix": 1796268810.6882784,
+              "end_unix": 1796268810.6909006,
+              "gpu_us": 217.28416283925375
+            },
+            {
+              "start_unix": 1796268810.7026427,
+              "end_unix": 1796268810.705273,
+              "gpu_us": 217.744251092275
+            },
+            {
+              "start_unix": 1796268810.7105172,
+              "end_unix": 1796268810.71314,
+              "gpu_us": 217.3542579015096
+            }
+          ],
+          "wave_slices": [
+            {
+              "start_unix": 1796268810.5940888,
+              "end_unix": 1796268810.5967097,
+              "gpu_us": 216.9641653696696
+            },
+            {
+              "start_unix": 1796268810.5967228,
+              "end_unix": 1796268810.599338,
+              "gpu_us": 216.68416261672974
+            },
+            {
+              "start_unix": 1796268810.616345,
+              "end_unix": 1796268810.61896,
+              "gpu_us": 216.68416261672974
+            },
+            {
+              "start_unix": 1796268810.6189651,
+              "end_unix": 1796268810.621578,
+              "gpu_us": 216.54758850733438
+            },
+            {
+              "start_unix": 1796268810.6385758,
+              "end_unix": 1796268810.6411903,
+              "gpu_us": 216.68092409769693
+            },
+            {
+              "start_unix": 1796268810.641195,
+              "end_unix": 1796268810.6438088,
+              "gpu_us": 216.62092208862305
+            },
+            {
+              "start_unix": 1796268810.6608057,
+              "end_unix": 1796268810.6634207,
+              "gpu_us": 216.75415833791098
+            },
+            {
+              "start_unix": 1796268810.6634254,
+              "end_unix": 1796268810.6660392,
+              "gpu_us": 216.66091680526733
+            },
+            {
+              "start_unix": 1796268810.6830351,
+              "end_unix": 1796268810.6856527,
+              "gpu_us": 216.95425113042197
+            },
+            {
+              "start_unix": 1796268810.6856575,
+              "end_unix": 1796268810.6882741,
+              "gpu_us": 216.85425440470377
+            },
+            {
+              "start_unix": 1796268810.7052782,
+              "end_unix": 1796268810.7078922,
+              "gpu_us": 216.5109117825826
+            },
+            {
+              "start_unix": 1796268810.7078972,
+              "end_unix": 1796268810.7105129,
+              "gpu_us": 216.79083506266275
+            }
+          ]
+        },
+        "p50_gpu_us": {
+          "baseline": 218.5708781083425,
+          "shared_swa": 267.32274889945984,
+          "uniform": 217.27420886357626,
+          "wave_slices": 216.68416261672974
+        },
+        "p50_gpu_change_pct": {
+          "baseline": 0.0,
+          "shared_swa": 22.304833659931454,
+          "uniform": -0.5932488609591835,
+          "wave_slices": -0.8632053400442263
+        }
+      },
+      {
+        "case": "final-csa",
+        "compression_ratio": 2,
+        "layer_weight": 18,
+        "window_history": true,
+        "source_first_position": 98048,
+        "context_end_exclusive": 100000,
+        "query_rows": 2048,
+        "live_query_rows": 1952,
+        "extend_source_rows": 2048,
+        "prefix_entries_by_capacity": 1310720,
+        "extend_entries_by_capacity": 262144,
+        "prefix_live_entries": 1007552,
+        "extend_live_entries": 241728,
+        "working_set_allocated_bytes": 432308296,
+        "splits": {
+          "baseline": 1,
+          "shared_swa": 1,
+          "uniform": 1,
+          "wave_slices": 1
+        },
+        "launch_mode": "eager",
+        "sampled_query_rows": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          11,
+          15,
+          16,
+          63,
+          126,
+          127,
+          128,
+          129,
+          976,
+          1950,
+          1951
+        ],
+        "correctness": {
+          "baseline": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.7197227609576657e-05,
+              "bf16_exact_fraction": 0.586944580078125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "shared_swa": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.7197227609576657e-05,
+              "bf16_exact_fraction": 0.586944580078125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "uniform": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.7197227609576657e-05,
+              "bf16_exact_fraction": 0.586944580078125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "wave_slices": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.7197227609576657e-05,
+              "bf16_exact_fraction": 0.586944580078125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          }
+        },
+        "rounds": {
+          "baseline": [
+            {
+              "start_unix": 1796268810.8777587,
+              "end_unix": 1796268810.8884175,
+              "gpu_us": 886.2636884053549
+            },
+            {
+              "start_unix": 1796268810.9584663,
+              "end_unix": 1796268810.9690757,
+              "gpu_us": 882.86026318868
+            },
+            {
+              "start_unix": 1796268810.9690807,
+              "end_unix": 1796268810.9796908,
+              "gpu_us": 882.936954498291
+            },
+            {
+              "start_unix": 1796268811.04966,
+              "end_unix": 1796268811.0602746,
+              "gpu_us": 883.3802541097006
+            },
+            {
+              "start_unix": 1796268811.0602837,
+              "end_unix": 1796268811.0708866,
+              "gpu_us": 882.4002742767334
+            },
+            {
+              "start_unix": 1796268811.140789,
+              "end_unix": 1796268811.1513817,
+              "gpu_us": 881.4902305603027
+            },
+            {
+              "start_unix": 1796268811.1513867,
+              "end_unix": 1796268811.1619725,
+              "gpu_us": 880.9969425201416
+            },
+            {
+              "start_unix": 1796268811.2362216,
+              "end_unix": 1796268811.2468197,
+              "gpu_us": 881.8603356679281
+            },
+            {
+              "start_unix": 1796268811.2468245,
+              "end_unix": 1796268811.2574139,
+              "gpu_us": 880.846897761027
+            },
+            {
+              "start_unix": 1796268811.3272665,
+              "end_unix": 1796268811.33786,
+              "gpu_us": 881.4636071523031
+            },
+            {
+              "start_unix": 1796268811.3378656,
+              "end_unix": 1796268811.348452,
+              "gpu_us": 880.9635639190674
+            },
+            {
+              "start_unix": 1796268811.418303,
+              "end_unix": 1796268811.4288938,
+              "gpu_us": 881.2936147054037
+            }
+          ],
+          "shared_swa": [
+            {
+              "start_unix": 1796268810.8884318,
+              "end_unix": 1796268810.9023511,
+              "gpu_us": 1158.4580739339192
+            },
+            {
+              "start_unix": 1796268810.944553,
+              "end_unix": 1796268810.958462,
+              "gpu_us": 1157.8246752421062
+            },
+            {
+              "start_unix": 1796268810.979695,
+              "end_unix": 1796268810.9936023,
+              "gpu_us": 1157.6746304829915
+            },
+            {
+              "start_unix": 1796268811.0357573,
+              "end_unix": 1796268811.049655,
+              "gpu_us": 1156.884749730428
+            },
+            {
+              "start_unix": 1796268811.070891,
+              "end_unix": 1796268811.0847895,
+              "gpu_us": 1156.9279829661052
+            },
+            {
+              "start_unix": 1796268811.1269019,
+              "end_unix": 1796268811.1407847,
+              "gpu_us": 1155.741294225057
+            },
+            {
+              "start_unix": 1796268811.1619768,
+              "end_unix": 1796268811.1758573,
+              "gpu_us": 1155.5546919504802
+            },
+            {
+              "start_unix": 1796268811.2223265,
+              "end_unix": 1796268811.236217,
+              "gpu_us": 1156.2779744466145
+            },
+            {
+              "start_unix": 1796268811.2574232,
+              "end_unix": 1796268811.2712955,
+              "gpu_us": 1154.814640680949
+            },
+            {
+              "start_unix": 1796268811.3133795,
+              "end_unix": 1796268811.327257,
+              "gpu_us": 1155.1813284556072
+            },
+            {
+              "start_unix": 1796268811.3484566,
+              "end_unix": 1796268811.3623347,
+              "gpu_us": 1155.258019765218
+            },
+            {
+              "start_unix": 1796268811.404421,
+              "end_unix": 1796268811.4182987,
+              "gpu_us": 1155.2213827768962
+            }
+          ],
+          "uniform": [
+            {
+              "start_unix": 1796268810.9023561,
+              "end_unix": 1796268810.9128962,
+              "gpu_us": 877.0635922749838
+            },
+            {
+              "start_unix": 1796268810.934009,
+              "end_unix": 1796268810.944548,
+              "gpu_us": 876.9535223642985
+            },
+            {
+              "start_unix": 1796268810.993611,
+              "end_unix": 1796268811.0041425,
+              "gpu_us": 876.386801401774
+            },
+            {
+              "start_unix": 1796268811.0252235,
+              "end_unix": 1796268811.035753,
+              "gpu_us": 875.8935928344727
+            },
+            {
+              "start_unix": 1796268811.0847938,
+              "end_unix": 1796268811.0953279,
+              "gpu_us": 876.6301472981771
+            },
+            {
+              "start_unix": 1796268811.1163824,
+              "end_unix": 1796268811.1268933,
+              "gpu_us": 874.7335275014242
+            },
+            {
+              "start_unix": 1796268811.175862,
+              "end_unix": 1796268811.1905787,
+              "gpu_us": 1223.5925197601318
+            },
+            {
+              "start_unix": 1796268811.2118008,
+              "end_unix": 1796268811.2223222,
+              "gpu_us": 875.5835692087809
+            },
+            {
+              "start_unix": 1796268811.2712998,
+              "end_unix": 1796268811.281818,
+              "gpu_us": 875.1202424367269
+            },
+            {
+              "start_unix": 1796268811.3028631,
+              "end_unix": 1796268811.3133755,
+              "gpu_us": 874.8002052307129
+            },
+            {
+              "start_unix": 1796268811.3623393,
+              "end_unix": 1796268811.37285,
+              "gpu_us": 874.6669292449951
+            },
+            {
+              "start_unix": 1796268811.3939037,
+              "end_unix": 1796268811.4044168,
+              "gpu_us": 874.8734792073568
+            }
+          ],
+          "wave_slices": [
+            {
+              "start_unix": 1796268810.912901,
+              "end_unix": 1796268810.9234498,
+              "gpu_us": 877.7068456013998
+            },
+            {
+              "start_unix": 1796268810.923463,
+              "end_unix": 1796268810.9340048,
+              "gpu_us": 877.1935304005941
+            },
+            {
+              "start_unix": 1796268811.004147,
+              "end_unix": 1796268811.014681,
+              "gpu_us": 876.6468365987142
+            },
+            {
+              "start_unix": 1796268811.0146859,
+              "end_unix": 1796268811.025219,
+              "gpu_us": 876.5235741933187
+            },
+            {
+              "start_unix": 1796268811.0953321,
+              "end_unix": 1796268811.1058574,
+              "gpu_us": 875.8968512217203
+            },
+            {
+              "start_unix": 1796268811.1058621,
+              "end_unix": 1796268811.116378,
+              "gpu_us": 875.1735687255859
+            },
+            {
+              "start_unix": 1796268811.190631,
+              "end_unix": 1796268811.2012668,
+              "gpu_us": 879.1069189707438
+            },
+            {
+              "start_unix": 1796268811.2012732,
+              "end_unix": 1796268811.2117963,
+              "gpu_us": 875.7468859354655
+            },
+            {
+              "start_unix": 1796268811.2818222,
+              "end_unix": 1796268811.292339,
+              "gpu_us": 875.213623046875
+            },
+            {
+              "start_unix": 1796268811.292344,
+              "end_unix": 1796268811.3028588,
+              "gpu_us": 875.0135898590088
+            },
+            {
+              "start_unix": 1796268811.3728542,
+              "end_unix": 1796268811.3833752,
+              "gpu_us": 875.5302429199219
+            },
+            {
+              "start_unix": 1796268811.3833797,
+              "end_unix": 1796268811.3938951,
+              "gpu_us": 875.073512395223
+            }
+          ]
+        },
+        "p50_gpu_us": {
+          "baseline": 881.6752831141155,
+          "shared_swa": 1156.0096343358357,
+          "uniform": 875.7385810216267,
+          "wave_slices": 875.8218685785929
+        },
+        "p50_gpu_change_pct": {
+          "baseline": 0.0,
+          "shared_swa": 31.11512327449617,
+          "uniform": -0.6733433732564298,
+          "wave_slices": -0.6638968617616259
+        }
+      },
+      {
+        "case": "decoder-tail",
+        "compression_ratio": 1,
+        "layer_weight": 19,
+        "window_history": false,
+        "source_first_position": 99872,
+        "context_end_exclusive": 100000,
+        "query_rows": 128,
+        "live_query_rows": 128,
+        "extend_source_rows": 128,
+        "prefix_entries_by_capacity": 81920,
+        "extend_entries_by_capacity": 16384,
+        "prefix_live_entries": 65536,
+        "extend_live_entries": 8256,
+        "working_set_allocated_bytes": 267142216,
+        "splits": {
+          "baseline": 1,
+          "shared_swa": 1,
+          "uniform": 1,
+          "wave_slices": 1
+        },
+        "launch_mode": "graph-replay",
+        "sampled_query_rows": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          11,
+          15,
+          16,
+          63,
+          64,
+          126,
+          127
+        ],
+        "correctness": {
+          "baseline": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.954863157356158e-05,
+              "bf16_exact_fraction": 0.5861715078353882
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "shared_swa": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.954863157356158e-05,
+              "bf16_exact_fraction": 0.5861715078353882
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "uniform": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.954863157356158e-05,
+              "bf16_exact_fraction": 0.5861715078353882
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "wave_slices": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.954863157356158e-05,
+              "bf16_exact_fraction": 0.5861715078353882
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          }
+        },
+        "rounds": {
+          "baseline": [
+            {
+              "start_unix": 1796268811.4540393,
+              "end_unix": 1796268811.4579816,
+              "gpu_us": 97.86437749862671
+            },
+            {
+              "start_unix": 1796268811.4814744,
+              "end_unix": 1796268811.485395,
+              "gpu_us": 97.61139750480652
+            },
+            {
+              "start_unix": 1796268811.4854033,
+              "end_unix": 1796268811.4893234,
+              "gpu_us": 97.5853979587555
+            },
+            {
+              "start_unix": 1796268811.5127764,
+              "end_unix": 1796268811.5166938,
+              "gpu_us": 97.53040075302124
+            },
+            {
+              "start_unix": 1796268811.5167005,
+              "end_unix": 1796268811.5206223,
+              "gpu_us": 97.63937592506409
+            },
+            {
+              "start_unix": 1796268811.5440912,
+              "end_unix": 1796268811.5480103,
+              "gpu_us": 97.58939743041992
+            },
+            {
+              "start_unix": 1796268811.548018,
+              "end_unix": 1796268811.551935,
+              "gpu_us": 97.51740097999573
+            },
+            {
+              "start_unix": 1796268811.5753932,
+              "end_unix": 1796268811.5793118,
+              "gpu_us": 97.57739901542664
+            },
+            {
+              "start_unix": 1796268811.579319,
+              "end_unix": 1796268811.5832403,
+              "gpu_us": 97.61837720870972
+            },
+            {
+              "start_unix": 1796268811.6067019,
+              "end_unix": 1796268811.610621,
+              "gpu_us": 97.5853979587555
+            },
+            {
+              "start_unix": 1796268811.610628,
+              "end_unix": 1796268811.6145468,
+              "gpu_us": 97.58440256118774
+            },
+            {
+              "start_unix": 1796268811.6379907,
+              "end_unix": 1796268811.641915,
+              "gpu_us": 97.72539734840393
+            }
+          ],
+          "shared_swa": [
+            {
+              "start_unix": 1796268811.4579968,
+              "end_unix": 1796268811.461932,
+              "gpu_us": 97.91439771652222
+            },
+            {
+              "start_unix": 1796268811.4775426,
+              "end_unix": 1796268811.4814677,
+              "gpu_us": 97.7213978767395
+            },
+            {
+              "start_unix": 1796268811.4893303,
+              "end_unix": 1796268811.4932554,
+              "gpu_us": 97.74640202522278
+            },
+            {
+              "start_unix": 1796268811.5088458,
+              "end_unix": 1796268811.5127695,
+              "gpu_us": 97.68440127372742
+            },
+            {
+              "start_unix": 1796268811.5206292,
+              "end_unix": 1796268811.5245564,
+              "gpu_us": 97.78739809989929
+            },
+            {
+              "start_unix": 1796268811.5401556,
+              "end_unix": 1796268811.5440845,
+              "gpu_us": 97.82140254974365
+            },
+            {
+              "start_unix": 1796268811.5519416,
+              "end_unix": 1796268811.555866,
+              "gpu_us": 97.7183997631073
+            },
+            {
+              "start_unix": 1796268811.5714622,
+              "end_unix": 1796268811.5753863,
+              "gpu_us": 97.70740270614624
+            },
+            {
+              "start_unix": 1796268811.583247,
+              "end_unix": 1796268811.5871735,
+              "gpu_us": 97.63739705085754
+            },
+            {
+              "start_unix": 1796268811.6027691,
+              "end_unix": 1796268811.6066952,
+              "gpu_us": 97.76039719581604
+            },
+            {
+              "start_unix": 1796268811.614553,
+              "end_unix": 1796268811.6184742,
+              "gpu_us": 97.6423978805542
+            },
+            {
+              "start_unix": 1796268811.6340597,
+              "end_unix": 1796268811.6379843,
+              "gpu_us": 97.70339727401733
+            }
+          ],
+          "uniform": [
+            {
+              "start_unix": 1796268811.4619412,
+              "end_unix": 1796268811.4658473,
+              "gpu_us": 97.21940159797668
+            },
+            {
+              "start_unix": 1796268811.4736335,
+              "end_unix": 1796268811.4775333,
+              "gpu_us": 97.09740281105042
+            },
+            {
+              "start_unix": 1796268811.4932623,
+              "end_unix": 1796268811.4971647,
+              "gpu_us": 97.11639881134033
+            },
+            {
+              "start_unix": 1796268811.5049424,
+              "end_unix": 1796268811.5088391,
+              "gpu_us": 97.01640009880066
+            },
+            {
+              "start_unix": 1796268811.5245633,
+              "end_unix": 1796268811.5284653,
+              "gpu_us": 97.14140295982361
+            },
+            {
+              "start_unix": 1796268811.5362465,
+              "end_unix": 1796268811.540149,
+              "gpu_us": 97.07540273666382
+            },
+            {
+              "start_unix": 1796268811.5558734,
+              "end_unix": 1796268811.5597746,
+              "gpu_us": 97.12539911270142
+            },
+            {
+              "start_unix": 1796268811.5675573,
+              "end_unix": 1796268811.571455,
+              "gpu_us": 97.04340100288391
+            },
+            {
+              "start_unix": 1796268811.5871804,
+              "end_unix": 1796268811.5910804,
+              "gpu_us": 97.09839820861816
+            },
+            {
+              "start_unix": 1796268811.5988595,
+              "end_unix": 1796268811.6027622,
+              "gpu_us": 97.1783995628357
+            },
+            {
+              "start_unix": 1796268811.618481,
+              "end_unix": 1796268811.6223793,
+              "gpu_us": 97.0583975315094
+            },
+            {
+              "start_unix": 1796268811.630156,
+              "end_unix": 1796268811.6340532,
+              "gpu_us": 97.02939987182617
+            }
+          ],
+          "wave_slices": [
+            {
+              "start_unix": 1796268811.4658544,
+              "end_unix": 1796268811.4697344,
+              "gpu_us": 96.57840132713318
+            },
+            {
+              "start_unix": 1796268811.4697454,
+              "end_unix": 1796268811.4736264,
+              "gpu_us": 96.53940200805664
+            },
+            {
+              "start_unix": 1796268811.4971712,
+              "end_unix": 1796268811.5010483,
+              "gpu_us": 96.53540253639221
+            },
+            {
+              "start_unix": 1796268811.501056,
+              "end_unix": 1796268811.5049355,
+              "gpu_us": 96.57837748527527
+            },
+            {
+              "start_unix": 1796268811.528472,
+              "end_unix": 1796268811.5323524,
+              "gpu_us": 96.61239981651306
+            },
+            {
+              "start_unix": 1796268811.5323606,
+              "end_unix": 1796268811.5362399,
+              "gpu_us": 96.5753972530365
+            },
+            {
+              "start_unix": 1796268811.5597816,
+              "end_unix": 1796268811.5636582,
+              "gpu_us": 96.50939702987671
+            },
+            {
+              "start_unix": 1796268811.5636654,
+              "end_unix": 1796268811.5675507,
+              "gpu_us": 96.629399061203
+            },
+            {
+              "start_unix": 1796268811.5910876,
+              "end_unix": 1796268811.5949664,
+              "gpu_us": 96.58637642860413
+            },
+            {
+              "start_unix": 1796268811.5949743,
+              "end_unix": 1796268811.5988526,
+              "gpu_us": 96.56437635421753
+            },
+            {
+              "start_unix": 1796268811.6223857,
+              "end_unix": 1796268811.626264,
+              "gpu_us": 96.53940200805664
+            },
+            {
+              "start_unix": 1796268811.6262712,
+              "end_unix": 1796268811.6301496,
+              "gpu_us": 96.54139876365662
+            }
+          ]
+        },
+        "p50_gpu_us": {
+          "baseline": 97.58739769458771,
+          "shared_swa": 97.7198988199234,
+          "uniform": 97.09790050983429,
+          "wave_slices": 96.56988680362701
+        },
+        "p50_gpu_change_pct": {
+          "baseline": 0.0,
+          "shared_swa": 0.13577688150920864,
+          "uniform": -0.5015987681989076,
+          "wave_slices": -1.0426662817110133
+        }
+      },
+      {
+        "case": "decoder-last",
+        "compression_ratio": 1,
+        "layer_weight": 1,
+        "window_history": false,
+        "source_first_position": 99872,
+        "context_end_exclusive": 100000,
+        "query_rows": 1,
+        "live_query_rows": 1,
+        "extend_source_rows": 128,
+        "prefix_entries_by_capacity": 81920,
+        "extend_entries_by_capacity": 16384,
+        "prefix_live_entries": 512,
+        "extend_live_entries": 128,
+        "working_set_allocated_bytes": 256737360,
+        "splits": {
+          "baseline": 20,
+          "shared_swa": 20,
+          "uniform": 20,
+          "wave_slices": 20
+        },
+        "launch_mode": "graph-replay",
+        "sampled_query_rows": [
+          0
+        ],
+        "correctness": {
+          "baseline": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.5173638277919963e-05,
+              "bf16_exact_fraction": 0.6143798828125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "shared_swa": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.5173638277919963e-05,
+              "bf16_exact_fraction": 0.6143798828125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "uniform": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.5173638277919963e-05,
+              "bf16_exact_fraction": 0.6143798828125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "wave_slices": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.5173638277919963e-05,
+              "bf16_exact_fraction": 0.6143798828125
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          }
+        },
+        "rounds": {
+          "baseline": [
+            {
+              "start_unix": 1796268811.6498435,
+              "end_unix": 1796268811.65054,
+              "gpu_us": 16.844074428081512
+            },
+            {
+              "start_unix": 1796268811.6546988,
+              "end_unix": 1796268811.6553793,
+              "gpu_us": 16.611050069332123
+            },
+            {
+              "start_unix": 1796268811.6553876,
+              "end_unix": 1796268811.6560683,
+              "gpu_us": 16.631075739860535
+            },
+            {
+              "start_unix": 1796268811.6602073,
+              "end_unix": 1796268811.66089,
+              "gpu_us": 16.69507473707199
+            },
+            {
+              "start_unix": 1796268811.6608977,
+              "end_unix": 1796268811.6615787,
+              "gpu_us": 16.631075739860535
+            },
+            {
+              "start_unix": 1796268811.6657317,
+              "end_unix": 1796268811.6664135,
+              "gpu_us": 16.670049726963043
+            },
+            {
+              "start_unix": 1796268811.6664214,
+              "end_unix": 1796268811.6671083,
+              "gpu_us": 16.784074902534485
+            },
+            {
+              "start_unix": 1796268811.6712472,
+              "end_unix": 1796268811.6719267,
+              "gpu_us": 16.60807430744171
+            },
+            {
+              "start_unix": 1796268811.6719334,
+              "end_unix": 1796268811.6726124,
+              "gpu_us": 16.599075496196747
+            },
+            {
+              "start_unix": 1796268811.676748,
+              "end_unix": 1796268811.6774273,
+              "gpu_us": 16.604049503803253
+            },
+            {
+              "start_unix": 1796268811.6774344,
+              "end_unix": 1796268811.6781132,
+              "gpu_us": 16.57707542181015
+            },
+            {
+              "start_unix": 1796268811.6822548,
+              "end_unix": 1796268811.682938,
+              "gpu_us": 16.65407568216324
+            }
+          ],
+          "shared_swa": [
+            {
+              "start_unix": 1796268811.6505527,
+              "end_unix": 1796268811.651241,
+              "gpu_us": 16.794049739837646
+            },
+            {
+              "start_unix": 1796268811.6540034,
+              "end_unix": 1796268811.6546907,
+              "gpu_us": 16.787074506282806
+            },
+            {
+              "start_unix": 1796268811.656075,
+              "end_unix": 1796268811.656762,
+              "gpu_us": 16.785074770450592
+            },
+            {
+              "start_unix": 1796268811.6595168,
+              "end_unix": 1796268811.6602015,
+              "gpu_us": 16.74007475376129
+            },
+            {
+              "start_unix": 1796268811.6615853,
+              "end_unix": 1796268811.6622715,
+              "gpu_us": 16.7650505900383
+            },
+            {
+              "start_unix": 1796268811.6650395,
+              "end_unix": 1796268811.6657236,
+              "gpu_us": 16.69507473707199
+            },
+            {
+              "start_unix": 1796268811.6671147,
+              "end_unix": 1796268811.6678014,
+              "gpu_us": 16.774074733257294
+            },
+            {
+              "start_unix": 1796268811.6705577,
+              "end_unix": 1796268811.6712413,
+              "gpu_us": 16.721074283123016
+            },
+            {
+              "start_unix": 1796268811.6726189,
+              "end_unix": 1796268811.6733017,
+              "gpu_us": 16.704049706459045
+            },
+            {
+              "start_unix": 1796268811.6760552,
+              "end_unix": 1796268811.6767423,
+              "gpu_us": 16.798074543476105
+            },
+            {
+              "start_unix": 1796268811.6781194,
+              "end_unix": 1796268811.6788104,
+              "gpu_us": 16.895075142383575
+            },
+            {
+              "start_unix": 1796268811.6815617,
+              "end_unix": 1796268811.6822474,
+              "gpu_us": 16.774074733257294
+            }
+          ],
+          "uniform": [
+            {
+              "start_unix": 1796268811.6512473,
+              "end_unix": 1796268811.6519299,
+              "gpu_us": 16.68204963207245
+            },
+            {
+              "start_unix": 1796268811.6533191,
+              "end_unix": 1796268811.653996,
+              "gpu_us": 16.51507467031479
+            },
+            {
+              "start_unix": 1796268811.6567676,
+              "end_unix": 1796268811.6574454,
+              "gpu_us": 16.562074422836304
+            },
+            {
+              "start_unix": 1796268811.6588318,
+              "end_unix": 1796268811.6595109,
+              "gpu_us": 16.589049994945526
+            },
+            {
+              "start_unix": 1796268811.662278,
+              "end_unix": 1796268811.6629586,
+              "gpu_us": 16.64305031299591
+            },
+            {
+              "start_unix": 1796268811.6643503,
+              "end_unix": 1796268811.6650324,
+              "gpu_us": 16.63307547569275
+            },
+            {
+              "start_unix": 1796268811.6678073,
+              "end_unix": 1796268811.6684844,
+              "gpu_us": 16.5390744805336
+            },
+            {
+              "start_unix": 1796268811.6698751,
+              "end_unix": 1796268811.6705518,
+              "gpu_us": 16.550050675868988
+            },
+            {
+              "start_unix": 1796268811.6733074,
+              "end_unix": 1796268811.6739867,
+              "gpu_us": 16.60204976797104
+            },
+            {
+              "start_unix": 1796268811.6753693,
+              "end_unix": 1796268811.6760488,
+              "gpu_us": 16.603074967861176
+            },
+            {
+              "start_unix": 1796268811.6788166,
+              "end_unix": 1796268811.6794927,
+              "gpu_us": 16.520075500011444
+            },
+            {
+              "start_unix": 1796268811.6808772,
+              "end_unix": 1796268811.681555,
+              "gpu_us": 16.55607521533966
+            }
+          ],
+          "wave_slices": [
+            {
+              "start_unix": 1796268811.6519375,
+              "end_unix": 1796268811.6526227,
+              "gpu_us": 16.732074320316315
+            },
+            {
+              "start_unix": 1796268811.6526308,
+              "end_unix": 1796268811.653313,
+              "gpu_us": 16.666075587272644
+            },
+            {
+              "start_unix": 1796268811.6574528,
+              "end_unix": 1796268811.6581376,
+              "gpu_us": 16.73707515001297
+            },
+            {
+              "start_unix": 1796268811.6581442,
+              "end_unix": 1796268811.6588254,
+              "gpu_us": 16.656050086021423
+            },
+            {
+              "start_unix": 1796268811.662966,
+              "end_unix": 1796268811.6636498,
+              "gpu_us": 16.704075038433075
+            },
+            {
+              "start_unix": 1796268811.6636567,
+              "end_unix": 1796268811.6643422,
+              "gpu_us": 16.75807535648346
+            },
+            {
+              "start_unix": 1796268811.6684902,
+              "end_unix": 1796268811.6691742,
+              "gpu_us": 16.70207530260086
+            },
+            {
+              "start_unix": 1796268811.6691804,
+              "end_unix": 1796268811.6698687,
+              "gpu_us": 16.829049587249756
+            },
+            {
+              "start_unix": 1796268811.6739926,
+              "end_unix": 1796268811.6746757,
+              "gpu_us": 16.694074869155884
+            },
+            {
+              "start_unix": 1796268811.674682,
+              "end_unix": 1796268811.6753614,
+              "gpu_us": 16.60107523202896
+            },
+            {
+              "start_unix": 1796268811.6794996,
+              "end_unix": 1796268811.6801817,
+              "gpu_us": 16.669075191020966
+            },
+            {
+              "start_unix": 1796268811.6801887,
+              "end_unix": 1796268811.6808708,
+              "gpu_us": 16.67405068874359
+            }
+          ]
+        },
+        "p50_gpu_us": {
+          "baseline": 16.631075739860535,
+          "shared_swa": 16.774074733257294,
+          "uniform": 16.575562208890915,
+          "wave_slices": 16.698075085878372
+        },
+        "p50_gpu_change_pct": {
+          "baseline": 0.0,
+          "shared_swa": 0.8598300893671418,
+          "uniform": -0.33379398806155924,
+          "wave_slices": 0.4028563579760336
+        }
+      },
+      {
+        "case": "csr-edge-cases",
+        "compression_ratio": 2,
+        "layer_weight": 0,
+        "window_history": false,
+        "source_first_position": 98048,
+        "context_end_exclusive": 98065,
+        "query_rows": 2048,
+        "live_query_rows": 17,
+        "extend_source_rows": 2048,
+        "prefix_entries_by_capacity": 1310720,
+        "extend_entries_by_capacity": 262144,
+        "prefix_live_entries": 8704,
+        "extend_live_entries": 153,
+        "working_set_allocated_bytes": 427393096,
+        "splits": {
+          "baseline": 1,
+          "shared_swa": 1,
+          "uniform": 1,
+          "wave_slices": 1
+        },
+        "launch_mode": "eager",
+        "sampled_query_rows": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          11,
+          15,
+          16
+        ],
+        "correctness": {
+          "baseline": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.6651297957869247e-05,
+              "bf16_exact_fraction": 0.6382293701171875
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "shared_swa": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.6651297957869247e-05,
+              "bf16_exact_fraction": 0.6382293701171875
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "uniform": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.6651297957869247e-05,
+              "bf16_exact_fraction": 0.6382293701171875
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          },
+          "wave_slices": {
+            "sampled_fp32_reference": {
+              "max_abs": 0.00048828125,
+              "mean_abs": 2.6651297957869247e-05,
+              "bf16_exact_fraction": 0.6382293701171875
+            },
+            "all_rows_vs_baseline": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "bf16_exact_fraction": 1.0
+            },
+            "padded_zero": true,
+            "passes": true
+          }
+        },
+        "rounds": {},
+        "p50_gpu_us": {},
+        "p50_gpu_change_pct": {}
+      }
+    ],
+    "weighted_60_call_profile": {
+      "baseline": {
+        "round_gpu_ms": [
+          93.6897281135122,
+          84.77718128810326,
+          84.77699644466242,
+          84.8310787046949,
+          84.67271687090397,
+          84.62518091748159,
+          84.62990690569083,
+          84.6529445340236,
+          84.64256006528935,
+          84.64673330932855,
+          84.64395713259776,
+          84.62944207141797
+        ],
+        "p50_gpu_ms": 84.64983892167608,
+        "change_pct_vs_baseline": 0.0
+      },
+      "shared_swa": {
+        "round_gpu_ms": [
+          107.75464839140574,
+          107.60171751429637,
+          107.61318196803332,
+          115.64050604204337,
+          107.60851700554291,
+          107.5041717732946,
+          107.43662386586269,
+          107.61479263752699,
+          107.44861581424873,
+          107.46084040155013,
+          107.47644671152035,
+          107.43312994291385
+        ],
+        "p50_gpu_ms": 107.55294464379548,
+        "change_pct_vs_baseline": 27.05628978610455
+      },
+      "uniform": {
+        "round_gpu_ms": [
+          84.2746422757705,
+          84.28227270891269,
+          84.22338684598604,
+          84.09278493970632,
+          84.14544652402401,
+          84.9854690849781,
+          90.36606072336436,
+          90.32284790327152,
+          84.1209237203002,
+          84.09666186819474,
+          84.06710659513871,
+          84.11556627253691
+        ],
+        "p50_gpu_ms": 84.18441668500503,
+        "change_pct_vs_baseline": -0.5498205815863244
+      },
+      "wave_slices": {
+        "round_gpu_ms": [
+          84.27379522273938,
+          84.27056983808676,
+          84.14823656628529,
+          84.13910002609094,
+          84.11423501024643,
+          84.11144194304943,
+          84.17226628412803,
+          84.11831619143486,
+          84.12639555931091,
+          84.09752923796574,
+          84.10602285116912,
+          84.10350979864597
+        ],
+        "p50_gpu_ms": 84.12235587537288,
+        "change_pct_vs_baseline": -0.62313532196
+      }
+    }
+  },
+  "run": {
+    "host": "hjbog-srdc-52.amd.com",
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "topology": {
+      "kfd_node": 6,
+      "gpu_id": 61984,
+      "drm_render_minor": 160,
+      "numa_node": 1,
+      "physical_gpu_index": 4
+    },
+    "bdf": "0001:0b:00.0",
+    "command": [
+      "python3",
+      "/experiment/bench/bench_prefill_csa.py",
+      "--baseline",
+      "/experiment/operator/assets/libsparse_attn_v4_gfx942.so",
+      "--candidate",
+      "shared_swa=/experiment/build/libprefill_pair.so",
+      "--candidate",
+      "uniform=/experiment/build/libprefill_uniform.so",
+      "--candidate",
+      "wave_slices=/experiment/build/libprefill_wave_slices.so",
+      "--model-config",
+      "/experiment/operator/assets/config.json",
+      "--upstream-helper",
+      "/experiment/operator/assets/bench_sparse_attn_v4_gfx942.py",
+      "--output",
+      "/results/prefill-csa.json",
+      "--seed",
+      "20261204",
+      "--rounds",
+      "12",
+      "--calls",
+      "12"
+    ]
+  },
+  "ptl_before_launch": {
+    "gpu": 4,
+    "bdf": "0001:0b:00.0",
+    "state": "Enabled",
+    "format": "VECTOR,F8"
+  },
+  "gpu_before_launch_log": "\n\n============================ ROCm System Management Interface ============================\n=================================== % time GPU is busy ===================================\nGPU[0]\t\t: GPU use (%): 0\nGPU[1]\t\t: GPU use (%): 0\nGPU[2]\t\t: GPU use (%): 0\nGPU[3]\t\t: GPU use (%): 0\nGPU[4]\t\t: GPU use (%): 0\nGPU[5]\t\t: GPU use (%): 0\nGPU[6]\t\t: GPU use (%): 0\nGPU[7]\t\t: GPU use (%): 0\n==========================================================================================\n===================================== KFD Processes ======================================\nNo KFD PIDs currently running\n==========================================================================================\n================================== Memory Usage (Bytes) ==================================\nGPU[0]\t\t: VRAM Total Memory (B): 206141652992\nGPU[0]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[1]\t\t: VRAM Total Memory (B): 206141652992\nGPU[1]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[2]\t\t: VRAM Total Memory (B): 206141652992\nGPU[2]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[3]\t\t: VRAM Total Memory (B): 206141652992\nGPU[3]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[4]\t\t: VRAM Total Memory (B): 206141652992\nGPU[4]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[5]\t\t: VRAM Total Memory (B): 206141652992\nGPU[5]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[6]\t\t: VRAM Total Memory (B): 206141652992\nGPU[6]\t\t: VRAM Total Used Memory (B): 297611264\nGPU[7]\t\t: VRAM Total Memory (B): 206141652992\nGPU[7]\t\t: VRAM Total Used Memory (B): 297611264\n==========================================================================================\n====================================== Product Info ======================================\nGPU[0]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[0]\t\t: Card Model: \t\t0x74a2\nGPU[0]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[0]\t\t: Card SKU: \t\tM3080202\nGPU[0]\t\t: Subsystem ID: \t0x74a2\nGPU[0]\t\t: Device Rev: \t\t0x00\nGPU[0]\t\t: Node ID: \t\t2\nGPU[0]\t\t: GUID: \t\t63420\nGPU[0]\t\t: GFX Version: \t\tgfx942\nGPU[1]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[1]\t\t: Card Model: \t\t0x74a2\nGPU[1]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[1]\t\t: Card SKU: \t\tM3080202\nGPU[1]\t\t: Subsystem ID: \t0x74a2\nGPU[1]\t\t: Device Rev: \t\t0x00\nGPU[1]\t\t: Node ID: \t\t3\nGPU[1]\t\t: GUID: \t\t61531\nGPU[1]\t\t: GFX Version: \t\tgfx942\nGPU[2]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[2]\t\t: Card Model: \t\t0x74a2\nGPU[2]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[2]\t\t: Card SKU: \t\tM3080202\nGPU[2]\t\t: Subsystem ID: \t0x74a2\nGPU[2]\t\t: Device Rev: \t\t0x00\nGPU[2]\t\t: Node ID: \t\t4\nGPU[2]\t\t: GUID: \t\t60224\nGPU[2]\t\t: GFX Version: \t\tgfx942\nGPU[3]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[3]\t\t: Card Model: \t\t0x74a2\nGPU[3]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[3]\t\t: Card SKU: \t\tM3080202\nGPU[3]\t\t: Subsystem ID: \t0x74a2\nGPU[3]\t\t: Device Rev: \t\t0x00\nGPU[3]\t\t: Node ID: \t\t5\nGPU[3]\t\t: GUID: \t\t50797\nGPU[3]\t\t: GFX Version: \t\tgfx942\nGPU[4]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[4]\t\t: Card Model: \t\t0x74a2\nGPU[4]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[4]\t\t: Card SKU: \t\tM3080202\nGPU[4]\t\t: Subsystem ID: \t0x74a2\nGPU[4]\t\t: Device Rev: \t\t0x00\nGPU[4]\t\t: Node ID: \t\t6\nGPU[4]\t\t: GUID: \t\t61984\nGPU[4]\t\t: GFX Version: \t\tgfx942\nGPU[5]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[5]\t\t: Card Model: \t\t0x74a2\nGPU[5]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[5]\t\t: Card SKU: \t\tM3080202\nGPU[5]\t\t: Subsystem ID: \t0x74a2\nGPU[5]\t\t: Device Rev: \t\t0x00\nGPU[5]\t\t: Node ID: \t\t7\nGPU[5]\t\t: GUID: \t\t62919\nGPU[5]\t\t: GFX Version: \t\tgfx942\nGPU[6]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[6]\t\t: Card Model: \t\t0x74a2\nGPU[6]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[6]\t\t: Card SKU: \t\tM3080202\nGPU[6]\t\t: Subsystem ID: \t0x74a2\nGPU[6]\t\t: Device Rev: \t\t0x00\nGPU[6]\t\t: Node ID: \t\t8\nGPU[6]\t\t: GUID: \t\t61148\nGPU[6]\t\t: GFX Version: \t\tgfx942\nGPU[7]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[7]\t\t: Card Model: \t\t0x74a2\nGPU[7]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[7]\t\t: Card SKU: \t\tM3080202\nGPU[7]\t\t: Subsystem ID: \t0x74a2\nGPU[7]\t\t: Device Rev: \t\t0x00\nGPU[7]\t\t: Node ID: \t\t9\nGPU[7]\t\t: GUID: \t\t50161\nGPU[7]\t\t: GFX Version: \t\tgfx942\n==========================================================================================\n================================== End of ROCm SMI Log ===================================\n",
+  "owners_before_launch": [],
+  "guard": [
+    {
+      "time_unix": 1796268777.9681983,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268778.8849638,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268779.825691,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268780.7488403,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268781.6757283,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268782.5942833,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268783.59426,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268784.5148673,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268785.4361129,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268786.4136605,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268787.3497195,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268788.2728012,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268789.2467072,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268790.1649523,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268791.0940983,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268792.0184455,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268792.939923,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268793.9060988,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268794.834584,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268795.7571754,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268796.6793206,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268797.5993829,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268798.521172,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268799.446943,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268800.3827,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268801.3030272,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268802.2304327,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268803.15461,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268804.077024,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268805.0767145,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268806.000063,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268806.9420812,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268807.9205937,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268808.8424692,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268809.7880375,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268810.7097144,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268811.6878994,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": []
+    },
+    {
+      "time_unix": 1796268812.6066809,
+      "ptl": {
+        "gpu": 4,
+        "bdf": "0001:0b:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "foreign": [
+        {
+          "pid": 103908,
+          "user": null,
+          "comm": null,
+          "uses_selected_gpus": true,
+          "owned": false,
+          "selected_vram_bytes": {
+            "61984": 952143872
+          },
+          "selected_queue_gpu_ids": []
+        }
+      ]
+    }
+  ],
+  "ptl_after": {
+    "gpu": 4,
+    "bdf": "0001:0b:00.0",
+    "state": "Enabled",
+    "format": "VECTOR,F8"
+  },
+  "cleanup": {
+    "container_removed": true,
+    "owned_gpu_processes": []
+  },
+  "result_sha256": "15b9020739487dcb9bc7d09c677a4b741ff6b6f999974b09b4e4722c66f82d6e"
+}

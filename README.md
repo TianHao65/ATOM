@@ -28,7 +28,7 @@ SSE output hashes. Model-level accuracy remains unmeasured.
 | Report | Latest verified result |
 |---|---|
 | [FP8 Indexer Scoring and Top-k Selection](operators/indexer-topk/indexer-topk-tp4.md) | Six Prefill Indexer chains in the rank-0 profile, including candidate ID all-gather, took 60.78 → 16.90 ms. |
-| [Compressed Sparse Attention (CSA)](operators/sparse-attention/csa-hip-tp4.md) | Eight SWA splits and twenty CSA+SWA splits were fastest in all tested C1 Decode layouts. |
+| [Compressed Sparse Attention (CSA)](operators/sparse-attention/csa-hip-tp4.md) | Direct addresses for contiguous sliding-window KV reduced the 60-call isolated Prefill benchmark by 1.69–1.77% across two seeds. |
 | [Attention Output Projection and FP8 Quantization](operators/output-projection/woa-m1-tp4.md) | Rank-0 P50 `wo_a` and FP8 quantization GPU time across 40 layers went from 0.661 to 0.461 ms per M1 Decode replay. |
 
 ### Mixture of Experts
