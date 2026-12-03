@@ -14,11 +14,10 @@ performs the TP4 output reduction. The serving adapter keeps ATOM's router
 and uses M2 rank-local expert compute with ATOM TP all-reduce in Prefill.
 Enable it with `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2` and
 `ATOM_DSV41_M2_PREFILL_RANK_LOCAL=1`. The adapter reuses the mixed-format
-checkpoint loader from `d4cb9b4`.
-[Original ATOM](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) ·
-[M2 source](https://github.com/luocheng25/aiter/commit/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb) ·
-[M2 design](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) ·
-[ATOM adapter patch](evidence/mega-tp-m2/atom-adapter.patch)
+checkpoint loader from `d4cb9b4`. [Original ATOM baseline](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) · [ATOM adapter patch](evidence/mega-tp-m2/atom-adapter.patch)
+
+- M2 design and tuning notes. [Original technical report](https://github.com/luocheng25/aiter/blob/mega-tp-a8w4-roofline-M2/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [Technical report at tested revision `cdf48a3b`](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [Kernel implementation notes](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/kernels.md)
+- Tested M1 Decode implementations. [A8W4 Gate/Up and SwiGLU](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py#L1208) · [Down with the FP8 shared expert and fused TP reduction](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/decode_tp.py#L665)
 
 ## Data
 

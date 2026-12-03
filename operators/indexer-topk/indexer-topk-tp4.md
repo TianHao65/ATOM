@@ -10,12 +10,12 @@ Prefill run.** [Serving device audit](evidence/ptl-enabled/audit.json) · [Prefi
   selection on the FP8 paged index cache to AITER's wave-ballot radix
   kernel for non-tentative, single-token Decode. The baseline uses AITER
   FlyDSL at 16,384 columns and HIP radix at longer widths. Both arms use
-  ATOM Triton sparse attention. [ATOM adapter](https://github.com/TianHao65/ATOM/commit/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f) · [AITER Ballot kernel](https://github.com/ROCm/aiter/commit/7f36447ac7a235d15d8de7b4598c2c167d85da67)
+  ATOM Triton sparse attention. [ATOM Ballot launcher](https://github.com/TianHao65/ATOM/blob/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f/atom/model_ops/deepseek_v41/ballot_topk.py#L35) · [AITER HIP Ballot Top-k kernel](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L893) · [Split Ballot kernel for long rows](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L916)
 - **Prefill TP4 row partition.** Each rank scores a contiguous slice of
   query rows against its full local FP8 key cache. An in-place RCCL
   all-gather assembles stable K512 int32 IDs in the original query order.
   The serving adapter uses the existing AITER kernels at the two measured
-  C1 ratio-2 shapes in layers 2, 8, and 14. [ATOM source delta](../../evidence/attention-followup/atom-attention.patch)
+  C1 ratio-2 shapes in layers 2, 8, and 14. [AITER paged FP8 MQA logits kernel](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gluon/pa_mqa_logits.py#L572) · [Stable radix Top-k kernel](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/csrc/kernels/topk_per_row_kernels.cu#L4443) · [ATOM row-partition adapter](../../evidence/attention-followup/atom-attention.patch#L156)
 
 ## Data
 

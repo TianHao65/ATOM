@@ -10,7 +10,7 @@ Set `ATOM_DSV41_HIP_SPARSE_ATTN_LIB` to run AITER HIP sparse attention in ATOM.
 The adapter passes compressed and window KV, CSR indices, the sink, and
 active RoPE tables. The gfx942 kernel fuses inverse RoPE into the BF16
 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA.
-[AITER HIP kernel](https://github.com/ROCm/aiter/commit/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550) · [ATOM adapter patch](evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](../indexer-topk/indexer-topk-tp4.md)
+[AITER gfx942 kernel design notes](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L4-L27) · [Original Prefill kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237) · [Original Decode split and combine kernels](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L282-L404) · [Upstream operator benchmark](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/op_tests/op_benchmarks/hip/bench_sparse_attn_v4_gfx942.py) · [ATOM adapter patch](evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](../indexer-topk/indexer-topk-tp4.md)
 
 ## Data
 
@@ -88,7 +88,7 @@ and 1,952-live-row chunks and the decoder's bounded replay.
 
 Measured on 2026-12-03 with image `cfd987217fc4`, ROCm 7.2.4, and
 PyTorch 2.10.0. The HIP libraries used `-O3 --offload-arch=gfx942 -std=c++17 -shared -fPIC`.
-[Benchmark](evidence/prefill-csa-study/bench_prefill_csa.py) · [Paired-query kernel](evidence/prefill-csa-study/sparse_attn_v4_prefill_pair_gfx942.cu) · [Four-wave kernels](evidence/prefill-csa-study/prefill_4wave.cu) · [Continuous SWA kernel](evidence/prefill-csa-study/prefill_4wave_linear.cu)
+[Benchmark](evidence/prefill-csa-study/bench_prefill_csa.py) · [Paired-query kernel](evidence/prefill-csa-study/sparse_attn_v4_prefill_pair_gfx942.cu) · [Four-wave kernels](evidence/prefill-csa-study/prefill_4wave.cu) · [Tested contiguous SWA slot check and address calculation](evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L139)
 
 **PTL was `Enabled / VECTOR,F8` on node 52, GPU 4.** The test used one
 80-CU MI308X with the TP4 per-rank BF16 geometry from DeepSeek-V4.1-Flash-1017-FP4PTPC
@@ -106,7 +106,7 @@ while retaining independent compressed-prefix walks. The other candidates
 specialize the existing four-wave kernel for 16 heads. One makes the wave
 and slot predicates uniform. The other also partitions KV LDS loads by each
 wave's output dimensions. The reference is AITER HIP `3dcbc414` with fused
-inverse RoPE. [Baseline source](https://github.com/ROCm/aiter/commit/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550)
+inverse RoPE. [Baseline Prefill kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237)
 
 The table reports median GPU-event **µs per call** from eight alternating
 rounds. The aggregate uses the trace's 2/18 SWA/CSA layer weights for each

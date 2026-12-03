@@ -14,7 +14,7 @@ FP32 partials before BF16 rounding and E4M3FNUZ quantization in an eight-wave
 epilogue. It supplies one FP32 scale across the 2,048 outputs, as required
 by the existing PTPC `wo_b` input. The serving candidate enables this fused
 path for the measured TP4 M1 Decode geometry after HIP attention with fused
-inverse RoPE. [ATOM source delta](../../evidence/attention-followup/atom-attention.patch) · [Kernel](evidence/dsv41_woa.py) · [Serving adapter generator](evidence/stage_woa.py)
+inverse RoPE. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L453) · [Tested Triton grouped GEMV](evidence/dsv41_woa.py#L12) · [Tested Split-K combine and FP8 quantization](evidence/dsv41_woa.py#L27) · [ATOM serving adapter patch](../../evidence/attention-followup/atom-attention.patch) · [Serving adapter generator](evidence/stage_woa.py)
 
 ## Data
 
