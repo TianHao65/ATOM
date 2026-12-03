@@ -41,6 +41,24 @@ PyTorch 2.10.0, and AITER `ad0d5e20`.
 
 ## Benchmarking and Profiling
 
+### Cumulative TP4 serving steps
+
+The separate 100K/1.5K runs used DeepSeek-V4.1-Flash-1017-FP4PTPC
+`97cc9b32`, node 52 GPUs 0–3, TP4 C1, DSpark off, BF16 KV, and
+FP8 index cache. Each start timed eight requests with 89,984 cached
+input tokens. The Decode step used the 90K prefix prime. The Prefill
+step also ran a 100K/1.5K request before timing.
+
+| Stage | Enabled functionality | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s |
+|---|---|---:|---:|---:|---:|
+| S2 | Fused MoE and Decode Wave-Ballot Top-k, with ATOM Triton attention | 588.77 | 6.838 | 10.836 | 137.20 |
+| S4 | Fused MoE, Decode Wave-Ballot Top-k, HIP CSA and Prefill TP4 query-row partitioning | 464.07 | 6.737 | 10.589 | 141.71 |
+
+Each S2 rank executed eight Ballot selectors per M1 replay. Each S4
+rank also executed three partitioned score, selection, and ID gather
+chains per Prefill chunk. Both steps used the original output projection.
+[S2 timings and dispatch](../../evidence/operator-steps/decode-indexer-topk.json) · [S4 timings and dispatch](../../evidence/operator-steps/prefill-indexer-row-partition.json) · [All cumulative steps](../../README.md#attention-follow-up-100k-serving)
+
 ### Prefill FP8 Indexer
 
 Isolated latency is the median of each round's slowest rank. The candidate
