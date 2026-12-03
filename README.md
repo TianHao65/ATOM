@@ -21,6 +21,11 @@ All eight pairs improved TTFT, TPOT, and ETE. Two of eight pairs had identical
 SSE output hashes. Model-level accuracy remains unmeasured.
 [Full serving report and Perfetto](serving/tp4-100k.md) · [Paired benchmark data](evidence/attention-followup/paired-serving.json)
 
+The 2026-12-03 Prefill CSA trial saved **0.90–1.18 ms** of Prefill GPU work
+across the four ranks. Matched P50 TTFT moved from **459.79 to 458.31 ms**
+and P50 ETE from **10.157 to 10.086 s**. The control had several streaming
+or first-token gaps. [Prefill CSA serving trial](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving)
+
 ## Operator reports
 
 ### Attention

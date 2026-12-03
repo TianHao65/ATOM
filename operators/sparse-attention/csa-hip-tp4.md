@@ -160,6 +160,62 @@ foreign compute, and every PTL readback qualified.
 [Repeat sweep](evidence/prefill-csa-study/run-4dffc803e827.json) · [Continuous SWA addresses](evidence/prefill-csa-study/run-dca3a6f0f27e.json) · [Address calculation repeat](evidence/prefill-csa-study/run-3b618e063c29.json)
 
 
+### Prefill CSA TP4 serving
+
+On 2026-12-03, both arms used node 52 MI308X GPU 0–3 with PTL
+`Enabled / VECTOR,F8` and DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`.
+The control was the combined Ballot, HIP CSA, M2 MoE, TP4 Prefill Indexer and
+fused M1 output projection configuration. The candidate selected the
+continuous-window HIP library for Prefill with at least 128 rows and 16
+local heads. The original library handled Decode and the final one-query
+Prefill call. [Phase-scoped ATOM adapter](evidence/prefill-csa-study/serving/atom-prefill-adapter.patch)
+
+Each standalone server start warmed the same 90K prefix and target
+100K/1.5K shape, then timed eight matched C1 requests with 89,984 cache
+hits and 1,500 output tokens each. DSpark was off, with BF16 KV and FP8
+index cache. The table includes all requests. [Paired benchmark](evidence/prefill-csa-study/serving/paired-serving.json)
+
+| Concurrency | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) |
+|---:|---|---|---|---|
+| 1 | 115.38 → 148.44 (+28.65%) | 459.79 → 458.31 (−0.32%) | 6.463 → 6.423 (−0.61%) | 10.157 → 10.086 (−0.70%) |
+
+The control recorded one 6.092 s TTFT and three inter-output gaps of
+4.675–6.871 s across two other requests. These gaps reduced the control's
+aggregate throughput and limit the ETE comparison. PTL qualified during
+the sampled gaps and the monitor found no foreign selected-card contexts.
+The timed requests ran with the profiler off. [Streaming gap telemetry](evidence/prefill-csa-study/serving/stream-gaps.json)
+
+Separate 100K/24 profiles showed that the candidate ran **20 specialized
+calls for the 8,192-row chunk and 39 for the final chunk on each rank**.
+Rank 0's sum of Prefill CSA and inverse RoPE GPU time was **85.46 →
+84.45 ms (−1.18%)**. All four ranks saved
+**0.90–1.18 ms**. All Decode replays used the
+original split and combine dispatch. [Four-rank audit](evidence/prefill-csa-study/serving/paired-serving.json)
+
+Both arms passed the arithmetic smoke test. Three of eight greedy SSE
+output hashes matched. Model-level accuracy remains unmeasured. All 144
+PTL boundary and runtime snapshots qualified, the serving monitors found
+zero foreign contexts, and the two owned containers and port were released.
+[Control runtime](evidence/prefill-csa-study/serving/combined-attention-runtime.json) · [Candidate runtime](evidence/prefill-csa-study/serving/prefill-csa-runtime.json)
+
+#### Prefill at 8,192 rows
+
+The selected rank-0 kernel is the third attention call, attributed to layer
+2 by model order. The two views share the same time scale and use the full
+original GPU traces. [Capture manifest and trace hashes](evidence/prefill-csa-study/serving/perfetto/capture-manifest.json)
+
+**Before**
+
+![Prefill before](evidence/prefill-csa-study/serving/perfetto/prefill-before.png)
+
+[Open Prefill before in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F204235249b6188ed3694df76bbf7eeed93a8f8dc%2Foperators%2Fsparse-attention%2Fevidence%2Fprefill-csa-study%2Fserving%2Fperfetto%2Frank0-before.trace.json.gz&visStart=5412768464154856&visEnd=5412768474154856&table=slice&ts=5412768464854856&dur=3553773)
+
+**After**
+
+![Prefill after](evidence/prefill-csa-study/serving/perfetto/prefill-after.png)
+
+[Open Prefill after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F204235249b6188ed3694df76bbf7eeed93a8f8dc%2Foperators%2Fsparse-attention%2Fevidence%2Fprefill-csa-study%2Fserving%2Fperfetto%2Frank0-after.trace.json.gz&visStart=5413397886714005&visEnd=5413397896714005&table=slice&ts=5413397887414005&dur=3507533)
+
 ### Decode split-count sweep
 
 Times are median GPU-event microseconds per call, including split and
