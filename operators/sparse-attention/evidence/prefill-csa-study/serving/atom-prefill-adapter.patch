@@ -1,0 +1,30 @@
+--- a/atom/model_ops/deepseek_v41/hip_sparse_attention.py
++++ b/atom/model_ops/deepseek_v41/hip_sparse_attention.py
+@@ -3,6 +3,7 @@
+
+ import ctypes
+ import logging
++import os
+ from functools import cache
+
+ import torch
+@@ -11,6 +12,7 @@
+ from atom.utils import envs
+
+ logger = logging.getLogger("atom")
++PREFILL_LIBRARY = os.getenv("ATOM_DSV41_HIP_PREFILL_CSA_LIB")
+
+
+ def supports_hip_sparse_attention(q: torch.Tensor) -> bool:
+@@ -124,7 +126,10 @@
+         rope_stride, rope_dim = cos.stride(0), 64
+
+     with torch.cuda.device(q.device):
+-        lib = _load_library(envs.ATOM_DSV41_HIP_SPARSE_ATTN_LIB)
++        library_path = envs.ATOM_DSV41_HIP_SPARSE_ATTN_LIB
++        if PREFILL_LIBRARY and not decode and tokens >= 128 and heads == 16:
++            library_path = PREFILL_LIBRARY
++        lib = _load_library(library_path)
+         num_cus = torch.cuda.get_device_properties(q.device).multi_processor_count
+         # Index capacity chooses a split count without a device-to-host read.
+         # The kernel uses each row's true CSR endpoints to read the slots.

@@ -1,0 +1,74 @@
+{
+  "role": "combined-attention",
+  "ptl_before": {
+    "0": {
+      "bdf": "0000:0a:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "1": {
+      "bdf": "0000:80:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "2": {
+      "bdf": "0000:a4:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "3": {
+      "bdf": "0000:c8:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "4": {
+      "bdf": "0001:0b:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "5": {
+      "bdf": "0001:81:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "6": {
+      "bdf": "0001:a5:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "7": {
+      "bdf": "0001:c9:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "before_vram_and_ownership": "\n\n============================ ROCm System Management Interface ============================\n=================================== % time GPU is busy ===================================\nGPU[0]\t\t: GPU use (%): 0\nGPU[1]\t\t: GPU use (%): 0\nGPU[2]\t\t: GPU use (%): 0\nGPU[3]\t\t: GPU use (%): 0\nGPU[4]\t\t: GPU use (%): 0\nGPU[5]\t\t: GPU use (%): 0\nGPU[6]\t\t: GPU use (%): 0\nGPU[7]\t\t: GPU use (%): 0\n==========================================================================================\n===================================== KFD Processes ======================================\nNo KFD PIDs currently running\n==========================================================================================\n================================== Memory Usage (Bytes) ==================================\nGPU[0]\t\t: VRAM Total Memory (B): 206141652992\nGPU[0]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[1]\t\t: VRAM Total Memory (B): 206141652992\nGPU[1]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[2]\t\t: VRAM Total Memory (B): 206141652992\nGPU[2]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[3]\t\t: VRAM Total Memory (B): 206141652992\nGPU[3]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[4]\t\t: VRAM Total Memory (B): 206141652992\nGPU[4]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[5]\t\t: VRAM Total Memory (B): 206141652992\nGPU[5]\t\t: VRAM Total Used Memory (B): 297623552\nGPU[6]\t\t: VRAM Total Memory (B): 206141652992\nGPU[6]\t\t: VRAM Total Used Memory (B): 297611264\nGPU[7]\t\t: VRAM Total Memory (B): 206141652992\nGPU[7]\t\t: VRAM Total Used Memory (B): 297611264\n==========================================================================================\n====================================== Product Info ======================================\nGPU[0]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[0]\t\t: Card Model: \t\t0x74a2\nGPU[0]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[0]\t\t: Card SKU: \t\tM3080202\nGPU[0]\t\t: Subsystem ID: \t0x74a2\nGPU[0]\t\t: Device Rev: \t\t0x00\nGPU[0]\t\t: Node ID: \t\t2\nGPU[0]\t\t: GUID: \t\t63420\nGPU[0]\t\t: GFX Version: \t\tgfx942\nGPU[1]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[1]\t\t: Card Model: \t\t0x74a2\nGPU[1]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[1]\t\t: Card SKU: \t\tM3080202\nGPU[1]\t\t: Subsystem ID: \t0x74a2\nGPU[1]\t\t: Device Rev: \t\t0x00\nGPU[1]\t\t: Node ID: \t\t3\nGPU[1]\t\t: GUID: \t\t61531\nGPU[1]\t\t: GFX Version: \t\tgfx942\nGPU[2]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[2]\t\t: Card Model: \t\t0x74a2\nGPU[2]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[2]\t\t: Card SKU: \t\tM3080202\nGPU[2]\t\t: Subsystem ID: \t0x74a2\nGPU[2]\t\t: Device Rev: \t\t0x00\nGPU[2]\t\t: Node ID: \t\t4\nGPU[2]\t\t: GUID: \t\t60224\nGPU[2]\t\t: GFX Version: \t\tgfx942\nGPU[3]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[3]\t\t: Card Model: \t\t0x74a2\nGPU[3]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[3]\t\t: Card SKU: \t\tM3080202\nGPU[3]\t\t: Subsystem ID: \t0x74a2\nGPU[3]\t\t: Device Rev: \t\t0x00\nGPU[3]\t\t: Node ID: \t\t5\nGPU[3]\t\t: GUID: \t\t50797\nGPU[3]\t\t: GFX Version: \t\tgfx942\nGPU[4]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[4]\t\t: Card Model: \t\t0x74a2\nGPU[4]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[4]\t\t: Card SKU: \t\tM3080202\nGPU[4]\t\t: Subsystem ID: \t0x74a2\nGPU[4]\t\t: Device Rev: \t\t0x00\nGPU[4]\t\t: Node ID: \t\t6\nGPU[4]\t\t: GUID: \t\t61984\nGPU[4]\t\t: GFX Version: \t\tgfx942\nGPU[5]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[5]\t\t: Card Model: \t\t0x74a2\nGPU[5]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[5]\t\t: Card SKU: \t\tM3080202\nGPU[5]\t\t: Subsystem ID: \t0x74a2\nGPU[5]\t\t: Device Rev: \t\t0x00\nGPU[5]\t\t: Node ID: \t\t7\nGPU[5]\t\t: GUID: \t\t62919\nGPU[5]\t\t: GFX Version: \t\tgfx942\nGPU[6]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[6]\t\t: Card Model: \t\t0x74a2\nGPU[6]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[6]\t\t: Card SKU: \t\tM3080202\nGPU[6]\t\t: Subsystem ID: \t0x74a2\nGPU[6]\t\t: Device Rev: \t\t0x00\nGPU[6]\t\t: Node ID: \t\t8\nGPU[6]\t\t: GUID: \t\t61148\nGPU[6]\t\t: GFX Version: \t\tgfx942\nGPU[7]\t\t: Card Series: \t\tAMD Instinct MI308X\nGPU[7]\t\t: Card Model: \t\t0x74a2\nGPU[7]\t\t: Card Vendor: \t\tAdvanced Micro Devices, Inc. [AMD/ATI]\nGPU[7]\t\t: Card SKU: \t\tM3080202\nGPU[7]\t\t: Subsystem ID: \t0x74a2\nGPU[7]\t\t: Device Rev: \t\t0x00\nGPU[7]\t\t: Node ID: \t\t9\nGPU[7]\t\t: GUID: \t\t50161\nGPU[7]\t\t: GFX Version: \t\tgfx942\n==========================================================================================\n================================== End of ROCm SMI Log ===================================\n",
+  "port_free": true,
+  "gpu_contexts_released": true,
+  "overlay": {
+    "atom/model_engine/model_runner.py": "233148280df4193015bc47a901d41651e9b338d6d2bf73036bb6bc33e5aa79e0",
+    "atom/model_ops/deepseek_v41/ballot_topk.py": "235bb4343e46f0bf7f61376cb2e8548e43a082281d20f7ad167e22ad25010e7b",
+    "atom/model_ops/deepseek_v41/hip_sparse_attention.py": "38539386b64f199382269a056c90842fbb833b1fae700825871da687386b2016",
+    "atom/model_ops/deepseek_v41/paged_scoring.py": "e85c352fab9b232c2971f3907fc461cef00c6f2d29ee74f565f2e3d6662b9958",
+    "atom/model_ops/deepseek_v41/woa_m1.py": "69b5ad79d706ce43f3f7f4e6fed5e0a2eda97d860c59f7d9d5bd425b3425ce71",
+    "atom/model_ops/fused_moe/dsv41_mega_tp_m2.py": "0240d4680c3a346d860c240d2606e6219fa6d3c41f6cbba26f2a039189c0a4ba",
+    "atom/model_ops/fused_moe/mxfp8_shared_into_mxfp4.py": "6e613654bea03a354e14342e18b9604e91fcd2671f863e77f31aa3627d0475e9",
+    "atom/model_ops/indexer/score.py": "374563832970488502687463f47fe1a2ababb12c0654fb83401cc8051fe89449",
+    "atom/model_ops/linear.py": "41a5cb471db09cecac402507a473f869aa591f6e67ecaca11b59aa3d4d8a057c",
+    "atom/model_ops/moe.py": "332a50f73695940cfcd6fae7e91eac2d4d389e9b4178cceb41a0a16d3bce93cf",
+    "atom/model_ops/topK.py": "d390ffd8abfc30afd617af1562195a04acfa3211668d1da05b6395394c57b1c9",
+    "atom/models/deepseek_v41/attention.py": "28538433a4b86ff8b099975dd8e8b874e79a35c1205c9c7a5436e8b9b92fc504",
+    "atom/quant_spec.py": "cae727ee357e4074f0fb4cdae75251827beea4a86539e0467900ba27eed974e4",
+    "atom/utils/envs.py": "7336a958ed1e58d05d8a6ee6cf52bb818c516b110418b5984a5d48122b5bfaaa"
+  },
+  "operator_libraries": {
+    "ATOM_DSV41_BALLOT_TOPK_LIB": {
+      "file": "libballot_topk_gfx942.so",
+      "sha256": "8ffe36042da91cdad68062b800facd364a825556f30aaea107d10ecd757f6694"
+    },
+    "ATOM_DSV41_HIP_SPARSE_ATTN_LIB": {
+      "file": "libsparse_attn_v4_gfx942.so",
+      "sha256": "a0ef196c7d6655629d3c0105bb1b6224ac473352097bf2e3b3f9dbcbd8400273"
+    }
+  }
+}

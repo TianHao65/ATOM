@@ -1,0 +1,878 @@
+{
+  "method": "All first-token and inter-chunk gaps of one second or more in profiler-off timed requests. All requests remain in the serving comparison.",
+  "baseline": [
+    {
+      "seed": 1000,
+      "phase": "decode_output_gap",
+      "start_unix": 1796269693.447029,
+      "end_unix": 1796269700.317734,
+      "duration_s": 6.870704885572195,
+      "request_e2e_ms": 22740.238311700523,
+      "observations": [
+        {
+          "time_unix": 1796269694.7402673,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269696.6067605,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269698.493559,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1000,
+      "phase": "decode_output_gap",
+      "start_unix": 1796269700.3425043,
+      "end_unix": 1796269706.124103,
+      "duration_s": 5.781598852016032,
+      "request_e2e_ms": 22740.238311700523,
+      "observations": [
+        {
+          "time_unix": 1796269700.3511446,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 1,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269702.2535923,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269704.1203604,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 100,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 100,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269706.012446,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 100,
+              "unit": "%"
+            },
+            "1": {
+              "value": 99,
+              "unit": "%"
+            },
+            "2": {
+              "value": 100,
+              "unit": "%"
+            },
+            "3": {
+              "value": 100,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1001,
+      "phase": "decode_output_gap",
+      "start_unix": 1796269712.1604266,
+      "end_unix": 1796269716.8353405,
+      "duration_s": 4.674913909286261,
+      "request_e2e_ms": 14819.470908492804,
+      "observations": [
+        {
+          "time_unix": 1796269713.646935,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269715.5188456,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 17,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1006,
+      "phase": "time_to_first_token",
+      "start_unix": 1796269762.5355399,
+      "end_unix": 1796269768.6273248,
+      "duration_s": 6.091784874908626,
+      "request_e2e_ms": 15774.313535541296,
+      "observations": [
+        {
+          "time_unix": 1796269762.8473055,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 1,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269764.7684762,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 0,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269766.6343818,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 0,
+              "unit": "%"
+            },
+            "1": {
+              "value": 100,
+              "unit": "%"
+            },
+            "2": {
+              "value": 0,
+              "unit": "%"
+            },
+            "3": {
+              "value": 100,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "time_unix": 1796269768.562775,
+          "foreign": [],
+          "ptl": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "4": {
+              "bdf": "0001:0b:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "5": {
+              "bdf": "0001:81:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "6": {
+              "bdf": "0001:a5:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "7": {
+              "bdf": "0001:c9:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "gfx_activity": {
+            "0": {
+              "value": 81,
+              "unit": "%"
+            },
+            "1": {
+              "value": 93,
+              "unit": "%"
+            },
+            "2": {
+              "value": 98,
+              "unit": "%"
+            },
+            "3": {
+              "value": 99,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "candidate": []
+}
