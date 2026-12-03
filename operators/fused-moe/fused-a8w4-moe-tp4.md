@@ -6,8 +6,12 @@ serving trials used PTL-enabled GPUs 4–7.
 [Operator PTL records](evidence/mega-tp-m2/tp4-checkpoint.json) ·
 [Paired serving PTL records](evidence/mega-tp-m2/ptl52-m2-ete-paired.json)
 
-Luo Cheng (`@luocheng25`) authored the M2 MoE revision tested here.
-TianHao65/ATOM adapted it for serving. [Original technical report](https://github.com/luocheng25/aiter/blob/mega-tp-a8w4-roofline-M2/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [Technical report at tested revision `cdf48a3b`](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [ATOM adapter patch](evidence/mega-tp-m2/atom-adapter.patch)
+Luo Cheng (`@luocheng25`) documents the two-stage gfx942 A8W4 MoE
+implementation and its roofline measurements in his M29 report.
+[Luo Cheng's original M29 technical report](https://github.com/luocheng25/aiter/blob/moe-a8w4-roofline-M29/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/README.md)
+
+The measurements below use Luo Cheng's M2 implementation at `cdf48a3b`.
+TianHao65/ATOM adapted M2 for serving. [Original M2 technical report](https://github.com/luocheng25/aiter/blob/mega-tp-a8w4-roofline-M2/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [M2 technical report at tested revision `cdf48a3b`](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [ATOM adapter patch](evidence/mega-tp-m2/atom-adapter.patch)
 
 ## What
 
