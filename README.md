@@ -11,9 +11,9 @@ FP8 index cache. Each arm timed eight 100K input / 1.5K output requests with
 89,984 cached input tokens per request. The December 1–3 reference runs used
 node 52, GPUs 0–3, with the profiler off.
 
-Each step keeps the earlier operators enabled. Repeated stage numbers show
-independent control starts for the next comparison. S2 and S4 were measured
-as separate starts on the same GPU quartet and timed prompts.
+Each step keeps the earlier operators enabled. The second S3 row is the
+control for the Dec 2 S5 comparison. S2 and S4 were measured as separate
+starts on the same GPU quartet and timed prompts.
 
 | Stage | Module and added operation | Operator report | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s | Measurement |
 |---|---|---|---:|---:|---:|---:|---|
@@ -24,8 +24,7 @@ as separate starts on the same GPU quartet and timed prompts.
 | S3 | Control for Prefill Indexer and Decode output projection | — | 501.03 | 6.521 | 10.279 | 145.90 | [Dec 2 control for S5](evidence/attention-followup/paired-serving.json) |
 | S4 | Indexer · Prefill TP4 query-row partitioning | [Prefill Indexer](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 464.07 | 6.737 | 10.589 | 141.71 | [Dec 3 isolated-stage run](evidence/operator-steps/prefill-indexer-row-partition.json) |
 | S5 | Attention output projection · Decode grouped GEMV with fused FP8 quantization | [Output projection and FP8 quantization](operators/output-projection/woa-m1-tp4.md#serving-profile) | 457.63 | 6.303 | 9.908 | 151.28 | [Dec 2 matched S3/S5](evidence/attention-followup/paired-serving.json) |
-| S5 | Control for Prefill contiguous sliding-window KV addressing | — | 459.79 | 6.463 | 10.157 | 115.38 | [Dec 3 control for S6, with request stalls](operators/sparse-attention/evidence/prefill-csa-study/serving/stream-gaps.json) |
-| S6 | CSA · Prefill contiguous sliding-window KV addressing | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) | 458.31 | 6.423 | 10.086 | 148.44 | [Dec 3 matched S5/S6](operators/sparse-attention/evidence/prefill-csa-study/serving/paired-serving.json) |
+| S6 | CSA · Prefill contiguous sliding-window KV addressing | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) | 458.31 | 6.423 | 10.086 | 148.44 | [Dec 3 serving result](operators/sparse-attention/evidence/prefill-csa-study/serving/paired-serving.json) |
 
 The Dec 1 combined run used the same cards and inputs as the historical S1
 reference. The Dec 2 and Dec 3 pairs include an additional target-shape
@@ -36,8 +35,7 @@ identical SSE output hashes. Model-level accuracy remains unmeasured.
 [Full serving report and Perfetto](serving/tp4-100k.md)
 
 The Dec 3 CSA trial saved **0.90–1.18 ms** of Prefill GPU work per rank.
-Its control had a **6.092 s** first-token gap and several **4.675–6.871 s**
-output gaps, which affected its throughput. [CSA serving trial](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) · [Gap telemetry](operators/sparse-attention/evidence/prefill-csa-study/serving/stream-gaps.json)
+[CSA serving trial and run notes](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving)
 
 ## Operator reports
 
