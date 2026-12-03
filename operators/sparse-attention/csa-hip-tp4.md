@@ -4,13 +4,18 @@
 isolated timing and the split sweep used GPU 4, and adapter validation used GPU 1.
 [Serving PTL telemetry](evidence/ptl-enabled/ptl-telemetry.json) · [Operator and adapter PTL receipts](evidence/ptl-enabled/operator-ptl.json) · [Split-sweep PTL receipts](evidence/decode-split-sweep/results.json)
 
+Silo provided the HIP CSA implementation evaluated here. The original code
+is from AITER's `tianxing/ballot-indexer-topk` branch at `3dcbc414`.
+TianHao65/ATOM contributed the tested contiguous-window Prefill variant.
+[Original AITER HIP CSA kernel and design notes](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L4-L27) · [Tested contiguous-window implementation](evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L139)
+
 ## What
 
 Set `ATOM_DSV41_HIP_SPARSE_ATTN_LIB` to run AITER HIP sparse attention in ATOM.
 The adapter passes compressed and window KV, CSR indices, the sink, and
 active RoPE tables. The gfx942 kernel fuses inverse RoPE into the BF16
 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA.
-[AITER gfx942 kernel design notes](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L4-L27) · [Original Prefill kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237) · [Original Decode split and combine kernels](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L282-L404) · [Upstream operator benchmark](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/op_tests/op_benchmarks/hip/bench_sparse_attn_v4_gfx942.py) · [ATOM adapter patch](evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](../indexer-topk/indexer-topk-tp4.md)
+[Original Prefill kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237) · [Original Decode split and combine kernels](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L282-L404) · [Upstream operator benchmark](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/op_tests/op_benchmarks/hip/bench_sparse_attn_v4_gfx942.py) · [ATOM adapter patch](evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](../indexer-topk/indexer-topk-tp4.md)
 
 ## Data
 

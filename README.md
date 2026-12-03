@@ -40,7 +40,7 @@ or first-token gaps. [Prefill CSA serving trial](operators/sparse-attention/csa-
 
 | Report | Latest verified result |
 |---|---|
-| [Fused MoE with A8W4 Routed Experts](operators/fused-moe/luocheng-a8w4-moe.md) | M2 reduced P50 ETE from 11.727 to 10.988 s in its matched 100K/1.5K comparison with TP4 E385/K7. |
+| [Fused MoE with A8W4 Routed Experts](operators/fused-moe/fused-a8w4-moe-tp4.md) | M2 reduced P50 ETE from 11.727 to 10.988 s in its matched 100K/1.5K comparison with TP4 E385/K7. |
 
 ## Combined TP4 serving
 
