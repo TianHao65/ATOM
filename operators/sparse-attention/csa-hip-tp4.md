@@ -1,4 +1,4 @@
-# gfx942 HIP sparse attention on DeepSeek-V4.1-Flash
+# Compressed Sparse Attention (CSA)
 
 **PTL was `Enabled / VECTOR,F8` on MI308X node 52.** Serving used GPU 0–3,
 isolated timing and the split sweep used GPU 4, and adapter validation used GPU 1.
@@ -10,7 +10,7 @@ Set `ATOM_DSV41_HIP_SPARSE_ATTN_LIB` to run AITER HIP sparse attention in ATOM.
 The adapter passes compressed and window KV, CSR indices, the sink, and
 active RoPE tables. The gfx942 kernel fuses inverse RoPE into the BF16
 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA.
-[AITER HIP kernel](https://github.com/ROCm/aiter/commit/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550) · [ATOM adapter patch](evidence/atom-adapter.patch) · [Ballot top-k report](../indexer-topk/indexer-topk-tp4.md)
+[AITER HIP kernel](https://github.com/ROCm/aiter/commit/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550) · [ATOM adapter patch](evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](../indexer-topk/indexer-topk-tp4.md)
 
 ## Data
 

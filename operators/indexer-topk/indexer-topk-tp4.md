@@ -1,4 +1,4 @@
-# FP8 indexer top-k on DeepSeek-V4.1-Flash
+# FP8 Indexer Scoring and Top-k Selection
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3 for serving,
 GPU 4 for the Prefill scorer sweep, and GPUs 4–7 for the isolated TP4

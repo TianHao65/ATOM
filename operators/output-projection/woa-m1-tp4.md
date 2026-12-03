@@ -1,4 +1,4 @@
-# M1 attention output projection on MI308X
+# Attention Output Projection and FP8 Quantization
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 5 for the isolated
 operator and GPUs 0–3 for serving.** All 169 operator guard samples had

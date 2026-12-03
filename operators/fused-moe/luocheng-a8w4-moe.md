@@ -1,4 +1,4 @@
-# Fused A8W4 MoE on DeepSeek-V4.1-Flash-1017-FP4PTPC
+# Fused MoE with A8W4 Routed Experts
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3** for the
 checkpoint-layer probe and paired serving test. The initial full-fusion
