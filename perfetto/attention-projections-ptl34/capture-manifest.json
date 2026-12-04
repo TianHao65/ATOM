@@ -1,0 +1,507 @@
+[
+  {
+    "phase": "decode",
+    "side": "before",
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "7dd6a0bde83bb9001534c4c1afe6bac80da47a8ff8c096e382e98fe0916cedfa",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 0,
+    "sample_decode_replay": 13,
+    "window_start_ns": 5512193762874228,
+    "window_end_ns": 5512193762964228,
+    "area_events": [
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0",
+        "ts_ns": 5512193762903648,
+        "dur_ns": 6839,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel_H_5120_NUM_KSPLIT_160_NUM_SINKHORN_ITERS_20_BLOCK_C_1024",
+        "ts_ns": 5512193762910488,
+        "dur_ns": 9959,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5512193762920448,
+        "dur_ns": 6159,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5512193762926608,
+        "dur_ns": 8200,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0",
+        "ts_ns": 5512193762903648,
+        "dur_ns": 6839,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel_H_5120_NUM_KSPLIT_160_NUM_SINKHORN_ITERS_20_BLOCK_C_1024",
+        "ts_ns": 5512193762910488,
+        "dur_ns": 9959,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5512193762920448,
+        "dur_ns": 6159,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5512193762926608,
+        "dur_ns": 8200,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5707,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 32498,
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0",
+        "ts": "5512193762903648",
+        "dur": "6839",
+        "track_id": 3
+      },
+      {
+        "id": 32500,
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel_H_5120_NUM_KSPLIT_160_NUM_SINKHORN_ITERS_20_BLOCK_C_1024",
+        "ts": "5512193762910488",
+        "dur": "9959",
+        "track_id": 3
+      },
+      {
+        "id": 32504,
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii",
+        "ts": "5512193762920448",
+        "dur": "6159",
+        "track_id": 3
+      },
+      {
+        "id": 32506,
+        "name": "kernel_gemm_0",
+        "ts": "5512193762926608",
+        "dur": "8200",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 45808,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5512193762874228",
+      "end": "5512193762964228"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "5b8c1da21cc78d9cd7ecbb33011ff37cc1d42f3803e4840619b4bfb305756337"
+  },
+  {
+    "phase": "decode",
+    "side": "after",
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "d798d0474d44a319de152aa5388710bd1611e7881e52702a4acb641cb2831578",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 0,
+    "sample_decode_replay": 13,
+    "window_start_ns": 5512978041892481,
+    "window_end_ns": 5512978041982481,
+    "area_events": [
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0",
+        "ts_ns": 5512978041924001,
+        "dur_ns": 6319,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5713,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel",
+        "ts_ns": 5512978041930321,
+        "dur_ns": 11680,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5713,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5512978041942002,
+        "dur_ns": 8959,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5713,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0",
+        "ts_ns": 5512978041924001,
+        "dur_ns": 6319,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5713,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel",
+        "ts_ns": 5512978041930321,
+        "dur_ns": 11680,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5713,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5512978041942002,
+        "dur_ns": 8959,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5713,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 32004,
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0",
+        "ts": "5512978041924001",
+        "dur": "6319",
+        "track_id": 3
+      },
+      {
+        "id": 32006,
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel",
+        "ts": "5512978041930321",
+        "dur": "11680",
+        "track_id": 3
+      },
+      {
+        "id": 32010,
+        "name": "kernel_gemm_0",
+        "ts": "5512978041942002",
+        "dur": "8959",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 44812,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5512978041892481",
+      "end": "5512978041982481"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "caec9278aec98c8523b2a37fb9458478aa208c62e4f88a13e01291442d7e17a2"
+  },
+  {
+    "phase": "prefill",
+    "side": "before",
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "7dd6a0bde83bb9001534c4c1afe6bac80da47a8ff8c096e382e98fe0916cedfa",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 0,
+    "sample_decode_replay": null,
+    "window_start_ns": 5512193271862486,
+    "window_end_ns": 5512193274062486,
+    "area_events": [
+      {
+        "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x224x64_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA1024_LBSPPB128_LBSPPM0_LPA4_LPB4_LPM0_LRVW8_LWPMn1_MIAV0_MIWT8_7_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO4_SVW8_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA8_VWB1_WSGRA0_WSGRB0_WS64_WG32_8_1",
+        "ts_ns": 5512193272172442,
+        "dur_ns": 1553568,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 187,
+        "grid": [
+          75776,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5512193273726011,
+        "dur_ns": 26519,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 188,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected": [
+      {
+        "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x224x64_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA1024_LBSPPB128_LBSPPM0_LPA4_LPB4_LPM0_LRVW8_LWPMn1_MIAV0_MIWT8_7_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO4_SVW8_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA8_VWB1_WSGRA0_WSGRB0_WS64_WG32_8_1",
+        "ts_ns": 5512193272172442,
+        "dur_ns": 1553568,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 187,
+        "grid": [
+          75776,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5512193273726011,
+        "dur_ns": 26519,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 188,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 837,
+        "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x224x64_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA1024_LBSPPB128_LBSPPM0_LPA4_LPB4_LPM0_LRVW8_LWPMn1_MIAV0_MIWT8_7_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO4_SVW8_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA8_VWB1_WSGRA0_WSGRB0_WS64_WG32_8_1",
+        "ts": "5512193272172442",
+        "dur": "1553568",
+        "track_id": 3
+      },
+      {
+        "id": 988,
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts": "5512193273726011",
+        "dur": "26519",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 45808,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5512193271587486",
+      "end": "5512193274337486"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": false,
+    "screenshot_sha256": "d3da0c9f035b4287e1a508bad7d290eb055d40473658a9f59f6be1a6183f7d92"
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "d798d0474d44a319de152aa5388710bd1611e7881e52702a4acb641cb2831578",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 0,
+    "sample_decode_replay": null,
+    "window_start_ns": 5512977572953637,
+    "window_end_ns": 5512977575153637,
+    "area_events": [
+      {
+        "name": "_batched_gemm_bf16_kernel_HAS_BIAS_0_BLOCK_SIZE_M_128_BLOCK_SIZE_N_128_BLOCK_SIZE_K_64_GROUP_SIZE_M_8_NUM_KSPLIT_1_SPLITK_BLOCK_SIZE_4096_EVEN_K_1_cache_modifier_NONE_num_warps_4_num_stages_2_waves_per_eu_2",
+        "ts_ns": 5512977573675615,
+        "dur_ns": 732843,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 183,
+        "grid": [
+          2,
+          512,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5512977574408459,
+        "dur_ns": 23199,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 184,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected": [
+      {
+        "name": "_batched_gemm_bf16_kernel_HAS_BIAS_0_BLOCK_SIZE_M_128_BLOCK_SIZE_N_128_BLOCK_SIZE_K_64_GROUP_SIZE_M_8_NUM_KSPLIT_1_SPLITK_BLOCK_SIZE_4096_EVEN_K_1_cache_modifier_NONE_num_warps_4_num_stages_2_waves_per_eu_2",
+        "ts_ns": 5512977573675615,
+        "dur_ns": 732843,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 183,
+        "grid": [
+          2,
+          512,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5512977574408459,
+        "dur_ns": 23199,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 184,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 889,
+        "name": "_batched_gemm_bf16_kernel_HAS_BIAS_0_BLOCK_SIZE_M_128_BLOCK_SIZE_N_128_BLOCK_SIZE_K_64_GROUP_SIZE_M_8_NUM_KSPLIT_1_SPLITK_BLOCK_SIZE_4096_EVEN_K_1_cache_modifier_NONE_num_warps_4_num_stages_2_waves_per_eu_2",
+        "ts": "5512977573675615",
+        "dur": "732843",
+        "track_id": 3
+      },
+      {
+        "id": 945,
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts": "5512977574408459",
+        "dur": "23199",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 44812,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5512977572953637",
+      "end": "5512977575153637"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "d071763dd8f022acfedd95aba1b0d8008972b5dba23c377f54bb3d96de28aa3e"
+  }
+]
