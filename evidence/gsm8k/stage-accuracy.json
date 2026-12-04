@@ -1,0 +1,119 @@
+{
+  "protocol": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "atom_commit": "5f6bdb75c19a0e4bc57512ef425973d53f0f54f4",
+    "aiter_commit": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+    "tp": 4,
+    "dspark": false,
+    "concurrency": 1,
+    "dataset": "openai/gsm8k",
+    "dataset_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "test_questions": 1319,
+    "fewshot": 3,
+    "lm_eval_version": "0.4.13",
+    "seeds": [
+      0,
+      1234,
+      1234,
+      1234
+    ],
+    "max_generated_tokens": 256,
+    "greedy_temperature": 0.0,
+    "stop": [
+      "Question:",
+      "</s>",
+      "<|im_end|>",
+      "<\uff5cend\u2581of\u2581sentence\uff5c>"
+    ],
+    "documents_sha256": "13ee343c128dbc3cee820f744d547416974a23f2ea356a454d4aa3376a35bd37",
+    "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
+  },
+  "verified_stages": 1,
+  "stages": {
+    "S0": {
+      "status": "verified",
+      "node": 34,
+      "started_utc": "2026-12-04T08:10:47.280158+00:00",
+      "finished_utc": "2026-12-04T08:27:51.730476+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1213,
+          "total": 1319,
+          "accuracy": 0.9196360879454132
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1212,
+          "total": 1319,
+          "accuracy": 0.9188779378316907
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "41f512061df2646e191cf4513435719f22b1a8f714a053b57a13ce24777ff031",
+      "evidence_sha256": {
+        "settings.json": "3e39f93d1614463222dcaaf86a2841acba106ee9752240e8ea89788fa36b6ac1",
+        "admission-before.json": "38bb17739829dbeb813cb4548bf337938a33b9d8c2c5b61e1cf6d1863a5f9149",
+        "admission-before-server.json": "30a3a4f4eacfd5fe6cc30675618e65c344f744ff2574404b521af1fb80919f7d",
+        "guard.jsonl": "09ba7ea9274e5a9a244fa248df4c87bb44e1d7790ff83ba48391477cc5edf363",
+        "cleanup.json": "c0d537a4db52d4de1e21a0469f98976fbaa25ed613a8b0a38e2768a7be7a2771",
+        "server.log": "df31d45a666890d8ff85978e5d183b49aa7cd251b71a080cdbf9a59e0208ba0e",
+        "accuracy/EVAL_PROTOCOL.json": "5784e553c2feec780fbfab30acf4327a32e7598865193dc2bc1cae0d40ccb44b",
+        "accuracy/EVAL_STATUS.json": "97a405704b509d575fbdd1546f2a669b3d04a1f90a5857f22d10c4f0dcf49002",
+        "aggregate": "4cecf9af8cdc36f49f90d5b4ca3dcff5a68988fd905776269c03091e23bd0cc8",
+        "samples": "78bf739f83511aa3fc7faa5742681549cc1c85f8cb9e994d99efd18ea6b8c162"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 245,
+        "inside_scoring_window": 196
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "verified_attempts": 1
+    },
+    "S1": {
+      "status": "pending"
+    },
+    "S2": {
+      "status": "pending"
+    },
+    "S3": {
+      "status": "pending"
+    },
+    "S4": {
+      "status": "pending"
+    },
+    "S5": {
+      "status": "pending"
+    },
+    "S6": {
+      "status": "pending"
+    },
+    "S7": {
+      "status": "pending"
+    },
+    "S8": {
+      "status": "pending"
+    }
+  }
+}

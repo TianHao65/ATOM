@@ -18,7 +18,7 @@ separate starts on the same GPU quartet and timed prompts.
 
 | Stage | Module and added operation | Operator report | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s | GSM8K exact match (strict / flex) |
 |---|---|---|---:|---:|---:|---:|---:|
-| S0 | Original ATOM | — | 613.67 | 7.411 | 11.727 | 126.67 | Pending |
+| S0 | Original ATOM | — | 613.67 | 7.411 | 11.727 | 126.67 | 91.96% / 91.89% |
 | S1 | MoE · Fused A8W4 routed expert compute and TP reduction | [Fused A8W4 MoE](operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 594.47 | 6.937 | 10.988 | 134.85 | Pending |
 | S2 | Indexer · Decode Wave-Ballot Top-k | [Decode Top-k](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 588.77 | 6.838 | 10.836 | 137.20 | Pending |
 | S3 | CSA · HIP sparse attention and inverse RoPE | [HIP CSA and inverse RoPE](operators/sparse-attention/csa-hip-tp4.md#rank-0-profile) | 502.92 | 6.557 | 10.363 | 143.56 | Pending |
@@ -28,8 +28,8 @@ separate starts on the same GPU quartet and timed prompts.
 | S7 | Attention input projection · Decode mHC/RMSNorm with fused FP8 quantization | [Decode Q/KV input projection](operators/input-projection/qkv-input-tp4.md#serving-impact) | 456.90 | 6.236 | 9.804 | 152.86 | Pending |
 | S8 | Attention output projection · Prefill BF16 grouped BMM | [Prefill output projection](operators/output-projection/woa-m1-tp4.md#serving-impact) | 435.54 | 6.223 | 9.763 | 153.56 | Pending |
 
-GSM8K is scored separately from the 100K serving benchmark. Pending stages
-await a matched PTL-enabled GSM8K run.
+GSM8K uses all 1,319 test questions, 3-shot prompts, C1, and greedy decoding
+with a 256-token generation cap. [GSM8K scores and run evidence](evidence/gsm8k/stage-accuracy.json)
 
 S8 reduced P50 TTFT by **5.11%**, P50 TPOT by **5.04%** and P50 ETE
 by **5.06%** versus the matched S6 start. S6 had a 2.24 s streaming gap.
@@ -41,7 +41,7 @@ reference. The Dec 2 and Dec 3 pairs include an additional target-shape
 warmup on each start. Use each pair's control to compare its serving
 metrics. The Dec 2 comparison timed the Prefill Indexer and Decode projection
 changes together. All eight pairs improved TTFT, TPOT, and ETE, with two
-identical SSE output hashes. Model-level accuracy remains unmeasured.
+identical SSE output hashes.
 [Full serving report and Perfetto](serving/tp4-100k.md)
 
 The Dec 3 CSA trial saved **0.90–1.18 ms** of Prefill GPU work per rank.
