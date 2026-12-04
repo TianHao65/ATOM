@@ -41,10 +41,10 @@ The single-wave result saves approximately 85.6 µs across 40 isolated layer
 calls. [Round timings and validation](evidence/decode-qkv.json) ·
 [Initial tile sweep](evidence/initial-sweep.json)
 
-The December 3 S6 100K/24 traces show approximately 1.11–1.13 ms of Q/KV
-input preparation per Decode replay across 40 layers, with about 0.19 ms
-from the separate input quantizer. The isolated test times the mHC output
-through `wqkv_a`, including the FP8 quantizer in each implementation.
+In the December 3 S6 100K/24 traces, GPU work for the mHC-to-`wqkv_a`
+chain across 40 layers was approximately 1.25–1.26 ms per Decode replay
+on each rank. The separate FP8 input quantizer accounted for about
+0.19 ms of that GPU work.
 [S6 serving profile](../sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) ·
 [Operator benchmark](evidence/bench_decode_qkv.py)
 
@@ -57,6 +57,14 @@ through `wqkv_a`, including the FP8 quantizer in each implementation.
 - The four-wave variant had a maximum gate difference of `1.19e-7`.
   The serving overlay selects the single-wave reducer.
 - Isolated graph replay matched eager output. The staged ATOM overlay
-  targets M1 Decode with the same per-token FP8 projection and awaits a
-  matched TP4 serving run. [ATOM dispatch patch](evidence/atom-decode-dispatch.patch) ·
-  [Report and counter data](evidence/decode-qkv.json)
+  targets M1 Decode with the same per-token FP8 projection.
+  [ATOM dispatch patch](evidence/atom-decode-dispatch.patch) ·
+  [Numerical results](evidence/decode-qkv.json)
+
+### Serving status
+
+The 100K/1.5K S6 control hit a GPU Hang in Prefill warmup before the
+timed requests. PTL read back as `Enabled / VECTOR,F8` before launch and
+`Disabled / N/A` after the failure. Another workload appeared during
+server startup. A matched serving result is pending.
+[Startup and PTL audit](../../evidence/attention-projections/serving-attempt.json)

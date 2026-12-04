@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-04",
+  "node": 52,
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "workload": {
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "concurrency": 1,
+    "requests": 8
+  },
+  "active_arm": "S6 control",
+  "state": "failed",
+  "status_reason": "RuntimeError('Server exited before readiness (134)')",
+  "hardware_messages": [
+    [
+      "GPU node-5",
+      "GPU Hang"
+    ]
+  ],
+  "timed_requests": 0,
+  "candidate_started": false,
+  "observed_other_workload_during_startup": true,
+  "startup_guard_samples": 184,
+  "first_other_workload_sample_unix": 1796362891.638827,
+  "ptl_readbacks": {
+    "before": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "before-server": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "after": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Disabled",
+        "ptl_format": "N/A"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Disabled",
+        "ptl_format": "N/A"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Disabled",
+        "ptl_format": "N/A"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Disabled",
+        "ptl_format": "N/A"
+      }
+    }
+  },
+  "later_read_only_node_snapshot": [
+    {
+      "gpu": 0,
+      "state": "Disabled",
+      "formats": "N/A"
+    },
+    {
+      "gpu": 1,
+      "state": "Disabled",
+      "formats": "N/A"
+    },
+    {
+      "gpu": 2,
+      "state": "Disabled",
+      "formats": "N/A"
+    },
+    {
+      "gpu": 3,
+      "state": "Disabled",
+      "formats": "N/A"
+    },
+    {
+      "gpu": 4,
+      "state": "Disabled",
+      "formats": "N/A"
+    },
+    {
+      "gpu": 5,
+      "state": "Disabled",
+      "formats": "N/A"
+    },
+    {
+      "gpu": 6,
+      "state": "Disabled",
+      "formats": "N/A"
+    },
+    {
+      "gpu": 7,
+      "state": "Disabled",
+      "formats": "N/A"
+    }
+  ],
+  "cleanup": {
+    "experiment_container_removed": true,
+    "port_free": true,
+    "owned_contexts": []
+  }
+}

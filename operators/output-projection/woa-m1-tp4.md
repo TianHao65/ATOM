@@ -166,7 +166,14 @@ another 8.02 ms in its 20 CK BMM calls. [S6 serving profile](../sparse-attention
 - The staged adapter dispatches the new kernel at the two measured
   Prefill sizes. The initial sweep favored the existing path at the
   128-row replay and final one-query shapes.
-- The staged dispatch awaits a matched TP4 serving run. TTFT, TPOT,
-  output hashes and model-level accuracy remain unmeasured for this
-  candidate. [ATOM dispatch patch](evidence/prefill/atom-prefill-dispatch.patch) ·
+- The validation uses isolated graph replay. [ATOM dispatch patch](evidence/prefill/atom-prefill-dispatch.patch) ·
   [Numerical checks](evidence/prefill/prefill-woa.json)
+
+### Serving status
+
+The 100K/1.5K S6 control hit a GPU Hang in Prefill warmup before the
+timed requests. PTL read back as `Enabled / VECTOR,F8` before launch and
+`Disabled / N/A` after the failure. Another workload appeared during
+server startup. TTFT, TPOT, ETE and model-level accuracy for the new
+projection remain unmeasured.
+[Startup and PTL audit](../../evidence/attention-projections/serving-attempt.json)
