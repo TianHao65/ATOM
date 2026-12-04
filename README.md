@@ -22,7 +22,7 @@ separate starts on the same GPU quartet and timed prompts.
 | S1 | MoE · Fused A8W4 routed expert compute and TP reduction | [Fused A8W4 MoE](operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 594.47 | 6.937 | 10.988 | 134.85 | Pending |
 | S2 | Indexer · Decode Wave-Ballot Top-k | [Decode Top-k](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 588.77 | 6.838 | 10.836 | 137.20 | 92.80% / 92.72% |
 | S3 | CSA · HIP sparse attention and inverse RoPE | [HIP CSA and inverse RoPE](operators/sparse-attention/csa-hip-tp4.md#rank-0-profile) | 502.92 | 6.557 | 10.363 | 143.56 | Pending |
-| S4 | Indexer · Prefill TP4 query-row partitioning | [Prefill Indexer](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 464.07 | 6.737 | 10.589 | 141.71 | Pending |
+| S4 | Indexer · Prefill TP4 query-row partitioning | [Prefill Indexer](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 464.07 | 6.737 | 10.589 | 141.71 | 92.72% / 92.65% |
 | S5 | Attention output projection · Decode grouped GEMV with fused FP8 quantization | [Output projection and FP8 quantization](operators/output-projection/woa-m1-tp4.md#serving-profile) | 457.63 | 6.303 | 9.908 | 151.28 | 93.86% / 93.78% |
 | S6 | CSA · Prefill contiguous sliding-window KV addressing | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) | 458.98 | 6.553 | 10.284 | 139.48 | Pending |
 | S7 | Attention input projection · Decode mHC/RMSNorm with fused FP8 quantization | [Decode Q/KV input projection](operators/input-projection/qkv-input-tp4.md#serving-impact) | 456.90 | 6.236 | 9.804 | 152.86 | 92.34% / 92.27% |
