@@ -30,7 +30,7 @@
     "documents_sha256": "13ee343c128dbc3cee820f744d547416974a23f2ea356a454d4aa3376a35bd37",
     "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
   },
-  "verified_stages": 3,
+  "verified_stages": 4,
   "stages": {
     "S0": {
       "status": "verified",
@@ -126,7 +126,8 @@
       }
     },
     "S1": {
-      "status": "pending"
+      "status": "pending",
+      "note": "Repeat on the S0 quartet is in progress."
     },
     "S2": {
       "status": "pending"
@@ -138,7 +139,124 @@
       "status": "pending"
     },
     "S5": {
-      "status": "pending"
+      "status": "verified",
+      "node": 34,
+      "started_utc": "2026-12-04T08:51:29.278483+00:00",
+      "finished_utc": "2026-12-04T09:06:51.422606+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1238,
+          "total": 1319,
+          "accuracy": 0.9385898407884761
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1237,
+          "total": 1319,
+          "accuracy": 0.9378316906747536
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "1da786107ce4ae91624e3fd0f508b531245eaf7c379af8e41eff796a12521bf2",
+      "evidence_sha256": {
+        "settings.json": "169689965df28d4685cd532c014760c5a2fb1f0fde447fa25fc2fc3f7606ca31",
+        "admission-before.json": "3f690dc309f3adabaf749d189412fbb17eae547334bdebfcab3f61f3d4314eff",
+        "admission-before-server.json": "3ad20f8767b04345664d9537a13c609be55f1d9d32d82df42a501d12c14b6206",
+        "guard.jsonl": "7c678fa66756496696f3bfd79cbf5d95ec59d53848eee7cbc75032ed78b8cec5",
+        "cleanup.json": "ff23262ce899ba0b88d8403dc3138755202e026c9ac1d02bc4a275cb3adbe47b",
+        "server.log": "2629452deea19e24f2b124f0daff13a99c3465949689812f96d277d8ab5fa81d",
+        "accuracy/EVAL_PROTOCOL.json": "5784e553c2feec780fbfab30acf4327a32e7598865193dc2bc1cae0d40ccb44b",
+        "accuracy/EVAL_STATUS.json": "7fa636d46afc3c73fb6918e5c52460af606d683d2a33fafc40f61a2397ce41ec",
+        "aggregate": "53695513f40c5f6c2a81524ad11c65d850e7b484151c2f90b573b8bf4928cf53",
+        "samples": "740760dcbf0b8f6f747fb04645f529872821625ecfd79904050bac6828c56147"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 226,
+        "inside_scoring_window": 176
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "verified_attempts": 1,
+      "paired_correctness_vs_s0": {
+        "strict-match": {
+          "both_correct": 1196,
+          "s0_only_correct": 17,
+          "stage_only_correct": 42,
+          "both_wrong": 64
+        },
+        "flexible-extract": {
+          "both_correct": 1195,
+          "s0_only_correct": 17,
+          "stage_only_correct": 42,
+          "both_wrong": 65
+        }
+      },
+      "dispatch_coverage": {
+        "stage": "S5",
+        "server_log_sha256": "2629452deea19e24f2b124f0daff13a99c3465949689812f96d277d8ab5fa81d",
+        "scored_examples": 1319,
+        "post_ready_http_200_completions": 1319,
+        "post_ready_logged_prefill_request_ids": 1319,
+        "full_evaluation_prefill_log_coverage": true,
+        "shapes": {
+          "scheduled_prefill_rows_max": 922,
+          "logged_prefill_context_max": 922,
+          "recorded_prefill_buckets": [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ],
+          "inferred_prefill_rows_upper_bound": 1024,
+          "long_prefill_indexer_candidate_batches": 0,
+          "long_prefill_indexer_excluded_by_shape": true
+        },
+        "decode_recorded_buckets": [
+          1
+        ],
+        "c1_m1_decode_shape_supported": true,
+        "startup_markers": {
+          "ballot_library_loads": 4,
+          "hip_attention_library_paths": [
+            "/bench/libsparse_attn_v4_gfx942.so"
+          ],
+          "hip_attention_first_dispatches": [
+            {
+              "phase": "Decode",
+              "fused_inverse_rope": true
+            },
+            {
+              "phase": "Prefill",
+              "fused_inverse_rope": true
+            }
+          ]
+        },
+        "post_ready_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        }
+      }
     },
     "S6": {
       "status": "pending"
@@ -387,6 +505,82 @@
       }
     }
   },
+  "additional_s1_runs": [
+    {
+      "status": "verified",
+      "node": 52,
+      "started_utc": "2026-12-04T08:14:12.253084+00:00",
+      "finished_utc": "2026-12-04T09:07:46.074196+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 162,
+          "total": 1319,
+          "accuracy": 0.12282031842304776
+        },
+        "exact_match,flexible-extract": {
+          "correct": 162,
+          "total": 1319,
+          "accuracy": 0.12282031842304776
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "f306fa95438b621cb0e4d3112d3cb7936aac473b4025399cbcb23cc8a334ad72",
+      "evidence_sha256": {
+        "settings.json": "9a52c81f5bc276cbf2b969383c9b439fb4870e4c31f3731ba76d6154f993da30",
+        "admission-before.json": "4fa8f683809f7428cba9bb7dbb7196d9e6545e1b6ad144ae6b657674582b5d0e",
+        "admission-before-server.json": "5fdcc3bf8017343c9b17431c616c0e71200538c1dddd6d9af7277e19c881359e",
+        "guard.jsonl": "07098827cf565b0b1b3e61dd2f0e2200982e63bcf9f80d820e64ac5d2f4141b6",
+        "cleanup.json": "283d9b093bde1e16f8c0f5b6af645a04df73fc943b0d883044fe67394996ac18",
+        "server.log": "92f5d221fcd130b240595837834d64b141ef96ee8c689e3405a64a108791243c",
+        "accuracy/EVAL_PROTOCOL.json": "b40014bfd3fba666be85a8ed44c23bed7b47a89fdf44ce8a77d7ea77177d0a7d",
+        "accuracy/EVAL_STATUS.json": "b44525bff962d9b1b58a8d93d6040b3a5fb002f7b81313ef3fccb7b66140a6e4",
+        "aggregate": "d2db0df1d4b06f16afb859e7fe869b4eaf74ad5cd872e1981e0810234f940605",
+        "samples": "e8ad98b34fbbd296a247c3b10c39c93ecad935352fc38db7bed111be3554c669"
+      },
+      "gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 691,
+        "inside_scoring_window": 613
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 3,
+        "evaluation": 209
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "verified_attempts": 1,
+      "paired_correctness_vs_s0": {
+        "strict-match": {
+          "both_correct": 157,
+          "s0_only_correct": 1056,
+          "stage_only_correct": 5,
+          "both_wrong": 101
+        },
+        "flexible-extract": {
+          "both_correct": 157,
+          "s0_only_correct": 1055,
+          "stage_only_correct": 5,
+          "both_wrong": 102
+        }
+      },
+      "interpretation": "Initial S1 measurement on node 52 GPUs 4\u20137. The score is recorded separately while the same recipe is repeated on the S0 quartet."
+    }
+  ],
   "s7_s8_completion_pairs": {
     "exact_matches": 1319,
     "total": 1319
