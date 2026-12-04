@@ -21,7 +21,7 @@ separate starts on the same GPU quartet and timed prompts.
 | S0 | Original ATOM | — | 613.67 | 7.411 | 11.727 | 126.67 | 91.96% / 91.89% |
 | S1 | MoE · Fused A8W4 routed expert compute and TP reduction | [Fused A8W4 MoE](operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 594.47 | 6.937 | 10.988 | 134.85 | 92.80% / 92.72% |
 | S2 | Indexer · Decode Wave-Ballot Top-k | [Decode Top-k](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 588.77 | 6.838 | 10.836 | 137.20 | 92.80% / 92.72% |
-| S3 | CSA · HIP sparse attention and inverse RoPE | [HIP CSA and inverse RoPE](operators/sparse-attention/csa-hip-tp4.md#rank-0-profile) | 502.92 | 6.557 | 10.363 | 143.56 | Pending |
+| S3 | CSA · HIP sparse attention and inverse RoPE | [HIP CSA and inverse RoPE](operators/sparse-attention/csa-hip-tp4.md#rank-0-profile) | 502.92 | 6.557 | 10.363 | 143.56 | 92.72% / 92.65% |
 | S4 | Indexer · Prefill TP4 query-row partitioning | [Prefill Indexer](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 464.07 | 6.737 | 10.589 | 141.71 | 92.72% / 92.65% |
 | S5 | Attention output projection · Decode grouped GEMV with fused FP8 quantization | [Output projection and FP8 quantization](operators/output-projection/woa-m1-tp4.md#serving-profile) | 457.63 | 6.303 | 9.908 | 151.28 | 93.86% / 93.78% |
 | S6 | CSA · Prefill contiguous sliding-window KV addressing | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) | 458.98 | 6.553 | 10.284 | 139.48 | 92.34% / 92.27% |
@@ -31,6 +31,7 @@ separate starts on the same GPU quartet and timed prompts.
 GSM8K uses all 1,319 test questions, 3-shot prompts, C1, and greedy decoding
 with a 256-token generation cap. [GSM8K scores and run evidence](evidence/gsm8k/stage-accuracy.json)
 The short GSM8K prompts kept the original Prefill Indexer and Prefill `wo_a` paths in S8.
+S1 and S6 use their single-server repeats. The evidence includes the earlier short-output trials and the PTL rejection of the initial S3 trial.
 
 S8 reduced P50 TTFT by **5.11%**, P50 TPOT by **5.04%** and P50 ETE
 by **5.06%** versus the matched S6 start. S6 had a 2.24 s streaming gap.

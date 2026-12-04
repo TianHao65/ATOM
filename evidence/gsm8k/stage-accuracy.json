@@ -30,7 +30,7 @@
     "documents_sha256": "13ee343c128dbc3cee820f744d547416974a23f2ea356a454d4aa3376a35bd37",
     "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
   },
-  "verified_stages": 8,
+  "verified_stages": 9,
   "stages": {
     "S0": {
       "status": "verified",
@@ -340,9 +340,124 @@
       }
     },
     "S3": {
-      "status": "rejected",
+      "status": "verified",
+      "node": 52,
+      "started_utc": "2026-12-04T10:23:11.837922+00:00",
+      "finished_utc": "2026-12-04T10:39:02.375781+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1223,
+          "total": 1319,
+          "accuracy": 0.9272175890826384
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1222,
+          "total": 1319,
+          "accuracy": 0.9264594389689158
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "196732d26a718c4f515889d47faa85addb751de699da7da6515067f3661e32ae",
+      "evidence_sha256": {
+        "settings.json": "a4db5a4afc26aa442a75aeaaf493cf90cef97aa1456c84a67ecc590da950c384",
+        "admission-before.json": "0625e810abab55f2f1512bfdaf475f8aa40ca411907b5a9283f899cc0bab0430",
+        "admission-before-server.json": "4213a6db4af76aa7d2230c3636bcf76f9717ff656fff6d768c5e0802c87da559",
+        "guard.jsonl": "9fcb39b12e0a6ae0a93ce84283992632bff5eed5384ae3d1878f83c8d3313536",
+        "cleanup.json": "d22f17ba1d21f4960318e3b90beb75fa4b4b6d71519f93635402092c8e9d3fb8",
+        "server.log": "373db65f1acb4f35036f70a1db5218979a3eba46674b226db7c066b00b3c7ac6",
+        "accuracy/EVAL_PROTOCOL.json": "d296077cfaa9c344753c5e2899194abc02cadccc6735f9e5b9ab7ac9dea78841",
+        "accuracy/EVAL_STATUS.json": "f32379c2978b9434b14dfb00f295df1995bef82217f1b7186b2d8832c27bde4f",
+        "aggregate": "cc91a473a5bb3adb5837eb47a1aa8475b64da6ae3420f6f7d451fa50836acb34",
+        "samples": "2943b48997344ce645b9374c3d9a117625246c50f4e044ea780d68abd5972582"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 235,
+        "inside_scoring_window": 181
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "verified_attempts": 1,
       "rejected_attempts_by_reason": {
         "PTL mismatch or unavailable readback during loading": 1
+      },
+      "paired_correctness_vs_s0": {
+        "strict-match": {
+          "both_correct": 1189,
+          "s0_only_correct": 24,
+          "stage_only_correct": 34,
+          "both_wrong": 72
+        },
+        "flexible-extract": {
+          "both_correct": 1188,
+          "s0_only_correct": 24,
+          "stage_only_correct": 34,
+          "both_wrong": 73
+        }
+      },
+      "dispatch_coverage": {
+        "stage": "S3",
+        "server_log_sha256": "373db65f1acb4f35036f70a1db5218979a3eba46674b226db7c066b00b3c7ac6",
+        "scored_examples": 1319,
+        "post_ready_http_200_completions": 1319,
+        "post_ready_logged_prefill_request_ids": 1319,
+        "full_evaluation_prefill_log_coverage": true,
+        "shapes": {
+          "scheduled_prefill_rows_max": 922,
+          "logged_prefill_context_max": 922,
+          "recorded_prefill_buckets": [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ],
+          "inferred_prefill_rows_upper_bound": 1024
+        },
+        "decode_recorded_buckets": [
+          1
+        ],
+        "c1_m1_decode_shape_supported": true,
+        "startup_markers": {
+          "ballot_library_loads": 4,
+          "hip_attention_library_paths": [
+            "/bench/libsparse_attn_v4_gfx942.so"
+          ],
+          "hip_attention_first_dispatches": [
+            {
+              "phase": "Decode",
+              "fused_inverse_rope": true
+            },
+            {
+              "phase": "Prefill",
+              "fused_inverse_rope": true
+            }
+          ]
+        },
+        "post_ready_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        }
       }
     },
     "S4": {
@@ -1181,6 +1296,10 @@
   ],
   "completion_comparisons": {
     "S1/S2": {
+      "identical_visible_completions": 1319,
+      "total": 1319
+    },
+    "S3/S4": {
       "identical_visible_completions": 1319,
       "total": 1319
     },
