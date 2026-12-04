@@ -2,14 +2,16 @@
 
 **All reported benchmarks used MI308X GPUs with PTL `Enabled / VECTOR,F8`.**
 
-[Cumulative serving results](#attention-follow-up-100k-serving) · [Operator reports](#operator-reports) · [Prior serving comparisons](#combined-tp4-serving)
+[Cumulative serving results](#attention-follow-up-100k-serving) · [Latest attention projection comparison](serving/attention-projections-tp4-100k.md) · [Operator reports](#operator-reports) · [Prior serving comparisons](#combined-tp4-serving)
 
 ## Attention follow-up 100K serving
 
 DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`, TP4 C1, DSpark off, BF16 KV,
 FP8 index cache. Each arm timed eight 100K input / 1.5K output requests with
-89,984 cached input tokens per request. The December 1–3 reference runs used
-node 52, GPUs 0–3, with the profiler off.
+89,984 cached input tokens per request. S0–S5 use the December 1–3
+measurements from node 52, GPUs 0–3. S6–S8 use the December 4
+matched comparison on node 34, GPUs 0–3. The profiler was inactive during
+timed requests.
 
 Each step keeps the earlier operators enabled. S2 and S4 were measured as
 separate starts on the same GPU quartet and timed prompts.
@@ -22,7 +24,14 @@ separate starts on the same GPU quartet and timed prompts.
 | S3 | CSA · HIP sparse attention and inverse RoPE | [HIP CSA and inverse RoPE](operators/sparse-attention/csa-hip-tp4.md#rank-0-profile) | 502.92 | 6.557 | 10.363 | 143.56 | [Dec 1 combined repeat](evidence/combined-tp4/repeat.json) |
 | S4 | Indexer · Prefill TP4 query-row partitioning | [Prefill Indexer](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 464.07 | 6.737 | 10.589 | 141.71 | [Dec 3 isolated-stage run](evidence/operator-steps/prefill-indexer-row-partition.json) |
 | S5 | Attention output projection · Decode grouped GEMV with fused FP8 quantization | [Output projection and FP8 quantization](operators/output-projection/woa-m1-tp4.md#serving-profile) | 457.63 | 6.303 | 9.908 | 151.28 | [Dec 2 serving result](evidence/attention-followup/paired-serving.json) |
-| S6 | CSA · Prefill contiguous sliding-window KV addressing | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) | 458.31 | 6.423 | 10.086 | 148.44 | [Dec 3 serving result](operators/sparse-attention/evidence/prefill-csa-study/serving/paired-serving.json) |
+| S6 | CSA · Prefill contiguous sliding-window KV addressing | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) | 458.98 | 6.553 | 10.284 | 139.48 | [Dec 4 matched S6–S8](serving/attention-projections-tp4-100k.md#benchmarking-and-profiling) |
+| S7 | Attention input projection · Decode mHC/RMSNorm with fused FP8 quantization | [Decode Q/KV input projection](operators/input-projection/qkv-input-tp4.md#serving-impact) | 456.90 | 6.236 | 9.804 | 152.86 | [Dec 4 matched S6–S8](serving/attention-projections-tp4-100k.md#benchmarking-and-profiling) |
+| S8 | Attention output projection · Prefill BF16 grouped BMM | [Prefill output projection](operators/output-projection/woa-m1-tp4.md#serving-impact) | 435.54 | 6.223 | 9.763 | 153.56 | [Dec 4 matched S6–S8](serving/attention-projections-tp4-100k.md#benchmarking-and-profiling) |
+
+S8 reduced P50 TTFT by **5.11%**, P50 TPOT by **5.04%** and P50 ETE
+by **5.06%** versus the matched S6 start. S6 had a 2.24 s streaming gap.
+Throughput includes every timed request.
+[December 4 serving report and Perfetto](serving/attention-projections-tp4-100k.md)
 
 The Dec 1 combined run used the same cards and inputs as the historical S1
 reference. The Dec 2 and Dec 3 pairs include an additional target-shape

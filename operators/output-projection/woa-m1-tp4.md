@@ -169,11 +169,12 @@ another 8.02 ms in its 20 CK BMM calls. [S6 serving profile](../sparse-attention
 - The validation uses isolated graph replay. [ATOM dispatch patch](evidence/prefill/atom-prefill-dispatch.patch) ·
   [Numerical checks](evidence/prefill/prefill-woa.json)
 
-### Serving status
+### Serving impact
 
-The 100K/1.5K S6 control hit a GPU Hang in Prefill warmup before the
-timed requests. PTL read back as `Enabled / VECTOR,F8` before launch and
-`Disabled / N/A` after the failure. Another workload appeared during
-server startup. TTFT, TPOT, ETE and model-level accuracy for the new
-projection remain unmeasured.
-[Startup and PTL audit](../../evidence/attention-projections/serving-attempt.json)
+The matched 100K/1.5K TP4 C1 run on node 34, GPUs 0–3, used PTL
+`Enabled / VECTOR,F8` and kept the Decode Q/KV optimization in both arms.
+Prefill `wo_a` reduced P50 TTFT from 456.90 to 435.54 ms (−4.67%) and
+P50 ETE from 9.804 to 9.763 s (−0.41%). The 100K/24 traces show 20 tuned
+BMM launches per chunk per rank. GPU work for `wo_a` and FP8 quantization
+across the two chunks went from 40.08–40.13 to 19.57–19.70 ms per rank.
+[Matched serving report and Perfetto](../../serving/attention-projections-tp4-100k.md)

@@ -61,10 +61,13 @@ on each rank. The separate FP8 input quantizer accounted for about
   [ATOM dispatch patch](evidence/atom-decode-dispatch.patch) ·
   [Numerical results](evidence/decode-qkv.json)
 
-### Serving status
+### Serving impact
 
-The 100K/1.5K S6 control hit a GPU Hang in Prefill warmup before the
-timed requests. PTL read back as `Enabled / VECTOR,F8` before launch and
-`Disabled / N/A` after the failure. Another workload appeared during
-server startup. A matched serving result is pending.
-[Startup and PTL audit](../../evidence/attention-projections/serving-attempt.json)
+The matched 100K/1.5K TP4 C1 comparison on node 34, GPUs 0–3, used PTL
+`Enabled / VECTOR,F8`. With the Decode projection enabled, P50 TPOT
+went from 6.553 to 6.236 ms/token (−4.85%) and P50 ETE from 10.284 to
+9.804 s (−4.67%). All eight paired output hashes matched. The standalone
+FP8 quantizer's 40 launches per Decode replay were absent on all four
+ranks, and GPU work for the input projection chain fell by 0.159–0.168 ms
+per replay across the ranks.
+[Matched serving report and Perfetto](../../serving/attention-projections-tp4-100k.md)
