@@ -1,0 +1,96 @@
+{
+  "run_id": "ed9696d2561b",
+  "date_utc": "2026-12-04",
+  "ptl": {
+    "gpu": 0,
+    "bdf": "0000:0a:00.0",
+    "state": "Enabled",
+    "format": "VECTOR,F8"
+  },
+  "ptl_unchanged": true,
+  "admitted_without_foreign_processes": true,
+  "node": 52,
+  "guard_samples": 18,
+  "guard_samples_with_foreign_activity": 0,
+  "first_foreign_sample_unix": null,
+  "last_empty_sample_before_foreign_unix": 1796362394.3709414,
+  "foreign_process_present_after_run": true,
+  "cleanup": {
+    "container_removed": true,
+    "owned_gpu_processes": []
+  },
+  "paired_rounds_before_any_observed_overlap": [
+    {
+      "rows": 8192,
+      "measurement": "wo_a",
+      "baseline": "S6 torch.bmm",
+      "candidate": "AITER Triton 128x128x64x8x4x2x32",
+      "paired": {
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "baseline_us": 1534.9185943603516,
+        "candidate_us": 713.148021697998,
+        "change_percent": -53.538381493437505
+      }
+    },
+    {
+      "rows": 8192,
+      "measurement": "wo_a+FP8",
+      "baseline": "S6 torch.bmm",
+      "candidate": "AITER Triton 128x128x64x8x4x2x32",
+      "paired": {
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "baseline_us": 1575.6939888000488,
+        "candidate_us": 735.4457855224609,
+        "change_percent": -53.325595531240744
+      }
+    },
+    {
+      "rows": 2048,
+      "measurement": "wo_a",
+      "baseline": "S6 torch.bmm",
+      "candidate": "AITER Triton 128x128x64x4x4x2x16",
+      "paired": {
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "baseline_us": 391.9837474822998,
+        "candidate_us": 190.46560525894165,
+        "change_percent": -51.409820819792486
+      }
+    },
+    {
+      "rows": 2048,
+      "measurement": "wo_a+FP8",
+      "baseline": "S6 torch.bmm",
+      "candidate": "AITER Triton 128x128x64x4x4x2x16",
+      "paired": {
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "baseline_us": 400.0805377960205,
+        "candidate_us": 197.6351261138916,
+        "change_percent": -50.60116465483879
+      }
+    }
+  ]
+}

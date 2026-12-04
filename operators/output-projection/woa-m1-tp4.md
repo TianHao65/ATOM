@@ -103,3 +103,70 @@ Each selected chain includes `wo_b`. [Capture manifest and original trace hashes
   hashes. Model-level accuracy remains unmeasured.
 - PTL readbacks matched before and after testing. Cleanup confirmed the
   owned container and GPU processes had exited. [Numeric and cleanup audit](evidence/woa-m1-audit.json)
+
+## Prefill BF16 Grouped Output Projection
+
+**PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 0.**
+[Device and ownership audit](evidence/prefill/isolated-benchmark-audit.json)
+
+ROCm/ATOM supplies the original BF16 `torch.bmm` path. ROCm/AITER supplies
+the Triton grouped BMM. TianHao65/ATOM measured its tile configurations
+with the TP4 Prefill geometry.
+[Original ATOM projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L439-L468) ·
+[Original AITER implementation](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gemm/batched/batched_gemm_bf16.py) ·
+[Operator benchmark](evidence/prefill/bench_prefill_woa.py)
+
+### What
+
+The experimental Prefill dispatch writes the FP32 accumulation back to
+the BF16 `[M,G,N]` backing tensor. The PTPC `wo_b` consumes that contiguous
+tensor using its existing per-token FP8 quantization. A separate M1 Decode
+dispatch handles the existing fused GEMV.
+
+### Data
+
+| Parameter | Setting |
+|---|---|
+| Checkpoint | DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`, TP4 rank 0 |
+| Device and runtime | MI308X gfx942, 80 CUs, image `cfd987217fc4`, ROCm 7.2.4, PyTorch 2.10.0, AITER `ad0d5e20` |
+| Main shapes | `G=2, N=1024, K=4096` per rank. `M=8192` and `M=2048` with 1,952 live rows |
+| Bounded replay checks | `M=128` and the final `M=1` query |
+| Operands | 40 real rank-local checkpoint weight slices dequantized to BF16 using the ATOM loader's conversion, plus seeded BF16 inputs |
+| Layout | `X[M,G,K]`, `W[G,N,K]`, `Y[M,G,N]` with contiguous backing tensors and transposed views at the existing BMM call |
+| Timing | Alternating GPU-event rounds, with 40 rotating weights per graph replay |
+
+### Benchmarking and Profiling
+
+| Rows (live) | Timed operation | S6 (µs/call) | Tuned Triton (µs/call) | Change |
+|---|---|---:|---:|---:|
+| 8,192 (8,192) | BF16 `wo_a` | 1,534.919 | **713.148** | **−53.54%** |
+| 8,192 (8,192) | `wo_a` and per-token FP8 quantization | 1,575.694 | **735.446** | **−53.33%** |
+| 2,048 (1,952) | BF16 `wo_a` | 391.984 | **190.466** | **−51.41%** |
+| 2,048 (1,952) | `wo_a` and per-token FP8 quantization | 400.081 | **197.635** | **−50.60%** |
+
+The final confirmation used five paired rounds of four graph replays. The
+18 timing guard samples contained no foreign GPU contexts. Both sizes use
+a 128×128×64 tile, four waves and two stages. The 8,192-row tuning uses an
+eight-row tile group and a 32-wide MFMA instruction. The 2,048-row tuning
+uses a four-row tile group and a 16-wide MFMA instruction. The standalone
+gains across the historical 20 calls per chunk correspond to about 20.47 ms
+of isolated BMM GPU work. [Round timings and exact configs](evidence/prefill/prefill-woa.json) ·
+[Initial tile sweep](evidence/prefill/initial-sweep.json)
+
+The original December 3 100K/24 S6 rank-0 profile recorded 20 large-chunk
+CK BMM calls totaling approximately 30.82 ms. The 2,048-row chunk contributed
+another 8.02 ms in its 20 CK BMM calls. [S6 serving profile](../sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving)
+
+### Validation
+
+- On six checkpoint layers, the maximum relative RMSE was `3.77e-5`
+  for BF16 outputs and `2.87e-4` after dequantizing the FP8 outputs.
+  All padded output rows were zero, and the largest relative scale
+  error was 0.461%.
+- The staged adapter dispatches the new kernel at the two measured
+  Prefill sizes. The initial sweep favored the existing path at the
+  128-row replay and final one-query shapes.
+- The staged dispatch awaits a matched TP4 serving run. TTFT, TPOT,
+  output hashes and model-level accuracy remain unmeasured for this
+  candidate. [ATOM dispatch patch](evidence/prefill/atom-prefill-dispatch.patch) ·
+  [Numerical checks](evidence/prefill/prefill-woa.json)

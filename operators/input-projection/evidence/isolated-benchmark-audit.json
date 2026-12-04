@@ -1,0 +1,67 @@
+{
+  "run_id": "c38f948b3948",
+  "date_utc": "2026-12-04",
+  "ptl": {
+    "gpu": 1,
+    "bdf": "0000:80:00.0",
+    "state": "Enabled",
+    "format": "VECTOR,F8"
+  },
+  "ptl_unchanged": true,
+  "admitted_without_foreign_processes": true,
+  "node": 52,
+  "guard_samples": 20,
+  "guard_samples_with_foreign_activity": 3,
+  "first_foreign_sample_unix": 1796362397.46119,
+  "last_empty_sample_before_foreign_unix": 1796362396.495568,
+  "foreign_process_present_after_run": true,
+  "cleanup": {
+    "container_removed": true,
+    "owned_gpu_processes": []
+  },
+  "paired_rounds_before_any_observed_overlap": [
+    {
+      "rows": 1,
+      "measurement": "mHC+FP8+wqkv_a",
+      "baseline": "S6 separate AITER quantization",
+      "candidate": "row vector, 1 wave",
+      "paired": {
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "baseline_us": 29.034826159477234,
+        "candidate_us": 26.893630623817444,
+        "change_percent": -7.374576737256899
+      }
+    },
+    {
+      "rows": 1,
+      "measurement": "mHC+FP8+wqkv_a",
+      "baseline": "S6 separate AITER quantization",
+      "candidate": "row vector, 4 waves",
+      "paired": {
+        "rounds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "baseline_us": 29.033231735229492,
+        "candidate_us": 26.270052790641785,
+        "change_percent": -9.517297177891537
+      }
+    }
+  ]
+}

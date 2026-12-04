@@ -1,0 +1,1477 @@
+{
+  "parameters": {
+    "groups": 2,
+    "n": 1024,
+    "k": 4096,
+    "tp_rank": 0,
+    "cu_count": 80,
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+    "checkpoint_metadata_sha256": {
+      "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+      "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+    },
+    "ptl": {
+      "gpu": 0,
+      "bdf": "0000:0a:00.0",
+      "state": "Enabled",
+      "format": "VECTOR,F8"
+    },
+    "seed": 61842,
+    "weight_layers": 40
+  },
+  "shapes": [
+    {
+      "rows": 8192,
+      "live_rows": 8192,
+      "configs": {
+        "AITER Triton default": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 32x64x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 32,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x64x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x64x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x32x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x64x8x4x2x32": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x256x64x8x8x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x64x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x64x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x32x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x64x8x4x3x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 4,
+          "num_stages": 3,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x128x4x8x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x256x32x8x8x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x256x64x4x8x2x32": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x64x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x128x32x4x8x2x16": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x128x64x4x8x2x32": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x256x32x4x8x2x32": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        }
+      },
+      "errors": {},
+      "tuning": {
+        "S6 torch.bmm": {
+          "p50_us": 1563.9796257019043,
+          "rounds_us": [
+            3648.55162302653,
+            1563.9796257019043,
+            1534.6816380818684
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 738.8978004455566,
+          "rounds_us": [
+            1058.7417284647624,
+            738.8978004455566,
+            686.032215754191
+          ]
+        },
+        "AITER Triton 32x64x128x4x4x2x16": {
+          "p50_us": 1562.4016125996907,
+          "rounds_us": [
+            1562.2866948445637,
+            1562.4016125996907,
+            1563.386599222819
+          ]
+        },
+        "AITER Triton 64x64x64x4x4x2x16": {
+          "p50_us": 1209.4573179880779,
+          "rounds_us": [
+            1207.1921825408936,
+            1209.6056938171387,
+            1209.4573179880779
+          ]
+        },
+        "AITER Triton 64x64x128x4x4x2x16": {
+          "p50_us": 1148.1819947560627,
+          "rounds_us": [
+            1149.3186950683594,
+            1148.1819947560627,
+            1148.0870246887207
+          ]
+        },
+        "AITER Triton 64x128x32x4x4x2x16": {
+          "p50_us": 1076.843500137329,
+          "rounds_us": [
+            1075.2984682718914,
+            1082.4368000030518,
+            1076.843500137329
+          ]
+        },
+        "AITER Triton 64x128x64x4x4x2x16": {
+          "p50_us": 827.6326656341553,
+          "rounds_us": [
+            826.7010052998861,
+            858.8953018188477,
+            827.6326656341553
+          ]
+        },
+        "AITER Triton 64x128x64x8x4x2x32": {
+          "p50_us": 906.4462979634603,
+          "rounds_us": [
+            902.4746417999268,
+            906.4462979634603,
+            908.4096749623617
+          ]
+        },
+        "AITER Triton 64x128x128x4x4x2x16": {
+          "p50_us": 1391.3278579711914,
+          "rounds_us": [
+            1390.7095591227214,
+            1421.59636815389,
+            1391.3278579711914
+          ]
+        },
+        "AITER Triton 64x256x64x8x8x2x16": {
+          "p50_us": 1144.6170806884766,
+          "rounds_us": [
+            1144.6170806884766,
+            1176.3655344645183,
+            1136.245330174764
+          ]
+        },
+        "AITER Triton 128x64x64x4x4x2x16": {
+          "p50_us": 909.5462958017985,
+          "rounds_us": [
+            907.1712493896484,
+            909.5462958017985,
+            911.1713568369547
+          ]
+        },
+        "AITER Triton 128x64x128x4x4x2x16": {
+          "p50_us": 1386.876106262207,
+          "rounds_us": [
+            1386.876106262207,
+            1386.3811492919922,
+            1389.7395133972168
+          ]
+        },
+        "AITER Triton 128x128x32x4x4x2x16": {
+          "p50_us": 939.0913645426432,
+          "rounds_us": [
+            939.0913645426432,
+            942.1163400014242,
+            937.0613098144531
+          ]
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "p50_us": 688.438892364502,
+          "rounds_us": [
+            688.438892364502,
+            680.9472242991129,
+            697.0922152201334
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "p50_us": 741.1773204803467,
+          "rounds_us": [
+            737.1289730072021,
+            741.1773204803467,
+            743.2206471761068
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x3x16": {
+          "p50_us": 1248.8586902618408,
+          "rounds_us": [
+            1284.3828996022542,
+            1248.8586902618408,
+            1216.2423133850098
+          ]
+        },
+        "AITER Triton 128x128x128x4x8x2x16": {
+          "p50_us": 768.3224678039551,
+          "rounds_us": [
+            800.9288311004639,
+            768.3224678039551,
+            766.8774922688802
+          ]
+        },
+        "AITER Triton 128x256x32x8x8x2x16": {
+          "p50_us": 1256.197452545166,
+          "rounds_us": [
+            1315.977652867635,
+            1248.7740516662598,
+            1256.197452545166
+          ]
+        },
+        "AITER Triton 128x256x64x4x8x2x32": {
+          "p50_us": 964.6651744842529,
+          "rounds_us": [
+            994.168202082316,
+            964.6651744842529,
+            932.9163233439127
+          ]
+        },
+        "AITER Triton 256x64x64x4x4x2x16": {
+          "p50_us": 1390.5178705851238,
+          "rounds_us": [
+            1390.5178705851238,
+            1387.694517771403,
+            1391.527811686198
+          ]
+        },
+        "AITER Triton 256x128x32x4x8x2x16": {
+          "p50_us": 1170.7054773966472,
+          "rounds_us": [
+            1170.7054773966472,
+            1198.0413595835369,
+            1143.6186631520588
+          ]
+        },
+        "AITER Triton 256x128x64x4x8x2x32": {
+          "p50_us": 900.1712799072266,
+          "rounds_us": [
+            900.9045759836832,
+            870.262861251831,
+            900.1712799072266
+          ]
+        },
+        "AITER Triton 256x256x32x4x8x2x32": {
+          "p50_us": 926.5796343485514,
+          "rounds_us": [
+            949.976364771525,
+            926.0263442993164,
+            926.5796343485514
+          ]
+        }
+      },
+      "validation": {
+        "S6 torch.bmm": {
+          "bf16_differences": 0,
+          "fp8_differences": 0,
+          "elements": 100663296,
+          "max_abs_error": 0.0,
+          "max_bf16_relative_rmse": 0.0,
+          "max_fp8_relative_rmse": 0.0,
+          "max_scale_relative_error": 0.0
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "bf16_differences": 17648,
+          "fp8_differences": 1186,
+          "elements": 100663296,
+          "max_abs_error": 0.03125,
+          "max_bf16_relative_rmse": 3.760221807169728e-05,
+          "max_fp8_relative_rmse": 0.0002869828895200044,
+          "max_scale_relative_error": 0.004608290269970894
+        },
+        "AITER Triton default": {
+          "bf16_differences": 17648,
+          "fp8_differences": 1186,
+          "elements": 100663296,
+          "max_abs_error": 0.03125,
+          "max_bf16_relative_rmse": 3.760221807169728e-05,
+          "max_fp8_relative_rmse": 0.0002869828895200044,
+          "max_scale_relative_error": 0.004608290269970894
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "bf16_differences": 17648,
+          "fp8_differences": 1186,
+          "elements": 100663296,
+          "max_abs_error": 0.03125,
+          "max_bf16_relative_rmse": 3.760221807169728e-05,
+          "max_fp8_relative_rmse": 0.0002869828895200044,
+          "max_scale_relative_error": 0.004608290269970894
+        }
+      },
+      "wo_a": {
+        "S6 torch.bmm": {
+          "p50_us": 1537.8634134928386,
+          "rounds_us": [
+            1558.5381825764973,
+            1537.8634134928386,
+            1565.4585520426433,
+            1537.826410929362,
+            1540.8615112304688,
+            1537.4954223632812,
+            1537.8110249837239
+          ]
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "p50_us": 756.0877482096354,
+          "rounds_us": [
+            756.0877482096354,
+            908.4126154581705,
+            741.2376403808594,
+            910.2116266886393,
+            754.083251953125,
+            910.8460744222006,
+            733.1027348836263
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 893.121337890625,
+          "rounds_us": [
+            908.0355326334635,
+            737.2831980387369,
+            893.3927536010742,
+            733.8932037353516,
+            899.0884145100912,
+            793.1905110677084,
+            893.121337890625
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "p50_us": 742.6693598429362,
+          "rounds_us": [
+            747.889264424642,
+            743.6088562011719,
+            769.8748906453451,
+            742.6693598429362,
+            736.610476175944,
+            736.8243535359701,
+            738.9084498087565
+          ]
+        }
+      },
+      "wo_a+FP8": {
+        "S6 torch.bmm": {
+          "p50_us": 1578.6755879720051,
+          "rounds_us": [
+            1600.6781260172527,
+            1566.9061024983723,
+            1579.2689005533855,
+            1569.5448557535808,
+            1576.0331471761067,
+            1578.6755879720051,
+            1579.8001607259114
+          ]
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "p50_us": 782.4748357137045,
+          "rounds_us": [
+            782.4748357137045,
+            944.1674550374349,
+            772.5702921549479,
+            948.2234954833984,
+            773.1395721435547,
+            946.5857187906901,
+            776.5405019124349
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 931.6919326782227,
+          "rounds_us": [
+            931.7312240600586,
+            837.0566685994467,
+            935.0732803344727,
+            777.3637771606445,
+            939.4888559977213,
+            777.5984446207682,
+            931.6919326782227
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "p50_us": 760.6197992960612,
+          "rounds_us": [
+            757.5021743774414,
+            777.5081634521484,
+            760.6197992960612,
+            778.589121500651,
+            760.8894983927408,
+            760.6023152669271,
+            757.7878952026367
+          ]
+        }
+      }
+    },
+    {
+      "rows": 2048,
+      "live_rows": 1952,
+      "configs": {
+        "AITER Triton default": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 32x64x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 32,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x64x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x64x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x32x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x64x8x4x2x32": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x128x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 64x256x64x8x8x2x16": {
+          "BLOCK_SIZE_M": 64,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x64x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x64x128x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x32x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x64x8x4x3x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 4,
+          "num_stages": 3,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x128x128x4x8x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x256x32x8x8x2x16": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 8,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 128x256x64x4x8x2x32": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x64x64x4x4x2x16": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x128x32x4x8x2x16": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x128x64x4x8x2x32": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        },
+        "AITER Triton 256x256x32x4x8x2x32": {
+          "BLOCK_SIZE_M": 256,
+          "BLOCK_SIZE_N": 256,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 4,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 32,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        }
+      },
+      "errors": {},
+      "tuning": {
+        "S6 torch.bmm": {
+          "p50_us": 382.0211887359619,
+          "rounds_us": [
+            381.8628787994385,
+            383.7729295094808,
+            382.0211887359619
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 189.18230136235556,
+          "rounds_us": [
+            189.18230136235556,
+            192.38563378651938,
+            186.8556340535482
+          ]
+        },
+        "AITER Triton 32x64x128x4x4x2x16": {
+          "p50_us": 396.08295758565265,
+          "rounds_us": [
+            396.08295758565265,
+            395.33793926239014,
+            396.22795581817627
+          ]
+        },
+        "AITER Triton 64x64x64x4x4x2x16": {
+          "p50_us": 296.284298102061,
+          "rounds_us": [
+            300.42099952697754,
+            294.84428962071735,
+            296.284298102061
+          ]
+        },
+        "AITER Triton 64x64x128x4x4x2x16": {
+          "p50_us": 294.42596435546875,
+          "rounds_us": [
+            294.50762271881104,
+            294.3159540494283,
+            294.42596435546875
+          ]
+        },
+        "AITER Triton 64x128x32x4x4x2x16": {
+          "p50_us": 301.96428298950195,
+          "rounds_us": [
+            300.92928806940716,
+            302.6692469914754,
+            301.96428298950195
+          ]
+        },
+        "AITER Triton 64x128x64x4x4x2x16": {
+          "p50_us": 241.53079589207968,
+          "rounds_us": [
+            241.63575967152914,
+            241.51412645975748,
+            241.53079589207968
+          ]
+        },
+        "AITER Triton 64x128x64x8x4x2x32": {
+          "p50_us": 277.88086732228595,
+          "rounds_us": [
+            278.5242597262065,
+            277.72090832392377,
+            277.88086732228595
+          ]
+        },
+        "AITER Triton 64x128x128x4x4x2x16": {
+          "p50_us": 375.86625417073566,
+          "rounds_us": [
+            375.86625417073566,
+            375.924547513326,
+            375.6712277730306
+          ]
+        },
+        "AITER Triton 64x256x64x8x8x2x16": {
+          "p50_us": 344.53439712524414,
+          "rounds_us": [
+            344.53439712524414,
+            344.8527654012044,
+            343.6494668324788
+          ]
+        },
+        "AITER Triton 128x64x64x4x4x2x16": {
+          "p50_us": 248.42079480489096,
+          "rounds_us": [
+            252.09246079126993,
+            248.42079480489096,
+            247.01416492462158
+          ]
+        },
+        "AITER Triton 128x64x128x4x4x2x16": {
+          "p50_us": 374.4978904724121,
+          "rounds_us": [
+            374.4778633117676,
+            407.02712535858154,
+            374.4978904724121
+          ]
+        },
+        "AITER Triton 128x128x32x4x4x2x16": {
+          "p50_us": 243.38742097218832,
+          "rounds_us": [
+            243.38742097218832,
+            307.5863718986511,
+            242.0207460721334
+          ]
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "p50_us": 188.4939670562744,
+          "rounds_us": [
+            187.72061665852866,
+            218.31945578257242,
+            188.4939670562744
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "p50_us": 204.2222817738851,
+          "rounds_us": [
+            203.8023273150126,
+            205.0789992014567,
+            204.2222817738851
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x3x16": {
+          "p50_us": 354.5995155970256,
+          "rounds_us": [
+            354.5995155970256,
+            359.06116167704266,
+            354.05778884887695
+          ]
+        },
+        "AITER Triton 128x128x128x4x8x2x16": {
+          "p50_us": 230.0040324529012,
+          "rounds_us": [
+            230.0040324529012,
+            227.84904638926187,
+            230.22741079330444
+          ]
+        },
+        "AITER Triton 128x256x32x8x8x2x16": {
+          "p50_us": 350.8061170578003,
+          "rounds_us": [
+            348.5944668451945,
+            356.0744921366374,
+            350.8061170578003
+          ]
+        },
+        "AITER Triton 128x256x64x4x8x2x32": {
+          "p50_us": 254.0374994277954,
+          "rounds_us": [
+            254.0374994277954,
+            253.53250900904337,
+            255.00082969665527
+          ]
+        },
+        "AITER Triton 256x64x64x4x4x2x16": {
+          "p50_us": 413.61796855926514,
+          "rounds_us": [
+            413.61796855926514,
+            414.04128074645996,
+            413.2529894510905
+          ]
+        },
+        "AITER Triton 256x128x32x4x8x2x16": {
+          "p50_us": 318.5426592826843,
+          "rounds_us": [
+            317.195991675059,
+            319.41932439804077,
+            318.5426592826843
+          ]
+        },
+        "AITER Triton 256x128x64x4x8x2x32": {
+          "p50_us": 237.04574505488077,
+          "rounds_us": [
+            235.65411567687988,
+            237.04574505488077,
+            269.2737579345703
+          ]
+        },
+        "AITER Triton 256x256x32x4x8x2x32": {
+          "p50_us": 219.2273736000061,
+          "rounds_us": [
+            218.61904859542847,
+            219.2273736000061,
+            247.57246176401773
+          ]
+        }
+      },
+      "validation": {
+        "S6 torch.bmm": {
+          "bf16_differences": 0,
+          "fp8_differences": 0,
+          "elements": 23986176,
+          "max_abs_error": 0.0,
+          "max_bf16_relative_rmse": 0.0,
+          "max_fp8_relative_rmse": 0.0,
+          "max_scale_relative_error": 0.0
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "bf16_differences": 4042,
+          "fp8_differences": 220,
+          "elements": 23986176,
+          "max_abs_error": 0.03125,
+          "max_bf16_relative_rmse": 3.3409130992367864e-05,
+          "max_fp8_relative_rmse": 0.00016294713714160025,
+          "max_scale_relative_error": 0.0
+        },
+        "AITER Triton default": {
+          "bf16_differences": 4042,
+          "fp8_differences": 220,
+          "elements": 23986176,
+          "max_abs_error": 0.03125,
+          "max_bf16_relative_rmse": 3.3409130992367864e-05,
+          "max_fp8_relative_rmse": 0.00016294713714160025,
+          "max_scale_relative_error": 0.0
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "bf16_differences": 4042,
+          "fp8_differences": 220,
+          "elements": 23986176,
+          "max_abs_error": 0.03125,
+          "max_bf16_relative_rmse": 3.3409130992367864e-05,
+          "max_fp8_relative_rmse": 0.00016294713714160025,
+          "max_scale_relative_error": 0.0
+        }
+      },
+      "wo_a": {
+        "S6 torch.bmm": {
+          "p50_us": 395.20206451416016,
+          "rounds_us": [
+            392.0066515604655,
+            392.9848353068034,
+            395.20206451416016,
+            395.34902572631836,
+            405.19739786783856,
+            395.2327410380046,
+            391.79468154907227
+          ]
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "p50_us": 191.82977676391602,
+          "rounds_us": [
+            205.87905248006186,
+            220.06770769755045,
+            191.82977676391602,
+            191.719118754069,
+            194.46269671122232,
+            191.62545204162598,
+            191.36419296264648
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 193.7190850575765,
+          "rounds_us": [
+            192.03786849975586,
+            192.15520222981772,
+            214.6207650502523,
+            193.7190850575765,
+            249.31971232096353,
+            192.00620651245117,
+            236.00276311238608
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "p50_us": 210.33159891764322,
+          "rounds_us": [
+            210.12004216512045,
+            210.33159891764322,
+            234.24396514892578,
+            210.1003328959147,
+            212.4141057332357,
+            210.20550727844238,
+            212.00852394104004
+          ]
+        }
+      },
+      "wo_a+FP8": {
+        "S6 torch.bmm": {
+          "p50_us": 795.5398559570312,
+          "rounds_us": [
+            400.0166893005371,
+            1591.6154225667317,
+            1909.9084218343098,
+            795.5395380655924,
+            795.5398559570312,
+            796.0696538289388,
+            559.782600402832
+          ]
+        },
+        "AITER Triton 128x128x64x4x4x2x16": {
+          "p50_us": 230.1254908243815,
+          "rounds_us": [
+            198.62297375996908,
+            622.308603922526,
+            759.5312754313151,
+            400.7944742838542,
+            221.0731347401937,
+            230.1254908243815,
+            198.70662689208984
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 222.4074681599935,
+          "rounds_us": [
+            200.246795018514,
+            198.93746376037598,
+            454.4986406962077,
+            363.48431905110675,
+            222.4074681599935,
+            222.52955436706543,
+            199.10022417704263
+          ]
+        },
+        "AITER Triton 128x128x64x8x4x2x32": {
+          "p50_us": 234.45615768432617,
+          "rounds_us": [
+            220.76458930969238,
+            216.85819625854492,
+            268.7872886657715,
+            234.45615768432617,
+            273.23376337687176,
+            245.30336062113443,
+            216.84295336405435
+          ]
+        }
+      }
+    },
+    {
+      "rows": 128,
+      "live_rows": 128,
+      "configs": {
+        "AITER Triton default": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "cache_modifier": ".cg",
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        }
+      },
+      "errors": {},
+      "tuning": {
+        "S6 torch.bmm": {
+          "p50_us": 25.198417405287426,
+          "rounds_us": [
+            30.700082580248516,
+            25.14508366584778,
+            25.198417405287426
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 69.74524756272633,
+          "rounds_us": [
+            69.62520877520244,
+            69.74524756272633,
+            69.93687649567921
+          ]
+        }
+      },
+      "validation": {
+        "S6 torch.bmm": {
+          "bf16_differences": 0,
+          "fp8_differences": 0,
+          "elements": 1572864,
+          "max_abs_error": 0.0,
+          "max_bf16_relative_rmse": 0.0,
+          "max_fp8_relative_rmse": 0.0,
+          "max_scale_relative_error": 0.0
+        },
+        "AITER Triton default": {
+          "bf16_differences": 210,
+          "fp8_differences": 13,
+          "elements": 1572864,
+          "max_abs_error": 0.015625,
+          "max_bf16_relative_rmse": 3.7774148950120434e-05,
+          "max_fp8_relative_rmse": 7.78967296355404e-05,
+          "max_scale_relative_error": 0.0
+        }
+      },
+      "wo_a": {
+        "S6 torch.bmm": {
+          "p50_us": 26.634252071380615,
+          "rounds_us": [
+            26.648916800816853,
+            26.62983536720276,
+            26.634252071380615,
+            26.654167970021565,
+            26.610000928243,
+            26.629501581192017,
+            26.650502284367878
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 69.6754773457845,
+          "rounds_us": [
+            69.6754773457845,
+            69.64871883392334,
+            69.68705654144287,
+            69.67964172363281,
+            69.6351448694865,
+            69.60888703664143,
+            69.70047156016032
+          ]
+        }
+      },
+      "wo_a+FP8": {
+        "S6 torch.bmm": {
+          "p50_us": 29.054343700408936,
+          "rounds_us": [
+            29.05659278233846,
+            29.054343700408936,
+            29.070675373077393,
+            29.049009084701538,
+            29.050344228744507,
+            29.040926694869995,
+            29.058011372884113
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 72.244397799174,
+          "rounds_us": [
+            72.244397799174,
+            72.23965326944987,
+            72.22956816355388,
+            72.17073440551758,
+            72.27081457773845,
+            75.64278443654378,
+            72.27889696756999
+          ]
+        }
+      }
+    },
+    {
+      "rows": 1,
+      "live_rows": 1,
+      "configs": {
+        "AITER Triton default": {
+          "BLOCK_SIZE_M": 8,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        }
+      },
+      "errors": {},
+      "tuning": {
+        "S6 torch.bmm": {
+          "p50_us": 11.85170809427897,
+          "rounds_us": [
+            12.135041256745657,
+            11.85170809427897,
+            11.825041224559149
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 24.046748876571655,
+          "rounds_us": [
+            31.516750653584797,
+            24.046748876571655,
+            22.553416589895885
+          ]
+        }
+      },
+      "validation": {
+        "S6 torch.bmm": {
+          "bf16_differences": 0,
+          "fp8_differences": 0,
+          "elements": 12288,
+          "max_abs_error": 0.0,
+          "max_bf16_relative_rmse": 0.0,
+          "max_fp8_relative_rmse": 0.0,
+          "max_scale_relative_error": 0.0
+        },
+        "AITER Triton default": {
+          "bf16_differences": 1,
+          "fp8_differences": 1,
+          "elements": 12288,
+          "max_abs_error": 0.0001220703125,
+          "max_bf16_relative_rmse": 1.4708282378705917e-06,
+          "max_fp8_relative_rmse": 4.043223088956438e-05,
+          "max_scale_relative_error": 0.0
+        }
+      },
+      "wo_a": {
+        "S6 torch.bmm": {
+          "p50_us": 11.758787433306376,
+          "rounds_us": [
+            11.756954590479532,
+            11.766954263051352,
+            11.758954326311747,
+            11.755535006523132,
+            11.758787433306376,
+            11.756370464960733,
+            11.76862120628357
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 29.839845498402912,
+          "rounds_us": [
+            29.839845498402912,
+            29.863009850184124,
+            29.838178555170696,
+            29.852678378423054,
+            29.836678504943848,
+            29.83392874399821,
+            29.851176341374714
+          ]
+        }
+      },
+      "wo_a+FP8": {
+        "S6 torch.bmm": {
+          "p50_us": 14.109960198402405,
+          "rounds_us": [
+            14.120462536811829,
+            14.10012940565745,
+            14.102296034495035,
+            14.103462298711142,
+            14.110960563023886,
+            14.109960198402405,
+            14.114629228909811
+          ]
+        },
+        "AITER Triton default": {
+          "p50_us": 32.030185063680015,
+          "rounds_us": [
+            32.030185063680015,
+            31.976771354675293,
+            32.11293617884318,
+            32.01876878738403,
+            32.06493457158407,
+            31.989435354868572,
+            32.03951915105184
+          ]
+        }
+      }
+    }
+  ]
+}

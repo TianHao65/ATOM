@@ -1,0 +1,177 @@
+--- a/atom/models/deepseek_v41/model.py
++++ b/atom/models/deepseek_v41/model.py
+@@ -6,7 +6,9 @@
+ from typing import ClassVar
+
+ import torch
++from aiter import QuantType, dtypes
+ from aiter.dist.parallel_state import get_tp_group
++from aiter.jit.utils.chip_info import get_gfx_runtime
+ from torch import nn
+
+ from atom.model_loader.weight_names import WeightsMapper
+@@ -92,6 +94,7 @@
+         # Set with the packs: attention's fused MXFP8 norm output, where the
+         # HIP kernel can write row-major scales (`fuse_quant_supported`).
+         self.hc_fuse_quant = False
++        self.hc_fuse_ptpc = False
+         self.engram = None
+         if spec.layer_id in config.engram_layer_ids:
+             width = (
+@@ -125,6 +128,16 @@
+             and self.attn.wqkv_a.native_a8_group_rows is not None
+         )
+
++        wqkv = self.attn.wqkv_a
++        self.hc_fuse_ptpc = (
++            self.hc_attn_fn_packed is None
++            and get_gfx_runtime() == "gfx942"
++            and wqkv.native_a8_group_rows is None
++            and wqkv.quant_type.value == QuantType.per_Token.value
++            and wqkv.params_dtype == dtypes.fp8 == torch.float8_e4m3fnuz
++            and (wqkv.output_size, wqkv.input_size) == (1792, 5120)
++        )
++
+     def attention_forward(self, normed, cache, step, rope):
+         """Keep BF16 for auxiliary readers and reuse the optional QKV quant."""
+         if isinstance(normed, tuple):
+@@ -141,7 +154,7 @@
+             residual, embeddings, None if image_mask is None else ~image_mask
+         )
+
+-    def prepare_attention(self, state, embeddings, image_mask):
++    def prepare_attention(self, state, embeddings, image_mask, *, fuse_ptpc_quant=False):
+         if self.engram is not None:
+             # Engram reads the residual between the post and the pre, so this
+             # is the one seam that cannot fold: settling leaves nothing owed
+@@ -163,6 +176,7 @@
+             norm_eps=self.attn_norm.eps,
+             w_preshuffle_bf16=hc_fn is not None,
+             fuse_quant=self.hc_fuse_quant,
++            fuse_ptpc_quant=fuse_ptpc_quant,
+             sublayer_output=state.pending,
+             post_mix=state.post_mix,
+             combination=state.combination,
+@@ -200,8 +214,12 @@
+         """``queries``: bounded replay's `QueryRows`, the rows the rest of the
+         layer runs on, those the attention outputs (the runtime's reads them
+         off the forward context, `runtime.v41_attention`)."""
++        fuse_ptpc = False
++        if self.hc_fuse_ptpc and queries is None and state.residual.numel() == 4 * 5120:
++            live_step = step if step is not None else get_forward_context().attn_metadata.step
++            fuse_ptpc = live_step.decode and not live_step.tentative
+         normed, residual, pre, post, comb = self.prepare_attention(
+-            state, embeddings, image_mask
++            state, embeddings, image_mask, fuse_ptpc_quant=fuse_ptpc
+         )
+         output = self.attention_forward(normed, cache, step, rope)
+         if queries is not None:
+--- a/atom/model_ops/deepseek_v41/mhc_pre_delayed.py
++++ b/atom/model_ops/deepseek_v41/mhc_pre_delayed.py
+@@ -26,6 +26,9 @@
+     mhc_fused_post_pre_delayed_rmsnorm,
+ )
+
++from atom.model_ops.deepseek_v41.qkv_quant_mhc import (
++    mhc_fused_post_pre_delayed_rmsnorm as mhc_fused_ptpc,
++)
+ from atom.utils import envs
+
+ # Archs with HIP Mega-MHC kernels.
+@@ -109,6 +112,7 @@
+     norm_eps,
+     w_preshuffle_bf16=False,
+     fuse_quant=False,
++    fuse_ptpc_quant=False,
+     sublayer_output=None,
+     post_mix=None,
+     combination=None,
+@@ -136,16 +140,17 @@
+         norm_eps=norm_eps,
+         w_preshuffle_bf16=w_preshuffle_bf16,
+         fuse_quant=fuse_quant,
++        fuse_ptpc_quant=fuse_ptpc_quant,
+         sublayer_output=sublayer_output,
+         post_mix=post_mix,
+         combination=combination,
+     )
+     # Keep the guarded op's outputs flat and preserve the no-post input alias
+     # outside it. Only the attention-facing wrapper groups the norm outputs.
+-    if fuse_quant:
++    if fuse_quant or fuse_ptpc_quant:
+         outputs, quant, scale = outputs[:-2], outputs[-2], outputs[-1]
+     outputs = (residual, *outputs) if sublayer_output is None else tuple(outputs)
+-    if fuse_quant:
++    if fuse_quant or fuse_ptpc_quant:
+         outputs = (outputs[0], (outputs[1], quant, scale), *outputs[2:])
+     return outputs
+
+@@ -160,6 +165,7 @@
+     *,
+     sublayer_output=None,
+     fuse_quant=False,
++    fuse_ptpc_quant=False,
+     **kwargs,
+ ):
+     *outer, hc, hidden = residual.shape
+@@ -169,11 +175,17 @@
+         residual.new_empty((*outer, hc), dtype=torch.float32),
+         residual.new_empty((*outer, hc, hc), dtype=torch.float32),
+     ]
+-    if fuse_quant:
++    if fuse_quant or fuse_ptpc_quant:
+         outputs.extend(
+             [
+-                residual.new_empty((*outer, hidden), dtype=torch.float8_e4m3fn),
+-                residual.new_empty((*outer, hidden // 32), dtype=torch.float8_e8m0fnu),
++                residual.new_empty(
++                    (*outer, hidden),
++                    dtype=torch.float8_e4m3fnuz if fuse_ptpc_quant else torch.float8_e4m3fn,
++                ),
++                residual.new_empty(
++                    (*outer, 1 if fuse_ptpc_quant else hidden // 32),
++                    dtype=torch.float32 if fuse_ptpc_quant else torch.float8_e8m0fnu,
++                ),
+             ]
+         )
+     return (
+@@ -197,6 +209,7 @@
+     norm_eps: float,
+     w_preshuffle_bf16: bool = False,
+     fuse_quant: bool = False,
++    fuse_ptpc_quant: bool = False,
+     sublayer_output: torch.Tensor | None = None,
+     post_mix: torch.Tensor | None = None,
+     combination: torch.Tensor | None = None,
+@@ -220,6 +233,9 @@
+         options["out_dtype"] = "mxfp8" if fuse_quant else "bf16"
+         if fuse_quant:
+             options.update(_row_major_scale_options())
++    elif fuse_ptpc_quant:
++        kernel = mhc_fused_ptpc
++        options["reduce_warps"] = 1
+     new_residual, post, comb, normed, pre = kernel(
+         residual.view(rows, hc_mult, hidden),
+         hc_fn,
+@@ -240,7 +256,7 @@
+         norm_eps=norm_eps,
+         **options,
+     )
+-    if fuse_quant:
++    if fuse_quant or fuse_ptpc_quant:
+         normed, quant, scale = normed
+     outputs = [
+         normed.view(*outer, hidden),
+@@ -248,10 +264,11 @@
+         post.view(*outer, hc_mult),
+         comb.view(*outer, hc_mult, hc_mult),
+     ]
+-    if fuse_quant:
++    if fuse_quant or fuse_ptpc_quant:
+         outputs.extend(
+             [
+                 quant.view(*outer, hidden),
++                scale.view(*outer, 1) if fuse_ptpc_quant else
+                 scale.view(torch.float8_e8m0fnu).view(*outer, hidden // 32),
+             ]
+         )
