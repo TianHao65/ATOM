@@ -30,7 +30,7 @@
     "documents_sha256": "13ee343c128dbc3cee820f744d547416974a23f2ea356a454d4aa3376a35bd37",
     "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
   },
-  "verified_stages": 4,
+  "verified_stages": 5,
   "stages": {
     "S0": {
       "status": "verified",
@@ -127,10 +127,114 @@
     },
     "S1": {
       "status": "pending",
-      "note": "Repeat on the S0 quartet is in progress."
+      "note": "A dedicated repeat is tracked separately from the initial measurement."
     },
     "S2": {
-      "status": "pending"
+      "status": "verified",
+      "node": 34,
+      "started_utc": "2026-12-04T09:20:33.326540+00:00",
+      "finished_utc": "2026-12-04T09:37:04.451983+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1224,
+          "total": 1319,
+          "accuracy": 0.9279757391963609
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1223,
+          "total": 1319,
+          "accuracy": 0.9272175890826384
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "2d5385c9108067fa29d34ceae1565bcc62a0361fe34a8bbd94b5742511854590",
+      "evidence_sha256": {
+        "settings.json": "0b5394c9d358cd2256ef88c1a579c083ba69f8d43af23fbff899f4473a6c5ee7",
+        "admission-before.json": "9e7ebe7526faaa86a9b64dbd561ba9c2ed38d52485dd296611e59b42fcd5f15c",
+        "admission-before-server.json": "5b8dcd0fa032aac062b5b526b6d4050e1a888bd03d144febfa3cd1d5e2733cb6",
+        "guard.jsonl": "b5deedfd941d8e2afd8518963695d353d2f14b3e7a516de7c362f98aeb1bfb75",
+        "cleanup.json": "41c7dc7de70e9fb5e46d71ecc74a26c70f22f7ed7385d510e8ad5ec36cb21bca",
+        "server.log": "a63c11821197f7e121f793c0ee85cc821a6a76264d4472556506918d797bcb7b",
+        "accuracy/EVAL_PROTOCOL.json": "2c8f14afb6c090ea89e7e964cef9b744c73125e0d72df4a9c81388d18a75bd4b",
+        "accuracy/EVAL_STATUS.json": "9ab12e45c9126c8f1cb585bc39c56642380dbf58d3cbd249ca8fd5add4c2d598",
+        "aggregate": "8aa1cdc1df8a839131ce57cb4b3de3b47cd54ebf6cacb4117ec681d73a1d908b",
+        "samples": "fdfae560a75ecaa4c40a27b2e7628e0b865f3cc4408abc256b88a3eebed7df2c"
+      },
+      "gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 258,
+        "inside_scoring_window": 189
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "verified_attempts": 1,
+      "paired_correctness_vs_s0": {
+        "strict-match": {
+          "both_correct": 1191,
+          "s0_only_correct": 22,
+          "stage_only_correct": 33,
+          "both_wrong": 73
+        },
+        "flexible-extract": {
+          "both_correct": 1190,
+          "s0_only_correct": 22,
+          "stage_only_correct": 33,
+          "both_wrong": 74
+        }
+      },
+      "dispatch_coverage": {
+        "stage": "S2",
+        "server_log_sha256": "a63c11821197f7e121f793c0ee85cc821a6a76264d4472556506918d797bcb7b",
+        "scored_examples": 1319,
+        "post_ready_http_200_completions": 1319,
+        "post_ready_logged_prefill_request_ids": 1319,
+        "full_evaluation_prefill_log_coverage": true,
+        "shapes": {
+          "scheduled_prefill_rows_max": 922,
+          "logged_prefill_context_max": 922,
+          "recorded_prefill_buckets": [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ],
+          "inferred_prefill_rows_upper_bound": 1024
+        },
+        "decode_recorded_buckets": [
+          1
+        ],
+        "c1_m1_decode_shape_supported": true,
+        "startup_markers": {
+          "ballot_library_loads": 4,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        },
+        "post_ready_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        }
+      }
     },
     "S3": {
       "status": "pending"
@@ -259,7 +363,8 @@
       }
     },
     "S6": {
-      "status": "pending"
+      "status": "pending",
+      "note": "A dedicated repeat is tracked separately from the initial measurement."
     },
     "S7": {
       "status": "verified",
@@ -578,7 +683,85 @@
           "both_wrong": 102
         }
       },
-      "interpretation": "Initial S1 measurement on node 52 GPUs 4\u20137. The score is recorded separately while the same recipe is repeated on the S0 quartet."
+      "short_visible_response_count_at_most_16_characters": 1144,
+      "interpretation": "Initial full pass with a large number of short visible responses. Retained for comparison with the repeat."
+    }
+  ],
+  "additional_s6_runs": [
+    {
+      "status": "verified",
+      "node": 52,
+      "started_utc": "2026-12-04T08:59:09.359500+00:00",
+      "finished_utc": "2026-12-04T09:36:40.242419+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 147,
+          "total": 1319,
+          "accuracy": 0.11144806671721001
+        },
+        "exact_match,flexible-extract": {
+          "correct": 148,
+          "total": 1319,
+          "accuracy": 0.11220621683093253
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "d168f8d8b2359271642ca1f3fc5cc4c3f5da245ed3c0871506455728ac874bf9",
+      "evidence_sha256": {
+        "settings.json": "35b8b71fb47a2e862ea823310146acfd7b33531f5c4d2cf711a4276aab4d1fc7",
+        "admission-before.json": "8fb82f7d2ba3d9cf864523a997d2ad109b4585d64e78fe9dfc3b3f8a52f03be3",
+        "admission-before-server.json": "f2f5aff13171be120e13245924fbe514dbe926940289a9db803c8e87b744a17f",
+        "guard.jsonl": "f558e41ae1384f25e5a2a1eeacc5d9ac5a756bec03a655f8bdc1136fbb2320c6",
+        "cleanup.json": "8f6adaa584c94433574facc36ab7026991ec3d1a158f73d76617f3672d908b3c",
+        "server.log": "7585f9b543c6de07018c52802890f061dfdc6c0b6f281b907510e86cfaf0045b",
+        "accuracy/EVAL_PROTOCOL.json": "d296077cfaa9c344753c5e2899194abc02cadccc6735f9e5b9ab7ac9dea78841",
+        "accuracy/EVAL_STATUS.json": "3f6f13abc64b65fe027efc9e23664e65e9fdcb86a2ed83ba76f378c61a8cbc86",
+        "aggregate": "2434f8000adc880d0d26cbcd5b3375482350f3ba3e84237194b1c32c3f5e938b",
+        "samples": "e5458e7a2e4ad82266e3ecfe808ed5db7e0b59d6d80ea4e2c58855daea6f2dc7"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 574,
+        "inside_scoring_window": 430
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 106,
+        "evaluation": 218
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "verified_attempts": 1,
+      "paired_correctness_vs_s0": {
+        "strict-match": {
+          "both_correct": 145,
+          "s0_only_correct": 1068,
+          "stage_only_correct": 2,
+          "both_wrong": 104
+        },
+        "flexible-extract": {
+          "both_correct": 146,
+          "s0_only_correct": 1066,
+          "stage_only_correct": 2,
+          "both_wrong": 105
+        }
+      },
+      "short_visible_response_count_at_most_16_characters": 1159,
+      "interpretation": "Initial full pass with a large number of short visible responses. Retained for comparison with the repeat."
     }
   ],
   "s7_s8_completion_pairs": {
