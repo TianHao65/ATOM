@@ -25,11 +25,12 @@ separate starts on the same GPU quartet and timed prompts.
 | S4 | Indexer · Prefill TP4 query-row partitioning | [Prefill Indexer](operators/indexer-topk/indexer-topk-tp4.md#cumulative-tp4-serving-steps) | 464.07 | 6.737 | 10.589 | 141.71 | Pending |
 | S5 | Attention output projection · Decode grouped GEMV with fused FP8 quantization | [Output projection and FP8 quantization](operators/output-projection/woa-m1-tp4.md#serving-profile) | 457.63 | 6.303 | 9.908 | 151.28 | Pending |
 | S6 | CSA · Prefill contiguous sliding-window KV addressing | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving) | 458.98 | 6.553 | 10.284 | 139.48 | Pending |
-| S7 | Attention input projection · Decode mHC/RMSNorm with fused FP8 quantization | [Decode Q/KV input projection](operators/input-projection/qkv-input-tp4.md#serving-impact) | 456.90 | 6.236 | 9.804 | 152.86 | Pending |
-| S8 | Attention output projection · Prefill BF16 grouped BMM | [Prefill output projection](operators/output-projection/woa-m1-tp4.md#serving-impact) | 435.54 | 6.223 | 9.763 | 153.56 | Pending |
+| S7 | Attention input projection · Decode mHC/RMSNorm with fused FP8 quantization | [Decode Q/KV input projection](operators/input-projection/qkv-input-tp4.md#serving-impact) | 456.90 | 6.236 | 9.804 | 152.86 | 92.34% / 92.27% |
+| S8 | Attention output projection · Prefill BF16 grouped BMM | [Prefill output projection](operators/output-projection/woa-m1-tp4.md#serving-impact) | 435.54 | 6.223 | 9.763 | 153.56 | 92.34% / 92.27% |
 
 GSM8K uses all 1,319 test questions, 3-shot prompts, C1, and greedy decoding
 with a 256-token generation cap. [GSM8K scores and run evidence](evidence/gsm8k/stage-accuracy.json)
+The short GSM8K prompts kept the original Prefill Indexer and Prefill `wo_a` paths in S8.
 
 S8 reduced P50 TTFT by **5.11%**, P50 TPOT by **5.04%** and P50 ETE
 by **5.06%** versus the matched S6 start. S6 had a 2.24 s streaming gap.
