@@ -30,7 +30,7 @@
     "documents_sha256": "13ee343c128dbc3cee820f744d547416974a23f2ea356a454d4aa3376a35bd37",
     "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
   },
-  "verified_stages": 7,
+  "verified_stages": 8,
   "stages": {
     "S0": {
       "status": "verified",
@@ -126,8 +126,111 @@
       }
     },
     "S1": {
-      "status": "pending",
-      "note": "A dedicated repeat is tracked separately from these initial measurements."
+      "status": "verified",
+      "node": 34,
+      "started_utc": "2026-12-04T10:10:18.962582+00:00",
+      "finished_utc": "2026-12-04T10:26:39.257581+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1224,
+          "total": 1319,
+          "accuracy": 0.9279757391963609
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1223,
+          "total": 1319,
+          "accuracy": 0.9272175890826384
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "f306fa95438b621cb0e4d3112d3cb7936aac473b4025399cbcb23cc8a334ad72",
+      "evidence_sha256": {
+        "settings.json": "e19bbea00b316b479f88d0f87ff2b61feeadcd51bd5a76d55cb360356d0dd3f1",
+        "admission-before.json": "a36103f33f010d1df05055b4fcb3a7f9671b5298997caf9736fcb969f7f071cb",
+        "admission-before-server.json": "505e9514de3dd6b52e5d5b07837037ec6ee535cbbcb7bdee7920619402bc6727",
+        "guard.jsonl": "99069c38d0a74aae9ea3163c16a5c9e38f297b825fe807e147ef8a21a6d6bf10",
+        "cleanup.json": "b3edb487296adbcc441b9b089923e08a07377e3920161f0dfe949e10d6b0b39b",
+        "server.log": "9216e9ebe10a0bfb19167f34bda8ea225a853db46cb40904f7d89134af5786f6",
+        "accuracy/EVAL_PROTOCOL.json": "5784e553c2feec780fbfab30acf4327a32e7598865193dc2bc1cae0d40ccb44b",
+        "accuracy/EVAL_STATUS.json": "20cc6401bb8c23210a7692eaa9d0ae4365db85d5909485a2402c9a7da16de7a1",
+        "aggregate": "f25da8a56d060d1873ee6b5c2a0fffc1b356403e45af08362193bfb3fcd00a33",
+        "samples": "fdfae560a75ecaa4c40a27b2e7628e0b865f3cc4408abc256b88a3eebed7df2c"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 238,
+        "inside_scoring_window": 187
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "verified_attempts": 1,
+      "paired_correctness_vs_s0": {
+        "strict-match": {
+          "both_correct": 1191,
+          "s0_only_correct": 22,
+          "stage_only_correct": 33,
+          "both_wrong": 73
+        },
+        "flexible-extract": {
+          "both_correct": 1190,
+          "s0_only_correct": 22,
+          "stage_only_correct": 33,
+          "both_wrong": 74
+        }
+      },
+      "dispatch_coverage": {
+        "stage": "S1",
+        "server_log_sha256": "9216e9ebe10a0bfb19167f34bda8ea225a853db46cb40904f7d89134af5786f6",
+        "scored_examples": 1319,
+        "post_ready_http_200_completions": 1319,
+        "post_ready_logged_prefill_request_ids": 1319,
+        "full_evaluation_prefill_log_coverage": true,
+        "shapes": {
+          "scheduled_prefill_rows_max": 922,
+          "logged_prefill_context_max": 922,
+          "recorded_prefill_buckets": [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ],
+          "inferred_prefill_rows_upper_bound": 1024
+        },
+        "decode_recorded_buckets": [
+          1
+        ],
+        "c1_m1_decode_shape_supported": true,
+        "startup_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        },
+        "post_ready_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        }
+      }
     },
     "S2": {
       "status": "verified",
@@ -1076,9 +1179,20 @@
       "interpretation": "Full pass with short visible responses, retained for comparison with the single-server repeat."
     }
   ],
-  "s7_s8_completion_pairs": {
-    "exact_matches": 1319,
-    "total": 1319
+  "completion_comparisons": {
+    "S1/S2": {
+      "identical_visible_completions": 1319,
+      "total": 1319
+    },
+    "S6/S7/S8": {
+      "identical_visible_completions": 1319,
+      "total": 1319
+    }
   },
-  "homepage_coverage_note": "The short GSM8K prompts kept the original Prefill Indexer and Prefill `wo_a` paths in S8."
+  "homepage_coverage_note": "The short GSM8K prompts kept the original Prefill Indexer and Prefill `wo_a` paths in S8.",
+  "score_selection": {
+    "S1": "Single-server repeat, on the same GPU quartet as S0. Earlier full passes with short visible outputs are retained.",
+    "S6": "Single-server repeat on the original GPU quartet. The initial full pass with short visible outputs is retained.",
+    "S3": "The initial node 34 attempt is recorded as rejected because its PTL readbacks failed qualification."
+  }
 }
