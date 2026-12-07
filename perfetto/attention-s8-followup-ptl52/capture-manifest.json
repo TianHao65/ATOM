@@ -1,0 +1,318 @@
+[
+  {
+    "arm": "s8",
+    "phase": "prefill",
+    "side": "before",
+    "source": "s8.rank0.trace.json.gz",
+    "source_sha256": "fdc8e07b85a81db3797dba4f6dfc9ea2f2690a229eb3f98a06c61543dc373978",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 2,
+    "sample_decode_replay": null,
+    "layer_attribution": "Inferred from ordered calls in the first Prefill chunk. The third attention call follows two SWA-only layers.",
+    "window_start_ns": 5750748702548981,
+    "window_end_ns": 5750748708548981,
+    "area_events": [
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts_ns": 5750748703788234,
+        "dur_ns": 3521494,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 425,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected": [
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts_ns": 5750748703788234,
+        "dur_ns": 3521494,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 425,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "placement": {
+      "machine": "hjbog-srdc-52",
+      "selected_gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "selected_gpu_ids": [
+        61984,
+        62919,
+        61148,
+        50161
+      ]
+    },
+    "ptl": {
+      "readback": {
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "profile_samples": 7,
+      "profile_samples_with_foreign_processes": 0
+    },
+    "prefill_csa_library": {
+      "file": "libprefill_linear_swa.so",
+      "sha256": "74e73f689d3c9e36189226eed388211033d90f2a7b1a40d7285bb8622f16fbc3"
+    },
+    "decode_mhc_wrapper_sha256": "77a0af4082a1ea29e31d01eb6ad6ed81a6193286999a7dfbd62140022059ebb4",
+    "decode_mhc_reduce_waves": 1,
+    "decode_mhc_launch_metadata": [
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel",
+        "num_warps": 1,
+        "warp_size": 64,
+        "shared_bytes": 64,
+        "sha256": "8eecbfb25c79692d9045e749c17fe9b39cfc102ba6d810a0c7327a19f3bd472a"
+      }
+    ],
+    "rows": [
+      {
+        "id": 3838,
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts": "5750748703788234",
+        "dur": "3521494",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 26
+      }
+    ],
+    "slice_count": 44802,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5750748702548981",
+      "end": "5750748708548981"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": true
+  },
+  {
+    "arm": "prefill-csa",
+    "phase": "prefill",
+    "side": "after",
+    "source": "prefill-csa.rank0.trace.json.gz",
+    "source_sha256": "8c6c70b9d918dd483fa116783a77a7efb04d09ed8c16c76e45955f2faa29a47d",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 2,
+    "sample_decode_replay": null,
+    "layer_attribution": "Inferred from ordered calls in the first Prefill chunk. The third attention call follows two SWA-only layers.",
+    "window_start_ns": 5753405565855659,
+    "window_end_ns": 5753405571855659,
+    "area_events": [
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts_ns": 5753405567191032,
+        "dur_ns": 3329253,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 425,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected": [
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts_ns": 5753405567191032,
+        "dur_ns": 3329253,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 425,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "placement": {
+      "machine": "hjbog-srdc-52",
+      "selected_gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "selected_gpu_ids": [
+        61984,
+        62919,
+        61148,
+        50161
+      ]
+    },
+    "ptl": {
+      "readback": {
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "profile_samples": 7,
+      "profile_samples_with_foreign_processes": 0
+    },
+    "prefill_csa_library": {
+      "file": "libprefill_full_prefix.so",
+      "sha256": "e90e81eedb151e1b41e746fe9b3b7b7c501b7b55b4f7caf21ea8a9d2b9b2fb9b"
+    },
+    "decode_mhc_wrapper_sha256": "77a0af4082a1ea29e31d01eb6ad6ed81a6193286999a7dfbd62140022059ebb4",
+    "decode_mhc_reduce_waves": 1,
+    "decode_mhc_launch_metadata": [
+      {
+        "name": "_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel",
+        "num_warps": 1,
+        "warp_size": 64,
+        "shared_bytes": 64,
+        "sha256": "8eecbfb25c79692d9045e749c17fe9b39cfc102ba6d810a0c7327a19f3bd472a"
+      }
+    ],
+    "rows": [
+      {
+        "id": 3557,
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts": "5753405567191032",
+        "dur": "3329253",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 28
+      }
+    ],
+    "slice_count": 44814,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5753405565855659",
+      "end": "5753405571855659"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true
+  }
+]
