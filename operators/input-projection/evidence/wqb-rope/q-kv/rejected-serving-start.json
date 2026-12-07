@@ -1,0 +1,14 @@
+{
+  "phase": "serving graph capture",
+  "status": "rejected before timed requests",
+  "error": "struct.error: 'i' format requires -2147483648 <= number <= 2147483647",
+  "server_log_sha256": "d622bbb03360a90ab122b682bc19bd696d1a111e77094dd487b9a6788808a026",
+  "original_wrapper_sha256": "bf1fab809b2d8cb8fb94cd4e662dcceb92f509cb595ae54e17918b74dc5ad2a1",
+  "revised_wrapper_sha256": "53c738f379494e950a4fd33874d29654c595b1d49599a2ce1658aea1a397a965",
+  "cleanup": {
+    "container_id": "586a16dd2b28c590bdc4f8f7c62005afaa5bff7518b73eb5f603a0ae8dc53e40",
+    "port_free": true,
+    "owned_gpu_processes": [],
+    "cleaned_unix": 1796617537.5656714
+  }
+}

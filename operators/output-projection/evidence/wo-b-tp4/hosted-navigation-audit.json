@@ -1,0 +1,144 @@
+{
+  "commit": "c068bd8459cb833b8c53652768d23c3054856f72",
+  "artifact_base_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator",
+  "checksum_file_sha256": "b568e258aae47f34e241fc62c81aa46493220e138e2f6ef196598f7324717929",
+  "file_checks": {
+    "capture-manifest.json": {
+      "sha256": "93913c5de7eec637e73a3c442bdc3eddb9020a76a60b31758c680a352d31abb0",
+      "bytes": 8854,
+      "http_status": 200
+    },
+    "decode-after.png": {
+      "sha256": "a1790c227e830aed7a17f750d95bdc545cf331e7461d7bec13ae90807fc516d7",
+      "bytes": 113391,
+      "http_status": 200
+    },
+    "decode-before.png": {
+      "sha256": "1ea4f6de91e29bba62e749effce78077021ce65689b118593830a309f6d31f72",
+      "bytes": 118768,
+      "http_status": 200
+    },
+    "local-navigation-audit.json": {
+      "sha256": "802abd7ff87f55c31cbe12701c8773d8b9e59d14750dc9466c743a1f7a93fe88",
+      "bytes": 3151,
+      "http_status": 200
+    },
+    "prefill-after.png": {
+      "sha256": "ccef54115db7a7f1cbab1527654d95135283535cac887acc48ad8249d018bfb7",
+      "bytes": 111179,
+      "http_status": 200
+    },
+    "prefill-before.png": {
+      "sha256": "6c3b933766c0274eedd5246d3bd69070cf7ee0c8c8c252b9d0472287b09ffcd9",
+      "bytes": 114979,
+      "http_status": 200
+    },
+    "selection-manifest.json": {
+      "sha256": "007267f24d4d4549ae0c0add082af148a7bccc85a100a7016cf0a99aba5c4a15",
+      "bytes": 6099,
+      "http_status": 200
+    },
+    "traces/decode.flydsl_oneshot.rank0.trace.json.gz": {
+      "sha256": "b9e11d6f966425aff818e74f039ee35dbe3a9fdd9a3964afd57c70b3e278914f",
+      "bytes": 2599,
+      "http_status": 200
+    },
+    "traces/decode.lamport.rank0.trace.json.gz": {
+      "sha256": "44935191e75661917359838712f64e2a613dc5d11ddd7098b1bedf2a946a2f55",
+      "bytes": 2712,
+      "http_status": 200
+    },
+    "traces/prefill-m2048.custom_bf16.rank0.trace.json.gz": {
+      "sha256": "0e7c8622421ac15862a1824ccb2c21e7e795549c3229b9c91c00696a26c8d0b4",
+      "bytes": 1668,
+      "http_status": 200
+    },
+    "traces/prefill-m2048.rccl.rank0.trace.json.gz": {
+      "sha256": "390fc873ce622c4a988e9e6ed0abb1c8fbb904202a36999b06e0e8f2754a627d",
+      "bytes": 1601,
+      "http_status": 200
+    }
+  },
+  "routes": {
+    "prefill-before": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2Fc068bd8459cb833b8c53652768d23c3054856f72%2Fperfetto%2Fattention-next%2Fwo-b-operator%2Ftraces%2Fprefill-m2048.custom_bf16.rank0.trace.json.gz&visStart=5759550258025082&visEnd=5759550258405082&table=slice&ts=5759550258095082&dur=301000",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/traces/prefill-m2048.custom_bf16.rank0.trace.json.gz",
+      "trace_sha256": "0e7c8622421ac15862a1824ccb2c21e7e795549c3229b9c91c00696a26c8d0b4",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/prefill-before.png",
+      "png_sha256": "6c3b933766c0274eedd5246d3bd69070cf7ee0c8c8c252b9d0472287b09ffcd9",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+      "ts_ns": "5759550258095082",
+      "dur_ns": "301000",
+      "visible_viewport_ns": {
+        "start": "5759550257896424.2813267132668358",
+        "end": "5759550258537921.1750395882409066"
+      },
+      "selected_slice_visible": true,
+      "import_errors": []
+    },
+    "prefill-after": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2Fc068bd8459cb833b8c53652768d23c3054856f72%2Fperfetto%2Fattention-next%2Fwo-b-operator%2Ftraces%2Fprefill-m2048.rccl.rank0.trace.json.gz&visStart=5759550149323858&visEnd=5759550149703858&table=slice&ts=5759550149393858&dur=281840",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/traces/prefill-m2048.rccl.rank0.trace.json.gz",
+      "trace_sha256": "390fc873ce622c4a988e9e6ed0abb1c8fbb904202a36999b06e0e8f2754a627d",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/prefill-after.png",
+      "png_sha256": "ccef54115db7a7f1cbab1527654d95135283535cac887acc48ad8249d018bfb7",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+      "ts_ns": "5759550149393858",
+      "dur_ns": "281840",
+      "visible_viewport_ns": {
+        "start": "5759550149232327.5566764858813258",
+        "end": "5759550149793844.6886053516063839"
+      },
+      "selected_slice_visible": true,
+      "import_errors": []
+    },
+    "decode-before": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2Fc068bd8459cb833b8c53652768d23c3054856f72%2Fperfetto%2Fattention-next%2Fwo-b-operator%2Ftraces%2Fdecode.lamport.rank0.trace.json.gz&visStart=5759497269233771&visEnd=5759497269293771&table=slice&ts=5759497269257691&dur=4959",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/traces/decode.lamport.rank0.trace.json.gz",
+      "trace_sha256": "44935191e75661917359838712f64e2a613dc5d11ddd7098b1bedf2a946a2f55",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/decode-before.png",
+      "png_sha256": "1ea4f6de91e29bba62e749effce78077021ce65689b118593830a309f6d31f72",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+      "ts_ns": "5759497269257691",
+      "dur_ns": "4959",
+      "visible_viewport_ns": {
+        "start": "5759497268306139",
+        "end": "5759497269654407"
+      },
+      "selected_slice_visible": true,
+      "import_errors": []
+    },
+    "decode-after": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2Fc068bd8459cb833b8c53652768d23c3054856f72%2Fperfetto%2Fattention-next%2Fwo-b-operator%2Ftraces%2Fdecode.flydsl_oneshot.rank0.trace.json.gz&visStart=5759497381143647&visEnd=5759497381203647&table=slice&ts=5759497381168647&dur=5319",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/traces/decode.flydsl_oneshot.rank0.trace.json.gz",
+      "trace_sha256": "b9e11d6f966425aff818e74f039ee35dbe3a9fdd9a3964afd57c70b3e278914f",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/c068bd8459cb833b8c53652768d23c3054856f72/perfetto/attention-next/wo-b-operator/decode-after.png",
+      "png_sha256": "a1790c227e830aed7a17f750d95bdc545cf331e7461d7bec13ae90807fc516d7",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "one_shot_allreduce_0",
+      "ts_ns": "5759497381168647",
+      "dur_ns": "5319",
+      "visible_viewport_ns": {
+        "start": "5759497380691993",
+        "end": "5759497381566661"
+      },
+      "selected_slice_visible": true,
+      "import_errors": []
+    }
+  }
+}

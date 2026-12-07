@@ -1,0 +1,20 @@
+{
+  "host": "hjbog-srdc-34",
+  "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+  "topology": {
+    "kfd_node": 4,
+    "gpu_id": 60224,
+    "drm_render_minor": 144,
+    "numa_node": 0,
+    "physical_gpu_index": 2
+  },
+  "bdf": "0000:a4:00.0",
+  "command": [
+    "python3",
+    "-B",
+    "/experiment/operator/bench_tiled.py",
+    "--output",
+    "/results/results.json"
+  ],
+  "flydsl_wheel": null
+}

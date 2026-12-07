@@ -1,0 +1,273 @@
+{
+  "mode": "decode",
+  "tp": 4,
+  "device": "AMD Instinct MI308X",
+  "arch": "gfx942:sramecc+:xnack-",
+  "pytorch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "hip": "7.2.53211",
+  "rounds": 10,
+  "graph_replays_per_round": 100,
+  "aggregation": "P50 of the slowest rank in each matched round",
+  "slowest_rank_p50_us": {
+    "lamport": 11.368784427642822,
+    "flydsl_oneshot": 11.834235191345215
+  },
+  "ranks": [
+    {
+      "m": 1,
+      "n": 5120,
+      "k_local": 2048,
+      "output_bytes": 10240,
+      "checkpoint_layers": 40,
+      "inputs": "Seeded synthetic per-token E4M3FNUZ rows with FP32 scales",
+      "samples_us_per_layer": {
+        "lamport": [
+          9.240297317504883,
+          18.995136260986328,
+          9.247246742248535,
+          11.059249877929688,
+          15.199420928955078,
+          9.256877899169922,
+          18.903533935546875,
+          11.677916526794434,
+          26.092844009399414,
+          9.272116661071777
+        ],
+        "flydsl_oneshot": [
+          10.226481437683105,
+          10.214143753051758,
+          11.5441312789917,
+          25.260082244873047,
+          48.162254333496094,
+          12.124008178710938,
+          9.758809089660645,
+          12.97799015045166,
+          15.18445110321045,
+          9.780170440673828
+        ]
+      },
+      "parity": [
+        {
+          "seed": 4127,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 5513,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 11123,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        }
+      ],
+      "kernel_names": {
+        "lamport": [
+          "kernel_gemm_0",
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)"
+        ],
+        "flydsl_oneshot": [
+          "kernel_gemm_0",
+          "one_shot_allreduce_0"
+        ]
+      }
+    },
+    {
+      "m": 1,
+      "n": 5120,
+      "k_local": 2048,
+      "output_bytes": 10240,
+      "checkpoint_layers": 40,
+      "inputs": "Seeded synthetic per-token E4M3FNUZ rows with FP32 scales",
+      "samples_us_per_layer": {
+        "lamport": [
+          9.229717254638672,
+          18.9915828704834,
+          9.219117164611816,
+          11.028242111206055,
+          15.194576263427734,
+          9.25241756439209,
+          18.885873794555664,
+          11.663797378540039,
+          26.08837127685547,
+          9.267038345336914
+        ],
+        "flydsl_oneshot": [
+          10.211544036865234,
+          10.210110664367676,
+          11.540885925292969,
+          25.251541137695312,
+          48.17388916015625,
+          12.050454139709473,
+          9.764549255371094,
+          12.9783296585083,
+          15.213013648986816,
+          9.74884033203125
+        ]
+      },
+      "parity": [
+        {
+          "seed": 4127,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 5513,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 11123,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        }
+      ],
+      "kernel_names": {
+        "lamport": [
+          "kernel_gemm_0",
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)"
+        ],
+        "flydsl_oneshot": [
+          "kernel_gemm_0",
+          "one_shot_allreduce_0"
+        ]
+      }
+    },
+    {
+      "m": 1,
+      "n": 5120,
+      "k_local": 2048,
+      "output_bytes": 10240,
+      "checkpoint_layers": 40,
+      "inputs": "Seeded synthetic per-token E4M3FNUZ rows with FP32 scales",
+      "samples_us_per_layer": {
+        "lamport": [
+          9.240438461303711,
+          18.994159698486328,
+          9.24534797668457,
+          11.059507369995117,
+          15.183012008666992,
+          9.253758430480957,
+          18.90298843383789,
+          11.67544174194336,
+          26.090606689453125,
+          9.269678115844727
+        ],
+        "flydsl_oneshot": [
+          10.22508716583252,
+          10.212048530578613,
+          11.540984153747559,
+          25.26691246032715,
+          48.17377471923828,
+          12.12433910369873,
+          9.757789611816406,
+          12.977866172790527,
+          15.190296173095703,
+          9.777979850769043
+        ]
+      },
+      "parity": [
+        {
+          "seed": 4127,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 5513,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 11123,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        }
+      ],
+      "kernel_names": {
+        "lamport": [
+          "kernel_gemm_0",
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)"
+        ],
+        "flydsl_oneshot": [
+          "kernel_gemm_0",
+          "one_shot_allreduce_0"
+        ]
+      }
+    },
+    {
+      "m": 1,
+      "n": 5120,
+      "k_local": 2048,
+      "output_bytes": 10240,
+      "checkpoint_layers": 40,
+      "inputs": "Seeded synthetic per-token E4M3FNUZ rows with FP32 scales",
+      "samples_us_per_layer": {
+        "lamport": [
+          9.236727714538574,
+          18.99458122253418,
+          9.225617408752441,
+          11.059652328491211,
+          15.199528694152832,
+          9.251708030700684,
+          18.900529861450195,
+          11.675227165222168,
+          26.063417434692383,
+          9.263137817382812
+        ],
+        "flydsl_oneshot": [
+          10.22496223449707,
+          10.21196174621582,
+          11.543449401855469,
+          25.267410278320312,
+          48.16910171508789,
+          12.014508247375488,
+          9.738678932189941,
+          12.97497844696045,
+          15.21414566040039,
+          9.73816967010498
+        ]
+      },
+      "parity": [
+        {
+          "seed": 4127,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 5513,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        },
+        {
+          "seed": 11123,
+          "bit_mismatches": 0,
+          "max_abs_difference": 0,
+          "elements": 204800
+        }
+      ],
+      "kernel_names": {
+        "lamport": [
+          "kernel_gemm_0",
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)"
+        ],
+        "flydsl_oneshot": [
+          "kernel_gemm_0",
+          "one_shot_allreduce_0"
+        ]
+      }
+    }
+  ]
+}

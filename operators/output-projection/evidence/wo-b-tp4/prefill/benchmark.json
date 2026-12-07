@@ -1,0 +1,487 @@
+{
+  "mode": "prefill",
+  "tp": 4,
+  "device": "AMD Instinct MI308X",
+  "arch": "gfx942:sramecc+:xnack-",
+  "pytorch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "hip": "7.2.53211",
+  "rounds": 10,
+  "graph_replays_per_round": 100,
+  "aggregation": "P50 of the slowest rank in each matched round",
+  "slowest_rank_p50_us": {
+    "M=8192": {
+      "rccl": 934.465446472168,
+      "custom_bf16": 1062.174186706543
+    },
+    "M=2048": {
+      "rccl": 257.46801376342773,
+      "custom_bf16": 277.79744148254395
+    }
+  },
+  "ranks": [
+    [
+      {
+        "m": 8192,
+        "n": 5120,
+        "output_bytes": 83886080,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            934.2604064941406,
+            934.2311859130859,
+            934.15283203125,
+            934.2237091064453,
+            964.4554901123047,
+            934.4597625732422,
+            934.3401336669922,
+            935.7957458496094,
+            935.3390502929688,
+            934.3082427978516
+          ],
+          "custom_bf16": [
+            1063.2972717285156,
+            1059.6100616455078,
+            1060.0184631347656,
+            1080.0936126708984,
+            1402.2189331054688,
+            1260.7677459716797,
+            1057.4162292480469,
+            1059.2898559570312,
+            1060.9966278076172,
+            1059.083023071289
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 13795261,
+          "max_abs_difference": 0.0625,
+          "elements": 41943040
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 13795262,
+            "max_abs_difference": 0.0625,
+            "elements": 41943040
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 41943040
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      },
+      {
+        "m": 2048,
+        "n": 5120,
+        "output_bytes": 20971520,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            257.48016357421875,
+            257.3689651489258,
+            257.51895904541016,
+            257.40976333618164,
+            257.2737693786621,
+            257.5161552429199,
+            257.5045585632324,
+            257.43175506591797,
+            257.2265625,
+            257.3125648498535
+          ],
+          "custom_bf16": [
+            277.94422149658203,
+            277.87023544311523,
+            277.39864349365234,
+            277.36583709716797,
+            278.50664138793945,
+            276.92663192749023,
+            277.6234436035156,
+            277.74824142456055,
+            278.2150459289551,
+            277.84664154052734
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 3447830,
+          "max_abs_difference": 0.0625,
+          "elements": 10485760
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 3447829,
+            "max_abs_difference": 0.0625,
+            "elements": 10485760
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 10485760
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "m": 8192,
+        "n": 5120,
+        "output_bytes": 83886080,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            934.1969299316406,
+            934.0626525878906,
+            934.1274261474609,
+            934.2329406738281,
+            964.4868469238281,
+            936.8110656738281,
+            934.61181640625,
+            934.6774291992188,
+            935.343017578125,
+            934.2658233642578
+          ],
+          "custom_bf16": [
+            1060.1371002197266,
+            1059.0795135498047,
+            1059.867935180664,
+            1079.991226196289,
+            1402.0132446289062,
+            1261.451416015625,
+            1057.3299407958984,
+            1059.0399169921875,
+            1071.2583923339844,
+            1058.6659240722656
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 13795261,
+          "max_abs_difference": 0.0625,
+          "elements": 41943040
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 13795262,
+            "max_abs_difference": 0.0625,
+            "elements": 41943040
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 41943040
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      },
+      {
+        "m": 2048,
+        "n": 5120,
+        "output_bytes": 20971520,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            257.4374580383301,
+            257.4558639526367,
+            257.51583099365234,
+            257.40705490112305,
+            257.30464935302734,
+            257.52185821533203,
+            257.5714874267578,
+            257.4902534484863,
+            257.27067947387695,
+            257.33068466186523
+          ],
+          "custom_bf16": [
+            277.87193298339844,
+            277.9535484313965,
+            277.36913681030273,
+            277.2627258300781,
+            278.4971618652344,
+            276.8399429321289,
+            277.6171112060547,
+            277.6887512207031,
+            278.1507682800293,
+            277.83233642578125
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 3447830,
+          "max_abs_difference": 0.0625,
+          "elements": 10485760
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 3447829,
+            "max_abs_difference": 0.0625,
+            "elements": 10485760
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 10485760
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "m": 8192,
+        "n": 5120,
+        "output_bytes": 83886080,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            934.2325592041016,
+            934.1526031494141,
+            934.1169738769531,
+            934.2229461669922,
+            964.4699096679688,
+            936.8150329589844,
+            934.5714569091797,
+            934.5906066894531,
+            935.2998352050781,
+            934.2182159423828
+          ],
+          "custom_bf16": [
+            1062.8438568115234,
+            1059.1822052001953,
+            1059.7782135009766,
+            1079.6041107177734,
+            1401.6023254394531,
+            1261.4212799072266,
+            1057.095947265625,
+            1058.8211059570312,
+            1070.3885650634766,
+            1058.7088775634766
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 13795261,
+          "max_abs_difference": 0.0625,
+          "elements": 41943040
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 13795262,
+            "max_abs_difference": 0.0625,
+            "elements": 41943040
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 41943040
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      },
+      {
+        "m": 2048,
+        "n": 5120,
+        "output_bytes": 20971520,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            257.2882652282715,
+            257.3130416870117,
+            257.3850440979004,
+            257.3094367980957,
+            257.18664169311523,
+            257.36303329467773,
+            257.4086570739746,
+            257.3494338989258,
+            257.22265243530273,
+            257.2990608215332
+          ],
+          "custom_bf16": [
+            277.5903129577637,
+            277.71793365478516,
+            277.1355438232422,
+            277.1783256530762,
+            278.2479476928711,
+            276.674747467041,
+            277.4955177307129,
+            277.56954193115234,
+            278.0159568786621,
+            277.6803207397461
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 3447830,
+          "max_abs_difference": 0.0625,
+          "elements": 10485760
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 3447829,
+            "max_abs_difference": 0.0625,
+            "elements": 10485760
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 10485760
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "m": 8192,
+        "n": 5120,
+        "output_bytes": 83886080,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            934.1969299316406,
+            934.2245483398438,
+            934.1697692871094,
+            934.2426300048828,
+            964.4702911376953,
+            936.8114471435547,
+            934.5486450195312,
+            935.7974243164062,
+            934.3658447265625,
+            934.3190765380859
+          ],
+          "custom_bf16": [
+            1064.3299102783203,
+            1059.5143127441406,
+            1059.936752319336,
+            1080.0542449951172,
+            1402.1223449707031,
+            1261.5340423583984,
+            1057.2898864746094,
+            1059.2371368408203,
+            1065.7559967041016,
+            1058.7660217285156
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 13795261,
+          "max_abs_difference": 0.0625,
+          "elements": 41943040
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 13795262,
+            "max_abs_difference": 0.0625,
+            "elements": 41943040
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 41943040
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      },
+      {
+        "m": 2048,
+        "n": 5120,
+        "output_bytes": 20971520,
+        "inputs": "Rank-distinct seeded BF16 wo_b-shaped outputs",
+        "samples_us_per_collective": {
+          "rccl": [
+            257.3502540588379,
+            257.42786407470703,
+            257.5102424621582,
+            257.41466522216797,
+            257.2990608215332,
+            257.4918556213379,
+            257.515869140625,
+            257.3470878601074,
+            257.2582817077637,
+            257.32666015625
+          ],
+          "custom_bf16": [
+            277.8695487976074,
+            277.87113189697266,
+            277.3839569091797,
+            277.3383140563965,
+            278.4063529968262,
+            276.8731689453125,
+            277.5651550292969,
+            277.66075134277344,
+            278.1815528869629,
+            277.7871322631836
+          ]
+        },
+        "parity": {
+          "bit_mismatches": 3447830,
+          "max_abs_difference": 0.0625,
+          "elements": 10485760
+        },
+        "parity_vs_fp32_rank_sum": {
+          "rccl": {
+            "bit_mismatches": 3447829,
+            "max_abs_difference": 0.0625,
+            "elements": 10485760
+          },
+          "custom_bf16": {
+            "bit_mismatches": 1,
+            "max_abs_difference": 0.03125,
+            "elements": 10485760
+          }
+        },
+        "kernel_names": {
+          "rccl": [
+            "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+          ],
+          "custom_bf16": [
+            "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+          ]
+        }
+      }
+    ]
+  ]
+}

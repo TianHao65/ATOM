@@ -1,0 +1,20 @@
+{
+  "wrapper_sha256": "53c738f379494e950a4fd33874d29654c595b1d49599a2ce1658aea1a397a965",
+  "pool_bytes": 74961298688,
+  "contiguous_bf16_rows": 73204393,
+  "bf16_rows_per_cache_slot": 5153,
+  "largest_in_bounds_row_start_bf16_elements": 37480648704,
+  "retained_nonzero_offset_base_pointer": true,
+  "flydsl_tensor_abi": {
+    "original": {
+      "elements": 37480649216,
+      "abi_passed": false,
+      "error": "'i' format requires -2147483648 <= number <= 2147483647"
+    },
+    "one_element_alias": {
+      "elements": 1,
+      "abi_passed": true,
+      "encoded_dimension": 1
+    }
+  }
+}

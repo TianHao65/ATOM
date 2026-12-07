@@ -1,0 +1,162 @@
+[
+  {
+    "file": "/raid/hatian/workspace/projects/DeepSeek-V4.1/experiments/atom_v41_attention_next_20261207/serving/results/PTL52ATTENTIONNEXT/decode-wq-b/attempt-01/trace/rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_042226_811.pt.trace.json.gz",
+    "sha256": "ec37200974e5cb9183da9719febfa79de95792d258deee071d659a46368be5c7",
+    "rank": 0,
+    "replays": 24,
+    "chains_per_replay": 40,
+    "window_launches_per_replay": [
+      40
+    ],
+    "p50": {
+      "graph_span_us": 6578.58447265625,
+      "gemm_work_us": 240.94100000000003,
+      "window_work_us": 184.48100000000005,
+      "chain_work_us": 425.6625000000002,
+      "chain_span_us": 425.69287109375
+    },
+    "replay_13": {
+      "start_us": 5760320493366.354,
+      "graph_span_us": 6585.744140625,
+      "gemm_work_us": 241.04099999999994,
+      "window_work_us": 183.401,
+      "window_launches": 40,
+      "chain_work_us": 424.44200000000006,
+      "chain_span_us": 424.4765625,
+      "first_gemm_and_window": [
+        {
+          "name": "kernel_gemm_0",
+          "ts_us": 5760320493445.955,
+          "duration_us": 6.559,
+          "grid": null
+        },
+        {
+          "name": "_rope_window_kernel",
+          "ts_us": 5760320493452.515,
+          "duration_us": 4.959,
+          "grid": null
+        }
+      ]
+    }
+  },
+  {
+    "file": "/raid/hatian/workspace/projects/DeepSeek-V4.1/experiments/atom_v41_attention_next_20261207/serving/results/PTL52ATTENTIONNEXT/decode-wq-b/attempt-01/trace/rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_042226_805.pt.trace.json.gz",
+    "sha256": "fef6b9fe87506ffc07b1a7c436053dbcc61c295ca60f2f720f9738d4e8743f8c",
+    "rank": 1,
+    "replays": 24,
+    "chains_per_replay": 40,
+    "window_launches_per_replay": [
+      40
+    ],
+    "p50": {
+      "graph_span_us": 6576.4638671875,
+      "gemm_work_us": 240.081,
+      "window_work_us": 187.3805,
+      "chain_work_us": 427.5015000000001,
+      "chain_span_us": 427.5302734375
+    },
+    "replay_13": {
+      "start_us": 5760320493371.826,
+      "graph_span_us": 6580.4248046875,
+      "gemm_work_us": 241.99999999999997,
+      "window_work_us": 187.12000000000003,
+      "window_launches": 40,
+      "chain_work_us": 429.1200000000001,
+      "chain_span_us": 429.1494140625,
+      "first_gemm_and_window": [
+        {
+          "name": "kernel_gemm_0",
+          "ts_us": 5760320493447.147,
+          "duration_us": 6.759,
+          "grid": null
+        },
+        {
+          "name": "_rope_window_kernel",
+          "ts_us": 5760320493453.907,
+          "duration_us": 6.839,
+          "grid": null
+        }
+      ]
+    }
+  },
+  {
+    "file": "/raid/hatian/workspace/projects/DeepSeek-V4.1/experiments/atom_v41_attention_next_20261207/serving/results/PTL52ATTENTIONNEXT/decode-wq-b/attempt-01/trace/rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_042226_804.pt.trace.json.gz",
+    "sha256": "87a53bc3a5d9a806b44ad7f86aa5963499f3e27a65e209cd43c6cd525695c33e",
+    "rank": 2,
+    "replays": 24,
+    "chains_per_replay": 40,
+    "window_launches_per_replay": [
+      40
+    ],
+    "p50": {
+      "graph_span_us": 6572.3642578125,
+      "gemm_work_us": 245.541,
+      "window_work_us": 186.1205,
+      "chain_work_us": 431.6015,
+      "chain_span_us": 431.62939453125
+    },
+    "replay_13": {
+      "start_us": 5760320493373.277,
+      "graph_span_us": 6578.625,
+      "gemm_work_us": 245.88099999999994,
+      "window_work_us": 184.72,
+      "window_launches": 40,
+      "chain_work_us": 430.601,
+      "chain_span_us": 430.630859375,
+      "first_gemm_and_window": [
+        {
+          "name": "kernel_gemm_0",
+          "ts_us": 5760320493447.318,
+          "duration_us": 6.519,
+          "grid": null
+        },
+        {
+          "name": "_rope_window_kernel",
+          "ts_us": 5760320493453.838,
+          "duration_us": 5.599,
+          "grid": null
+        }
+      ]
+    }
+  },
+  {
+    "file": "/raid/hatian/workspace/projects/DeepSeek-V4.1/experiments/atom_v41_attention_next_20261207/serving/results/PTL52ATTENTIONNEXT/decode-wq-b/attempt-01/trace/rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_042226_812.pt.trace.json.gz",
+    "sha256": "cf917090babe671d9f146797b061ab5bbbc1e3d6462e56b31c56cdd4e90494e5",
+    "rank": 3,
+    "replays": 24,
+    "chains_per_replay": 40,
+    "window_launches_per_replay": [
+      40
+    ],
+    "p50": {
+      "graph_span_us": 6575.22509765625,
+      "gemm_work_us": 240.5005,
+      "window_work_us": 183.14,
+      "chain_work_us": 423.8210000000001,
+      "chain_span_us": 423.85693359375
+    },
+    "replay_13": {
+      "start_us": 5760320493377.791,
+      "graph_span_us": 6580.865234375,
+      "gemm_work_us": 240.88,
+      "window_work_us": 184.24000000000007,
+      "window_launches": 40,
+      "chain_work_us": 425.12000000000006,
+      "chain_span_us": 425.150390625,
+      "first_gemm_and_window": [
+        {
+          "name": "kernel_gemm_0",
+          "ts_us": 5760320493452.072,
+          "duration_us": 6.719,
+          "grid": null
+        },
+        {
+          "name": "_rope_window_kernel",
+          "ts_us": 5760320493458.792,
+          "duration_us": 5.319,
+          "grid": null
+        }
+      ]
+    }
+  }
+]

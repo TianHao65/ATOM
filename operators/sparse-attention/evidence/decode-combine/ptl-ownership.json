@@ -1,0 +1,1044 @@
+[
+  {
+    "host": "hjbog-srdc-34",
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "topology": {
+      "kfd_node": 2,
+      "gpu_id": 63420,
+      "drm_render_minor": 128,
+      "numa_node": 0,
+      "physical_gpu_index": 0
+    },
+    "bdf": "0000:0a:00.0",
+    "command": [
+      "python3",
+      "/experiment/operator/bench.py",
+      "--output",
+      "/results/bench.json"
+    ],
+    "setup": 1796616294.0,
+    "boundary_readbacks": [
+      {
+        "boundary": "before",
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "selected_gpu_context_count": 0
+      },
+      {
+        "boundary": "before-exec",
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "selected_gpu_context_count": 0
+      },
+      {
+        "boundary": "after",
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "selected_gpu_context_count": 0
+      }
+    ],
+    "runtime_samples": [
+      {
+        "time_unix": 1796616295.9770634,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616296.9068925,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616297.829693,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616298.755127,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616299.687486,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616300.6029983,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616301.5225098,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616302.446095,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616304.000764,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616304.9308915,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616305.9571016,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616306.9034626,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616308.0791626,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616309.0132372,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616309.945531,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616310.8763475,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616312.016407,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616312.9522264,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616313.923115,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616314.8998604,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616315.8315043,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616316.810613,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616317.7385497,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616318.6631453,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616319.5915415,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616320.5470955,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616321.5342104,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616322.4761136,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616323.4020262,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616324.4722059,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616325.4813726,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616326.4600594,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616327.4308996,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616328.373668,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616329.2940934,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616330.220268,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616331.1638236,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616332.0858839,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616333.0091095,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616333.927878,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616334.8549378,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616335.7940981,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616336.7135723,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616337.673288,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616338.6100929,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616339.5299773,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      }
+    ],
+    "cleanup": {
+      "container_removed": true,
+      "owned_gpu_processes": []
+    }
+  },
+  {
+    "host": "hjbog-srdc-34",
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "topology": {
+      "kfd_node": 2,
+      "gpu_id": 63420,
+      "drm_render_minor": 128,
+      "numa_node": 0,
+      "physical_gpu_index": 0
+    },
+    "bdf": "0000:0a:00.0",
+    "command": [
+      "python3",
+      "/experiment/operator/bench.py",
+      "--output",
+      "/results/bench.json",
+      "--source-dir",
+      "/experiment/next-src",
+      "--variants",
+      "direct",
+      "batch4",
+      "half_heads"
+    ],
+    "setup": 1796616520.0,
+    "boundary_readbacks": [
+      {
+        "boundary": "before",
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "selected_gpu_context_count": 0
+      },
+      {
+        "boundary": "before-exec",
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "selected_gpu_context_count": 0
+      },
+      {
+        "boundary": "after",
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "selected_gpu_context_count": 0
+      }
+    ],
+    "runtime_samples": [
+      {
+        "time_unix": 1796616522.4016368,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616523.32327,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616524.2448947,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616525.1623206,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616526.0808058,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616526.9986138,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616527.926168,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616528.844352,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616529.7820904,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616530.7026176,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616531.6195657,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616532.536737,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616533.4537687,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616534.3737047,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616535.3060434,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616536.2230966,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616537.177758,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616538.0981045,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616539.0162635,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616539.9332235,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616540.848187,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616541.7653396,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616542.6822646,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616543.6025338,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616544.5194952,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616545.4375222,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616546.3544176,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616547.272651,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616548.1957242,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616549.113424,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616550.0322924,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616550.9624307,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616551.8808205,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616552.802896,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616553.725068,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616554.644882,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616555.5653324,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616556.47859,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616557.3981614,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616558.3157024,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616559.240148,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616560.1628716,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616561.0830355,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616561.9992254,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      },
+      {
+        "time_unix": 1796616562.9432387,
+        "ptl": {
+          "gpu": 0,
+          "bdf": "0000:0a:00.0",
+          "state": "Enabled",
+          "format": "VECTOR,F8"
+        },
+        "foreign": []
+      }
+    ],
+    "cleanup": {
+      "container_removed": true,
+      "owned_gpu_processes": []
+    }
+  }
+]

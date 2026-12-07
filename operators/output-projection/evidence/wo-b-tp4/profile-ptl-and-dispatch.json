@@ -1,0 +1,110 @@
+{
+  "decode-mhc": {
+    "ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "profiling_guard_samples": 8,
+    "profiles_with_observed_foreign_processes": 0,
+    "guard_sha256": "b4f2aa24c0c117798c7ffca919537939b7256bf289b8980b4245d19f87e8a39e",
+    "target_dispatch_log_markers": 0,
+    "unchanged_other_dispatches": [
+      {
+        "rank": 0,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      },
+      {
+        "rank": 1,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      },
+      {
+        "rank": 2,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      },
+      {
+        "rank": 3,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      }
+    ]
+  },
+  "prefill-wo-b": {
+    "ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "profiling_guard_samples": 7,
+    "profiles_with_observed_foreign_processes": 0,
+    "guard_sha256": "906627f7a4f5cff29dc66e3a8ae3b6137a4178e07b1fb59bd28c2c9a3093973d",
+    "target_dispatch_log_markers": 4,
+    "unchanged_other_dispatches": [
+      {
+        "rank": 0,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      },
+      {
+        "rank": 1,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      },
+      {
+        "rank": 2,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      },
+      {
+        "rank": 3,
+        "m8192_rccl_calls": 20,
+        "decode_replays": 24,
+        "decode_lamport_calls_per_replay": 40
+      }
+    ]
+  }
+}

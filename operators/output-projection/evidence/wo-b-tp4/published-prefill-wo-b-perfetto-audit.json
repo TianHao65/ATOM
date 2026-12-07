@@ -1,0 +1,87 @@
+{
+  "commit": "2a770f311cb4b1433236aee973d806efa76bf630",
+  "artifact_base_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/prefill-wo-b-serving",
+  "checksum_file_sha256": "4c47ec46b008edb90a60702efe35dcbbe56c2d2b0577c0109f45fb670b97a009",
+  "file_checks": {
+    "capture-manifest.json": {
+      "sha256": "75ff90710a5c46e485fb398682d180d559628b5ae0adbf0a6679f13e81af5282",
+      "bytes": 7140,
+      "http_status": 200
+    },
+    "prefill-after.png": {
+      "sha256": "643968a51c1a299be6013beb47c6b876e0d59d5e348a06bd49ad637cea37258e",
+      "bytes": 146078,
+      "http_status": 200
+    },
+    "prefill-before.png": {
+      "sha256": "0d5f32eba6a29da577de51980ae75d64cfa011edbf59419b54c752380ca115db",
+      "bytes": 146889,
+      "http_status": 200
+    },
+    "traces/after.rank0.trace.json.gz": {
+      "sha256": "4e16baff23e7c8e8679ee1bdfda4f30b80a4c3498d48f6c32e54be409d8beb99",
+      "bytes": 1278725,
+      "http_status": 200
+    },
+    "traces/before.rank0.trace.json.gz": {
+      "sha256": "f676174dfb43d1a8f7912f25867fbbd5ab8b0c778b7745c54a6ca4ebf13447c7",
+      "bytes": 1284140,
+      "http_status": 200
+    }
+  },
+  "screenshots_visible_width_ns": "1500000",
+  "routes": {
+    "prefill-before": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F2a770f311cb4b1433236aee973d806efa76bf630%2Fperfetto%2Fattention-next%2Fprefill-wo-b-serving%2Ftraces%2Fbefore.rank0.trace.json.gz&visStart=5759947464387540&visEnd=5759947465887540&table=slice&ts=5759947464785820&dur=273920",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/prefill-wo-b-serving/traces/before.rank0.trace.json.gz",
+      "trace_sha256": "f676174dfb43d1a8f7912f25867fbbd5ab8b0c778b7745c54a6ca4ebf13447c7",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/prefill-wo-b-serving/prefill-before.png",
+      "png_sha256": "0d5f32eba6a29da577de51980ae75d64cfa011edbf59419b54c752380ca115db",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+      "ts_ns": "5759947464785820",
+      "dur_ns": "273920",
+      "visible_viewport_ns": {
+        "start": "5759947112936503.34999999962747097",
+        "end": "5759947766899675.6499999761581421"
+      },
+      "native_slice_visible": true,
+      "complete_chain_visible": true,
+      "import_errors": [
+        {
+          "name": "slice_spill_overlapping_complete_event",
+          "value": 27
+        }
+      ]
+    },
+    "prefill-after": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F2a770f311cb4b1433236aee973d806efa76bf630%2Fperfetto%2Fattention-next%2Fprefill-wo-b-serving%2Ftraces%2Fafter.rank0.trace.json.gz&visStart=5760908304110641&visEnd=5760908305610641&table=slice&ts=5760908304509401&dur=254080",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/prefill-wo-b-serving/traces/after.rank0.trace.json.gz",
+      "trace_sha256": "4e16baff23e7c8e8679ee1bdfda4f30b80a4c3498d48f6c32e54be409d8beb99",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/prefill-wo-b-serving/prefill-after.png",
+      "png_sha256": "643968a51c1a299be6013beb47c6b876e0d59d5e348a06bd49ad637cea37258e",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+      "ts_ns": "5760908304509401",
+      "dur_ns": "254080",
+      "visible_viewport_ns": {
+        "start": "5760907953312712",
+        "end": "5760908595645704"
+      },
+      "native_slice_visible": true,
+      "complete_chain_visible": true,
+      "import_errors": [
+        {
+          "name": "slice_spill_overlapping_complete_event",
+          "value": 26
+        }
+      ]
+    }
+  }
+}

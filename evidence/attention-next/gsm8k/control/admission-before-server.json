@@ -1,0 +1,76 @@
+{
+  "time_unix": 1796616252.0569844,
+  "phase": "admission",
+  "foreign": [],
+  "ptl": {
+    "0": {
+      "bdf": "0000:0a:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "1": {
+      "bdf": "0000:80:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "2": {
+      "bdf": "0000:a4:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "3": {
+      "bdf": "0000:c8:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "4": {
+      "bdf": "0001:0b:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "5": {
+      "bdf": "0001:81:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "6": {
+      "bdf": "0001:a5:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "7": {
+      "bdf": "0001:c9:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "gpus": {
+    "4": {
+      "utilization_percent": 0,
+      "vram_bytes": 297623552,
+      "product": "AMD Instinct MI308X",
+      "gfx": "gfx942"
+    },
+    "5": {
+      "utilization_percent": 0,
+      "vram_bytes": 297623552,
+      "product": "AMD Instinct MI308X",
+      "gfx": "gfx942"
+    },
+    "6": {
+      "utilization_percent": 0,
+      "vram_bytes": 297623552,
+      "product": "AMD Instinct MI308X",
+      "gfx": "gfx942"
+    },
+    "7": {
+      "utilization_percent": 0,
+      "vram_bytes": 297623552,
+      "product": "AMD Instinct MI308X",
+      "gfx": "gfx942"
+    }
+  },
+  "port_free": true,
+  "idle": true,
+  "qualified": true
+}

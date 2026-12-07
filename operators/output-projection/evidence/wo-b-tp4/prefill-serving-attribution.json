@@ -1,0 +1,1052 @@
+{
+  "before": [
+    {
+      "rank": 0,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_041613_974.pt.trace.json.gz",
+      "trace_sha256": "f676174dfb43d1a8f7912f25867fbbd5ab8b0c778b7745c54a6ca4ebf13447c7",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5760.206,
+      "calls": [
+        {
+          "wo_b_ns": 5759947464687540,
+          "reduce_ns": 5759947464785820,
+          "reduce_duration_ns": 273920,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947469558759,
+          "reduce_ns": 5759947469665880,
+          "reduce_duration_ns": 289120,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947475130862,
+          "reduce_ns": 5759947475229622,
+          "reduce_duration_ns": 296081,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947479059558,
+          "reduce_ns": 5759947479163358,
+          "reduce_duration_ns": 277121,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947482969134,
+          "reduce_ns": 5759947483070214,
+          "reduce_duration_ns": 276320,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947486892910,
+          "reduce_ns": 5759947486995150,
+          "reduce_duration_ns": 278120,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947490718085,
+          "reduce_ns": 5759947490817526,
+          "reduce_duration_ns": 299920,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947494480180,
+          "reduce_ns": 5759947494578461,
+          "reduce_duration_ns": 332600,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947500058923,
+          "reduce_ns": 5759947500158004,
+          "reduce_duration_ns": 276200,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947503891899,
+          "reduce_ns": 5759947503993019,
+          "reduce_duration_ns": 271520,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947507691594,
+          "reduce_ns": 5759947507790514,
+          "reduce_duration_ns": 278441,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947511287449,
+          "reduce_ns": 5759947511385929,
+          "reduce_duration_ns": 298040,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947515087584,
+          "reduce_ns": 5759947515188584,
+          "reduce_duration_ns": 276601,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947518774919,
+          "reduce_ns": 5759947518875079,
+          "reduce_duration_ns": 269361,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947525580950,
+          "reduce_ns": 5759947525679270,
+          "reduce_duration_ns": 265680,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947529116443,
+          "reduce_ns": 5759947529214803,
+          "reduce_duration_ns": 322521,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947533138539,
+          "reduce_ns": 5759947533242060,
+          "reduce_duration_ns": 272680,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947536678514,
+          "reduce_ns": 5759947536777754,
+          "reduce_duration_ns": 315640,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947540295728,
+          "reduce_ns": 5759947540395049,
+          "reduce_duration_ns": 322120,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947543913703,
+          "reduce_ns": 5759947544013423,
+          "reduce_duration_ns": 268200,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_041613_974.pt.trace.json.gz",
+      "trace_sha256": "f977311ac0526e091f64f20aea2957cb6e0e4222799deadc86b953b72d17c4c6",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5847.964,
+      "calls": [
+        {
+          "wo_b_ns": 5759947464686640,
+          "reduce_ns": 5759947464785200,
+          "reduce_duration_ns": 264120,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947469493619,
+          "reduce_ns": 5759947469599260,
+          "reduce_duration_ns": 348920,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947475127762,
+          "reduce_ns": 5759947475226882,
+          "reduce_duration_ns": 290921,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947479019338,
+          "reduce_ns": 5759947479118978,
+          "reduce_duration_ns": 320880,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947482957314,
+          "reduce_ns": 5759947483057834,
+          "reduce_duration_ns": 284480,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947486860409,
+          "reduce_ns": 5759947486960490,
+          "reduce_duration_ns": 304520,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947490738505,
+          "reduce_ns": 5759947490839586,
+          "reduce_duration_ns": 266760,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947494473040,
+          "reduce_ns": 5759947494571601,
+          "reduce_duration_ns": 332480,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947500048303,
+          "reduce_ns": 5759947500147463,
+          "reduce_duration_ns": 301121,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947503899399,
+          "reduce_ns": 5759947503998959,
+          "reduce_duration_ns": 253720,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947507683214,
+          "reduce_ns": 5759947507782534,
+          "reduce_duration_ns": 274640,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947511278268,
+          "reduce_ns": 5759947511376149,
+          "reduce_duration_ns": 301320,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947515099764,
+          "reduce_ns": 5759947515201404,
+          "reduce_duration_ns": 257160,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947518755979,
+          "reduce_ns": 5759947518854859,
+          "reduce_duration_ns": 279480,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947525576600,
+          "reduce_ns": 5759947525675720,
+          "reduce_duration_ns": 261800,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947529104133,
+          "reduce_ns": 5759947529202813,
+          "reduce_duration_ns": 324561,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947533089149,
+          "reduce_ns": 5759947533189149,
+          "reduce_duration_ns": 313281,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947536717044,
+          "reduce_ns": 5759947536815364,
+          "reduce_duration_ns": 268720,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947540291858,
+          "reduce_ns": 5759947540389939,
+          "reduce_duration_ns": 315040,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947543895433,
+          "reduce_ns": 5759947543993513,
+          "reduce_duration_ns": 284040,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_041613_974.pt.trace.json.gz",
+      "trace_sha256": "3e0e9752bd400138d73b7a8ca6154c05b8d1bd87466115f29b99b618ce7f8dee",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5797.963,
+      "calls": [
+        {
+          "wo_b_ns": 5759947464679637,
+          "reduce_ns": 5759947464777997,
+          "reduce_duration_ns": 261280,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947469567256,
+          "reduce_ns": 5759947469674137,
+          "reduce_duration_ns": 270320,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947475134119,
+          "reduce_ns": 5759947475232639,
+          "reduce_duration_ns": 277401,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947478971415,
+          "reduce_ns": 5759947479070375,
+          "reduce_duration_ns": 359480,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947482908550,
+          "reduce_ns": 5759947483010231,
+          "reduce_duration_ns": 318360,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947486851206,
+          "reduce_ns": 5759947486950367,
+          "reduce_duration_ns": 303640,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947490739382,
+          "reduce_ns": 5759947490839423,
+          "reduce_duration_ns": 260400,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947494522877,
+          "reduce_ns": 5759947494622758,
+          "reduce_duration_ns": 277840,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947500055900,
+          "reduce_ns": 5759947500155060,
+          "reduce_duration_ns": 287240,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947503860715,
+          "reduce_ns": 5759947503959516,
+          "reduce_duration_ns": 289640,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947507694131,
+          "reduce_ns": 5759947507796011,
+          "reduce_duration_ns": 252080,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947511316505,
+          "reduce_ns": 5759947511416706,
+          "reduce_duration_ns": 248680,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947515034400,
+          "reduce_ns": 5759947515133241,
+          "reduce_duration_ns": 323640,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947518732895,
+          "reduce_ns": 5759947518831136,
+          "reduce_duration_ns": 293680,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947525560983,
+          "reduce_ns": 5759947525659343,
+          "reduce_duration_ns": 271920,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947529116316,
+          "reduce_ns": 5759947529214956,
+          "reduce_duration_ns": 304881,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947533073572,
+          "reduce_ns": 5759947533174012,
+          "reduce_duration_ns": 319121,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947536685307,
+          "reduce_ns": 5759947536784027,
+          "reduce_duration_ns": 294320,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947540317441,
+          "reduce_ns": 5759947540417082,
+          "reduce_duration_ns": 283440,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947543866736,
+          "reduce_ns": 5759947543965776,
+          "reduce_duration_ns": 300600,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_041613_993.pt.trace.json.gz",
+      "trace_sha256": "bca68d4cd5c1b70257ce89fa980838c437ee25f88d14e91b7d747d906da7b60f",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5876.004,
+      "calls": [
+        {
+          "wo_b_ns": 5759947464681688,
+          "reduce_ns": 5759947464780288,
+          "reduce_duration_ns": 273360,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947469570947,
+          "reduce_ns": 5759947469677988,
+          "reduce_duration_ns": 273760,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947475143170,
+          "reduce_ns": 5759947475242450,
+          "reduce_duration_ns": 282921,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947479005306,
+          "reduce_ns": 5759947479104826,
+          "reduce_duration_ns": 325880,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947482888921,
+          "reduce_ns": 5759947482988122,
+          "reduce_duration_ns": 350120,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947486790097,
+          "reduce_ns": 5759947486888258,
+          "reduce_duration_ns": 383480,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947490733113,
+          "reduce_ns": 5759947490832473,
+          "reduce_duration_ns": 279881,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947494542088,
+          "reduce_ns": 5759947494643289,
+          "reduce_duration_ns": 259920,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947500077551,
+          "reduce_ns": 5759947500177671,
+          "reduce_duration_ns": 263960,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947503833206,
+          "reduce_ns": 5759947503932286,
+          "reduce_duration_ns": 325161,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947507688342,
+          "reduce_ns": 5759947507787422,
+          "reduce_duration_ns": 276720,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947511307996,
+          "reduce_ns": 5759947511406397,
+          "reduce_duration_ns": 272400,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947515086932,
+          "reduce_ns": 5759947515189172,
+          "reduce_duration_ns": 269160,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947518713506,
+          "reduce_ns": 5759947518812947,
+          "reduce_duration_ns": 320880,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947525561534,
+          "reduce_ns": 5759947525661214,
+          "reduce_duration_ns": 276600,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947529172053,
+          "reduce_ns": 5759947529270614,
+          "reduce_duration_ns": 257280,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947533082509,
+          "reduce_ns": 5759947533183669,
+          "reduce_duration_ns": 317481,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947536681324,
+          "reduce_ns": 5759947536779524,
+          "reduce_duration_ns": 302840,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947540342978,
+          "reduce_ns": 5759947540443659,
+          "reduce_duration_ns": 261480,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        },
+        {
+          "wo_b_ns": 5759947543874473,
+          "reduce_ns": 5759947543972513,
+          "reduce_duration_ns": 302720,
+          "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "rank": 0,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_043214_804.pt.trace.json.gz",
+      "trace_sha256": "4e16baff23e7c8e8679ee1bdfda4f30b80a4c3498d48f6c32e54be409d8beb99",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5298.48,
+      "calls": [
+        {
+          "wo_b_ns": 5760908304410641,
+          "reduce_ns": 5760908304509401,
+          "reduce_duration_ns": 254080,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908309321100,
+          "reduce_ns": 5760908309429501,
+          "reduce_duration_ns": 250600,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908314923162,
+          "reduce_ns": 5760908315023483,
+          "reduce_duration_ns": 249200,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908318757578,
+          "reduce_ns": 5760908318858258,
+          "reduce_duration_ns": 286400,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908322658313,
+          "reduce_ns": 5760908322758873,
+          "reduce_duration_ns": 277200,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908326538448,
+          "reduce_ns": 5760908326637809,
+          "reduce_duration_ns": 266520,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908330394983,
+          "reduce_ns": 5760908330497464,
+          "reduce_duration_ns": 253360,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908334200638,
+          "reduce_ns": 5760908334301959,
+          "reduce_duration_ns": 251800,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908339701340,
+          "reduce_ns": 5760908339801540,
+          "reduce_duration_ns": 254440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908343491195,
+          "reduce_ns": 5760908343591395,
+          "reduce_duration_ns": 267680,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908347332610,
+          "reduce_ns": 5760908347435250,
+          "reduce_duration_ns": 251440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908350939024,
+          "reduce_ns": 5760908351038945,
+          "reduce_duration_ns": 251320,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908354702239,
+          "reduce_ns": 5760908354802559,
+          "reduce_duration_ns": 282560,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908358352333,
+          "reduce_ns": 5760908358450614,
+          "reduce_duration_ns": 277440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908365190200,
+          "reduce_ns": 5760908365289281,
+          "reduce_duration_ns": 262440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908368722258,
+          "reduce_ns": 5760908368820538,
+          "reduce_duration_ns": 289760,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908372670593,
+          "reduce_ns": 5760908372770354,
+          "reduce_duration_ns": 284440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908376253927,
+          "reduce_ns": 5760908376354848,
+          "reduce_duration_ns": 251560,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908379845262,
+          "reduce_ns": 5760908379944862,
+          "reduce_duration_ns": 248360,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908383371435,
+          "reduce_ns": 5760908383470876,
+          "reduce_duration_ns": 287880,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_043214_804.pt.trace.json.gz",
+      "trace_sha256": "87ef632494b6a27b8ff1086da8ecde0ce852643e313e8d6d99d0ab1e9eefe631",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5606.563,
+      "calls": [
+        {
+          "wo_b_ns": 5760908304406988,
+          "reduce_ns": 5760908304504989,
+          "reduce_duration_ns": 259400,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908309282048,
+          "reduce_ns": 5760908309389208,
+          "reduce_duration_ns": 290360,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908314895510,
+          "reduce_ns": 5760908314993790,
+          "reduce_duration_ns": 279000,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908318740525,
+          "reduce_ns": 5760908318838805,
+          "reduce_duration_ns": 304000,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908322627380,
+          "reduce_ns": 5760908322726060,
+          "reduce_duration_ns": 309401,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908326532475,
+          "reduce_ns": 5760908326634356,
+          "reduce_duration_ns": 273360,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908330359170,
+          "reduce_ns": 5760908330458731,
+          "reduce_duration_ns": 292240,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908334188826,
+          "reduce_ns": 5760908334290626,
+          "reduce_duration_ns": 261360,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908339702727,
+          "reduce_ns": 5760908339802888,
+          "reduce_duration_ns": 253440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908343485262,
+          "reduce_ns": 5760908343584342,
+          "reduce_duration_ns": 275041,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908347307757,
+          "reduce_ns": 5760908347408558,
+          "reduce_duration_ns": 279520,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908350933931,
+          "reduce_ns": 5760908351032892,
+          "reduce_duration_ns": 256880,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908354673626,
+          "reduce_ns": 5760908354773546,
+          "reduce_duration_ns": 310441,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908358363401,
+          "reduce_ns": 5760908358464681,
+          "reduce_duration_ns": 263400,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908365168437,
+          "reduce_ns": 5760908365267957,
+          "reduce_duration_ns": 284400,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908368705210,
+          "reduce_ns": 5760908368804610,
+          "reduce_duration_ns": 304280,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908372670985,
+          "reduce_ns": 5760908372771386,
+          "reduce_duration_ns": 283520,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908376246399,
+          "reduce_ns": 5760908376345960,
+          "reduce_duration_ns": 259840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908379825774,
+          "reduce_ns": 5760908379925174,
+          "reduce_duration_ns": 267840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908383361907,
+          "reduce_ns": 5760908383460148,
+          "reduce_duration_ns": 298840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_043214_803.pt.trace.json.gz",
+      "trace_sha256": "c16523a866cd4c7df52ca911b41253fa8dd109e51db6135fee069cde050b6381",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5497.121,
+      "calls": [
+        {
+          "wo_b_ns": 5760908304407069,
+          "reduce_ns": 5760908304506310,
+          "reduce_duration_ns": 258480,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908309253128,
+          "reduce_ns": 5760908309362049,
+          "reduce_duration_ns": 317280,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908314893110,
+          "reduce_ns": 5760908314992151,
+          "reduce_duration_ns": 280360,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908318786886,
+          "reduce_ns": 5760908318890726,
+          "reduce_duration_ns": 253440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908322680261,
+          "reduce_ns": 5760908322781821,
+          "reduce_duration_ns": 253840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908326532396,
+          "reduce_ns": 5760908326634837,
+          "reduce_duration_ns": 272440,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908330353731,
+          "reduce_ns": 5760908330454492,
+          "reduce_duration_ns": 294880,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908334160946,
+          "reduce_ns": 5760908334260667,
+          "reduce_duration_ns": 292640,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908339683848,
+          "reduce_ns": 5760908339783408,
+          "reduce_duration_ns": 272480,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908343476423,
+          "reduce_ns": 5760908343576783,
+          "reduce_duration_ns": 281840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908347245558,
+          "reduce_ns": 5760908347343918,
+          "reduce_duration_ns": 344160,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908350905772,
+          "reduce_ns": 5760908351003812,
+          "reduce_duration_ns": 285481,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908354732027,
+          "reduce_ns": 5760908354833268,
+          "reduce_duration_ns": 251840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908358357241,
+          "reduce_ns": 5760908358456922,
+          "reduce_duration_ns": 271160,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908365200123,
+          "reduce_ns": 5760908365300003,
+          "reduce_duration_ns": 251680,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908368758296,
+          "reduce_ns": 5760908368859416,
+          "reduce_duration_ns": 250200,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908372701631,
+          "reduce_ns": 5760908372802912,
+          "reduce_duration_ns": 254320,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908376223885,
+          "reduce_ns": 5760908376323046,
+          "reduce_duration_ns": 283120,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908379833660,
+          "reduce_ns": 5760908379934700,
+          "reduce_duration_ns": 258680,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908383389713,
+          "reduce_ns": 5760908383489994,
+          "reduce_duration_ns": 268800,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "trace_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_043214_806.pt.trace.json.gz",
+      "trace_sha256": "b6c52f1ccf5b35a4908c25ee278f265c8dab0d680f478bc299b519900107c77c",
+      "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+      "count": 20,
+      "gpu_work_us": 5481.161,
+      "calls": [
+        {
+          "wo_b_ns": 5760908304411069,
+          "reduce_ns": 5760908304509509,
+          "reduce_duration_ns": 254600,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908309268288,
+          "reduce_ns": 5760908309374728,
+          "reduce_duration_ns": 304680,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908314888070,
+          "reduce_ns": 5760908314986190,
+          "reduce_duration_ns": 286240,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908318759405,
+          "reduce_ns": 5760908318859085,
+          "reduce_duration_ns": 285201,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908322671220,
+          "reduce_ns": 5760908322774301,
+          "reduce_duration_ns": 260560,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908326553076,
+          "reduce_ns": 5760908326654316,
+          "reduce_duration_ns": 252400,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908330394411,
+          "reduce_ns": 5760908330496051,
+          "reduce_duration_ns": 254160,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908334134105,
+          "reduce_ns": 5760908334233106,
+          "reduce_duration_ns": 319840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908339684527,
+          "reduce_ns": 5760908339783568,
+          "reduce_duration_ns": 272280,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908343506022,
+          "reduce_ns": 5760908343607463,
+          "reduce_duration_ns": 252040,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908347309077,
+          "reduce_ns": 5760908347410678,
+          "reduce_duration_ns": 277520,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908350896011,
+          "reduce_ns": 5760908350994932,
+          "reduce_duration_ns": 294120,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908354716106,
+          "reduce_ns": 5760908354817267,
+          "reduce_duration_ns": 266040,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908358375761,
+          "reduce_ns": 5760908358475841,
+          "reduce_duration_ns": 252840,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908365171517,
+          "reduce_ns": 5760908365270317,
+          "reduce_duration_ns": 281280,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908368702530,
+          "reduce_ns": 5760908368800530,
+          "reduce_duration_ns": 308200,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908372689985,
+          "reduce_ns": 5760908372791946,
+          "reduce_duration_ns": 265320,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908376253119,
+          "reduce_ns": 5760908376351080,
+          "reduce_duration_ns": 253640,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908379801733,
+          "reduce_ns": 5760908379902054,
+          "reduce_duration_ns": 290240,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        },
+        {
+          "wo_b_ns": 5760908383408588,
+          "reduce_ns": 5760908383509068,
+          "reduce_duration_ns": 249960,
+          "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)"
+        }
+      ]
+    }
+  ],
+  "rank_changes_us": [
+    -461.726,
+    -241.401,
+    -300.842,
+    -394.843
+  ]
+}

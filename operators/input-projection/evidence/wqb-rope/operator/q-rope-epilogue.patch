@@ -1,0 +1,79 @@
+--- a/aiter/ops/flydsl/kernels/preshuffle_gemm.py
++++ b/aiter/ops/flydsl/kernels/preshuffle_gemm.py
+@@ -143,6 +143,7 @@
+     xcd_swizzle: int = 0,
+     lds_stage: int = 2,
+     split_k: int = 1,
++    q_rope: bool = False,
+ ):
+     """Compile preshuffle GEMM (fp8/int8/fp16/bf16).
+     Signature: fn(C, out, semaphore, A, B, scale_a, scale_b, bias, M, N, stream).
+@@ -174,6 +175,10 @@
+     is_two_wave = tile_n == 32
+     if n_ragged and split_k > 1:
+         raise ValueError("ragged N does not support split_k > 1")
++    if q_rope and (tile_m != 16 or tile_n != 64 or split_k != 1
++                   or in_dtype != "fp8" or out_dtype != "bf16"
++                   or N != 8192 or K != 1280 or epilogue != "none"):
++        raise ValueError("Q RoPE is specialized for TP4 Decode wq_b")
+     _has_epilogue = epilogue != "none"
+     _has_bias = epilogue in ("bias", "bias_relu", "bias_silu", "bias_gelu")
+     _has_relu = epilogue == "bias_relu"
+@@ -255,6 +260,9 @@
+         arg_scale_a: fx.Tensor,
+         arg_scale_b: fx.Tensor,
+         arg_bias: fx.Tensor,
++        arg_cos: fx.Tensor,
++        arg_sin: fx.Tensor,
++        arg_position: fx.Tensor,
+         i32_m: fx.Int32,
+         i32_n: fx.Int32,
+         tiled_mma_arg: fx.TiledMma,
+@@ -828,6 +836,27 @@
+ 
+             out_vec = fx.Vector.from_elements(out_elems, out_elem_cls)
+             frag_C_out.store(out_vec)
++            if const_expr(q_rope):
++                # One N tile is exactly the 64-channel tail of each head.
++                # Adjacent output columns reside in neighboring lanes.
++                if by_n % 512 == 448:
++                    pos_atom = fx.make_copy_atom(fx.rocdl.BufferCopy64b(), fx.Int64)
++                    pos = fx.Int32(_epi_read1(_epi_tiles(arg_position, 1), 0, fx.Int64, pos_atom))
++                    pair = (wave_id * 16 + lane_mod_16) // 2
++                    c_atom = fx.make_copy_atom(fx.rocdl.BufferCopy16b(), fx.BFloat16)
++                    cos = _epi_read1(_epi_tiles(arg_cos, 1), pos * 32 + pair,
++                                     fx.BFloat16, c_atom).to(fx.Float32)
++                    sin = _epi_read1(_epi_tiles(arg_sin, 1), pos * 32 + pair,
++                                     fx.BFloat16, c_atom).to(fx.Float32)
++                    rotated = []
++                    for j in range_constexpr(acc_size):
++                        q = out_vec[j].to(fx.Float32)
++                        peer_q = q.shuffle_xor(1, 64)
++                        even = q * cos - peer_q * sin
++                        odd = peer_q * sin + q * cos
++                        value = (lane_mod_16 % 2 == 0).select(even, odd)
++                        rotated.append(fx.Float32(value).to(out_elem_cls))
++                    frag_C_out.store(fx.Vector.from_elements(rotated, out_elem_cls))
+ 
+         if const_expr(n_ragged):
+             # pC_g uses a padded-N tile layout to form the accumulator fragment,
+@@ -909,6 +938,9 @@
+         arg_scale_a: fx.Tensor,
+         arg_scale_b: fx.Tensor,
+         arg_bias: fx.Tensor,
++        arg_cos: fx.Tensor,
++        arg_sin: fx.Tensor,
++        arg_position: fx.Tensor,
+         i32_m: fx.Int32,
+         i32_n: fx.Int32,
+         stream: fx.Stream,
+@@ -998,6 +1030,9 @@
+             arg_scale_a,
+             arg_scale_b,
+             arg_bias,
++            arg_cos,
++            arg_sin,
++            arg_position,
+             i32_m,
+             i32_n,
+             tiled_mma,

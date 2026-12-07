@@ -1,0 +1,103 @@
+--- /workspace/projects/DeepSeek-V4.1/experiments/atom_v41_attention_followup_20261207/serving/overlays/decode-mhc/atom/models/deepseek_v41/attention.py	2026-12-04 13:34:32.123871350 +0800
++++ serving-overlay/atom/models/deepseek_v41/attention.py	2026-12-07 12:09:03.380616274 +0800
+@@ -2,6 +2,7 @@
+ """CSA2 model projections; cache storage and sparse kernels have separate owners."""
+ 
+ import logging
++import os
+ 
+ import torch
+ from aiter.jit.utils.chip_info import get_gfx_runtime
+@@ -47,6 +48,7 @@
+     score_topk_quantized,
+ )
+ from atom.model_ops.deepseek_v41.woa_m1 import woa_m1
++from atom.model_ops.deepseek_v41.wq_b_rope import dsv41_wq_b_q_rope
+ from aiter.ops.triton.gemm.batched.batched_gemm_bf16 import batched_gemm_bf16
+ from atom.model_ops.fp4_mqa_ragged_metadata import Fp4MqaRaggedMetadata
+ from atom.model_ops.indexer import RowSplit
+@@ -73,6 +75,7 @@
+ from .layers import converted_linear_config, native_quant_config
+ 
+ logger = logging.getLogger("atom")
++_DECODE_WQ_B_Q_ROPE = os.getenv("ATOM_DSV41_DECODE_WQ_B_ROPE", "1") == "1"
+ 
+ 
+ _PREFILL_WOA_CONFIGS = {8192: {'BLOCK_SIZE_M': 128, 'BLOCK_SIZE_N': 128, 'BLOCK_SIZE_K': 64, 'GROUP_SIZE_M': 8, 'num_warps': 4, 'num_stages': 2, 'waves_per_eu': 2, 'matrix_instr_nonkdim': 32, 'cache_modifier': None, 'NUM_KSPLIT': 1, 'SPLITK_BLOCK_SIZE': 4096}, 2048: {'BLOCK_SIZE_M': 128, 'BLOCK_SIZE_N': 128, 'BLOCK_SIZE_K': 64, 'GROUP_SIZE_M': 4, 'num_warps': 4, 'num_stages': 2, 'waves_per_eu': 2, 'matrix_instr_nonkdim': 16, 'cache_modifier': None, 'NUM_KSPLIT': 1, 'SPLITK_BLOCK_SIZE': 4096}}
+@@ -624,10 +627,35 @@
+                 (qr,) = queries.take(qr)
+             else:
+                 qr, qr_scale = queries.take(qr, qr_scale)
+-        query = self.wq_b(qr, x_scale=qr_scale).unflatten(
+-            -1, (self.heads, self.head_dim)
++        q_rope_fused = (
++            _DECODE_WQ_B_Q_ROPE and step.decode and queries is None
++            and not cache.packed and not cache.kv_fp8 and rope.rope_dim == 64
++            and self.heads == 16 and self.head_dim == 512
++            and self.wq_b.quant_type.value == QuantType.per_Token.value
++            and self.wq_b.native_a8_group_rows is None
++            and not self.wq_b.is_output_padded and self.wq_b.bias is None
++            and qr.shape[-1] == 1280 and qr.numel() == 1280
++            and qr.dtype == dtypes.fp8 and qr.is_contiguous()
++            and qr_scale is not None and qr_scale.numel() == 1
++            and self.wq_b.weight.shape == (8192, 1280)
++            and self.wq_b.weight.dtype == torch.float8_e4m3fnuz
++            and self.wq_b.weight.is_contiguous()
++            and getattr(self.wq_b.weight, "is_shuffled", False)
++            and self.wq_b.weight_scale.is_contiguous()
++            and step.positions.dtype == torch.int64 and step.positions.numel() == 1
++            and get_gfx_runtime() == "gfx942"
++        )
++        if q_rope_fused:
++            projection = dsv41_wq_b_q_rope(
++                qr, self.wq_b.weight, qr_scale, self.wq_b.weight_scale,
++                rope.cos_cache, rope.sin_cache, step.positions,
++            )
++        else:
++            projection = self.wq_b(qr, x_scale=qr_scale)
++        query = projection.unflatten(-1, (self.heads, self.head_dim))
++        prepared = self._prepare_attention(
++            query, kv_normed, cache, step, rope, queries, q_rope_fused=q_rope_fused
+         )
+-        prepared = self._prepare_attention(query, kv_normed, cache, step, rope, queries)
+         # A forked compressor was already waited at the scorer; it is named
+         # too because a TR recording holds every forked stream until it is
+         # joined -- with or without a forked scorer (`ATOM_DSV41_SIDE_STREAMS`
+@@ -657,7 +685,9 @@
+             decode=step.decode,
+         )
+ 
+-    def _prepare_attention(self, query, kv_normed, cache, step, rope, queries):
++    def _prepare_attention(
++        self, query, kv_normed, cache, step, rope, queries, *, q_rope_fused=False
++    ):
+         """Capture fixed-shape preparation; stage variable sources live.
+ 
+         A token bucket fixes ordinary BF16/fallback Q and current-KV buffers.
+@@ -674,7 +704,8 @@
+             return None
+         a8w4 = self._use_a8w4_attention(query, cache)
+         return self._attention_inputs(
+-            query, kv_normed, cache, step, rope, queries, a8w4=a8w4
++            query, kv_normed, cache, step, rope, queries,
++            a8w4=a8w4, q_rope_fused=q_rope_fused,
+         )
+ 
+     @eager_region(live=_live_rows)
+@@ -687,11 +718,14 @@
+             query, kv_normed, cache, step, rope, queries, a8w4=a8w4
+         )
+ 
+-    def _attention_inputs(self, query, kv_normed, cache, step, rope, queries, *, a8w4):
++    def _attention_inputs(
++        self, query, kv_normed, cache, step, rope, queries, *, a8w4, q_rope_fused=False
++    ):
+         query_fp8 = cache.query_fp8(query, a8w4=a8w4)
+         if queries is None:
+             kv, window_kv = cache.rope_quant_window(
+-                self.spec.layer_id, query, kv_normed, rope, step, query_fp8, a8w4=a8w4
++                self.spec.layer_id, None if q_rope_fused else query, kv_normed,
++                rope, step, query_fp8, a8w4=a8w4,
+             )
+         else:
+             kv, window_kv = cache.rope_quant_window(

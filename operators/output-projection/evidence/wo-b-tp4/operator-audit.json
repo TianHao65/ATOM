@@ -1,0 +1,245 @@
+{
+  "device": "node 52 MI308X GPU 0\u20133, gfx942, TP4 xGMI",
+  "ptl": "Enabled / VECTOR,F8",
+  "aiter": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+  "decode": {
+    "attempt": "decode-1e69265d800b",
+    "benchmark_sha256": "9f79c7ba1a6507a5c2899fe5a2f6724981b1b0556a202fca5b6a60aa7137a85c",
+    "guard_sha256": "3d2c2ebe405ca040400c536cf00cb3e491bfa8eb69bdefc5fd5cd0f9e9b9f851",
+    "guard_samples": 19,
+    "ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      }
+    },
+    "cleanup": {
+      "container_removed": true,
+      "container_id": "bb9c03a33b2ebee8f8d10f34559454cbcea531111bb066caba169190f8929c97",
+      "after_gpu_idle_and_ptl_qualified": true
+    },
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "slowest_rank_p50_us": {
+      "lamport": 11.368784427642822,
+      "flydsl_oneshot": 11.834235191345215
+    },
+    "traces": {
+      "decode.flydsl_oneshot.rank0.trace.json.gz": {
+        "sha256": "b9e11d6f966425aff818e74f039ee35dbe3a9fdd9a3964afd57c70b3e278914f",
+        "all_reduce_kernel_counts": {
+          "one_shot_allreduce_0": 40
+        }
+      },
+      "decode.flydsl_oneshot.rank1.trace.json.gz": {
+        "sha256": "657b9cde1ced4c5803c97cf6880cc52d0455200ba15823cec18e69b2fff91ff5",
+        "all_reduce_kernel_counts": {
+          "one_shot_allreduce_0": 40
+        }
+      },
+      "decode.flydsl_oneshot.rank2.trace.json.gz": {
+        "sha256": "7403a02633d33d646d57ecda1f3773fc6601d8ba4796fbf827a35f18b0d572ef",
+        "all_reduce_kernel_counts": {
+          "one_shot_allreduce_0": 40
+        }
+      },
+      "decode.flydsl_oneshot.rank3.trace.json.gz": {
+        "sha256": "8dcc666933d4dc55fac1a5b5895a4585f4c64f145400eb0bc5fcbc1562a7441f",
+        "all_reduce_kernel_counts": {
+          "one_shot_allreduce_0": 40
+        }
+      },
+      "decode.lamport.rank0.trace.json.gz": {
+        "sha256": "44935191e75661917359838712f64e2a613dc5d11ddd7098b1bedf2a946a2f55",
+        "all_reduce_kernel_counts": {
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)": 40
+        }
+      },
+      "decode.lamport.rank1.trace.json.gz": {
+        "sha256": "7c31d790b75c2f26859d77f8c9f855513db3cf8b97c3a60dbf2c9fdfcdf09aad",
+        "all_reduce_kernel_counts": {
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)": 40
+        }
+      },
+      "decode.lamport.rank2.trace.json.gz": {
+        "sha256": "537bc89d4b99888b8d9dac740097221a3ac17548ce67a6dcefb6e6456f9554b7",
+        "all_reduce_kernel_counts": {
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)": 40
+        }
+      },
+      "decode.lamport.rank3.trace.json.gz": {
+        "sha256": "83df6ff75a9ce405881522854a06082ff49db7d5ed59fa200129a3bb45f2bc86",
+        "all_reduce_kernel_counts": {
+          "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)": 40
+        }
+      }
+    }
+  },
+  "prefill": {
+    "attempt": "prefill-9d8ba23d3783",
+    "benchmark_sha256": "e442024fb5e24e26cfcf0adb2da93d1efa0b31885f39886af033d28775b0173b",
+    "guard_sha256": "9e30ea340415cf7d2066e7baca8dcdda09915afdc018601393747d08dd0d0605",
+    "guard_samples": 17,
+    "ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "state": "Enabled",
+        "format": "VECTOR,F8"
+      }
+    },
+    "cleanup": {
+      "container_removed": true,
+      "container_id": "591ba0498f38d39787f9efcce562bca7a339809e92c17f40a9afe70ca7d69072",
+      "after_gpu_idle_and_ptl_qualified": true
+    },
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "slowest_rank_p50_us": {
+      "M=8192": {
+        "rccl": 934.465446472168,
+        "custom_bf16": 1062.174186706543
+      },
+      "M=2048": {
+        "rccl": 257.46801376342773,
+        "custom_bf16": 277.79744148254395
+      }
+    },
+    "traces": {
+      "prefill-m2048.custom_bf16.rank0.trace.json.gz": {
+        "sha256": "0e7c8622421ac15862a1824ccb2c21e7e795549c3229b9c91c00696a26c8d0b4",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m2048.custom_bf16.rank1.trace.json.gz": {
+        "sha256": "325d700fbb7e382d9e68ad25c6667e44ff5023dcde5c1d0ca3c31dd226a74627",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m2048.custom_bf16.rank2.trace.json.gz": {
+        "sha256": "8646ab86fe7689210ebff010e25e204b9a9daa08779dc060e7b41d4411254998",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m2048.custom_bf16.rank3.trace.json.gz": {
+        "sha256": "eb81d3035894172ceaa11c378ba66ca2b5f9fac71f58f916bfd83c5cf6958424",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m2048.rccl.rank0.trace.json.gz": {
+        "sha256": "390fc873ce622c4a988e9e6ed0abb1c8fbb904202a36999b06e0e8f2754a627d",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      },
+      "prefill-m2048.rccl.rank1.trace.json.gz": {
+        "sha256": "cf80e7099b7870e7dbf1cc7fd8a0c1d7628a924943cb5096386cbf20019ec5d5",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      },
+      "prefill-m2048.rccl.rank2.trace.json.gz": {
+        "sha256": "bf7989697681a350322600dbfd5261b5d009c40b1a51b6f13cc30bf8621dbef6",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      },
+      "prefill-m2048.rccl.rank3.trace.json.gz": {
+        "sha256": "905308a0cfef43d4d6c79a11f811163e3b0e81141dc97b79d5e091ad456cb84b",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      },
+      "prefill-m8192.custom_bf16.rank0.trace.json.gz": {
+        "sha256": "97b39e8b8f489f3957d3e11be071ef8e98952cbc50f4b454721bf518e5dfacf6",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m8192.custom_bf16.rank1.trace.json.gz": {
+        "sha256": "e23d8c6d8802d8da0c71f47d9844b4f9a29d53a90eeb60d9d42370e3769c5ce0",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m8192.custom_bf16.rank2.trace.json.gz": {
+        "sha256": "44f6114b422867c9cff5a55d721355d7826934c8ced71bb78bff5c1b56d1a92a",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m8192.custom_bf16.rank3.trace.json.gz": {
+        "sha256": "7f905474145166c8efd938ed304f2cbc88cb08f226f15a5e11e1c797e09f9018",
+        "all_reduce_kernel_counts": {
+          "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)": 1
+        }
+      },
+      "prefill-m8192.rccl.rank0.trace.json.gz": {
+        "sha256": "78204bf4ddfbcd5bccff5e0e574877b41a2f15b0eefe598fa592354d03595211",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      },
+      "prefill-m8192.rccl.rank1.trace.json.gz": {
+        "sha256": "763a77a09b06c6478b7d15173c1ec6c86935364ef048ad16176753333e7c781d",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      },
+      "prefill-m8192.rccl.rank2.trace.json.gz": {
+        "sha256": "48572a609e82607110e5d8006276d322b02feb16ba3157f0d6b89f15cf57e914",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      },
+      "prefill-m8192.rccl.rank3.trace.json.gz": {
+        "sha256": "42a643033929d7ec8ce0026a54d4d90ede13bb0525ff0823fc9daf916aa7dce4",
+        "all_reduce_kernel_counts": {
+          "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)": 1
+        }
+      }
+    }
+  },
+  "target_prefill_dispatch": {
+    "rows": 2048,
+    "k_local": 2048,
+    "n": 5120,
+    "payload_bytes": 20971520,
+    "expected_calls_per_rank_per_100K_trace": 20,
+    "control_kernel": "cross_device_reduce_2stage",
+    "candidate_kernel": "ncclDevKernel_Generic_4",
+    "expected_marker": "dsv41 prefill wo_b TP4 RCCL: M=2048 N=5120 K_local=2048 BF16"
+  }
+}
