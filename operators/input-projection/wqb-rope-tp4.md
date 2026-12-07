@@ -142,15 +142,16 @@ all 200 ordinary query and ring comparisons again.
 
 Independent node 34 starts scored all 1,319 questions with 3-shot prompts,
 C1, temperature 0 and a 256-token cap. The control and the combined
-Q + KV candidate used GPUs 4–7 with PTL `Enabled / VECTOR,F8`.
+Q + KV candidate used GPUs 4–7. The Q RoPE epilogue used GPUs 0–3.
+PTL was `Enabled / VECTOR,F8` throughout scoring.
 
 | Arm | Strict match | Flexible extract |
 |---|---:|---:|
 | Four-wave mHC control | 1,225/1,319 (92.87%) | 1,224/1,319 (92.80%) |
-| Q RoPE epilogue | Pending | Pending |
+| Q RoPE epilogue | 1,225/1,319 (92.87%) | 1,224/1,319 (92.80%) |
 | Q RoPE + KV window write | 1,225/1,319 (92.87%) | 1,224/1,319 (92.80%) |
 
-The combined launch reproduced all 1,319 response texts. The scoring
-server recorded the fused operation on every rank during M1 Decode
-graph capture. The scored C1 requests replay that single-token graph.
-[Evaluation protocol](../../evidence/attention-next/gsm8k/control/EVAL_PROTOCOL.json) · [Control scores, questions and PTL](../../evidence/attention-next/gsm8k/control/) · [Q + KV scores, questions and PTL](../../evidence/attention-next/gsm8k/decode-q-kv/) · [Paired score audit](evidence/wqb-rope/q-kv-serving-pair.json)
+Both variants reproduced all 1,319 response texts. Each scoring server
+recorded its fused operation on every rank during M1 Decode graph
+capture. The scored C1 requests replay that single-token graph.
+[Evaluation protocol](../../evidence/attention-next/gsm8k/control/EVAL_PROTOCOL.json) · [Control scores, questions and PTL](../../evidence/attention-next/gsm8k/control/) · [Q RoPE scores, questions and PTL](../../evidence/attention-next/gsm8k/decode-q-rope/) · [Q + KV scores, questions and PTL](../../evidence/attention-next/gsm8k/decode-q-kv/)

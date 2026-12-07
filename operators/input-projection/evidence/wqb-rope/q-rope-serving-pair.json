@@ -1323,5 +1323,300 @@
       "paired_p50_reduction_ms": -17.497165594249964
     }
   },
-  "exact_output_hash_pairs": 8
+  "exact_output_hash_pairs": 8,
+  "gsm8k": {
+    "protocol": {
+      "dataset": "openai/gsm8k",
+      "dataset_name": "main",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "dataset_files": {
+        "train": {
+          "rows": 7473,
+          "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+        },
+        "test": {
+          "rows": 1319,
+          "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+        }
+      },
+      "dataset_access": "offline verified Parquet",
+      "stock_task_sha256": "82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833",
+      "task_sha256": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+      "lm_eval_version": "0.4.13",
+      "datasets_version": "5.2.0",
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "tokenizer": "/models/DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "fewshot": 3,
+      "num_concurrent": 1,
+      "max_generated_tokens": 256,
+      "temperature": 0.0,
+      "do_sample": false,
+      "stop": [
+        "Question:",
+        "</s>",
+        "<|im_end|>"
+      ],
+      "expected_prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+      "seeds": [
+        0,
+        1234,
+        1234,
+        1234
+      ]
+    },
+    "host": "hjbog-srdc-34",
+    "baseline_gpu_topology": [
+      {
+        "kfd_node": 6,
+        "gpu_id": 61984,
+        "drm_render_minor": 160,
+        "numa_node": 1,
+        "physical_gpu_index": 4
+      },
+      {
+        "kfd_node": 7,
+        "gpu_id": 62919,
+        "drm_render_minor": 168,
+        "numa_node": 1,
+        "physical_gpu_index": 5
+      },
+      {
+        "kfd_node": 8,
+        "gpu_id": 61148,
+        "drm_render_minor": 176,
+        "numa_node": 1,
+        "physical_gpu_index": 6
+      },
+      {
+        "kfd_node": 9,
+        "gpu_id": 50161,
+        "drm_render_minor": 184,
+        "numa_node": 1,
+        "physical_gpu_index": 7
+      }
+    ],
+    "candidate_gpu_topology": [
+      {
+        "kfd_node": 2,
+        "gpu_id": 63420,
+        "drm_render_minor": 128,
+        "numa_node": 0,
+        "physical_gpu_index": 0
+      },
+      {
+        "kfd_node": 3,
+        "gpu_id": 61531,
+        "drm_render_minor": 136,
+        "numa_node": 0,
+        "physical_gpu_index": 1
+      },
+      {
+        "kfd_node": 4,
+        "gpu_id": 60224,
+        "drm_render_minor": 144,
+        "numa_node": 0,
+        "physical_gpu_index": 2
+      },
+      {
+        "kfd_node": 5,
+        "gpu_id": 50797,
+        "drm_render_minor": 152,
+        "numa_node": 0,
+        "physical_gpu_index": 3
+      }
+    ],
+    "baseline": {
+      "status": "verified",
+      "node": 34,
+      "started_utc": "2026-12-07T04:08:10.125307+00:00",
+      "finished_utc": "2026-12-07T04:23:07.208531+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1225,
+          "total": 1319,
+          "accuracy": 0.9287338893100834
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1224,
+          "total": 1319,
+          "accuracy": 0.9279757391963609
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "34473797791c9b403ca79c45f985e7f997216c3623d792ded0514e6b405f2249",
+      "evidence_sha256": {
+        "settings.json": "5595f232544a789692af8d9fc72f0a3a3e20bf19709f5b0426ac5f6a4fce50d3",
+        "admission-before.json": "bec88be5f75e449ed8a0e5fb442263c0d21950ce23c89bb0f7d7837e75ca2007",
+        "admission-before-server.json": "e39b5232df0ab94762c394146aca083afdd68b5931974d09b8000a8766425541",
+        "guard.jsonl": "d410492e30365cbcb646376aad958a8c7ba5f0c28641b484c542669e657baa1f",
+        "cleanup.json": "1fa517f4a84f906d6dac85c27457ead9965f7136184ccc7c4604b1133bc7aa42",
+        "server.log": "322af4c6de1932b277e1e1d2fb1e5adfec3a6fc6231cbc37b375eec98516952b",
+        "accuracy/EVAL_PROTOCOL.json": "6d2f7be4c85c5a4cb3c34016bba67aa79ed1429b24bd0733c3d4894e056bb488",
+        "accuracy/EVAL_STATUS.json": "158e047e8a61615488b9896a6f218ed93f160a7c9f633f3929609b18830a1ca7",
+        "aggregate": "e3f1696b0216bdbca0c1bdae31dc599a42ec660db513401c885228f262668eb2",
+        "samples": "4e4d2e20f0b7ce919d7127862697aa8e0ba2eda5102d8c467cd9f3f6955b6538",
+        "container.json": "395cfdaaadafedb79cc9192394acf2f03a87c015dc3fee2d9f4fc2c91f0f99bd",
+        "accuracy/task/gsm8k.yaml": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533"
+      },
+      "gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 222,
+        "inside_scoring_window": 171
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "dispatch_coverage": {
+        "token_graph_sizes": null,
+        "prefill_token_graph_buckets": [
+          256,
+          512,
+          1024,
+          2048,
+          3072
+        ],
+        "decode_graph_batch_sizes": [
+          1
+        ],
+        "decode_request_shape": "C1, M1, DSpark off",
+        "basis": "GSM8K runtime options, verified source seam, and captured Decode batch size.",
+        "scored_log_sha256": "d2c6adf23d05216dcf4cb5d436761a0ccb4f89d19c47d945dd54ecc67e7024f4"
+      },
+      "serving_settings_sha256": "0bb2f4fec0ce2b92db3b9ff62cae53c20c01aa34d789a8a324e862f928e208a3",
+      "prefill_csa_library_sha256": "74e73f689d3c9e36189226eed388211033d90f2a7b1a40d7285bb8622f16fbc3",
+      "text_lengths": {
+        "min_output_chars": 56,
+        "median_output_chars": 236,
+        "max_output_chars": 793,
+        "outputs_under_40_chars": 0
+      }
+    },
+    "candidate": {
+      "status": "verified",
+      "node": 34,
+      "started_utc": "2026-12-07T04:44:16.922582+00:00",
+      "finished_utc": "2026-12-07T04:59:19.649219+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1225,
+          "total": 1319,
+          "accuracy": 0.9287338893100834
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1224,
+          "total": 1319,
+          "accuracy": 0.9279757391963609
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "34473797791c9b403ca79c45f985e7f997216c3623d792ded0514e6b405f2249",
+      "evidence_sha256": {
+        "settings.json": "4f68c2b216e4b2e00a191610f3af49032d98517f0c388abec149026d92fc07e2",
+        "admission-before.json": "9f55a97cd38c27d399474fe1c269c3a516610f3db449744f37edb1b5e5513dd1",
+        "admission-before-server.json": "35e7d47df334748d3679ab5ef5d6a88bb9597bd07eed4673e1a1b7a9ced65f1e",
+        "guard.jsonl": "a503886a3cb2ef6ee26a1320f98e186598c5fef093d7bf9ec32f56dac363f14e",
+        "cleanup.json": "4b3fe0ce2feb08a0734dd4ba7b1d07af6409a77fa5f3411472718e503eb7764b",
+        "server.log": "f1e146e13747a5a02b3719c050d68ad27bced356df6864155578137ba60e72e3",
+        "accuracy/EVAL_PROTOCOL.json": "2625575a6f9c581d2a4ee8c7d782038a2d9d35444b8c1aaf03044e80800df5e9",
+        "accuracy/EVAL_STATUS.json": "ffb7d7a874e0db2659ca92aceb8f66b9653b299011078718639f6ae7fb0e2440",
+        "aggregate": "2344b2ae184c8e968bf1dda7b85a3ed54a85039957a214406af921be6e490bd6",
+        "samples": "4e4d2e20f0b7ce919d7127862697aa8e0ba2eda5102d8c467cd9f3f6955b6538",
+        "container.json": "d4ebf4745ee263ed56b40004606a0b9377f4f4301c3121c8eef5ab5b2499d748",
+        "accuracy/task/gsm8k.yaml": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 223,
+        "inside_scoring_window": 173
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "dispatch_coverage": {
+        "token_graph_sizes": null,
+        "prefill_token_graph_buckets": [
+          256,
+          512,
+          1024,
+          2048,
+          3072
+        ],
+        "decode_graph_batch_sizes": [
+          1
+        ],
+        "decode_request_shape": "C1, M1, DSpark off",
+        "basis": "GSM8K runtime options, verified source seam, and captured Decode batch size.",
+        "scored_log_sha256": "3198271fa2def64aac7c51189eefe5a8c76448e924aa94cf456254b5f9d0f4a8"
+      },
+      "serving_settings_sha256": "811038c6f4db6dea4e3f943549c3b580337990aff4afc074f391f9547a5cba53",
+      "prefill_csa_library_sha256": "74e73f689d3c9e36189226eed388211033d90f2a7b1a40d7285bb8622f16fbc3",
+      "text_lengths": {
+        "min_output_chars": 56,
+        "median_output_chars": 236,
+        "max_output_chars": 793,
+        "outputs_under_40_chars": 0
+      }
+    },
+    "paired_changes": {
+      "strict-match": {
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0
+      },
+      "flexible-extract": {
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0
+      }
+    },
+    "dispatch": {
+      "marker": "DeepSeek-V4.1 Decode wq_b Q RoPE epilogue enabled",
+      "startup_markers": 4,
+      "live_markers": 0,
+      "server_log_sha256": "f1e146e13747a5a02b3719c050d68ad27bced356df6864155578137ba60e72e3"
+    },
+    "response_text": {
+      "min_output_chars": 56,
+      "median_output_chars": 236,
+      "max_output_chars": 793,
+      "outputs_under_40_chars": 0,
+      "identical_text": 1319,
+      "proper_prefixes_of_reference": 0,
+      "under_40_text_prefixes_of_reference": 0
+    }
+  }
 }

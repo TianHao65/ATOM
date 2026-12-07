@@ -14,7 +14,7 @@ the full 1,319-question split. PTL was `Enabled / VECTOR,F8` in both suites.
 
 | Added operation | Operator report | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s | GSM8K strict / flex |
 |---|---|---:|---:|---:|---:|---:|
-| Decode · FP8 query projection with Q RoPE | [Query projection](operators/input-projection/wqb-rope-tp4.md#end-to-end-serving) | 439.08 → 433.85 | 6.373 → 6.336 | 9.997 → 9.940 | 150.11 → 150.85 | Pending |
+| Decode · FP8 query projection with Q RoPE | [Query projection](operators/input-projection/wqb-rope-tp4.md#end-to-end-serving) | 439.08 → 433.85 | 6.373 → 6.336 | 9.997 → 9.940 | 150.11 → 150.85 | 92.87% / 92.80% → 92.87% / 92.80% |
 | **Decode · FP8 query projection with Q RoPE and KV window write** | [Query projection and KV write](operators/input-projection/wqb-rope-tp4.md#end-to-end-serving) | **438.56 → 439.23** | **6.316 → 6.203** | **9.911 → 9.735** | **151.30 → 153.70** | 92.87% / 92.80% → 92.87% / 92.80% |
 | Prefill · 20 MiB output projection RCCL reduction | [Output projection reduction](operators/output-projection/wo-b-tp4.md#end-to-end-serving) | 439.08 → 436.45 | 6.373 → 6.191 | 9.997 → 9.724 | 150.11 → 154.24 | 92.87% / 92.80% → 92.87% / 92.80% |
 
