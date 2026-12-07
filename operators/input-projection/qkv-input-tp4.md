@@ -167,8 +167,8 @@ PTL readbacks qualified throughout scoring.
 
 Seven more answers scored correct under each filter. For each filter,
 27 previously wrong answers scored correct and 20 moved the other way.
-The quality audit retains the short-response S8 attempt from the earlier
-combined performance and scoring run.
+The earlier combined performance and scoring attempts returned malformed
+text. The quality audit preserves their scores and response-length checks.
 [Scoring and dispatch audit](../../evidence/attention-s8-followup/decode-mhc-gsm8k-audit.json) ·
 [S8 question scores and PTL](../../evidence/attention-s8-followup/gsm8k/s8) ·
 [Candidate question scores and PTL](../../evidence/attention-s8-followup/gsm8k/decode-mhc)

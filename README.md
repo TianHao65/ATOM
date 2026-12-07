@@ -13,11 +13,12 @@ on node 34 GPUs 4–7. Both hosts had PTL `Enabled / VECTOR,F8`.
 
 | Added operation | Operator report | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s | GSM8K strict / flex |
 |---|---|---:|---:|---:|---:|---:|
+| Prefill CSA · Full-prefix KV traversal | [Prefill CSA](operators/sparse-attention/csa-hip-tp4.md#prefill-full-prefix-kv-traversal) | 437.91 → 427.24 | 6.459 → 6.315 | 10.119 → 9.893 | 142.85 → 151.97 | 92.34% / 92.27% → 92.34% / 92.27% |
 | Decode input projection · Four-wave mHC reduction | [Decode mHC](operators/input-projection/qkv-input-tp4.md#decode-four-wave-mhc-reduction) | 437.91 → 436.56 | 6.459 → 6.384 | 10.119 → 10.011 | 142.85 → 149.84 | 92.34% / 92.27% → 92.87% / 92.80% |
 
 The S8 start had a 2.94 s streaming gap. Output throughput includes every
-timed request. The operator report links the matched trace and GSM8K
-scores and receipts.
+timed request. Each operator report links the matched
+trace, GSM8K scores and validation receipts.
 
 ## Attention follow-up 100K serving
 
