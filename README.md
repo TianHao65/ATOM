@@ -2,7 +2,7 @@
 
 **All reported benchmarks used MI308X GPUs with PTL `Enabled / VECTOR,F8`.**
 
-[Cumulative serving results](#attention-follow-up-100k-serving) · [Latest attention projection comparison](serving/attention-projections-tp4-100k.md) · [Operator reports](#operator-reports) · [Prior serving comparisons](#combined-tp4-serving)
+[Cumulative serving results](#attention-follow-up-100k-serving) · [Latest attention projection comparison](serving/attention-projections-tp4-100k.md) · [Operator reports](#operator-reports) · [Prior serving comparisons](#combined-tp4-serving) · [Report standard](REPORT_STANDARD.md)
 
 ## Attention follow-up 100K serving
 
