@@ -31,7 +31,7 @@ reducer and grouped BMM for these projection shapes.
 | Runtime | Image `cfd987217fc4`, ROCm 7.2.4, PyTorch 2.10.0, ATOM `5f6bdb75` with overlays, AITER `ad0d5e20`, FlyDSL 0.5.3 |
 | Input and output | 100,000 input tokens, 1,500 generated tokens, 89,984 cached input tokens per request |
 | Timing protocol | One independent server start per stage. Arithmetic smoke check, 90K prefix prime, 100K/1.5K warmup, then eight matched profiler-off requests |
-| Serving parameters | BF16 KV, FP8 index cache, 8,192-token Prefill chunks, 16-token pages, M1 Decode graph |
+| Serving parameters | BF16 KV, FP8 index cache, 8,192-token Prefill chunks, effective 128-token KV pages, M1 Decode graph |
 | Decode `wqkv_a` per rank | `M=1, N=1792, K=5120`, with 1,280 Q and 512 KV output channels |
 | Prefill `wo_a` per rank | `G=2, N=1024, K=4096`, `M=8192` and `M=2048` with 1,952 live rows in the latter |
 | Prefill Triton tiles | 128×128×64, four waves, two stages. The 8,192-row tile uses group M 8 and MFMA width 32. The 2,048-row tile uses group M 4 and MFMA width 16 |

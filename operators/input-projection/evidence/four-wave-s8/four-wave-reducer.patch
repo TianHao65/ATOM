@@ -1,0 +1,11 @@
+--- a/atom/model_ops/deepseek_v41/mhc_pre_delayed.py
++++ b/atom/model_ops/deepseek_v41/mhc_pre_delayed.py
+@@ -235,7 +235,7 @@
+             options.update(_row_major_scale_options())
+     elif fuse_ptpc_quant:
+         kernel = mhc_fused_ptpc
+-        options["reduce_warps"] = 1
++        options["reduce_warps"] = 4
+     new_residual, post, comb, normed, pre = kernel(
+         residual.view(rows, hc_mult, hidden),
+         hc_fn,

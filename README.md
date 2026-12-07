@@ -2,7 +2,22 @@
 
 **All reported benchmarks used MI308X GPUs with PTL `Enabled / VECTOR,F8`.**
 
-[Cumulative serving results](#attention-follow-up-100k-serving) · [Latest attention projection comparison](serving/attention-projections-tp4-100k.md) · [Operator reports](#operator-reports) · [Prior serving comparisons](#combined-tp4-serving) · [Report standard](REPORT_STANDARD.md)
+[S8 attention follow-up](#s8-attention-follow-up) · [Cumulative serving results](#attention-follow-up-100k-serving) · [S6–S8 attention projections](serving/attention-projections-tp4-100k.md) · [Operator reports](#operator-reports) · [Prior serving comparisons](#combined-tp4-serving) · [Report standard](REPORT_STANDARD.md)
+
+## S8 Attention Follow-up
+
+On December 7, each operation was enabled independently on S8. The
+100K/1.5K performance comparisons use eight matched TP4 C1 requests
+on node 52 GPUs 4–7. Full GSM8K scores come from independent server starts
+on node 34 GPUs 4–7. Both hosts had PTL `Enabled / VECTOR,F8`.
+
+| Added operation | Operator report | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s | GSM8K strict / flex |
+|---|---|---:|---:|---:|---:|---:|
+| Decode input projection · Four-wave mHC reduction | [Decode mHC](operators/input-projection/qkv-input-tp4.md#decode-four-wave-mhc-reduction) | 437.91 → 436.56 | 6.459 → 6.384 | 10.119 → 10.011 | 142.85 → 149.84 | 92.34% / 92.27% → 92.87% / 92.80% |
+
+The S8 start had a 2.94 s streaming gap. Output throughput includes every
+timed request. The operator report links the matched trace and GSM8K
+scores and receipts.
 
 ## Attention follow-up 100K serving
 
