@@ -1,0 +1,246 @@
+[
+  {
+    "phase": "prefill",
+    "side": "before",
+    "arm": "decode-mhc",
+    "source": "traces/before.rank0.trace.json.gz",
+    "source_original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_041613_974.pt.trace.json.gz",
+    "source_sha256": "f676174dfb43d1a8f7912f25867fbbd5ab8b0c778b7745c54a6ca4ebf13447c7",
+    "source_events": 73892,
+    "gpu_kernel_events": 22371,
+    "trace_receipt_sha256": "00db50e4e87cd19c75bb04510c61976144e56914c4e4669e33b23868e8d51f9c",
+    "rank": 0,
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "finish_reason": "length"
+    },
+    "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+    "shape": {
+      "m": 2048,
+      "live_rows": 1952,
+      "k_local": 2048,
+      "n": 5120,
+      "tp": 4
+    },
+    "sample": "Call 1 of 20 target wo_b chains in launch order, inferred from the M2048 grouped wo_a and subsequent wo_b",
+    "window_start_ns": 5759947464387540,
+    "window_end_ns": 5759947465887540,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759947464687540,
+        "dur_ns": 98279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2217,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts_ns": 5759947464785820,
+        "dur_ns": 273920,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2217,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759947464687540,
+        "dur_ns": 98279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2217,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts_ns": 5759947464785820,
+        "dur_ns": 273920,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2217,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 17613,
+        "name": "kernel_gemm_0",
+        "ts": "5759947464687540",
+        "dur": "98279",
+        "track_id": 4
+      },
+      {
+        "id": 17615,
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts": "5759947464785820",
+        "dur": "273920",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 44820,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5759947464387540",
+      "end": "5759947465887540"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": true
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "arm": "prefill-wo-b",
+    "source": "traces/after.rank0.trace.json.gz",
+    "source_original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_043214_804.pt.trace.json.gz",
+    "source_sha256": "4e16baff23e7c8e8679ee1bdfda4f30b80a4c3498d48f6c32e54be409d8beb99",
+    "source_events": 73892,
+    "gpu_kernel_events": 22371,
+    "trace_receipt_sha256": "c4d42f3dd68e53945251e6ca55a47dcab7e36ba9b8f37bbb10e55e56bcb711d6",
+    "rank": 0,
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "finish_reason": "length"
+    },
+    "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+    "shape": {
+      "m": 2048,
+      "live_rows": 1952,
+      "k_local": 2048,
+      "n": 5120,
+      "tp": 4
+    },
+    "sample": "Call 1 of 20 target wo_b chains in launch order, inferred from the M2048 grouped wo_a and subsequent wo_b",
+    "window_start_ns": 5760908304110641,
+    "window_end_ns": 5760908305610641,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5760908304410641,
+        "dur_ns": 98759,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2223,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 5760908304509401,
+        "dur_ns": 254080,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2223,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5760908304410641,
+        "dur_ns": 98759,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2223,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 5760908304509401,
+        "dur_ns": 254080,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2223,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 17617,
+        "name": "kernel_gemm_0",
+        "ts": "5760908304410641",
+        "dur": "98759",
+        "track_id": 4
+      },
+      {
+        "id": 17632,
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts": "5760908304509401",
+        "dur": "254080",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 26
+      }
+    ],
+    "slice_count": 44820,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5760908304110641",
+      "end": "5760908305610641"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true
+  }
+]

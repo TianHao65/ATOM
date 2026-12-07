@@ -1,0 +1,316 @@
+[
+  {
+    "phase": "decode",
+    "side": "before",
+    "arm": "decode-mhc",
+    "source": "traces/before.rank0.trace.json.gz",
+    "source_sha256": "f676174dfb43d1a8f7912f25867fbbd5ab8b0c778b7745c54a6ca4ebf13447c7",
+    "original_trace": "/raid/hatian/workspace/projects/DeepSeek-V4.1/experiments/atom_v41_attention_next_20261207/serving/results/PTL52ATTENTIONNEXT/decode-mhc/attempt-01/trace/rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_041613_974.pt.trace.json.gz",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 2,
+    "sample_decode_replay": 13,
+    "layer_attribution": "Inferred from ordered Decode CSA split stages. The selected Q projection is the last GEMM preceding the third split stage on the same track.",
+    "window_start_ns": 5759947642511832,
+    "window_end_ns": 5759947642601832,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759947642551832,
+        "dur_ns": 5799,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5701,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 5759947642557632,
+        "dur_ns": 4879,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5701,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759947642551832,
+        "dur_ns": 5799,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5701,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 5759947642557632,
+        "dur_ns": 4879,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5701,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "placement": {
+      "machine": "hjbog-srdc-52",
+      "selected_gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "selected_gpu_ids": [
+        63420,
+        61531,
+        60224,
+        50797
+      ]
+    },
+    "ptl": {
+      "readback": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "profile_gpu_samples": 8,
+      "profile_samples_with_foreign_gpu_processes": 0
+    },
+    "dispatch_marker": null,
+    "dispatch_markers": 0,
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length",
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e"
+    },
+    "rows": [
+      {
+        "id": 32060,
+        "name": "kernel_gemm_0",
+        "ts": "5759947642551832",
+        "dur": "5799",
+        "track_id": 4
+      },
+      {
+        "id": 32061,
+        "name": "_rope_window_kernel",
+        "ts": "5759947642557632",
+        "dur": "4879",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 44820,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5759947642511832",
+      "end": "5759947642601832"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "service_worker_modal_closed": false
+  },
+  {
+    "phase": "decode",
+    "side": "after",
+    "arm": "decode-wq-b",
+    "source": "traces/after.rank0.trace.json.gz",
+    "source_sha256": "ec37200974e5cb9183da9719febfa79de95792d258deee071d659a46368be5c7",
+    "original_trace": "/raid/hatian/workspace/projects/DeepSeek-V4.1/experiments/atom_v41_attention_next_20261207/serving/results/PTL52ATTENTIONNEXT/decode-wq-b/attempt-01/trace/rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261207_042226_811.pt.trace.json.gz",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 2,
+    "sample_decode_replay": 13,
+    "layer_attribution": "Inferred from ordered Decode CSA split stages. The selected Q projection is the last GEMM preceding the third split stage on the same track.",
+    "window_start_ns": 5760320493880957,
+    "window_end_ns": 5760320493970957,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5760320493920957,
+        "dur_ns": 6119,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5725,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 5760320493927077,
+        "dur_ns": 4839,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5725,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5760320493920957,
+        "dur_ns": 6119,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5725,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 5760320493927077,
+        "dur_ns": 4839,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 5725,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "placement": {
+      "machine": "hjbog-srdc-52",
+      "selected_gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "selected_gpu_ids": [
+        63420,
+        61531,
+        60224,
+        50797
+      ]
+    },
+    "ptl": {
+      "readback": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "profile_gpu_samples": 7,
+      "profile_samples_with_foreign_gpu_processes": 0
+    },
+    "dispatch_marker": "DeepSeek-V4.1 Decode wq_b Q RoPE epilogue enabled (TP4 M1 FP8, BF16 KV)",
+    "dispatch_markers": 4,
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length",
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e"
+    },
+    "rows": [
+      {
+        "id": 32084,
+        "name": "kernel_gemm_0",
+        "ts": "5760320493920957",
+        "dur": "6119",
+        "track_id": 4
+      },
+      {
+        "id": 32085,
+        "name": "_rope_window_kernel",
+        "ts": "5760320493927077",
+        "dur": "4839",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 44820,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5760320493880957",
+      "end": "5760320493970957"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "service_worker_modal_closed": false
+  }
+]
