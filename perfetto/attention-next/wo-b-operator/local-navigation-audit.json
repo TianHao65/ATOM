@@ -1,0 +1,74 @@
+[
+  {
+    "capture": "prefill-before",
+    "source_sha256": "0e7c8622421ac15862a1824ccb2c21e7e795549c3229b9c91c00696a26c8d0b4",
+    "trace_relative_path": "traces/prefill-m2048.custom_bf16.rank0.trace.json.gz",
+    "visStart": "5759550258025082",
+    "visEnd": "5759550258405082",
+    "table": "slice",
+    "ts": "5759550258095082",
+    "dur": "301000",
+    "selected_kernel": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+    "native_selected_slice_id": 5,
+    "destination_viewport_ns": {
+      "start": "5759550257936899.11766105995775433",
+      "end": "5759550258495361.23607064282987267"
+    },
+    "verification": "Opened locally through Perfetto URL routing against the unchanged full trace bytes.",
+    "manual_viewport_changes": false
+  },
+  {
+    "capture": "prefill-after",
+    "source_sha256": "390fc873ce622c4a988e9e6ed0abb1c8fbb904202a36999b06e0e8f2754a627d",
+    "trace_relative_path": "traces/prefill-m2048.rccl.rank0.trace.json.gz",
+    "visStart": "5759550149323858",
+    "visEnd": "5759550149703858",
+    "table": "slice",
+    "ts": "5759550149393858",
+    "dur": "281840",
+    "selected_kernel": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+    "native_selected_slice_id": 5,
+    "destination_viewport_ns": {
+      "start": "5759550149186865.13999999999941792",
+      "end": "5759550149837712.8599999999860302"
+    },
+    "verification": "Opened locally through Perfetto URL routing against the unchanged full trace bytes.",
+    "manual_viewport_changes": false
+  },
+  {
+    "capture": "decode-before",
+    "source_sha256": "44935191e75661917359838712f64e2a613dc5d11ddd7098b1bedf2a946a2f55",
+    "trace_relative_path": "traces/decode.lamport.rank0.trace.json.gz",
+    "visStart": "5759497269233771",
+    "visEnd": "5759497269293771",
+    "table": "slice",
+    "ts": "5759497269257691",
+    "dur": "4959",
+    "selected_kernel": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+    "native_selected_slice_id": 45,
+    "destination_viewport_ns": {
+      "start": "5759497268306139",
+      "end": "5759497269654407"
+    },
+    "verification": "Opened locally through Perfetto URL routing against the unchanged full trace bytes.",
+    "manual_viewport_changes": false
+  },
+  {
+    "capture": "decode-after",
+    "source_sha256": "b9e11d6f966425aff818e74f039ee35dbe3a9fdd9a3964afd57c70b3e278914f",
+    "trace_relative_path": "traces/decode.flydsl_oneshot.rank0.trace.json.gz",
+    "visStart": "5759497381143647",
+    "visEnd": "5759497381203647",
+    "table": "slice",
+    "ts": "5759497381168647",
+    "dur": "5319",
+    "selected_kernel": "one_shot_allreduce_0",
+    "native_selected_slice_id": 45,
+    "destination_viewport_ns": {
+      "start": "5759497380691993",
+      "end": "5759497381566661"
+    },
+    "verification": "Opened locally through Perfetto URL routing against the unchanged full trace bytes.",
+    "manual_viewport_changes": false
+  }
+]

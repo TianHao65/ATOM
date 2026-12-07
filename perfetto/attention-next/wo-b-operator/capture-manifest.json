@@ -1,0 +1,284 @@
+[
+  {
+    "phase": "prefill",
+    "side": "before",
+    "arm": "custom_bf16",
+    "source": "traces/prefill-m2048.custom_bf16.rank0.trace.json.gz",
+    "source_original": "results/prefill-9d8ba23d3783/prefill-m2048.custom_bf16.rank0.trace.json.gz",
+    "source_sha256": "0e7c8622421ac15862a1824ccb2c21e7e795549c3229b9c91c00696a26c8d0b4",
+    "source_events": 69,
+    "gpu_kernel_events": 1,
+    "benchmark_attempt": "prefill-9d8ba23d3783",
+    "rank": 0,
+    "tensor_parallel_size": 4,
+    "workload": "wo_b collective only, 20 MiB BF16 (2048\u00d75120 per rank)",
+    "sample": "sole collective in the captured replay",
+    "window_start_ns": 5759550258025082,
+    "window_end_ns": 5759550258405082,
+    "area_events": [
+      {
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts_ns": 5759550258095082,
+        "dur_ns": 301000,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 20
+      }
+    ],
+    "selected": [
+      {
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts_ns": 5759550258095082,
+        "dur_ns": 301000,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 20
+      }
+    ],
+    "scope": "operator-only HIP Graph profiler replay",
+    "rows": [
+      {
+        "id": 5,
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts": "5759550258095082",
+        "dur": "301000",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [],
+    "slice_count": 9,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5759550258025082",
+      "end": "5759550258405082"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": true
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "arm": "rccl",
+    "source": "traces/prefill-m2048.rccl.rank0.trace.json.gz",
+    "source_original": "results/prefill-9d8ba23d3783/prefill-m2048.rccl.rank0.trace.json.gz",
+    "source_sha256": "390fc873ce622c4a988e9e6ed0abb1c8fbb904202a36999b06e0e8f2754a627d",
+    "source_events": 69,
+    "gpu_kernel_events": 1,
+    "benchmark_attempt": "prefill-9d8ba23d3783",
+    "rank": 0,
+    "tensor_parallel_size": 4,
+    "workload": "wo_b collective only, 20 MiB BF16 (2048\u00d75120 per rank)",
+    "sample": "sole collective in the captured replay",
+    "window_start_ns": 5759550149323858,
+    "window_end_ns": 5759550149703858,
+    "area_events": [
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 5759550149393858,
+        "dur_ns": 281840,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 14
+      }
+    ],
+    "selected": [
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 5759550149393858,
+        "dur_ns": 281840,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 14
+      }
+    ],
+    "scope": "operator-only HIP Graph profiler replay",
+    "rows": [
+      {
+        "id": 5,
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts": "5759550149393858",
+        "dur": "281840",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [],
+    "slice_count": 9,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5759550149323858",
+      "end": "5759550149703858"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true
+  },
+  {
+    "phase": "decode",
+    "side": "before",
+    "arm": "lamport",
+    "source": "traces/decode.lamport.rank0.trace.json.gz",
+    "source_original": "results/decode-1e69265d800b/decode.lamport.rank0.trace.json.gz",
+    "source_sha256": "44935191e75661917359838712f64e2a613dc5d11ddd7098b1bedf2a946a2f55",
+    "source_events": 227,
+    "gpu_kernel_events": 80,
+    "benchmark_attempt": "decode-1e69265d800b",
+    "rank": 0,
+    "tensor_parallel_size": 4,
+    "workload": "wo_b FP8 GEMV and 10 KiB BF16 collective (M=1, N=5120, local K=2048)",
+    "sample": "20th of 40 GEMV + collective pairs in checkpoint layer order; inferred by launch order",
+    "window_start_ns": 5759497269233771,
+    "window_end_ns": 5759497269293771,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759497269252771,
+        "dur_ns": 4919,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2
+      },
+      {
+        "name": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+        "ts_ns": 5759497269257691,
+        "dur_ns": 4959,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2
+      }
+    ],
+    "selected": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759497269252771,
+        "dur_ns": 4919,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2
+      },
+      {
+        "name": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+        "ts_ns": 5759497269257691,
+        "dur_ns": 4959,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 2
+      }
+    ],
+    "scope": "operator-only HIP Graph profiler replay",
+    "rows": [
+      {
+        "id": 44,
+        "name": "kernel_gemm_0",
+        "ts": "5759497269252771",
+        "dur": "4919",
+        "track_id": 3
+      },
+      {
+        "id": 45,
+        "name": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+        "ts": "5759497269257691",
+        "dur": "4959",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [],
+    "slice_count": 88,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5759497269233771",
+      "end": "5759497269293771"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "service_worker_modal_closed": true
+  },
+  {
+    "phase": "decode",
+    "side": "after",
+    "arm": "flydsl_oneshot",
+    "source": "traces/decode.flydsl_oneshot.rank0.trace.json.gz",
+    "source_original": "results/decode-1e69265d800b/decode.flydsl_oneshot.rank0.trace.json.gz",
+    "source_sha256": "b9e11d6f966425aff818e74f039ee35dbe3a9fdd9a3964afd57c70b3e278914f",
+    "source_events": 227,
+    "gpu_kernel_events": 80,
+    "benchmark_attempt": "decode-1e69265d800b",
+    "rank": 0,
+    "tensor_parallel_size": 4,
+    "workload": "wo_b FP8 GEMV and 10 KiB BF16 collective (M=1, N=5120, local K=2048)",
+    "sample": "20th of 40 GEMV + collective pairs in checkpoint layer order; inferred by launch order",
+    "window_start_ns": 5759497381143647,
+    "window_end_ns": 5759497381203647,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759497381162647,
+        "dur_ns": 5999,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 8
+      },
+      {
+        "name": "one_shot_allreduce_0",
+        "ts_ns": 5759497381168647,
+        "dur_ns": 5319,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 8
+      }
+    ],
+    "selected": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5759497381162647,
+        "dur_ns": 5999,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 8
+      },
+      {
+        "name": "one_shot_allreduce_0",
+        "ts_ns": 5759497381168647,
+        "dur_ns": 5319,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 8
+      }
+    ],
+    "scope": "operator-only HIP Graph profiler replay",
+    "rows": [
+      {
+        "id": 44,
+        "name": "kernel_gemm_0",
+        "ts": "5759497381162647",
+        "dur": "5999",
+        "track_id": 3
+      },
+      {
+        "id": 45,
+        "name": "one_shot_allreduce_0",
+        "ts": "5759497381168647",
+        "dur": "5319",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [],
+    "slice_count": 88,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5759497381143647",
+      "end": "5759497381203647"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "service_worker_modal_closed": true
+  }
+]
