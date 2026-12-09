@@ -3,17 +3,21 @@
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted AITER's preshuffled GEMM and ATOM's sliding-window
 writer for the gfx942 single-token TP4 path.
-[Original AITER GEMM](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/flydsl/kernels/preshuffle_gemm.py) · [Original ATOM RoPE and window writer](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/deepseek_v41/rope_window.py)
+[Original AITER GEMM](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/flydsl/kernels/preshuffle_gemm.py) · [Original ATOM RoPE and window writer](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/deepseek_v41/rope_window.py) · [Report overview](../../README.md)
 
 ## What
 
-The Q RoPE variant rotates the last 64 channels of each Q head in the FP8
-projection epilogue, after rounding its result to BF16. The KV-only window
-kernel still launches separately. The Q RoPE + KV window variant adds one
-workgroup to the projection launch. It rotates and quantizes the KV row,
-then writes the dequantized BF16 data to the sliding-window ring. The
-dispatch uses int32 slot metadata and marks the KV pool as a mutation for
-graph capture.
+This post-S8 comparison starts from four-wave Decode mHC. The control
+runs the FP8 query projection (`wq_b`) followed by a kernel that applies
+Q RoPE and updates the KV window. Both candidates fuse Q RoPE into
+`wq_b`, rounding to BF16 before rotating the last 64 channels of each Q head.
+
+- **Q RoPE epilogue** keeps a separate kernel for the KV window update.
+- **Q RoPE + KV window write** adds one workgroup to the projection launch.
+  It rotates and quantizes the KV row, then writes the dequantized BF16
+  data to the sliding-window ring. The dispatch uses int32 slot metadata
+  and marks the KV pool as mutable for graph capture.
+
 [Q RoPE patch](evidence/wqb-rope/operator/q-rope-epilogue.patch) · [Q + KV dispatch patch](evidence/wqb-rope/q-kv/q-kv-served.patch) · [Q + KV kernel](evidence/wqb-rope/q-kv/preshuffle_gemm_q_kv.py)
 
 ## Data
@@ -46,28 +50,26 @@ launch saved 2.860 µs/layer in the median paired comparison, about
 
 ### End-to-End Serving
 
-Both variants use the same four-wave mHC control recipe. Each pair uses
-eight complete requests per arm, with every prompt and cache hit matched.
-The Q RoPE epilogue is paired with the first control start. The Q + KV
-launch is paired with the adjacent control restart.
+Each row compares eight complete requests per arm, with matching prompts
+and cache hits. The Q RoPE epilogue uses the first four-wave mHC control
+start. The Q + KV variant uses a restart of the same control recipe.
 
 | Trial, control → candidate | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s |
 |---|---:|---:|---:|---:|
 | Q RoPE epilogue | 439.08 → 433.85 | 6.373 → 6.336 | 9.997 → 9.940 | 150.11 → 150.85 |
 | **Q RoPE + KV window write** | **438.56 → 439.23** | **6.316 → 6.203 (−1.79%)** | **9.911 → 9.735 (−1.77%)** | **151.30 → 153.70 (+1.59%)** |
 
-The Q RoPE epilogue matched all eight output hashes. Its ETE P50 was
-56 ms lower across the two independent starts. The median within-request
-ETE difference was 17 ms slower, and the 100K/24 traces show 6.52–10.92 µs
-more projection and window-write GPU work per token across the four ranks.
-The longer GEMM outweighed the shorter KV-only launch in this profile,
-and the 56 ms ETE change falls within the 86 ms spread of the two
-independent control starts.
+**Q RoPE epilogue.** All eight output hashes matched. Comparing the two
+arm medians gives a 56 ms lower ETE. Pairing requests by prompt gives a
+17 ms higher median ETE difference. The control restarts differed by
+86 ms. In the 100K/24 traces, the longer GEMM outweighed the shorter
+KV-only launch, adding 6.52–10.92 µs of projection and window-write
+GPU work per token across the four ranks.
 [Q RoPE matched requests](evidence/wqb-rope/q-rope-serving-pair.json) · [Control repeat](../../evidence/attention-next/control-repeat.json)
 
-With the combined launch, all eight pairs improved TPOT and ETE and
+**Q RoPE + KV window write.** All eight pairs improved TPOT and ETE and
 matched the SSE text hashes. The median per-request ETE reduction was
-150 ms. The P50 TTFT difference was 0.67 ms.
+150 ms. P50 TTFT increased by 0.67 ms.
 [Q + KV matched requests](evidence/wqb-rope/q-kv-serving-pair.json)
 
 The separate 100K/24 profiles show 40 → 0 standalone window kernels per

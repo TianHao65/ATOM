@@ -7,15 +7,19 @@ TianHao65/ATOM experiment adds per-token FP8 output to the Triton reducer.
 [ATOM attention input seam](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/deepseek_v41/mhc_pre_delayed.py) ·
 [Original AITER reducer](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/_triton_kernels/fusions/mhc_fused_post_pre_delayed_rmsnorm.py) ·
 [Original AITER quantizer](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/csrc/kernels/quant_kernels.cu#L1223) ·
-[Experimental reducer](evidence/qkv_quant_reducer.py)
+[Experimental reducer](evidence/qkv_quant_reducer.py) · [Report overview](../../README.md)
 
 ## What
 
-The single-wave reducer keeps the BF16-rounded RMSNorm output for the
-Indexer and compressor. It also finds the maximum absolute value of that
-BF16 row and writes an E4M3FNUZ row and one FP32 scale for the existing
-A8W8 `wqkv_a` projection. The mHC split-K producer and the matching
-preshuffled AITER GEMM run in both arms.
+S6 runs the mHC/RMSNorm reducer and then a separate FP8 quantizer before
+the A8W8 `wqkv_a` projection. S7 folds quantization into the single-wave
+reducer. It keeps the BF16-rounded row for the Indexer and compressor,
+uses the row's maximum absolute value to quantize it, and writes an
+E4M3FNUZ row and one FP32 scale for `wqkv_a`. Both arms use the same
+mHC split-K producer and preshuffled AITER GEMM.
+
+The initial operator sweep also tested four waves. Its serving comparison
+uses a later baseline and appears under [Decode Four-Wave mHC Reduction](#decode-four-wave-mhc-reduction).
 
 ## Data
 
@@ -35,10 +39,10 @@ preshuffled AITER GEMM run in both arms.
 | Fused single-wave reducer | 9 | 29.035 | **26.894** | **−7.38%** |
 | Fused four-wave reducer | 8 | 29.033 | 26.270 | −9.52% |
 
-Timing uses the matched rounds that finished before the last empty GPU
-ownership sample. A foreign process appeared during the later measurements.
-The single-wave result saves approximately 85.6 µs across 40 isolated layer
-calls. [Round timings and validation](evidence/decode-qkv.json) ·
+The single-wave change saved approximately 85.6 µs across 40 isolated
+layer calls. The table includes only matched rounds that finished before
+the last sample with no foreign GPU context. Later samples recorded
+another process. [Round timings and validation](evidence/decode-qkv.json) ·
 [Initial tile sweep](evidence/initial-sweep.json)
 
 In the December 3 S6 100K/24 traces, GPU work for the mHC-to-`wqkv_a`
@@ -55,16 +59,21 @@ on each rank. The separate FP8 input quantizer accounted for about
   checkpoint layers and four all-zero rows. The all-zero row uses the same
   `0xff` FP8 byte and zero FP32 scale as AITER.
 - The four-wave variant had a maximum gate difference of `1.19e-7`.
-  The serving overlay selects the single-wave reducer.
+  S7 uses the single-wave reducer.
 - Isolated graph replay matched eager output. The staged ATOM overlay
   targets M1 Decode with the same per-token FP8 projection.
   [ATOM dispatch patch](evidence/atom-decode-dispatch.patch) ·
   [Numerical results](evidence/decode-qkv.json)
+- In the full 3-shot GSM8K evaluation (C1, temperature 0, 256-token cap),
+  S6 and S7 each scored 1,218/1,319 strict (92.34%) and 1,217/1,319
+  flexible (92.27%). The evaluation log records the M1 Decode graph
+  bucket. The 100K serving traces below identify the fused projection path.
+  [GSM8K protocol, scores and checksummed question and PTL evidence](../../evidence/gsm8k/stage-accuracy.json)
 
 ### Serving impact
 
 The matched 100K/1.5K TP4 C1 comparison on node 34, GPUs 0–3, used PTL
-`Enabled / VECTOR,F8`. With the Decode projection enabled, P50 TPOT
+`Enabled / VECTOR,F8`. From S6 to S7, P50 TPOT
 went from 6.553 to 6.236 ms/token (−4.85%) and P50 ETE from 10.284 to
 9.804 s (−4.67%). All eight paired output hashes matched. The standalone
 FP8 quantizer's 40 launches per Decode replay were absent on all four
@@ -82,10 +91,11 @@ TianHao65/ATOM adapted the single-token Triton reducer from AITER.
 
 ### What
 
-Launch the fused PTPC Decode mHC reducer with four waves per token.
-The producer, 160 split-K partials, and 20 Sinkhorn iterations are shared
-with S8. The reducer writes BF16 for the Indexer and compressor and
-E4M3FNUZ with one FP32 scale for `wqkv_a`.
+This follow-up starts from S8, which already uses the S7 single-wave
+reducer. The candidate uses four waves per Decode token. Both arms use
+the same producer, 160 split-K partials and 20 Sinkhorn iterations. The
+reducer writes BF16 for the Indexer and compressor and E4M3FNUZ with one
+FP32 scale for `wqkv_a`.
 
 ### Data
 
@@ -108,12 +118,11 @@ The operator sweep used the 40 checkpoint layers on node 52 GPU 5.
 |---|---:|---:|---:|---:|
 | 100K/1.5K, S8 → Four-wave mHC | 437.91 → 436.56 (−0.31%) | 6.459 → 6.384 (−1.15%) | 10.119 → 10.011 (−1.06%) | 142.85 → 149.84 (+4.90%) |
 
-The baseline had a 2.94 s streaming gap. Throughput includes the full
-timed window. For the seven other paired request windows, summed
-throughput was 148.07 → 149.82 tok/s. All eight pairs produced full
-streams in the node 52
-repeat, three with identical output hashes. The earlier node 34 test
-had GPU overlap and very short visible responses in five candidate
+The throughput column includes a 2.94 s streaming gap in the baseline.
+Across the other seven paired request windows, summed throughput was
+148.07 → 149.82 tok/s. All eight pairs completed with full streams on
+node 52, and three pairs had identical output hashes. The earlier node 34
+attempt had GPU overlap and very short visible responses in five candidate
 requests.
 [Matched-run audit](../../evidence/attention-s8-followup/decode-mhc-serving-audit.json) ·
 [Earlier attempt](../../evidence/attention-s8-followup/PTL34ATTNMHC-rejected-evidence.json)

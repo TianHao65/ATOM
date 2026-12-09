@@ -5,19 +5,23 @@ operator and GPUs 0–3 for serving.** All 169 operator guard samples had
 qualifying PTL and an empty foreign-process list. [Operator device audit](evidence/woa-m1-audit.json) · [Serving device audit](../../evidence/attention-followup/paired-serving.json)
 
 The baseline projection comes from ROCm/ATOM. TianHao65/ATOM contributed
-the tested grouped GEMV and fused FP8 quantization. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L453) · [Tested Triton grouped GEMV](evidence/dsv41_woa.py#L12) · [Tested Split-K combine and FP8 quantization](evidence/dsv41_woa.py#L27)
+the tested grouped GEMV and fused FP8 quantization. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L453) · [Tested Triton grouped GEMV](evidence/dsv41_woa.py#L12) · [Tested Split-K combine and FP8 quantization](evidence/dsv41_woa.py#L27) · [Report overview](../../README.md)
 
 ## What
 
-The C1 Decode `wo_a` projection takes BF16 inputs and reads BF16 weights in
-the gfx942 path. The grouped Triton GEMV computes four output columns per
-tile with four waves, FP32 accumulation, and a full 4,096-element reduction.
-A second candidate uses two 2,048-element tiles along K and combines the
-FP32 partials before BF16 rounding and E4M3FNUZ quantization in an eight-wave
-epilogue. It supplies one FP32 scale across the 2,048 outputs, as required
-by the existing PTPC `wo_b` input. The serving candidate enables this fused
-path for the measured TP4 M1 Decode geometry after HIP attention with fused
-inverse RoPE. [ATOM serving adapter patch](../../evidence/attention-followup/atom-attention.patch) · [Serving adapter generator](evidence/stage_woa.py)
+S5 changes the single-token Decode `wo_a` between HIP attention with
+fused inverse RoPE and the PTPC `wo_b` projection. The original gfx942
+path applies `torch.bmm` to BF16 inputs and weights, then quantizes the
+result. The operator sweep compared two Triton implementations.
+
+- **Grouped GEMV** computes four output columns per tile with four waves
+  and accumulates the full 4,096-element reduction in FP32.
+- **Split-K GEMV with fused quantization**, used in S5 serving, splits K
+  into two 2,048-element tiles. Its eight-wave epilogue combines the FP32
+  partials, rounds to BF16, and produces E4M3FNUZ with one FP32 scale
+  across all 2,048 outputs for `wo_b`. [ATOM serving adapter patch](../../evidence/attention-followup/atom-attention.patch) · [Serving adapter generator](evidence/stage_woa.py)
+
+S8 tunes the same projection for two multi-token shapes. [Prefill BF16 grouped output projection](#prefill-bf16-grouped-output-projection)
 
 ## Data
 
@@ -49,10 +53,11 @@ included in their respective timings. [Per-round measurements and benchmark](evi
 
 ### Serving profile
 
-Against Ballot + HIP CSA + M2 MoE, the candidate reduced rank-0 P50 GPU
-time for `wo_a` and FP8 quantization across all 40 layers from **0.661 to
-0.461 ms per M1 Decode replay**. The 100K/1.5K serving comparison includes
-this projection and Prefill Indexer row partitioning. [Four-rank kernel audit](../../evidence/attention-followup/attention-chains.json) · [Combined serving results](../../README.md#attention-follow-up-100k-serving)
+In the S3 → S5 trace comparison, rank-0 P50 GPU time for `wo_a` and FP8
+quantization across 40 layers fell from **0.661 to 0.461 ms per M1 Decode
+replay**. The S3 stack already included fused MoE, Decode Ballot Top-k and
+HIP CSA. The 100K/1.5K ETE comparison measured the combined effect of S4
+Prefill Indexer row partitioning and S5 Decode projection. [Four-rank kernel audit](../../evidence/attention-followup/attention-chains.json) · [Combined serving results](../../README.md#attention-follow-up-100k-serving)
 
 ### Perfetto
 
@@ -99,8 +104,13 @@ Each selected chain includes `wo_b`. [Capture manifest and original trace hashes
 - The Split-K candidate matched all 12,288 FP8 bytes and all six FP32 scales
   against the separate baseline projection and quantization. Serving
   traces confirmed 40 fused output projections in every M1 replay on all
-  four ranks. The combined serving comparison had 2/8 matching SSE output
-  hashes. Model-level accuracy remains unmeasured.
+  four ranks. Two of eight SSE output hashes matched in the combined
+  S3 → S5 serving comparison.
+- The separate S4 → S5 GSM8K evaluation used all 1,319 questions, 3-shot,
+  C1, temperature 0 and a 256-token cap. S4 scored 1,223/1,319 strict
+  (92.72%) and 1,222/1,319 flexible (92.65%). S5 scored 1,238/1,319
+  strict (93.86%) and 1,237/1,319 flexible (93.78%). The scoring logs
+  record the M1 Decode graph bucket. [GSM8K protocol, scores and checksummed question and PTL evidence](../../evidence/gsm8k/stage-accuracy.json)
 - PTL readbacks matched before and after testing. Cleanup confirmed the
   owned container and GPU processes had exited. [Numeric and cleanup audit](evidence/woa-m1-audit.json)
 
@@ -118,10 +128,10 @@ with the TP4 Prefill geometry.
 
 ### What
 
-The experimental Prefill dispatch writes the FP32 accumulation back to
-the BF16 `[M,G,N]` backing tensor. The PTPC `wo_b` consumes that contiguous
-tensor using its existing per-token FP8 quantization. A separate M1 Decode
-dispatch handles the existing fused GEMV.
+S8 replaces the S7 `torch.bmm` path with a tuned Triton grouped BMM for
+8,192-row and 2,048-row Prefill chunks. It accumulates in FP32 and writes
+to a contiguous BF16 `[M,G,N]` tensor. The existing per-token FP8 quantizer
+feeds PTPC `wo_b`. M1 Decode uses the fused GEMV described above.
 
 ### Data
 
@@ -166,8 +176,13 @@ another 8.02 ms in its 20 CK BMM calls. [S6 serving profile](../sparse-attention
 - The staged adapter dispatches the new kernel at the two measured
   Prefill sizes. The initial sweep favored the existing path at the
   128-row replay and final one-query shapes.
-- The validation uses isolated graph replay. [ATOM dispatch patch](evidence/prefill/atom-prefill-dispatch.patch) ·
-  [Numerical checks](evidence/prefill/prefill-woa.json)
+- S7 and S8 each scored 1,218/1,319 strict (92.34%) and 1,217/1,319
+  flexible (92.27%) on the full 3-shot, greedy C1 GSM8K evaluation with
+  a 256-token cap. The longest prompt was 922 tokens, so the scored
+  requests used the existing Prefill path. Isolated graph replay checked
+  both optimized shapes, and the long-context traces below verify their
+  serving dispatch. [GSM8K protocol, scores and coverage](../../evidence/gsm8k/stage-accuracy.json) · [ATOM dispatch patch](evidence/prefill/atom-prefill-dispatch.patch) ·
+  [Target-shape numerical checks](evidence/prefill/prefill-woa.json)
 
 ### Serving impact
 

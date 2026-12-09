@@ -6,29 +6,34 @@ Prefill run.** [Serving device audit](evidence/ptl-enabled/audit.json) · [Prefi
 
 Tianxing Wu (`@Chi-Chu319`) wrote the original AITER Decode Ballot Top-k kernel.
 TianHao65/ATOM added the Prefill TP4 row partition using AITER's FP8 scorer.
-[Original HIP Ballot Top-k kernel](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L893) · [AITER paged FP8 MQA logits kernel](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gluon/pa_mqa_logits.py#L572) · [ATOM row-partition adapter](../../evidence/attention-followup/atom-attention.patch#L156)
+[Original HIP Ballot Top-k kernel](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L893) · [AITER paged FP8 MQA logits kernel](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gluon/pa_mqa_logits.py#L572) · [ATOM row-partition adapter](../../evidence/attention-followup/atom-attention.patch#L156) · [Report overview](../../README.md)
 
 ## What
 
-- **Decode Ballot.** `ATOM_DSV41_BALLOT_TOPK_LIB` dispatches stable K512
+- **S2 · Decode Wave-Ballot Top-k.** `ATOM_DSV41_BALLOT_TOPK_LIB` dispatches stable K512
   selection on the FP8 paged index cache to AITER's wave-ballot radix
   kernel for non-tentative, single-token Decode. The baseline uses AITER
   FlyDSL at 16,384 columns and HIP radix at longer widths. Both arms use
   ATOM Triton sparse attention. [ATOM Ballot launcher](https://github.com/TianHao65/ATOM/blob/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f/atom/model_ops/deepseek_v41/ballot_topk.py#L35) · [Split Ballot kernel for long rows](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L916)
-- **Prefill TP4 row partition.** Each rank scores a contiguous slice of
+- **S4 · Prefill TP4 query-row partition.** Each rank scores a contiguous slice of
   query rows against its full local FP8 key cache. An in-place RCCL
   all-gather assembles stable K512 int32 IDs in the original query order.
   The serving adapter uses the existing AITER kernels at the two measured
   C1 ratio-2 shapes in layers 2, 8, and 14. [Stable radix Top-k kernel](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/csrc/kernels/topk_per_row_kernels.cu#L4443)
 
+The later tiled scorer reused the S4 selection order to reduce scratch.
+Even its fastest tile increased rank-local latency at both Prefill shapes.
+[Tiled scoring and exact K512 trial](#prefill-tiled-fp8-scoring-and-exact-k512)
+
 ## Data
 
-The tests used MI308X gfx942, image `cfd987217fc4`, ROCm 7.2.4,
-PyTorch 2.10.0, and AITER `ad0d5e20`.
+The table gives the workloads for the original Decode Ballot comparison
+and the Prefill row-partition tests. Both used MI308X gfx942, image
+`cfd987217fc4`, ROCm 7.2.4, PyTorch 2.10.0 and AITER `ad0d5e20`.
 
 | Parameter | Decode Ballot | Prefill TP4 row partition |
 |---|---|---|
-| Checkpoint | DeepSeek-V4.1-Flash-1017 `08c8657`, native FFN FP8 PTPC | DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32` |
+| Checkpoint | DeepSeek-V4.1-Flash-1017 `08c8657`, online FP8 PTPC for FFN experts | DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32` |
 | ATOM | Tested overlay `b2b8a1b` | `5f6bdb75` with attention overlays |
 | Model serving | TP4 Base, C1, DSpark off, BF16 KV and FP8 paged index cache | TP4 C1, DSpark off, BF16 KV and FP8 paged index cache |
 | Serving timing | 100K input / 150 output, eight matched requests per independent start, M1 Decode graph, profiler off | 100K input / 1.5K output, eight matched requests per independent start for the combined candidate, profiler off |
@@ -37,17 +42,18 @@ PyTorch 2.10.0, and AITER `ad0d5e20`.
 | Prefill shapes | — | 8,192 rows at context 98,048, width 49,024. 1,952 live rows padded to 2,048 at context 100,000, width 50,000. |
 | Isolated timing | — | Eight alternating rounds × 12 eager calls after parity warmup, with seeded synthetic FP8 input, causal bounds, and permuted physical pages |
 
-[Ballot run audit](evidence/ptl-enabled/audit.json) · [Prefill benchmark source](evidence/prefill-row-partition/bench_prefill_indexer.py) · [Combined serving configuration](../../evidence/attention-followup/paired-serving.json)
+[Ballot run audit](evidence/ptl-enabled/audit.json) · [100K/150 serving and quantization settings](../sparse-attention/evidence/ptl-enabled/benchmark-setup.json) · [Prefill benchmark source](evidence/prefill-row-partition/bench_prefill_indexer.py) · [Combined serving configuration](../../evidence/attention-followup/paired-serving.json)
 
 ## Benchmarking and Profiling
 
 ### Cumulative TP4 serving steps
 
-The separate 100K/1.5K runs used DeepSeek-V4.1-Flash-1017-FP4PTPC
-`97cc9b32`, node 52 GPUs 0–3, TP4 C1, DSpark off, BF16 KV, and
-FP8 index cache. Each start timed eight requests with 89,984 cached
-input tokens. The Decode step used the 90K prefix prime. The Prefill
-step also ran a 100K/1.5K request before timing.
+S2 and S4 are separate 100K/1.5K starts from the cumulative series.
+S4 includes both HIP CSA and Prefill row partitioning on top of S2.
+Both used DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32` on node 52 GPUs
+0–3 with TP4 C1, DSpark off, BF16 KV and FP8 index cache. Each start
+timed eight requests with 89,984 cached input tokens after a 90K prefix
+prime. S4 also ran a 100K/1.5K warmup before timing.
 
 | Stage | Enabled functionality | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s |
 |---|---|---:|---:|---:|---:|
@@ -81,8 +87,9 @@ partitioning and Decode output projection fusion. [Four-rank kernel audit](../..
 
 ### Decode Ballot
 
-The Decode Ballot serving comparison used a fresh start per arm and included
-all eight requests. GPU guards sampled no foreign process during timing.
+This 100K/150 comparison on checkpoint `08c8657` changed only the Decode
+selector. Each arm used a fresh start and timed all eight requests.
+GPU guards sampled no foreign process during timing.
 
 | Concurrency | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (ms) |
 |---:|---|---|---|---|
@@ -146,6 +153,14 @@ Ballot comparison. [Prefill capture manifest](../../evidence/attention-followup/
 
 ## Validation
 
+- **GSM8K on the FP4PTPC checkpoint.** S1 and S2 each scored 1,224/1,319
+  (92.80%) strict and 1,223/1,319 (92.72%) flexible. S3 and S4 each scored
+  1,223/1,319 (92.72%) strict and 1,222/1,319 (92.65%) flexible. Each
+  stage pair produced 1,319 identical completion texts with 3-shot prompts,
+  C1, temperature 0 and a 256-token cap. S2 loaded the Ballot library on
+  all four ranks. S4's short prompts took the original Prefill path. The
+  isolated K512 parity check below covers the long-context S4 shapes.
+  [Stage protocol, scores, per-question checksums, dispatch and PTL](../../evidence/gsm8k/stage-accuracy.json)
 - **Prefill.** Every tested isolated configuration produced identical stable
   K512 IDs. All 266 monitoring samples qualified for PTL. Two VRAM-only
   records with unresolved ownership and empty compute queues occurred 2.04 s
@@ -156,9 +171,11 @@ Ballot comparison. [Prefill capture manifest](../../evidence/attention-followup/
   hits, and output lengths. Greedy SSE hashes matched in 1/8 pairs. Verified
   four-rank traces recorded the eight scoring calls, one K2048 block-ranking
   call, four candidate lifts, and 40 MoE routing top-k calls per Decode
-  replay. Model-level accuracy remains unmeasured. [Paired request and trace audit](evidence/ptl-enabled/audit.json)
+  replay. The earlier `08c8657` serving pair has no model-level accuracy
+  score. [Paired request and trace audit](evidence/ptl-enabled/audit.json)
 - Cleanup records show that the owned containers, test processes, and serving
   ports were released. [Ballot audit](evidence/ptl-enabled/audit.json) · [Combined serving audit](../../evidence/attention-followup/paired-serving.json)
+
 ## Prefill Tiled FP8 Scoring and Exact K512
 
 **PTL was `Enabled / VECTOR,F8` throughout the benchmark.** TianHao65/ATOM

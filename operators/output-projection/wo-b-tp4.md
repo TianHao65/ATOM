@@ -1,13 +1,20 @@
 # TP4 Attention Output Projection All-Reduce
 
 **PTL was `Enabled / VECTOR,F8` for all operator measurements.**
-TianHao65/ATOM evaluated AITER's FlyDSL and custom collectives and added a shape-specific RCCL dispatch for Prefill `wo_b`. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L468) · [AITER collective dispatch](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/dist/device_communicators/communicator_cuda.py#L253-L300) · [AITER FlyDSL one-shot](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/flydsl/allreduce_policy.py#L309) · [Scoped ATOM patch](evidence/wo-b-tp4/prefill-wo-b.patch)
+TianHao65/ATOM evaluated AITER's FlyDSL and custom collectives and added a shape-specific RCCL dispatch for Prefill `wo_b`. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L468) · [AITER collective dispatch](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/dist/device_communicators/communicator_cuda.py#L253-L300) · [AITER FlyDSL one-shot](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/flydsl/allreduce_policy.py#L309) · [Scoped ATOM patch](evidence/wo-b-tp4/prefill-wo-b.patch) · [Report overview](../../README.md)
 
 ## What
 
-The serving candidate selects the existing TP4 RCCL communicator for the 2,048-row gfx942 Prefill `wo_b`, whose unsharded output is a 20 MiB BF16 tensor per rank. The existing activation quantization and A8W8 GEMM produce each rank's BF16 output. The RCCL override is scoped to this Prefill shape.
+Each rank's `wo_b` projection quantizes the activations, runs an A8W8
+GEMM, and supplies its BF16 output to a TP4 all-reduce. The operator
+sweep tested the choice of collective at three serving shapes on gfx942.
 
-The operator sweep also compared AITER's FlyDSL exact one-shot with the current HIP Lamport one-shot for Decode M=1, and custom two-stage all-reduce with RCCL for the 8,192-row Prefill shape.
+Only the 2,048-row Prefill chunk advanced to serving. It produces
+20 MiB per rank, and the candidate selects the existing RCCL communicator
+in place of AITER's custom two-stage all-reduce. The serving control is
+S8 with four-wave Decode mHC. At 8,192 Prefill rows the sweep tested
+custom two-stage against RCCL. At one Decode row it tested the FlyDSL
+exact one-shot against the HIP Lamport one-shot.
 
 ## Data
 
@@ -29,7 +36,14 @@ The Decode graph used real checkpoint weights and seeded synthetic input rows. E
 | Prefill M=8,192, reduction only | RCCL | AITER custom two-stage | 934.465 | 1,062.174 | +13.67% |
 | Prefill M=2,048, reduction only | AITER custom two-stage | RCCL | 277.797 | 257.468 | −7.32% |
 
-The original serving trace shows 20 targeted calls per rank with `cross_device_reduce_2stage` after the M=2,048 `wo_b` GEMMs. Their summed GPU time is 5.754–5.913 ms per rank. The M=8,192 chunk uses RCCL. All four Decode operator traces identify 40 GEMVs and 40 matching collective launches per arm. All four Prefill operator traces identify each alternate collective. [Original S8 capture](https://github.com/TianHao65/ATOM/blob/e1f9aa598d1bdb4d8751d4e083892533c1af2370/perfetto/attention-s8-followup-ptl52/s8.rank0.trace.json.gz) · [Decode samples](evidence/wo-b-tp4/decode/benchmark.json) · [Prefill samples](evidence/wo-b-tp4/prefill/benchmark.json)
+In the original S8 serving trace, each rank launches
+`cross_device_reduce_2stage` after each of the 20 M=2,048 `wo_b` GEMMs,
+for 5.754–5.913 ms of summed GPU time per rank. The M=8,192 chunk already
+uses RCCL. [Original S8 capture](https://github.com/TianHao65/ATOM/blob/e1f9aa598d1bdb4d8751d4e083892533c1af2370/perfetto/attention-s8-followup-ptl52/s8.rank0.trace.json.gz)
+
+The isolated Decode traces identify 40 GEMVs and 40 matching collective
+launches per arm on each of the four ranks. The Prefill traces identify
+each alternate collective on all four ranks. [Decode samples](evidence/wo-b-tp4/decode/benchmark.json) · [Prefill samples](evidence/wo-b-tp4/prefill/benchmark.json)
 
 ### `wo_b` Operator Perfetto
 
@@ -78,12 +92,12 @@ inactive.
 |---:|---:|---:|---:|---:|
 | 1 | 439.08 → 436.45 | 6.373 → 6.191 | 9.997 → 9.724 | 150.11 → 154.24 |
 
-The separate 100K/24 traces verify 20 target reductions per rank moving
-from AITER two-stage to RCCL. Their summed GPU work moved from
-5.760–5.876 ms to 5.298–5.607 ms per rank, with savings of 0.241–0.462 ms
-across the four matched ranks. All eight 100K/1.5K output hashes changed.
-The ETE comparison therefore includes Decode on different generated
-token sequences. The trace isolates the Prefill collective's contribution.
+All eight 100K/1.5K output hashes changed, so the ETE comparison includes
+Decode on different generated token sequences. The separate 100K/24
+traces isolate the Prefill change. All 20 target reductions per rank
+moved from AITER two-stage to RCCL. Summed GPU work fell from
+5.760–5.876 to 5.298–5.607 ms per rank, a saving of 0.241–0.462 ms
+when matched by rank.
 [Matched serving data](evidence/wo-b-tp4/prefill-serving-pair.json) · [Four-rank attribution](evidence/wo-b-tp4/prefill-serving-attribution.json)
 
 An independent control restart produced 438.56 ms P50 TTFT,

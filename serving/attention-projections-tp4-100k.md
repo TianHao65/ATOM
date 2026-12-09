@@ -10,7 +10,7 @@ reducer and grouped BMM for these projection shapes.
 
 ## What
 
-- **S6** is the existing serving stack through contiguous Prefill CSA.
+- **S6** is the baseline with all cumulative operators through contiguous sliding-window KV addressing in Prefill CSA. The two matched steps below isolate the Decode change first, then the Prefill change. [Cumulative stage definitions](../README.md#attention-follow-up-100k-serving)
 - **S7** adds E4M3FNUZ output and an FP32 per-token scale to the single-wave
   Decode mHC/RMSNorm reducer feeding `wqkv_a`. The Indexer and compressor still
   receive BF16.
@@ -40,19 +40,17 @@ reducer and grouped BMM for these projection shapes.
 
 ## Benchmarking and Profiling
 
+**100K/1.5K serving.** S7 reduced P50 TPOT by 4.85% against S6. Adding the Prefill projection at S8 reduced P50 TTFT by 4.67% against S7.
+
 | Stages | C | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s |
 |---|---:|---:|---:|---:|---:|
 | S6 → S7 · Decode Q/KV | 1 | 458.98 → 456.90 (−0.45%) | 6.553 → 6.236 (−4.85%) | 10.284 → 9.804 (−4.67%) | 139.48 → 152.86 (+9.59%) |
 | S7 → S8 · Prefill output projection | 1 | 456.90 → 435.54 (−4.67%) | 6.236 → 6.223 (−0.20%) | 9.804 → 9.763 (−0.41%) | 152.86 → 153.56 (+0.46%) |
 | **S6 → S8 · Both projections** | 1 | 458.98 → 435.54 (−5.11%) | 6.553 → 6.223 (−5.04%) | 10.284 → 9.763 (−5.06%) | 139.48 → 153.56 (+10.09%) |
 
-Throughput counts all output tokens from the first request start through
-the final stream completion. The largest S6 streaming gap was 2.24 s, and the largest gaps
-in S7 and S8 were 21.32 and 12.76 ms. All timed requests are included.
+Throughput counts every output token from the first request start through the final stream completion. This window includes a 2.24 s streaming gap in S6. The longest gaps in S7 and S8 were 21.32 and 12.76 ms, respectively.
 
-The separate 100K/24 profiles show two large Prefill chunks and 24 M1
-Decode replays per rank. GPU work is the sum of the selected kernel
-durations. The Decode figure is the median across the 24 replays.
+**100K/24 profiling.** A separate request captured two large Prefill chunks and 24 M1 Decode replays per rank. The table sums the selected kernel durations on rank 0 and reports the median replay for Decode.
 
 | Rank-0 kernel work | Stages | GPU work (ms) |
 |---|---|---:|
@@ -103,10 +101,8 @@ original trace digests and Perfetto import diagnostics.
 
 ## Validation
 
-- All eight matched ETE measurements improved at each step. S7 matched
-  all eight S6 output hashes. S8 matched two of eight S7 output hashes.
-  Every stage passed the arithmetic smoke check. Model accuracy was
-  outside the scope of this benchmark.
+- **Timed requests.** ETE improved in all eight pairs at each step. S7 matched all eight S6 output hashes. S8 matched two of eight S7 hashes. Every stage passed the arithmetic smoke check.
+- **GSM8K, separate stage evaluation.** S6 and S7 on node 52 and S8 on node 34 each scored 1,218/1,319 strict (92.34%) and 1,217/1,319 flexible (92.27%). All 1,319 visible completions matched across the three stages under 3-shot, C1, temperature 0 and a 256-token cap. The prompts used the original Prefill Indexer and `wo_a` paths. The 100K profiles above cover the large Prefill dispatch, and the operator tests check its numerical output. [GSM8K protocol, scores and PTL audit](../evidence/gsm8k/stage-accuracy.json) · [Prefill Indexer parity](../operators/indexer-topk/indexer-topk-tp4.md#validation) · [Prefill projection parity](../operators/output-projection/woa-m1-tp4.md#validation-1)
 - All 200 PTL snapshots covered the required enabled state and formats
   on the selected BDFs. The GPU ownership monitor recorded zero foreign
   contexts on those devices. Each stage released its container, port and

@@ -6,24 +6,26 @@ serving trials used PTL-enabled GPUs 4–7.
 [Operator PTL records](evidence/mega-tp-m2/tp4-checkpoint.json) ·
 [Paired serving PTL records](evidence/mega-tp-m2/ptl52-m2-ete-paired.json)
 
-Luo Cheng (`@luocheng25`) documents the two-stage gfx942 A8W4 MoE
-implementation and its roofline measurements in his M29 report.
+Luo Cheng (`@luocheng25`) developed the gfx942 A8W4 kernels. His M29
+report covers the two-stage design and its roofline measurements.
 [Luo Cheng's original M29 technical report](https://github.com/luocheng25/aiter/blob/moe-a8w4-roofline-M29/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/README.md)
 
-The measurements below use Luo Cheng's M2 implementation at `cdf48a3b`.
-TianHao65/ATOM adapted M2 for serving. [Original M2 technical report](https://github.com/luocheng25/aiter/blob/mega-tp-a8w4-roofline-M2/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [M2 technical report at tested revision `cdf48a3b`](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [ATOM adapter patch](evidence/mega-tp-m2/atom-adapter.patch)
+The S1 measurements use his FlyDSL Mega MoE TP Roofline M2 implementation
+at `cdf48a3b` with TianHao65/ATOM's serving adapter. [Original M2 technical report](https://github.com/luocheng25/aiter/blob/mega-tp-a8w4-roofline-M2/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [M2 report at the tested revision](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [ATOM adapter patch](evidence/mega-tp-m2/atom-adapter.patch) · [Report overview](../../README.md)
 
 ## What
 
-FlyDSL Mega MoE TP Roofline M2 keeps routed weights in MXFP4 and includes
-the FP8 shared expert in the M1 Decode kernel path. The Down kernel also
-performs the TP4 output reduction. The serving adapter keeps ATOM's router
-and uses M2 rank-local expert compute with ATOM TP all-reduce in Prefill.
-Enable it with `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2` and
+Both S0 (Original ATOM) and S1 (M2) use ATOM's router to select six
+routed experts and include the shared expert as the seventh contribution.
+S0 loads all 385 experts as FP8 PTPC. S1 keeps the 384 routed experts'
+weights in MXFP4 and the shared expert's weights in FP8.
+
+- **M1 Decode.** Gate/Up and SwiGLU run first. Down incorporates the FP8 shared expert and performs the TP4 output reduction. [A8W4 Gate/Up and SwiGLU](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py#L1208) · [Down with shared expert and TP reduction](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/decode_tp.py#L665)
+- **Prefill.** The serving adapter runs M2 expert compute on each rank and then calls ATOM's TP all-reduce.
+
+The measured S1 configuration sets `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2` and
 `ATOM_DSV41_M2_PREFILL_RANK_LOCAL=1`. The adapter reuses the mixed-format
 checkpoint loader from `d4cb9b4`. [Original ATOM baseline](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) · [Kernel implementation notes](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/kernels.md)
-
-- Tested M1 Decode implementations. [A8W4 Gate/Up and SwiGLU](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py#L1208) · [Down with the FP8 shared expert and fused TP reduction](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/decode_tp.py#L665)
 
 ## Data
 
@@ -44,8 +46,9 @@ checkpoint loader from `d4cb9b4`. [Original ATOM baseline](https://github.com/RO
 
 ### End-to-end serving
 
-Original ATOM on FlyDSL 0.5.0 is the control. The M2 candidate uses FlyDSL
-0.5.3, ATOM TP all-reduce in Prefill and fused TP reduction in Decode.
+The S0 → S1 comparison used eight matched 100K/1.5K requests per arm.
+S0 ran Original ATOM on FlyDSL 0.5.0. S1 ran M2 on FlyDSL 0.5.3 with
+the phase-specific reductions described above.
 
 | Concurrency | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) |
 |---:|---:|---:|---:|---:|
@@ -57,9 +60,9 @@ Peak GPU memory during weight loading and post-processing was
 [Middle-tier adapter patch](evidence/mega-tp-m2/m2-mid-rank-local.patch) ·
 [Prefill phase adapter patch](evidence/mega-tp-m2/m2-prefill-rank-local.patch)
 
-The latest serving comparison includes M2 in both arms alongside Ballot
-and HIP CSA. Its candidate also uses Prefill Indexer row partitioning and
-fused M1 output projection. [Latest combined serving results](../../README.md#attention-follow-up-100k-serving)
+The December 2 S3 → S5 comparison kept M2, Decode Ballot and HIP CSA
+enabled in both arms. Its candidate added Prefill Indexer row partitioning
+and fused M1 output projection. [S3 → S5 serving report](../../serving/tp4-100k.md) · [Cumulative serving results](../../README.md#attention-follow-up-100k-serving)
 
 ### Checkpoint-layer TP4 operator
 
@@ -135,9 +138,10 @@ with matched routing and no sampled foreign process.
 
 ### Previous PTL-enabled result
 
-The earlier mixed-format path performed rank-local Gate/Up and Down.
-Its M1 probe was 28.70 → 31.16 µs (+8.57%). The corresponding TP4
-100K/150 serving comparison ran Original ATOM against mixed fused A8W4.
+This earlier implementation used rank-local Gate/Up and Down. Its M1 probe
+went from 28.70 to 31.16 µs (+8.57%). The table compares Original ATOM
+and this mixed fused A8W4 path at TP4, 100K input / 150 output. The S1
+serving result above uses M2 and 1,500 output tokens.
 
 | Concurrency | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (ms) |
 |---:|---:|---:|---:|---:|
@@ -147,11 +151,16 @@ Its M1 probe was 28.70 → 31.16 µs (+8.57%). The corresponding TP4
 
 ## Validation
 
-- Both paired starts passed the arithmetic smoke test and completed all
+- **GSM8K, S0 → S1.** On the same node 34 quartet, strict match went from
+  1,213/1,319 (91.96%) to 1,224/1,319 (92.80%). Flexible extract went from
+  1,212/1,319 (91.89%) to 1,223/1,319 (92.72%). Both arms used 3-shot
+  prompts, C1, temperature 0 and a 256-token cap. S1 uses the single-server
+  repeat. The audit includes the earlier short-output attempts.
+  [Protocol, scores, per-question checksums and PTL](../../evidence/gsm8k/stage-accuracy.json)
+- **100K/1.5K serving.** Both paired starts passed the arithmetic smoke test and completed all
   eight requests. PTL qualified in all 135 readbacks. The ownership guard
   sampled zero external GPU contexts. Both containers released their GPU
   contexts and port. Two of eight paired SSE output hashes matched.
-  Model-level accuracy remains unmeasured.
   [Per-request and runtime evidence](evidence/mega-tp-m2/ptl52-m2-ete-paired.json)
 - All four TP outputs were bit-identical to each other for the tested
   inputs. M2's graph replay matched its eager output exactly.
@@ -161,7 +170,7 @@ Its M1 probe was 28.70 → 31.16 µs (+8.57%). The corresponding TP4
   maximum relative L2 error for M1–4 was 1.59% for Original ATOM and 4.50%
   for M2. Original Decode eager and graph results differed bitwise.
   [Per-seed numerical results](evidence/mega-tp-m2/tp4-checkpoint.json)
-- The first full-model integration loaded all 40 layers on each rank and
+- **Earlier full-fusion trials.** The first full-model integration loaded all 40 layers on each rank and
   recorded the Decode graph. The arithmetic smoke request produced repeated
   text. On shutdown, ranks 0 and 3 reported layer 20 watchdog flags for
   `decode_tp` and `sum_tp` (mask 6). The first timed request had yet to

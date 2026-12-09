@@ -1,23 +1,38 @@
 # Compressed Sparse Attention (CSA)
 
-**PTL was `Enabled / VECTOR,F8` on MI308X node 52.** Serving used GPU 0–3,
-isolated timing and the split sweep used GPU 4, and adapter validation used GPU 1.
+**PTL was `Enabled / VECTOR,F8` on MI308X.** The original HIP comparison
+used node 52, GPUs 0–3 for serving, GPU 4 for isolated timing and the
+split sweep, and GPU 1 for adapter validation.
 [Serving PTL telemetry](evidence/ptl-enabled/ptl-telemetry.json) · [Operator and adapter PTL receipts](evidence/ptl-enabled/operator-ptl.json) · [Split-sweep PTL receipts](evidence/decode-split-sweep/results.json)
 
 Silo provided the HIP CSA implementation evaluated here. The original code
 is from AITER's `tianxing/ballot-indexer-topk` branch at `3dcbc414`.
 TianHao65/ATOM contributed the tested contiguous-window Prefill variant.
-[Original AITER HIP CSA kernel and design notes](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L4-L27) · [Tested contiguous-window implementation](evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L139)
+[Original AITER HIP CSA kernel and design notes](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L4-L27) · [Tested contiguous-window implementation](evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L139) · [Report overview](../../README.md)
 
 ## What
 
-Set `ATOM_DSV41_HIP_SPARSE_ATTN_LIB` to run AITER HIP sparse attention in ATOM.
-The adapter passes compressed and window KV, CSR indices, the sink, and
-active RoPE tables. The gfx942 kernel fuses inverse RoPE into the BF16
-epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA.
+**S3 · HIP sparse attention and inverse RoPE.** Original ATOM uses Triton
+attention followed by inverse RoPE. With `ATOM_DSV41_HIP_SPARSE_ATTN_LIB`,
+ATOM passes compressed and sliding-window KV, CSR indices, the sink and
+active RoPE tables to AITER. The HIP kernel applies inverse RoPE in the
+BF16 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA. The S3 entry on the homepage comes from the December 1 FP4PTPC combined repeat. [S3 serving result and run conditions](../../serving/tp4-100k.md#combined-tp4-serving)
 [Original Prefill kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237) · [Original Decode split and combine kernels](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L282-L404) · [Upstream operator benchmark](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/op_tests/op_benchmarks/hip/bench_sparse_attn_v4_gfx942.py) · [ATOM adapter patch](evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](../indexer-topk/indexer-topk-tp4.md)
 
+**S6 · Prefill sliding-window KV addressing.** When the window's slots are
+consecutive, the kernel computes their addresses directly. It preserves
+the CSR path for irregular windows. [Prefill S5 → S6 serving pair](#prefill-csa-tp4-serving)
+
+The later experiments examine full-prefix traversal in Prefill and the
+split-KV combine in Decode. The Prefill trial includes serving and GSM8K.
+The Decode trial ends at the operator comparison.
+[Prefill full-prefix KV traversal](#prefill-full-prefix-kv-traversal) · [Decode split-KV combine layout](#decode-split-kv-combine-layout)
+
 ## Data
+
+The settings below cover the original 100K/150 online-PTPC serving
+comparison and its operator tests. The FP4PTPC S5 → S6 pair uses the
+100K/1.5K protocol in the Prefill serving section.
 
 | Parameter | Setting |
 |---|---|
@@ -38,9 +53,11 @@ epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA.
 
 ### End-to-end serving
 
-Both 100K/150 tables use the first ATOM start as the reference and all eight
-timed requests from each start. The two candidate repeats had no sampled
-foreign GPU activity during timing.
+Both 100K/150 tables use the first ATOM start on checkpoint `08c8657`
+as their reference. The first comparison enables HIP CSA alone. The
+second also enables the Decode Ballot selector. Each row includes all
+eight timed requests. The two candidate repeats had no sampled foreign
+GPU activity during timing.
 
 **ATOM → HIP sparse attention (repeat)**
 
@@ -69,9 +86,9 @@ location remains unresolved. The first HIP + Ballot start delivered
 and during profiling.
 [First-start observations](evidence/ptl-enabled/first-start-anomalies.json)
 
-Both arms of the later 100K/1.5K serving comparison used HIP CSA. That comparison
-measured the added TP4 Indexer row partition and Decode output projection.
-[Attention follow-up 100K serving results](../../README.md#attention-follow-up-100k-serving)
+The December 2 S3 → S5 comparison used HIP CSA in both arms and measured
+the addition of TP4 Indexer row partitioning and Decode output projection
+at 100K/1.5K. [S3 → S5 serving comparison](../../serving/tp4-100k.md) · [Cumulative 100K serving results](../../README.md#attention-follow-up-100k-serving)
 
 ### Isolated sparse attention and inverse RoPE
 
@@ -164,18 +181,19 @@ sample in the repeat sweep showed VRAM accounting with no compute queues
 foreign compute, and every PTL readback qualified.
 [Repeat sweep](evidence/prefill-csa-study/run-4dffc803e827.json) · [Continuous SWA addresses](evidence/prefill-csa-study/run-dca3a6f0f27e.json) · [Address calculation repeat](evidence/prefill-csa-study/run-3b618e063c29.json)
 
-
 ### Prefill CSA TP4 serving
 
 On 2026-12-03, both arms used node 52 MI308X GPU 0–3 with PTL
 `Enabled / VECTOR,F8` and DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`.
-The control was the combined Ballot, HIP CSA, M2 MoE, TP4 Prefill Indexer and
-fused M1 output projection configuration. The candidate selected the
+S5, the control, enabled Ballot, HIP CSA, M2 MoE, TP4 Prefill Indexer and
+fused M1 output projection. S6 selected the
 continuous-window HIP library for Prefill with at least 128 rows and 16
 local heads. The original library handled Decode and the final one-query
 Prefill call. [Phase-scoped ATOM adapter](evidence/prefill-csa-study/serving/atom-prefill-adapter.patch)
 
-Each standalone server start warmed the same 90K prefix and target
+The homepage S6 row comes from a separate December 4 start on node 34, where S6 served as the baseline for S7 and S8. [December 4 S6–S8 comparison](../../serving/attention-projections-tp4-100k.md#benchmarking-and-profiling)
+
+Each December 3 server start warmed the same 90K prefix and target
 100K/1.5K shape, then timed eight matched C1 requests with 89,984 cache
 hits and 1,500 output tokens each. DSpark was off, with BF16 KV and FP8
 index cache. The table includes all requests. [Paired benchmark](evidence/prefill-csa-study/serving/paired-serving.json)
@@ -198,7 +216,8 @@ Rank 0's sum of Prefill CSA and inverse RoPE GPU time was **85.46 →
 original split and combine dispatch. [Four-rank audit](evidence/prefill-csa-study/serving/paired-serving.json)
 
 Both arms passed the arithmetic smoke test. Three of eight greedy SSE
-output hashes matched. Model-level accuracy remains unmeasured. All 144
+output hashes matched. The separate GSM8K evaluation appears under
+[Validation](#validation). All 144
 PTL boundary and runtime snapshots qualified, the serving monitors found
 zero foreign contexts, and the two owned containers and port were released.
 [Control runtime](evidence/prefill-csa-study/serving/combined-attention-runtime.json) · [Candidate runtime](evidence/prefill-csa-study/serving/prefill-csa-runtime.json)
@@ -293,9 +312,10 @@ Decode graph replay 13.
 
 ### GPU work by kernel family
 
-The 100K/24 rank-0 baseline and HIP-only traces sum GPU kernel and copy
-times over both Prefill chunks and 24 Decode graphs, including overlap between
-streams. The projections row includes generic GEMMs and other common kernels.
+Each percentage is a share of summed GPU kernel and copy time on rank 0,
+including work that overlapped across streams. The denominator covers
+both Prefill chunks and 24 Decode graphs in the 100K/24 profile.
+The projections row includes generic GEMMs and other common kernels.
 
 | Family | ATOM baseline, ms (share) | HIP sparse attention, ms (share) |
 |---|---:|---:|
@@ -316,10 +336,22 @@ events lasting 4.141 s and 1.568 s. The serving repeat used the profiler off.
 
 ## Validation
 
+- **GSM8K on the FP4PTPC checkpoint.** The cumulative stages used all 1,319
+  questions, 3-shot prompts, C1, temperature 0 and a 256-token cap.
+  For S2 → S3 (HIP CSA), strict match went from 1,224/1,319 (92.80%) to
+  1,223/1,319 (92.72%) and flexible extract from 1,223/1,319 (92.72%) to
+  1,222/1,319 (92.65%). For S5 → S6 (Prefill window addressing), strict
+  match went from 1,238/1,319 (93.86%) to 1,218/1,319 (92.34%) and
+  flexible extract from 1,237/1,319 (93.78%) to 1,217/1,319 (92.27%).
+  S2 and S5 scored on node 34, S3 and S6 on node 52. The S6 startup
+  records identify the Prefill library. The four-rank 100K/24 profiles
+  in the S6 serving section verify its long-context dispatch.
+  [Stage protocol, scores, per-question checksums, dispatch and PTL](../../evidence/gsm8k/stage-accuracy.json)
 - All seven serving starts passed the prompt smoke test and completed 56
   measured requests with the expected prefix hits and output lengths. The
   two ATOM starts had 0/8 identical greedy SSE output hashes. Model-level
-  accuracy remains unmeasured. [Serving receipts](evidence/ptl-enabled/serving.json)
+  accuracy remains unmeasured for this earlier `08c8657` comparison.
+  [Serving receipts](evidence/ptl-enabled/serving.json)
 - All 24 original rank traces matched the capture hashes. Every HIP arm rank
   executed 59 unsplit and 961 split-stage/combine calls. Each Ballot arm rank
   executed 192 stable K512 selectors. [Dispatch evidence](evidence/ptl-enabled/dispatch.json)
