@@ -1,0 +1,66 @@
+[
+  {
+    "arm": "afdeapac",
+    "rank": 0,
+    "filename": "afdeapac.rank0.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_684.pt.trace.json.gz",
+    "bytes": 1342118,
+    "sha256": "2b889ab13d4ccc5dd061aceb68bdf1e862e4e140753a0bfe060c25edbb90001f"
+  },
+  {
+    "arm": "afdeapac",
+    "rank": 1,
+    "filename": "afdeapac.rank1.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_685.pt.trace.json.gz",
+    "bytes": 1340873,
+    "sha256": "b5dcbc3fabeeaedb6af1773663176fa99056d794002d9eca1d9855fbf07eedd7"
+  },
+  {
+    "arm": "afdeapac",
+    "rank": 2,
+    "filename": "afdeapac.rank2.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_675.pt.trace.json.gz",
+    "bytes": 1341745,
+    "sha256": "fada3ca9f205c529f1a4a12065e8292facfcc614472602aad1861ffdca5f7b3b"
+  },
+  {
+    "arm": "afdeapac",
+    "rank": 3,
+    "filename": "afdeapac.rank3.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_701.pt.trace.json.gz",
+    "bytes": 1344027,
+    "sha256": "28bbd00fb6d314009d5027f76c4667a515d53c4917eddde01a50a122a0e677d3"
+  },
+  {
+    "arm": "s8",
+    "rank": 0,
+    "filename": "s8.rank0.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_291.pt.trace.json.gz",
+    "bytes": 1280851,
+    "sha256": "4b6595d2f4ea9af175cc61ff6663599c165e96422b498419aabc8d67e3dbc674"
+  },
+  {
+    "arm": "s8",
+    "rank": 1,
+    "filename": "s8.rank1.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_293.pt.trace.json.gz",
+    "bytes": 1281591,
+    "sha256": "4bcb93b8eb7745ae4e6c0097d3c92fd01d63dfe131f268bae742b78414717bae"
+  },
+  {
+    "arm": "s8",
+    "rank": 2,
+    "filename": "s8.rank2.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_291.pt.trace.json.gz",
+    "bytes": 1282335,
+    "sha256": "6172ec9cd22d2981e7d199bb1ad70e822e5246c433d12d7bfb1dff163ad5a8a3"
+  },
+  {
+    "arm": "s8",
+    "rank": 3,
+    "filename": "s8.rank3.trace.json.gz",
+    "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_283.pt.trace.json.gz",
+    "bytes": 1281241,
+    "sha256": "d7b4f370f77098f4d75921d41ac6236d6961887c3f4a4c9c02eb73ed873ea2fa"
+  }
+]
