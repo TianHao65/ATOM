@@ -2,7 +2,7 @@
 
 **MI308X measurements on this page used PTL `Enabled / VECTOR,F8`.**
 
-[S0–S8 serving results](#attention-follow-up-100k-serving) · [Operator reports](#operator-reports) · [Prior serving comparisons](#combined-tp4-serving) · [MI325X 304 CU porting assessment (untested)](serving/attention-mi325x-304cu.md) · [Report standard](REPORT_STANDARD.md)
+[S0–S8 serving results](#attention-follow-up-100k-serving) · [Operator reports](#operator-reports) · [TP4 serving report](serving/tp4-100k.md) · [MI325X 304 CU porting assessment (untested)](serving/attention-mi325x-304cu.md) · [Report standard](REPORT_STANDARD.md)
 
 ## Attention follow-up 100K serving
 
@@ -45,9 +45,3 @@
 | Report | Verified operator result |
 |---|---|
 | [S1 · Fused MoE with A8W4 routed experts](operators/fused-moe/fused-a8w4-moe-tp4.md) | One Decode row took 32.99 → 24.94 µs from routed inputs through TP reduction. The checkpoint-layer probe used TP4, H=5,120, local I=576, E385 and K7. |
-
-## Combined TP4 serving
-
-- **December 1 · S0, S1 and S3.** The combined Decode Top-k, HIP CSA and fused MoE run used the same GPUs and inputs as the S0 and S1 references. Its first start had a 26.503 s streaming gap. The S3 row uses the independent repeat. [Combined serving results](serving/tp4-100k.md#combined-tp4-serving) · [Gap telemetry](evidence/combined-tp4/first-run-decode-gap.json)
-- **December 2 · S3 → S5.** The matched run added Prefill Indexer row partitioning and Decode output projection together. TTFT, TPOT and ETE improved in all eight pairs. Two pairs produced identical SSE output hashes. [Serving comparison and Perfetto](serving/tp4-100k.md#benchmarking-and-profiling)
-- **December 3 · S5 → S6.** Contiguous sliding-window KV addressing saved 0.90–1.18 ms of Prefill GPU work per rank. Both this comparison and the December 2 pair included a target-shape warmup on each start. [Prefill CSA serving trial](operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving)
