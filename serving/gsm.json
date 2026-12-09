@@ -1,0 +1,182 @@
+{
+  "off": {
+    "scores": {
+      "exact_match,strict-match": {
+        "correct": 1223,
+        "total": 1319,
+        "accuracy": 0.9272175890826384
+      },
+      "exact_match,flexible-extract": {
+        "correct": 1222,
+        "total": 1319,
+        "accuracy": 0.9264594389689158
+      }
+    },
+    "telemetry": {
+      "window_unix": [
+        1796801515.321944,
+        1796802527.391507
+      ],
+      "number_of_samples_inside": 193,
+      "external_context_samples_inside": 0,
+      "adjacent_unix": [
+        1796801512.5256472,
+        1796802530.1879368
+      ]
+    },
+    "raw_sample_sha256": "8423274626f13d5e3fe845fb620ae5d1452e30ba173a002f61d29f234230f1eb",
+    "raw_aggregate_sha256": "4155b50df78e04dccd2b9228d93c89993bd82f2d0b4d08817eed3b7e8e4e1be5",
+    "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
+  },
+  "on": {
+    "scores": {
+      "exact_match,strict-match": {
+        "correct": 1217,
+        "total": 1319,
+        "accuracy": 0.9226686884003032
+      },
+      "exact_match,flexible-extract": {
+        "correct": 1217,
+        "total": 1319,
+        "accuracy": 0.9226686884003032
+      }
+    },
+    "telemetry": {
+      "window_unix": [
+        1796802949.116235,
+        1796803890.697935
+      ],
+      "number_of_samples_inside": 180,
+      "external_context_samples_inside": 0,
+      "adjacent_unix": [
+        1796802946.5315986,
+        1796803895.394925
+      ]
+    },
+    "raw_sample_sha256": "a0a47c8906d1273c5a4c19f63421837fc93c9189079f07448ea98b7aac6dcd60",
+    "raw_aggregate_sha256": "538728c3b81feb42340af5b24733ab6be0f584bf0da2c8e1f9154a74f1eed78b",
+    "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
+  },
+  "stack": {
+    "host": "hjbog-srdc-52.amd.com",
+    "ptl_expected": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "gpu_topology": [
+      {
+        "kfd_node": 2,
+        "gpu_id": 63420,
+        "drm_render_minor": 128,
+        "numa_node": 0,
+        "physical_gpu_index": 0
+      },
+      {
+        "kfd_node": 3,
+        "gpu_id": 61531,
+        "drm_render_minor": 136,
+        "numa_node": 0,
+        "physical_gpu_index": 1
+      },
+      {
+        "kfd_node": 4,
+        "gpu_id": 60224,
+        "drm_render_minor": 144,
+        "numa_node": 0,
+        "physical_gpu_index": 2
+      },
+      {
+        "kfd_node": 5,
+        "gpu_id": 50797,
+        "drm_render_minor": 152,
+        "numa_node": 0,
+        "physical_gpu_index": 3
+      }
+    ],
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "model_metadata_sha256": {
+      "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+      "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+    },
+    "tokenizer_hashes": {
+      "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+      "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    },
+    "tp": 4,
+    "concurrency": 1,
+    "dspark": false,
+    "source_tree": "631fb42c1b593da06316928c7c289811e8c36556",
+    "atom_commit": "b27a7fecfd66385605bbfbb6e0b9bb2ca1b511b8",
+    "aiter_commit": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+    "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "server_script_sha256": "c50c429b227bfa7e4339aab0bdfa1448d33da11297a971151329a89c2999e821",
+    "online_quant_config": {
+      "layer_quant_config": {
+        "*.ffn.experts*": "ptpc_fp8"
+      }
+    },
+    "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+    "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+    "flydsl": "0.5.5",
+    "evaluator_sha256": "04f1b45e7e33a18f308744cb80605e8ae0d16eae0187c43e4b98c7fbcd7a2e76",
+    "dataset_sha256": {
+      "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    "compiled_provider": {
+      "base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+      "added_jit_key": [
+        "module_sparse_attn_v4_gfx942"
+      ],
+      "prior_config_sha256": "3837a843a1ed08a72b80edbe8d9caa229755204ab5868e013c05de3b91cbb662",
+      "hashes": {
+        "csrc/kernels/sparse_attn_v4_gfx942_kernels.cu": "7699e71fc0957391a08b4356d626692a2fc5f35aabb8f8c73cab95d087d8c1db",
+        "aiter/ops/sparse_attn_v4_gfx942.py": "4b5fb9741c8e0851b2174fdf37e8adc7066657a8daa69b50fb359389a3213e8a",
+        "aiter/jit/optCompilerConfig.json": "cebf2e168c9dff980c5d2106c79ff4117601a0a615eb6e5cf63eef5d10297df6"
+      },
+      "csa_commit": "e91b7ada79204da24d50079cca7f8156d14d02af"
+    }
+  },
+  "dispatch_logs": {
+    "off": {},
+    "on": {
+      "Prefill: AITER HIP with inverse RoPE": 4,
+      "Decode: AITER HIP with inverse RoPE": 4
+    }
+  },
+  "per_filter_paired_counts": {
+    "strict-match": {
+      "only_off": 33,
+      "only_on": 27,
+      "both_correct": 1190,
+      "both_incorrect": 69
+    },
+    "flexible-extract": {
+      "only_off": 32,
+      "only_on": 27,
+      "both_correct": 1190,
+      "both_incorrect": 70
+    }
+  },
+  "identical_completions": 305
+}

@@ -81,6 +81,11 @@ def inspect(path, side):
             # First compressed-KV layer, as opposed to layers 0/1 (window-only).
             ev = [event_record(e) for e in chain[2]]
             start, stop = ev[0]["ts_ns"], ev[-1]["ts_ns"] + ev[-1]["dur_ns"]
+            stream_events = [event_record(e) for e in events
+                             if (e["pid"], e["tid"]) == (ev[0]["pid"], ev[0]["tid"])
+                             and int(e["ts"] * 1000) < stop
+                             and int((e["ts"] + e["dur"]) * 1000) > start]
+            assert stream_events[0] == ev[0] and stream_events[-1] == ev[-1]
             width = 12_000_000 if i == 0 else 120_000
             assert width > stop - start
             left = start - (width - (stop - start)) // 2
@@ -88,7 +93,9 @@ def inspect(path, side):
                               source_sha256=digest, rank=rank, scope=s["name"], sample_layer=2,
                               sample_decode_replay=13 if i else None, area_start_ns=start, area_end_ns=stop,
                               area_ns=stop-start, window_start_ns=left, window_end_ns=left+width,
-                              anchor=ev[0], selected=ev, area_events=ev))
+                              anchor=ev[0], selected=ev, area_events=ev,
+                              area_gpu_slices=stream_events,
+                              selected_gpu_work_ns=sum(e["dur_ns"] for e in ev)))
     assert len(records) == 26, len(records)
     summary = dict(prefill_ms=sum(r["gpu_work_ns"] for r in records[:2]) / 1e6,
                    decode_p50_us=median(r["gpu_work_ns"] for r in records[2:]) / 1e3,

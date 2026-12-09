@@ -1,0 +1,36 @@
+{
+  "off": {
+    "samples_sha256": "8423274626f13d5e3fe845fb620ae5d1452e30ba173a002f61d29f234230f1eb",
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "matches_profile_completion": true,
+    "scores": {
+      "strict-match": {
+        "extracted": "18",
+        "correct": true
+      },
+      "flexible-extract": {
+        "extracted": "18",
+        "correct": true
+      }
+    }
+  },
+  "on": {
+    "samples_sha256": "a0a47c8906d1273c5a4c19f63421837fc93c9189079f07448ea98b7aac6dcd60",
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "matches_profile_completion": true,
+    "scores": {
+      "strict-match": {
+        "extracted": "18",
+        "correct": true
+      },
+      "flexible-extract": {
+        "extracted": "18",
+        "correct": true
+      }
+    }
+  }
+}

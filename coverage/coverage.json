@@ -1,0 +1,93 @@
+{
+  "capture": "Separate one-question replay with ATOM_DSV41_HIP_CSA=1",
+  "doc_id": 0,
+  "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+  "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+  "prompt_source_sample_file_sha256": "c3fd7344b76a387e053ada710e1207b14195c19fc01e4240d0923a48cfae4b90",
+  "request_protocol": {
+    "until": [
+      "Question:",
+      "</s>",
+      "<|im_end|>"
+    ],
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_gen_toks": 256
+  },
+  "image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "atom_commit": "b27a7fecfd66385605bbfbb6e0b9bb2ca1b511b8",
+  "aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+  "provider": {
+    "base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "added_jit_key": [
+      "module_sparse_attn_v4_gfx942"
+    ],
+    "prior_config_sha256": "3837a843a1ed08a72b80edbe8d9caa229755204ab5868e013c05de3b91cbb662",
+    "hashes": {
+      "csrc/kernels/sparse_attn_v4_gfx942_kernels.cu": "7699e71fc0957391a08b4356d626692a2fc5f35aabb8f8c73cab95d087d8c1db",
+      "aiter/ops/sparse_attn_v4_gfx942.py": "4b5fb9741c8e0851b2174fdf37e8adc7066657a8daa69b50fb359389a3213e8a",
+      "aiter/jit/optCompilerConfig.json": "cebf2e168c9dff980c5d2106c79ff4117601a0a615eb6e5cf63eef5d10297df6"
+    },
+    "csa_commit": "e91b7ada79204da24d50079cca7f8156d14d02af"
+  },
+  "tp": 4,
+  "dspark": false,
+  "usage": {
+    "prompt_tokens": 551,
+    "completion_tokens": 58,
+    "total_tokens": 609
+  },
+  "finish_reason": "stop",
+  "ranks": [
+    {
+      "rank": 0,
+      "source": "gsm8k-doc0.rank0.trace.json.gz",
+      "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_074904_812.pt.trace.json.gz",
+      "sha256": "171aa376f484ef7c9757fa7cfddd21b516dd4aabc2220df40cbb11b9df241370",
+      "bytes": 2187876,
+      "prefill_scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+      "decode_scopes": 58,
+      "hip_fused_prefill": 40,
+      "hip_fused_decode": 2320,
+      "standard_separate_rope": 0
+    },
+    {
+      "rank": 1,
+      "source": "gsm8k-doc0.rank1.trace.json.gz",
+      "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_074904_815.pt.trace.json.gz",
+      "sha256": "1dfb5b7f71a5bee0f839bfc731bf12bdbed673ec4be5b2579e586403cba11f78",
+      "bytes": 2177686,
+      "prefill_scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+      "decode_scopes": 58,
+      "hip_fused_prefill": 40,
+      "hip_fused_decode": 2320,
+      "standard_separate_rope": 0
+    },
+    {
+      "rank": 2,
+      "source": "gsm8k-doc0.rank2.trace.json.gz",
+      "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_074904_794.pt.trace.json.gz",
+      "sha256": "ae2661e8475a7b0af6d6d89173b6872748e355b926e0a5b5803f543d0f6c3661",
+      "bytes": 2189780,
+      "prefill_scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+      "decode_scopes": 58,
+      "hip_fused_prefill": 40,
+      "hip_fused_decode": 2320,
+      "standard_separate_rope": 0
+    },
+    {
+      "rank": 3,
+      "source": "gsm8k-doc0.rank3.trace.json.gz",
+      "original_name": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_074904_811.pt.trace.json.gz",
+      "sha256": "e8b6843d6816e37723818bc9bcdc8053789a2c9e5f02eda3ee699ce4081401fe",
+      "bytes": 2181101,
+      "prefill_scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+      "decode_scopes": 58,
+      "hip_fused_prefill": 40,
+      "hip_fused_decode": 2320,
+      "standard_separate_rope": 0
+    }
+  ]
+}
