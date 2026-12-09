@@ -1,68 +1,188 @@
 # DeepSeek-V4.1-Flash Attention S2–S8 · MI325X 304 CU 适配评估
 
-**PTL**　引用的 MI308X 数据均来自 `Enabled / VECTOR,F8`。MI325X 的 PTL 状态、性能和数值结果待实测。本次交付为源码评估和改动方案。
+**PTL 与测量状态**　本文引用的 MI308X 实测均为 `Enabled / VECTOR,F8`。MI325X 的 PTL、单算子时延、端到端性能与 GSM8K 均待实测。下文的 304 CU 分派、工作组数和显存需求按固定版本源码计算。
 
-S2/S3 来自 Tianxing Wu 的 AITER HIP 实现。S4–S8 的 ATOM 接入和融合方案来自 TianHao65/ATOM，复用 ROCm/ATOM 与 ROCm/AITER 的原始实现。各阶段的代码入口列在下文。[AITER Ballot Top-k](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L893-L1070) · [AITER HIP CSA](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L4-L27) · [ATOM 原始 Attention](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py) · [已发布阶段表](../README.md#attention-follow-up-100k-serving)
+Tianxing Wu 实现了 S2 的 AITER HIP Ballot Top-k 和 S3 的 HIP 稀疏 Attention。TianHao65/ATOM 接入这两个算子，并基于 ROCm/ATOM、AITER 实现了 S4–S8 的行切分、寻址和投影优化。[S2 原始 kernel](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L893-L955) · [S3 原始 kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237-L325) · [S4 FP8 scorer](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/attention/pa_mqa_logits.py#L645-L661) · [S5 grouped GEMV](../operators/output-projection/evidence/dsv41_woa.py#L11-L68) · [S6 连续窗口](../operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L143) · [S7 mHC reducer](../operators/input-projection/evidence/qkv_quant_reducer.py) · [S8 grouped BMM](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gemm/batched/batched_gemm_bf16.py#L274-L305)
 
 ## What
 
-MI308X 实测环境可见 80 CU。MI325X 满卡为 304 CU，两者均为 `gfx942`。S2、S3、S5、S7、S8 可以沿用现有 launch 接口试参，S4 要把 scorer 已支持的参数传到 ATOM 调用点。S6 首先要确认 128 行 replay 的自动分派，它在 304 CU 上会选择 split 路径。范围为 S2–S8 的 Attention，MoE 沿用当前配置。[AMD GPU 规格](https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html)
+范围是 **TP4、C1、S8 服务栈中的七个 Attention 算子**。第一次上 MI325X，优先看 **S6 的 128 行 CSA**，默认会换 kernel 路径。随后可测 **S4 的 512 行 Indexer** 和 **S8 的 2,048 行输出投影**。前者的默认 scorer 工作组数会翻倍，后者用现有 tile 每次只启动 256 个工作组。S2、S3 和 S7 的 M1 路径受单行任务分解限制，增加 CU 后仍应以完整算子链路的延迟选参。
 
-**MI308X 兼容策略。** 未来接入调优值时，在现有形状 guard 内按每个 rank 的设备型号、可见 CU 数和算子形状选配置。仅已确认是 MI325X 且当前设备可见 304 CU 的目标形状使用新配置。MI308X、其他设备和其他形状沿用各自的现有调用与 fallback。设备信息在注册 CUDA Graph 前确定，配置进入对应的 launch，以及 workspace、输出布局等依赖参数的分配逻辑。`gfx942 + 304 CU` 本身无法区分 MI325X 和同为 304 CU 的 MI300X。[AMD GPU 规格](https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html)
+| 阶段 | ATOM 接入点 | 可调整的参数 | 预计生产代码量 |
+|---|---|---|---:|
+| [S2 Decode Top-k](#s2) | `ballot_topk.py::try_ballot_topk` | 已有 HIP launch 参数 `parts`，按物理行宽选值 | 5–10 行 |
+| [S3 Decode CSA 与逆 RoPE](#s3) | `hip_sparse_attention.py::hip_sparse_attention` | 已有 HIP launch 参数 `splits`，分 SWA、CSA+SWA 两种形状 | 6–12 行 |
+| [S4 Prefill Indexer](#s4) | `attention.py` → `paged_scoring.py` → `indexer/score.py::_score_paged` | 将 AITER 已支持的 `ChunkK / SplitKV / WavePerEU` 传到目标 FP8 band | 15–30 行 |
+| [S5 Decode 输出投影](#s5) | `attention.py::_project_out` → `woa_m1` | Triton JIT 参数 `block_n / block_k / num_warps` | 4–8 行 |
+| [S6 Prefill 连续 SWA 地址](#s6) | `hip_sparse_attention` 的 Prefill 库分支 | 复用 S3 的 `splits` 选择位置，比较 128 行 auto 和 unsplit | 4–10 行 |
+| [S7 Decode Q/KV 输入投影](#s7) | `mhc_pre_delayed.py::v41_mhc_pre_delayed` | 通过已有 `options` 传 reducer 的 `reduce_warps / vector` | 3–8 行 |
+| [S8 Prefill 输出投影](#s8) | `attention.py::_project_out` → `batched_gemm_bf16` | 按两个目标 M 传独立的 Triton tile 配置 | 10–20 行 |
+
+首轮预计 **约 55–105 行 ATOM Python**，含约 5–8 行共享设备判断，估算按有效新增或修改行取整。测试脚本另计。首轮沿用现有 HIP ABI 和 Triton 算子。若进一步调整 S7 producer 的切分，另估 15–30 行。若改 S6 的线程布局或扩展 S2 的 8 分片上限，则涉及 HIP kernel 本体，需另行估算。
 
 ## Data
 
-| 项目 | 配置 |
+| 项目 | 实测口径或目标配置 |
 |---|---|
-| 模型 | DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32` |
-| 源码 | ATOM `5f6bdb75` + S8 overlays，AITER `ad0d5e20`。S2 HIP Ballot 来自 `7f36447a`，S3 HIP CSA 来自 `3dcbc414`，S6 使用连续 SWA 变体 |
-| MI308X 参考环境 | gfx942，进程可见 80 CU，ROCm 7.2.4，PyTorch 2.10.0，PTL `Enabled / VECTOR,F8` |
-| MI325X 目标环境 | gfx942，确认每个 rank 可见 304 CU，TP4。加载并验证与目标 ROCm/AITER ABI 匹配的 HIP 库，预热实际形状触发 Triton JIT |
-| Serving 口径 | TP4 C1，DSpark off，BF16 KV，FP8 index cache，8,192-token Prefill chunk，M1 Decode graph，100K 入 / 1.5K 出，每请求命中 89,984 缓存 token |
+| 模型与服务 | DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`，TP4 C1，DSpark off，BF16 KV，FP8 index cache，M1 Decode graph |
+| 请求 | 100,000 入 / 1,500 出，实际复用 89,984 个输入 token。两个大 Prefill 形状为 8,192 行和 2,048 行，后一形状有 1,952 个有效行 |
+| 参考软件 | 镜像 `cfd987217fc4`，ROCm 7.2.4，PyTorch 2.10.0，ATOM `5f6bdb75` + S8 overlays，AITER `ad0d5e20`。S2 HIP 为 `7f36447a`，S3 HIP 为 `3dcbc414`，S6 单独加载连续 SWA 库 |
+| MI308X 参考 | 每 rank 实际可见 80 CU。2026-12-04 node 34 的 S8 C1 基线为 P50 TTFT **435.54 ms**、TPOT **6.223 ms/token**、ETE **9.763 s**、**153.56 output tok/s** |
+| MI325X 目标 | gfx942，满卡 304 CU（8 个 XCD，每个 38 CU），每个 TP rank 各用一张卡。MI300X 也有 gfx942、304 CU，设备型号须单独确认 |
 
-[S6–S8 serving 配置及原始测量](attention-projections-tp4-100k.md#data) · [S2/S4 Indexer](../operators/indexer-topk/indexer-topk-tp4.md#data) · [S3/S6 CSA](../operators/sparse-attention/csa-hip-tp4.md#data)
+[历史 S8 服务配置与测量](attention-projections-tp4-100k.md#data) · [四卡配对请求与 PTL](../evidence/attention-projections/ptl34-paired-serving.json) · [AMD GPU 硬件规格](https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html)
 
-### 改动位置和代码量
+**设备选择和图捕获。** 在各 rank 绑定本卡后，用该卡的型号和 `multi_processor_count` 匹配 MI325X、304 CU，把配置放在原有算子形状判断之内。若运行时只给出通用 gfx 名称，用 rank 对应的 PCI BDF 核对设备产品名。无法确认时走现有 S8 分派。每卡在 graph capture 前完成设备识别、配置选择和预热。同一选值决定 workspace、输出别名和 launch，避免 capture 与 replay 使用不同布局。MI308X 的已调常量继续作为原路径的默认值。
 
-代码量按预计新增或修改的有效源码行估算，含调用点和配置，测试及生成文件另计。配置值由 304 CU 实测决定。
+### Indexer
 
-| 阶段与算子 | 当前参数及 304 CU 适配性 | 代码改法 | 预计代码量 |
-|---|---|---|---:|
-| **S2 · Decode Wave-Ballot Top-k** | `M=1, K=512`。物理宽度 16,384 / 51,200 / 102,400 的自动 `parts` 分别是 `1 / 1 / 8`。102,400 列可用现有 HIP ABI 测 `parts=2…8`。 | `atom/model_ops/deepseek_v41/ballot_topk.py::try_ballot_topk` 在 `topk_ballot_parts` 后对目标设备和长行选择 `parts`。用同一值计算并清零 workspace，再传给 `topk_ballot_split_launch`。短行继续走 unsplit。 [ATOM launcher](https://github.com/TianHao65/ATOM/blob/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f/atom/model_ops/deepseek_v41/ballot_topk.py#L62-L91) · [AITER HIP ABI](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L1012-L1070) | 5–10 行 ATOM |
-| **S3 · Decode HIP CSA 与逆 RoPE** | `M=1, H=16, D=512, RoPE=64` 每 rank。SWA128 和 CSA K512 + SWA128 在 304 CU 上仍分别自动选 `8 / 20` splits。HIP 接口支持 `1…32`，24 和 32 走通用 combine。 | `atom/model_ops/deepseek_v41/hip_sparse_attention.py::hip_sparse_attention` 在自动选择之后、workspace 分配之前，按 Decode 形状区分 SWA 与 CSA+SWA，覆盖 `splits`。同一值控制 scratch、输出 alias 和 `sparse_attn_v4_gfx942_launch`。 [ATOM adapter](../operators/sparse-attention/evidence/atom-adapter.patch#L148-L185) · [HIP selector 与 launch](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L406-L514) | 6–12 行 ATOM |
-| **S4 · Prefill FP8 Indexer scoring 与 TP4 行切分** | 每 rank 2,048 × 49,024 或 512 × 50,000，FP8 Q/K，32 heads × 128，stable K512。现用 `ChunkK=256, WavePerEU=2, SplitKV=auto`。按默认公式，完整的 2,048 / 512 行 band 在 80 CU 上选 `SplitKV=2 / 2`，在 304 CU 上选 `2 / 4`。stable HIP radix 源码会从 11 改用 12 bits/pass。 | 在 `atom/model_ops/indexer/score.py::_score_paged` 的 `_fp8_paged_mqa_logits(...)` 调用传 `ChunkK / SplitKV / WavePerEU`。从已匹配的 DeepSeek FP8 TP4 `RowSplit` 入口传入可选配置，其他调用保持默认参数。保留 K512 和 ID all-gather，先验证 radix 实际分派。 [ATOM 行切分](../evidence/attention-followup/atom-attention.patch#L145-L176) · [ATOM scorer 调用](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/indexer/score.py#L144-L202) · [AITER scorer 参数](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/attention/pa_mqa_logits.py#L645-L735) · [Radix CU 条件](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/csrc/kernels/topk_per_row_kernels.cu#L4994-L5004) · [Radix bits/pass](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/csrc/kernels/topk_per_row_kernels.cu#L5364-L5373) | 15–30 行 ATOM |
-| **S5 · Decode `wo_a` grouped GEMV + FP8** | `G=2, M=1, N=1024, K=4096`。`block_n / block_k / warps=4 / 2048 / 4`，当前 2 个 K splits。 | 在 `atom/models/deepseek_v41/attention.py::_project_out` 给 `woa_m1` 传目标卡的 3 个配置值。`block_n`、`block_k` 取能整除 N、K 的 2 的幂，融合路径要求 `block_k < 4096`。保留现有 8-wave combine，输出为整行 2,048 个 FP8 值加一个 FP32 scale。 [ATOM 调用](../evidence/attention-followup/atom-attention.patch#L191-L218) · [Triton wrapper](../operators/output-projection/evidence/dsv41_woa.py#L51-L67) | 4–8 行 ATOM |
-| **S6 · Prefill CSA 连续 SWA 地址** | `H=16, D=512`。2,048 和 8,192 行在 304 CU 上仍为 unsplit。128 行 CSA+SWA replay 按源码从 `1 → 7` splits，转为普通 CSR 的 split + combine，需约 28.1 MiB scratch/rank。连续地址优化仅在 unsplit 分派启用。 | 在 `hip_sparse_attention.py::hip_sparse_attention` 已有 Prefill 专用库分支内，对 128 行 CSA+SWA 比较自动 `7` 和固定 `1`。若实测选择 `1`，复用 S3 的 split 选择位置，分配非 alias 的输出。改变固定的 4 waves、256 threads、16-head tile 或 LDS 布局时才改 HIP 源文件并重编译。 [ATOM Prefill 分派](../operators/sparse-attention/evidence/prefill-csa-study/serving/atom-prefill-adapter.patch#L19-L30) · [HIP selector 与分派](../operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave_linear.cu#L481-L594) | 4–10 行 ATOM，复用 S3 入口 |
-| **S7 · Decode mHC/RMSNorm + FP8** | `M=1, H=5120`，下游 `wqkv_a` 为 `N=1792, K=5120`。S7 reducer 当前 `reduce_warps=1, vector=True`，每 token 1 个 reducer workgroup。producer 使用 `TILE_K=32, NUM_KSPLIT=160`。 | 在 `atom/model_ops/deepseek_v41/mhc_pre_delayed.py::v41_mhc_pre_delayed` 通过已有 `options` 传 `reduce_warps` 和 `vector`。若后续再调 producer，producer、reducer、`[T, NUM_KSPLIT, 32]` FP32 scratch 共用同一个配置，并满足 `5120 % (TILE_K * NUM_KSPLIT) == 0`。 [ATOM 调用](../operators/input-projection/evidence/atom-decode-dispatch.patch#L146-L158) · [Triton wrapper](../operators/input-projection/evidence/qkv_quant_mhc.py#L119-L169) | 3–8 行 ATOM，首轮仅调 reducer |
-| **S8 · Prefill `wo_a` BF16 grouped BMM** | `G=2, N=1024, K=4096`。`M=2048`（1,952 live）和 `8192` 都用 `128×128×64`、4 waves、2 stages，`GROUP_SIZE_M / matrix_instr_nonkdim` 分别为 `4 / 16`、`8 / 32`。两个形状分别 launch 256 和 1,024 个 workgroup。 | 在 `attention.py::_PREFILL_WOA_CONFIGS` 旁补目标卡的两组 shape 配置，经 `_project_out` 传给 `batched_gemm_bf16(..., config=config, backend="triton")`。首轮用 `NUM_KSPLIT=1`，为 M=2048 比较更小的 M/N tiles。 [ATOM 配置与调用](../operators/output-projection/evidence/prefill/atom-prefill-dispatch.patch#L19-L49) · [AITER BMM](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gemm/batched/batched_gemm_bf16.py) | 10–20 行 ATOM |
+<a id="s2"></a>
 
-首轮全覆盖估计 **约 55–105 行 ATOM Python**，其中约 5–8 行用于共享设备条件。各阶段可独立接入实测有收益的配置。Triton 参数交给现有 JIT 生成变体。若后续评估 S7 producer 配置同步，另估约 15–30 行 ATOM。S6 HIP tile 重排属于后续 kernel 改动，需先确定线程和 LDS 方案再估算。
+#### S2 · Decode Wave-Ballot Top-k
 
-S3/S6 共用的调用顺序如下。对于 MI308X，`mi325x_splits` 查表分支不生效，现有 selector 结果继续决定原有分派。配置以实测为准。[现有 workspace 和 launch wiring](../operators/sparse-attention/evidence/atom-adapter.patch#L148-L185)
+每个 M1 replay 每 rank 有 8 次 stable K512。历史 trace 中，物理行宽 16,384、51,200、102,400 分别出现 4、3、1 次。前两个宽度默认用 1 个工作组，最长行在 80 和 304 CU 上都默认用 8 个。单组特化最多覆盖 100,352 列，因此 102,400 列应从已编译的 split kernel 里选。每组 512 线程，即 8 个 wave64。[形状和历史 trace](../operators/indexer-topk/indexer-topk-tp4.md#decode-ballot) · [向量特化和 CU selector](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L961-L1037)
+
+| 102,400 列的 `parts` | 每行工作组 | 每片列数 | 编译特化 `Vec` | 每个独立单行 workspace |
+|---:|---:|---:|---:|---:|
+| 2 | 2 | 51,200 | 25 | 66,048 B |
+| 4 | 4 | 25,600 | 16 | 131,584 B |
+| 8（当前） | 8 | 12,800 | 8 | 262,656 B |
+
+在 `topk_ballot_parts` 返回后，只对已识别的目标长行覆盖 `parts`。让 `topk_ballot_workspace_bytes` 和 `topk_ballot_split_launch` 接收同一值。workspace 首次使用前清零，可并发执行的 graph 各有独立 workspace。最后完成的工作组在同一次 launch 内合并结果。比较 2/4/8 的整次选择延迟，再按 4/3/1 的调用次数核算整步。超出 8 片还涉及 HIP merge 实现。[ATOM 调用](https://github.com/TianHao65/ATOM/blob/e26da2ae6e2b7a85bd8cde2a9f67f8238a3f276f/atom/model_ops/deepseek_v41/ballot_topk.py#L62-L94) · [HIP workspace 与 launch](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L1031-L1070)
+
+<a id="s4"></a>
+
+#### S4 · Prefill FP8 Indexer scoring 与 TP4 行切分
+
+ratio-2 的第 2、8、14 层各对两个 Prefill chunk 做一次。每个 rank 保留完整本地 FP8 K cache，只评分配给它的连续 query 行（32 heads × 128），对每行做 stable K512，再 in-place all-gather int32 ID。下表按完整 rank-local band、`ChunkK=256 / WavePerEU=2` 推导。历史单算子 fixture 的模型页为 16 token，实际 S8 服务采用 128-token 模型页。如果 workspace 把 band 切短，应按本次 launch 的行数及物理 score 宽度重新计算。[ATOM 层与 shape guard](../evidence/attention-followup/atom-attention.patch#L145-L176) · [已测形状和 TP4 基线](../operators/indexer-topk/indexer-topk-tp4.md#prefill-fp8-indexer)
+
+| 每 rank 行数 × score 宽度 | 80 CU auto SplitKV / 工作组 | 304 CU auto SplitKV / 工作组 | FP32 logits 平面 | 本地 ID → gather 后 ID |
+|---|---:|---:|---:|---:|
+| 2,048 × 49,024（两种页布局） | 2 / 4,096 | 2 / 4,096 | 383.00 MiB | 4 → 16 MiB |
+| 512 × 50,000（16-token 页，历史 fixture） | 2 / 1,024 | **4 / 2,048** | 97.66 MiB | 1 → 4 MiB |
+| 512 × 50,048（128-token 页，S8 源码推导） | 2 / 1,024 | **4 / 2,048** | 97.75 MiB | 1 → 4 MiB |
+
+每个 128-token 模型页在 ratio-2 下有 64 个压缩行。context 100,000 对应 `ceil(100000/128)×64=50,048` 个物理列，最后一个有效 query 最多看到 50,000 个键，余下 48 列受 causal bound 屏蔽。两种尾块宽度都有 196 个 256 列的 chunk，auto split 相同。目标卡复测应按运行时的物理宽度构造输入。[历史 fixture 页大小](../operators/indexer-topk/evidence/prefill-row-partition/bench_prefill_indexer.py#L19-L37) · [ATOM Prefill 页表截取](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/attentions/deepseek_v41/cache.py#L859-L875) · [每页压缩行数](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/attentions/pool_layout/v41_pool_geometry.py#L293-L300) · [score 物理宽度](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/deepseek_v41/paged_scoring.py#L160-L165)
+
+在普通 gfx942 grid 上，令 `L=band 行数`、`c=ceil(width/ChunkK)`、`b=max(1,ceil(WavePerEU×CU/L))`，auto 取 `min(c,2b,max(b,ceil(c/32)))`，grid 为 `L×SplitKV`。各 split 写入同一 logits 平面的不同列，RCCL 只收集选出的 ID。表中 ID 大小是各 rank 的逻辑张量大小。尾块 rank 3 的 512 行包含 416 个有效行和 96 个 padding 行，仍占完整 gather slot。[AITER scorer 公式](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/attention/pa_mqa_logits.py#L711-L735) · [grid 与 JIT 参数](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/attention/pa_mqa_logits.py#L775-L796)
+
+给上述 `RowSplit` 调用增加可选 scorer 配置，经 `score_topk_paged/score_topk_quantized → score_topk → _score_paged`，只在匹配的 FP8 band 转入 AITER。第一轮在 512 行对测 auto=4 和固定 2。随后固定 `SplitKV` 单独试 `ChunkK=128/256/512`、`WavePerEU=1/2`，有需要再扩展 `SplitKV=1/8`。历史单卡 `ChunkK=512` 约 1.8% 的改善来自复制全部行的用例。TP4 应以四卡中最慢 rank 的 scorer + K512 + gather 计时选值，同时记录 cache 的 `rows_per_block`、物理 width 和 每行有效键数。[ATOM scorer 调用](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/model_ops/indexer/score.py#L144-L202) · [行切分和 band 相交](../evidence/attention-followup/atom-attention.patch#L1-L52) · [现有 benchmark](../operators/indexer-topk/evidence/prefill-row-partition/bench_prefill_indexer.py#L67-L87)
+
+这里每行都有独立 causal bound，Prefill 也会调用 `top_k_per_row_decode(next_n=1, stable=True)`。MI308X trace 中是 11 bits/pass 的 HIP one-block radix。相同 HIP 路径在 304 CU 上按源码应取 12 bits/pass。AITER 会先尝试其他可用实现，须以 304 CU trace 的 kernel 名核对实际分派。[四卡 kernel 记录](../evidence/attention-followup/attention-chains.json) · [AITER 入口](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/topk.py#L1368-L1444) · [HIP radix 位宽](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/csrc/kernels/topk_per_row_kernels.cu#L5364-L5373)
+
+### Compressed Sparse Attention
+
+<a id="s3"></a>
+
+#### S3 · Decode HIP CSA 与逆 RoPE
+
+每 rank 为 `T=1, H=16, D=512, RoPE=64`。40 层中 2 层只有 SWA128，另有 18 层 ratio-2、20 层 ratio-1 的 CSA K512 + SWA128。80 和 304 CU 下，满长度时 auto 都为 8（SWA）和 20（CSA+SWA）。当 `s>1`，第一段发 `(1,1,s)` 个工作组，每组 256 线程，combine 发 `(1,1,32)` 个工作组，每组 64 线程，同时完成逆 RoPE。固定 `s=1` 时只有一个 256 线程工作组。[HIP selector 与分派](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L406-L514) · [历史 split sweep](../operators/sparse-attention/csa-hip-tp4.md#decode-split-count-sweep)
+
+首轮 SWA128 对比 `1/4/8`，CSA640 对比 `8/10/16/20`。每个工作组的 KV 区间按 16 个键对齐。例如一行满 640 键，`s=16` 时每组最多处理 48 键，只有 14 组读到有效 KV。`s=20/24/32` 时均只有 20 组读到有效 KV。24、32 会多写 partial，且走通用 combine，留作诊断用。代码覆盖点在 auto selector 之后、分配 workspace 之前。分开记录第一段和 combine，再比较 40 层加权时延。[HIP 分片对齐](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L295-L325) · [ATOM scratch 和 launch](../operators/sparse-attention/evidence/atom-adapter.patch#L148-L185)
+
+<a id="s6"></a>
+
+#### S6 · Prefill 连续滑窗 KV 寻址
+
+C1 仍有多行 Prefill。两档大 chunk 各覆盖 2 次 SWA 和 18 次 CSA，随后还有 **19 次 128 行 bounded replay 和 1 次单行尾部调用**。304 CU 下大 chunk 保持 unsplit。最值得重测的是 128 行 CSA+SWA。取 `base_ctas=128`，80 CU 默认 `floor(3×80/128)=1`，304 CU 默认 `floor(3×304/128)=7`。selector 使用已分配的索引容量估算，实际访问仍由每行 CSR 端点决定。[Prefill 调用权重](../operators/sparse-attention/evidence/prefill-csa-study/bench_prefill_csa.py#L55-L64) · [S6 选择逻辑](../operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave_linear.cu#L481-L515)
+
+| 128 行，16 个本地头 | 第一段工作组 | combine 工作组 | 单次、每 rank 的临时存储和输出 |
+|---|---:|---:|---|
+| 304 CU 默认 `s=7` | 896（128×7） | 4,096（128×32，通用 combine） | 29,474,816 B（28.11 MiB）scratch，combine 可将 BF16 输出写回 Q |
+| 候选 `s=1` | 128 | 0 | 0 B split scratch，另分配 2 MiB BF16 输出，Q 与输出分开 |
+
+`s=1` 可启用连续窗口寻址。Prefill 适配器只在 `!decode && T>=128 && H==16` 时选专用库。kernel 还会检查同一行 extend 的 64–128 个 slot 首项非负、末项整数运算无溢出，且每项与前一项相邻。绕回的环形窗口、重复或无效 slot 继续按 CSR 访问。模型真实布局的复测使用 128-token page、每页 320 个物理 BF16 行及现有 owner 偏移。若重编库，用 `--offload-arch=gfx942` 和 `-DCSA_PREFILL_WAVE_SLICES=1`。后者源码默认 0。记录实际加载的库摘要，并核对 baseline 和 candidate 的 build 仅含预期差异。[ATOM 库选择](../operators/sparse-attention/evidence/prefill-csa-study/serving/atom-prefill-adapter.patch#L19-L30) · [编译开关](../operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave_linear.cu#L33-L43) · [连续 slot 检查](../operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L149) · [历史库摘要](../operators/sparse-attention/evidence/prefill-csa-study/serving/prefill-csa-runtime.json#L65-L76) · [128-token 页布局](../operators/sparse-attention/evidence/decode-combine/bench.py#L16-L26)
+
+具体实现可让 S3、S6 共用一个 split 覆盖点。用已核对的设备和形状查候选表，查不到时取原 selector 值，再用最终 `s` 决定 scratch 字节数、输出是否与 Q 共用及 HIP launch。对 128 行比较两条完整路径。另确认 2,048、8,192 行与最后单行沿用各自的库和分派。按单次分配报告 scratch，19 次调用的累积字节不代表峰值显存。[输出别名和 workspace](../operators/sparse-attention/evidence/atom-adapter.patch#L148-L185) · [unsplit、split 和 combine](../operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave_linear.cu#L530-L595)
+
+现有调用点可按下列顺序接入。`measured_splits` 只填入目标卡验收过的形状。`phase` 区分 M1 Decode 和 128 行 bounded Prefill，`layout` 标识已验证的 KV 页布局。两者来自捕获时的上下文。
 
 ```python
-# 方案示意。shape 包含 Decode/Prefill、行数、本地 heads 和 KV 路径。
-splits = lib.sparse_attn_v4_gfx942_splits(tokens, heads, avg_keys, visible_cus)
-if is_mi325x and visible_cus == 304:
-    splits = mi325x_splits.get(shape, splits)
-# 随后用 splits 决定 workspace、out 是否与 q 共用，以及 HIP launch。
+splits = lib.sparse_attn_v4_gfx942_splits(tokens, heads, avg_keys, num_cus)
+if is_mi325x_304cu_tp4_c1:
+    key = (library_path, phase, layout, tokens, heads, avg_keys)
+    splits = measured_splits.get(key, splits)
+out = q if splits > 1 else torch.empty_like(q)
+# 原有代码按最终 splits 调 workspace_bytes，并将相同 splits 传给 launch。
 ```
+
+### Attention 输入与输出投影
+
+<a id="s5"></a>
+
+#### S5 · Decode `wo_a` grouped GEMV 与 FP8 量化
+
+每 rank 为 `G=2, M=1, N=1024, K=4096`。只在 Decode、前段已融合逆 RoPE、权重和输入满足现有布局、下游接收 per-token FP8 时进入该路径。第一段 grid 为 `(1024/block_n, 2, 4096/block_k)`。第二段固定一个 8-wave 工作组，合并两组共 2,048 个值，先舍入 BF16，再算整行 FP8 和一个 FP32 scale。第一段没有尾部 mask，`block_n` 和 `block_k` 分别选 1,024、4,096 的二次幂因子。融合调用还要求 `block_k<4096`。[ATOM 调用条件](../evidence/attention-followup/atom-attention.patch#L191-L218) · [GEMV、combine 与输出](../operators/output-projection/evidence/dsv41_woa.py#L26-L68)
+
+| `block_n / block_k / num_warps` | 第一段工作组 | K 分片 | FP32 partial/rank |
+|---|---:|---:|---:|
+| 4 / 2048 / 4（S8） | 1,024 | 2 | 16 KiB |
+| 8 / 2048 / 4 | 512 | 2 | 16 KiB |
+| 8 / 1024 / 4 | 1,024 | 4 | 32 KiB |
+| 8 / 512 / 4 | 2,048 | 8 | 64 KiB |
+
+在 `_project_out` 给 `woa_m1` 传三个参数即可。轮换 40 层真实权重（每层每 rank 16 MiB），按完整 GEMV + combine + FP8 的时间排序。逐项对照第一段节省的时间和第二段读 partial 的代价。[原算子报告](../operators/output-projection/woa-m1-tp4.md#serving-profile) · [历史 benchmark 的融合候选筛选](../operators/output-projection/evidence/bench_woa.py#L236-L249)
+
+<a id="s7"></a>
+
+#### S7 · Decode mHC/RMSNorm 与 Q/KV 输入量化
+
+`M=1, H=5120`，后续 A8W8 `wqkv_a` 每 rank 为 `N=1792`（1,280 Q + 512 KV）。现有入口还检查 per-token E4M3FNUZ 投影、`native_a8_group_rows is None`、`hc_attn_fn_packed is None`，并限定普通非 tentative Decode、`queries is None`。当前 producer 的 `TILE_K=32, NUM_KSPLIT=160`，产生 160 个工作组和 `[1,160,32]` FP32 partial（20 KiB）。reducer 的 grid 是 `(T,)`，C1 M1 只有一个工作组。把 `reduce_warps` 从 1 调到 4 会增加同一工作组内的 wave 数。第一次对照保持 producer 固定，测试 `reduce_warps=1/2/4/8`、向量与分段实现，按 producer + reducer + `wqkv_a` 选择。[投影与 Decode 分派条件](../operators/input-projection/evidence/atom-decode-dispatch.patch#L25-L65) · [ATOM reducer 调用](../operators/input-projection/evidence/atom-decode-dispatch.patch#L146-L158) · [两段 grid、配置和分配](../operators/input-projection/evidence/qkv_quant_mhc.py#L119-L169)
+
+若 profile 指向 producer，再比较 `(TILE_K,NUM_KSPLIT)=(32,160)/(32,80)`。后一组为 80 个工作组、10 KiB partial，每个工作组处理的 K 区间更长。需满足 `H % (TILE_K×NUM_KSPLIT)==0`、`H % BLOCK_C==0`，并将同一 split 值传给两段 JIT 和 allocation。保留原 BF16 输出给 Indexer/compressor，FP8 和 scale 给 `wqkv_a`。该 reducer 的全零行应为 scale 0、FP8 字节 `0xff`，按 S7 自身的 AITER 量化约定核对。[producer 约束](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/_triton_kernels/fusions/mhc_fused_post_pre_delayed_rmsnorm.py#L70-L79) · [BF16、amax 与全零处理](../operators/input-projection/evidence/qkv_quant_reducer.py#L88-L126)
+
+<a id="s8"></a>
+
+#### S8 · Prefill `wo_a` BF16 grouped BMM
+
+每 rank 为 `G=2, N=1024, K=4096`，入口限定 gfx942 的 Prefill、连续 BF16 输入与连续匹配权重，且 `M∈{2048,8192}`。本次先固定 `NUM_KSPLIT=1, num_warps=4, num_stages=2, waves_per_eu=2` 和 K tile 64，分别改变 M 或 N tile。当前 2,048 行用 `GROUP_SIZE_M=4, matrix_instr_nonkdim=16`，8,192 行用 `8,32`。这些参数控制程序调度次序和 MFMA 指令形状。[形状分派、配置和调用](../operators/output-projection/evidence/prefill/atom-prefill-dispatch.patch#L19-L49)
+
+| M | 当前 `128×128×64` 工作组 | 候选 `64×128×64` 或 `128×64×64` 工作组 | 当前 → 候选的工作组数 / 304 CU |
+|---:|---:|---:|---:|
+| 2,048，1,952 live | 256 | 512 | 0.84 → 1.68 |
+| 8,192 | 1,024 | 2,048 | 3.37 → 6.74 |
+
+工作组数为 `G×ceil(M/BM)×ceil(N/BN)`。上述比值描述一次 launch 的工作量分布。实际驻留还取决于 VGPR、LDS 和 wave 数。优先比较 2,048 行的三个 tile，再独立为 8,192 行选值。按目标设备查两条 shape 配置，保持 `backend="triton"`，输入转为 `[G,M,K]` 视图，权重仍为 `[G,N,K]`，结果写入连续 `[M,G,N]` 的转置视图。后续 FP8 量化一起计时。若试 split-K=2，通过配置同时传 `NUM_KSPLIT=2, SPLITK_BLOCK_SIZE=2048`，外层 `splitK` 保持 `None`。此时会另外产生 32 / 128 MiB FP32 partial（分别对应两个 M）及一次归约，放在 tile 实验之后评估。[Triton 调用接口](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gemm/batched/batched_gemm_bf16.py#L74-L80) · [BMM 和 split-K 分配](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/gemm/batched/batched_gemm_bf16.py#L274-L342) · [可用 tile 与 JIT 设置](../operators/output-projection/evidence/prefill/bench_prefill_woa.py#L14-L53)
 
 ## Benchmarking and Profiling
 
-MI325X 的 TTFT、TPOT、ETE、out tok/s 与 Perfetto 均待采集。对照使用同一组 MI325X 上的现有 S8 配置和调优后的 S8。单算子逐项测试，胜出配置再组合跑八组匹配的请求。完成目标形状预热后关闭 profiler 采集 ETE，另采一组 trace 核对各 rank 的 dispatch、split 数及算子耗时。[现有 S8 测量与 Perfetto](attention-projections-tp4-100k.md#benchmarking-and-profiling)
+**MI325X 对照设计。** 基线用同一组 MI325X 上未加 304 CU 覆盖的 S8，允许原有 auto selector 读取真实 CU。候选每次只改一个 shape 的一项参数。先测 S6 128 行、S4 512 行、S8 2,048 行，再按实测热点排其余形状。冻结 checkpoint、镜像、TP rank 拓扑、cache 布局和请求输入。开始前只读核对四卡型号、可见 CU、利用率、VRAM、进程归属及 PTL 状态和格式。缺失读数按 unavailable 记录。ETE 和算子 trace 分开采集。
 
-| 阶段 | 首轮对照 |
+| 测试环节 | 对照与记录 |
 |---|---|
-| S2 / S3 | S2 在 102,400 列比 `parts=2/4/8`，复测两个短宽度。S3 的 SWA 比 `1/4/8`，CSA+SWA 比 `8/10/16/20/24/32`。分别记录 split 和 combine，再比较完整链路。 |
-| S4 | TP4 rank-local 两个形状分别测 `ChunkK=128/256/512`、`SplitKV=auto/1/2/4/8`、`WavePerEU=1/2`。计时覆盖 FP8 scorer、stable K512 和 RCCL all-gather。现有 `bench_prefill_indexer.py` 的参数 sweep 需扩到 TP4 arm。 |
-| S5 / S7 | 沿用 S5 的 GEMV tile 候选，计时包含 combine 和 FP8。S7 先固定 160 partials 对照 `reduce_warps=1/2/4/8`，计时包含 producer、reducer、`wqkv_a`。 |
-| S6 / S8 | S6 先测 128 行 `auto=7` 对固定 `1`，再确认两档大 Prefill 及末尾单行的分派。S8 分别测 M=2,048 与 8,192，M=2,048 先比 `64×128×64` 或 `128×64×64` 和现有 tile，计时覆盖 BMM 与后续 FP8 量化。 |
+| 单算子 | 预热两侧全部 JIT/graph，在相同输入、实际 stride、页布局和权重轮换上交替执行。保存每轮原始 GPU-event 时间及配对差，独立重复有收益的配置。S4 保存各 rank 的算子与 gather 分项，按最慢 rank 选值。 |
+| 端到端 | 对胜出配置独立启服，做 90K prefix prime、100K/1.5K 预热，每侧 8 个相同种子的 C1 请求。逐请求确认 89,984 cached 和 1,500 generated，保存 TTFT、TPOT、ETE、总 output tok/s 及流式停顿。若差异落在重复启动的波动内，保留 S8 默认。 |
+| Profiling | 另采匹配的 100K/24 请求，对齐两个大 Prefill chunk、128 行 replay 和 M1 Decode。保存原始四 rank trace。对照记录 kernel 名、调用次数、grid/block、split、scratch，以及 Triton 候选的 VGPR/LDS、spill 和生成参数。以对应链路和整步时延判断调优价值。 |
 
-[S3 split sweep](../operators/sparse-attention/evidence/decode-split-sweep/bench_split.py#L155-L164) · [S4 scorer sweep](../operators/indexer-topk/evidence/prefill-row-partition/bench_prefill_indexer.py#L110-L132) · [S5 GEMV sweep](../operators/output-projection/evidence/bench_woa.py#L18-L25) · [S6 Prefill replay](../operators/sparse-attention/evidence/prefill-csa-study/bench_prefill_csa.py#L224-L234) · [S7 reducer sweep](../operators/input-projection/evidence/bench_decode_qkv.py#L19-L26) · [S8 BMM sweep](../operators/output-projection/evidence/prefill/bench_prefill_woa.py#L14-L63)
+**现有 benchmark 的适配。** 下表列出复测脚本需要调整的位置，生产代码行数估算只覆盖运行时调用。
+
+| 范围 | 历史脚本的限制与适配方式 |
+|---|---|
+| S3 / S6 | 原脚本断言 80 CU，Prefill 还预期 128 行 `s=1`。将目标 CU 和预期 split 按 arm 显式传入并核对实际 launch，给 304 CU 基线保留 auto=7。S6 复用 `full-prefix-s8/bench_prefill_csa.py` 的输入，传 `--page-tokens 128`，对照两侧均加载 S8 的 CSA 库。S3 Decode 复用 `decode-combine/bench.py` 的 128-token 页输入。旧 split sweep 的 fixture 为 16-token 页。 [S3 断言](../operators/sparse-attention/evidence/decode-split-sweep/bench_split.py#L239-L242) · [S6 断言](../operators/sparse-attention/evidence/prefill-csa-study/bench_prefill_csa.py#L224-L241) · [完整页布局 fixture](../operators/sparse-attention/evidence/full-prefix-s8/bench_prefill_csa.py#L337-L348) |
+| S4 | 现有 `--tune` 面向单卡，TP4 默认只构造一组 row-partition 参数。新增同样做 ID gather 的 TP4 候选，复用现有最慢 rank 汇总。保留原 fixture 做重放，并按目标运行时的 page geometry 再测。 [候选与 rank 计时](../operators/indexer-topk/evidence/prefill-row-partition/bench_prefill_indexer.py#L110-L132) · [TP4 参数限制和汇总](../operators/indexer-topk/evidence/prefill-row-partition/bench_prefill_indexer.py#L171-L207) |
+| S5 / S7 / S8 | S5 原脚本先按独立 GEMV 排名前二，再测融合量化。把原配置和全部入围参数送入完整链路测试。S7 的确认名单只含部分 reducer。S8 的 quick/confirm 锁定历史 tile。将新设备选出的实际参数连同原配置一起复测。 [S5 筛选](../operators/output-projection/evidence/bench_woa.py#L236-L249) · [S7 确认名单](../operators/input-projection/evidence/bench_decode_qkv.py#L177-L189) · [S8 tile 筛选](../operators/output-projection/evidence/prefill/bench_prefill_woa.py#L175-L194) |
+
+| MI325X TP4 C1，100K/1.5K | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) | Output tok/s |
+|---|---:|---:|---:|---:|
+| 当前 S8 原分派 | 待测 | 待测 | 待测 | 待测 |
+| S8 + 304 CU 胜出配置 | 待测 | 待测 | 待测 | 待测 |
 
 ## Validation
 
-- **设备与分派。** 性能采样前只读记录 GPU 型号、可见 CU、利用率、VRAM、进程归属和 PTL 状态及格式。S3/S6 benchmark 现有 80 CU 断言改为检查本次目标 CU 数，S6 分别检查 auto 和固定 split。回归核对 MI308X 仍使用已发布的 S8 调用配置和形状 guard。 [S3 CU 断言](../operators/sparse-attention/evidence/decode-split-sweep/bench_split.py#L239-L242) · [S6 CU 断言](../operators/sparse-attention/evidence/prefill-csa-study/bench_prefill_csa.py#L347-L351)
-- **目标形状数值。** S2/S4 核对 stable K512 ID、tie、边界和 `-1` padding，S4 额外核对 all-gather 后的顺序。S3/S6 比较带逆 RoPE 的 BF16 输出，覆盖 wrapped SWA、paged CSA 和 128 行 replay。S5/S7/S8 检查 BF16/FP8 输出、FP32 scale 及下游投影差异。所有候选都核对 eager 与 CUDA Graph replay 的一致性。
-- **GSM8K。** 此源码评估的 baseline/candidate 分数均为 pending。实施后按现有规范在 PTL `Enabled / VECTOR,F8` 的 MI308X 上做隔离回归，baseline/candidate 分别跑全量 1,319 题、3-shot、C1、温度 0、256-token 上限，并报告 strict/flex 的正确数。MI325X 候选的数值和分派另在目标卡验证。MI308X 历史 S8 的 Prefill Indexer 和 `wo_a` 在短题上走原有路径，长形状覆盖由 100K profile 及目标形状数值检查补齐。 [报告规范](../REPORT_STANDARD.md#gsm8k-validation) · [历史 S0–S8 GSM8K 审计](../evidence/gsm8k/stage-accuracy.json)
+| 阶段 | 目标形状的数值与分派验收 |
+|---|---|
+| S2 / S4 | 与稳定参考比对完整有序 int32 ID。覆盖有效长度 0/511/512/513、跨分片同分、尾端有效列和 `-1` padding。S2 验证同一 graph 多次 replay。S4 逐 rank 核对各自 slot，并检查 gather 后的原行序，含 rank 3 末尾 96 个 padding 行。 |
+| S3 / S6 | 用独立 FP32 attention 参考核对带 sink 和逆 RoPE 的 BF16 输出，沿用已有最大绝对误差 0.02。覆盖 SWA 绕回、重复/无效 slot、paged CSA、空或短行和填充。记录逐位一致率。不同 split 会改变归约顺序。S6 在 128 行的 split 模式覆盖 Q/O alias，在 unsplit 模式覆盖独立输出，分别做 eager 和 graph replay。对会写回 Q 的路径，每轮恢复初始 Q。原 Prefill 脚本的逐位条件适用于归约顺序相同的变体，跨 split 时另报逐位差异并按 FP32 参考及 padding 验收。 [Decode 参考与边界](../operators/sparse-attention/evidence/decode-split-sweep/bench_split.py#L92-L151) · [Prefill 原验证条件](../operators/sparse-attention/evidence/full-prefix-s8/bench_prefill_csa.py#L269-L285) |
+| S5 | 对照 `torch.bmm + AITER per-token quant`，比较 BF16 舍入后结果、FP8 反量化值和每行 scale。原融合用例的相对 RMSE 上限为 `5e-3`，相对 scale 误差上限为 `2e-5`。检查下游 `wo_b` 输入布局以及 Prefill 不误入 M1 guard。S5 combine 的全零行写 FP8 零和 scale 0，单独记录原始字节与反量化结果。 [原精度检查](../operators/output-projection/evidence/bench_woa.py#L96-L132) |
+| S7 | 在 40 层权重和全零用例上比对 residual、BF16、FP8 字节、FP32 scale 和 `wqkv_a` 输出。原用例要求这些结果一致，pre/post/comb gate 最大绝对误差 `1e-6`。记录 producer/reducer grid，核对是否仍消除每步 40 次独立量化。 [原数值用例](../operators/input-projection/evidence/bench_decode_qkv.py#L97-L121) |
+| S8 | 检查输出 stride `(2048,1024,1)`、M=2,048 的末尾 96 行为零，以及有效行的 BF16、反量化 FP8 和 scale。沿用最大 BF16 相对 RMSE `1e-3`、反量化 FP8 相对 RMSE `5e-3`、相对 scale 误差 `8e-3`。RMSE 按每层全部有效元素的范数计算，scale 误差取有效行最大值。确认 128 行和 Prefill 尾部单行回到原分派。 [原数值与布局检查](../operators/output-projection/evidence/prefill/bench_prefill_woa.py#L117-L165) |
+
+**MI308X 隔离回归。** 实施时对照原 S8 和带 MI325X 选择逻辑的 S8，逐 rank 核对设备判断、以上各形状的 dispatch/launch 参数和图捕获。核对 MI308X 的对应 kernel、workspace 和布局继续使用原配置，并在相同口径下复测 C1。MI325X 的结果单独在目标卡上验收。
+
+**GSM8K。** 两个平台的对照和候选各自配对，使用相同 checkpoint、tokenizer、数据集与 evaluator 修订、prompt 哈希、停止规则和 serving 参数。全量 1,319 题，3-shot、C1、温度 0、最多生成 256 token。提交成绩时附 strict/flex 的正确题数、百分比、逐题证据、协议、PTL 记录和实际分派。历史 S8 的短题未覆盖 S4 的长形状和 S8 的大 Prefill BMM，这两项同时附 100K 目标形状的数值验证。[报告规范](../REPORT_STANDARD.md#gsm8k-validation) · [历史 GSM8K 成绩、协议与收据](../evidence/gsm8k/stage-accuracy.json) · [S8 长形状分派](attention-projections-tp4-100k.md#benchmarking-and-profiling)
+
+| 平台与版本 | strict-match | flexible-extract |
+|---|---:|---:|
+| MI308X 已发布 S8，历史参考 | 1,218/1,319（92.34%） | 1,217/1,319（92.27%） |
+| MI308X 本次移植回归，原 S8 / 带 304 CU 选择逻辑 | 待测 / 待测 | 待测 / 待测 |
+| MI325X 304 CU，原 S8 / 候选 | 待测 / 待测 | 待测 / 待测 |
