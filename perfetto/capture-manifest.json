@@ -1,0 +1,478 @@
+[
+  {
+    "side": "before",
+    "phase": "prefill",
+    "source": "before.rank0.trace.json.gz",
+    "source_sha256": "aedb61991e79c5d0ecf7b852dea1485d08523cdd1ef3d92c60b7f8aaffbd5215",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 2,
+    "sample_decode_replay": null,
+    "area_start_ns": 5945183675110068,
+    "area_end_ns": 5945183682341589,
+    "area_ns": 7231521,
+    "window_start_ns": 5945183672725829,
+    "window_end_ns": 5945183684725829,
+    "anchor": {
+      "name": "_sparse_attn_v4_paged_2src_csa_kernel",
+      "pid": 2,
+      "tid": 3,
+      "ts_ns": 5945183675110068,
+      "dur_ns": 7197681,
+      "correlation": 377,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    "selected": [
+      {
+        "name": "_sparse_attn_v4_paged_2src_csa_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945183675110068,
+        "dur_ns": 7197681,
+        "correlation": 377,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_inverse_rope_gptj_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945183682312670,
+        "dur_ns": 28919,
+        "correlation": 389,
+        "grid": [
+          16,
+          256,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_sparse_attn_v4_paged_2src_csa_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945183675110068,
+        "dur_ns": 7197681,
+        "correlation": 377,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_inverse_rope_gptj_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945183682312670,
+        "dur_ns": 28919,
+        "correlation": 389,
+        "grid": [
+          16,
+          256,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 4670,
+        "name": "_sparse_attn_v4_paged_2src_csa_kernel",
+        "ts": "5945183675110068",
+        "dur": "7197681",
+        "track_id": 3
+      },
+      {
+        "id": 5230,
+        "name": "_inverse_rope_gptj_kernel",
+        "ts": "5945183682312670",
+        "dur": "28919",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 69
+      }
+    ],
+    "slice_count": 49617,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5945183672725829",
+      "end": "5945183684725829"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "7b1e0b5a50088193b27fb78f8f1d0cedc4465ec84bdaf67e20a953a67c5bf2d3"
+  },
+  {
+    "side": "before",
+    "phase": "decode",
+    "source": "before.rank0.trace.json.gz",
+    "source_sha256": "aedb61991e79c5d0ecf7b852dea1485d08523cdd1ef3d92c60b7f8aaffbd5215",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 2,
+    "sample_decode_replay": 13,
+    "area_start_ns": 5945184264619439,
+    "area_end_ns": 5945184264649398,
+    "area_ns": 29959,
+    "window_start_ns": 5945184264574419,
+    "window_end_ns": 5945184264694419,
+    "anchor": {
+      "name": "_sparse_attn_v4_paged_2src_csa_split_kernel",
+      "pid": 2,
+      "tid": 3,
+      "ts_ns": 5945184264619439,
+      "dur_ns": 11559,
+      "correlation": 4937,
+      "grid": null,
+      "block": null
+    },
+    "selected": [
+      {
+        "name": "_sparse_attn_v4_paged_2src_csa_split_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945184264619439,
+        "dur_ns": 11559,
+        "correlation": 4937,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_sparse_attn_v4_split_combine_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945184264630999,
+        "dur_ns": 13439,
+        "correlation": 4937,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_inverse_rope_gptj_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945184264644439,
+        "dur_ns": 4959,
+        "correlation": 4937,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_sparse_attn_v4_paged_2src_csa_split_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945184264619439,
+        "dur_ns": 11559,
+        "correlation": 4937,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_sparse_attn_v4_split_combine_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945184264630999,
+        "dur_ns": 13439,
+        "correlation": 4937,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_inverse_rope_gptj_kernel",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5945184264644439,
+        "dur_ns": 4959,
+        "correlation": 4937,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 34982,
+        "name": "_sparse_attn_v4_paged_2src_csa_split_kernel",
+        "ts": "5945184264619439",
+        "dur": "11559",
+        "track_id": 3
+      },
+      {
+        "id": 34983,
+        "name": "_sparse_attn_v4_split_combine_kernel",
+        "ts": "5945184264630999",
+        "dur": "13439",
+        "track_id": 3
+      },
+      {
+        "id": 34984,
+        "name": "_inverse_rope_gptj_kernel",
+        "ts": "5945184264644439",
+        "dur": "4959",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 69
+      }
+    ],
+    "slice_count": 49617,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5945184264574419",
+      "end": "5945184264694419"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "3c2182f5ca5d149bc5137ac4195daec0acaff9f3c6b67248e7654c48a5dc45bd"
+  },
+  {
+    "side": "after",
+    "phase": "prefill",
+    "source": "after.rank0.trace.json.gz",
+    "source_sha256": "92d7eb7ee133e2d6a7a6a8d82e61287540f8c0c10cb55f33dc0b3e71c12edd78",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 2,
+    "sample_decode_replay": null,
+    "area_start_ns": 5944856714444263,
+    "area_end_ns": 5944856717917722,
+    "area_ns": 3473459,
+    "window_start_ns": 5944856710180993,
+    "window_end_ns": 5944856722180993,
+    "anchor": {
+      "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+      "pid": 2,
+      "tid": 3,
+      "ts_ns": 5944856714444263,
+      "dur_ns": 3473459,
+      "correlation": 362,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    "selected": [
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5944856714444263,
+        "dur_ns": 3473459,
+        "correlation": 362,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_events": [
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5944856714444263,
+        "dur_ns": 3473459,
+        "correlation": 362,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 4518,
+        "name": "void (anonymous namespace)::sparse_attn_v4_unsplit_4w_kernel<true, true>(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, float const*, unsigned short*, long, long, long, long, long, long, int, float, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts": "5944856714444263",
+        "dur": "3473459",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 68
+      }
+    ],
+    "slice_count": 47318,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5944856710180993",
+      "end": "5944856722180993"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "1e2dd1bf2107696cd7301a740ba5cafbbd7f33d2d14b208efe13f4c1561e3482"
+  },
+  {
+    "side": "after",
+    "phase": "decode",
+    "source": "after.rank0.trace.json.gz",
+    "source_sha256": "92d7eb7ee133e2d6a7a6a8d82e61287540f8c0c10cb55f33dc0b3e71c12edd78",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 2,
+    "sample_decode_replay": 13,
+    "area_start_ns": 5944857205701073,
+    "area_end_ns": 5944857205716152,
+    "area_ns": 15079,
+    "window_start_ns": 5944857205648613,
+    "window_end_ns": 5944857205768613,
+    "anchor": {
+      "name": "(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",
+      "pid": 2,
+      "tid": 3,
+      "ts_ns": 5944857205701073,
+      "dur_ns": 8319,
+      "correlation": 4207,
+      "grid": null,
+      "block": null
+    },
+    "selected": [
+      {
+        "name": "(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5944857205701073,
+        "dur_ns": 8319,
+        "correlation": 4207,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5944857205709393,
+        "dur_ns": 6759,
+        "correlation": 4207,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_events": [
+      {
+        "name": "(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5944857205701073,
+        "dur_ns": 8319,
+        "correlation": 4207,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",
+        "pid": 2,
+        "tid": 3,
+        "ts_ns": 5944857205709393,
+        "dur_ns": 6759,
+        "correlation": 4207,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 33135,
+        "name": "(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",
+        "ts": "5944857205701073",
+        "dur": "8319",
+        "track_id": 4
+      },
+      {
+        "id": 33136,
+        "name": "void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",
+        "ts": "5944857205709393",
+        "dur": "6759",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 68
+      }
+    ],
+    "slice_count": 47318,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5944857205648613",
+      "end": "5944857205768613"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "05b74549765e1bf2de721857618990f36c86cb37772a1431c7e224bbb2c948bc"
+  }
+]

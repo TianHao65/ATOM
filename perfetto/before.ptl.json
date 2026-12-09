@@ -1,0 +1,478 @@
+{
+  "profile_samples": [
+    {
+      "time_unix": 1796802191.4777966,
+      "phase": "profile_start",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802191.7077901,
+      "phase": "profile",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802194.942878,
+      "phase": "profile",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802198.1736243,
+      "phase": "profile",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802201.3989787,
+      "phase": "profile",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802204.6468232,
+      "phase": "profile",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802207.8752608,
+      "phase": "profile",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802211.1010902,
+      "phase": "profile",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    },
+    {
+      "time_unix": 1796802214.3310018,
+      "phase": "profile_end",
+      "ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "foreign_contexts_observed": false
+    }
+  ],
+  "admission_qualified": [
+    true,
+    true
+  ],
+  "original_guard_sha256": "5eef44fdb9926aa6ce48ef49181a2ccbdceb3be472e3ea55c8314c8bc30fc7e2",
+  "cleanup": {
+    "port_free": true,
+    "ptl": {
+      "0": {
+        "bdf": "0000:0a:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "1": {
+        "bdf": "0000:80:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "2": {
+        "bdf": "0000:a4:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "3": {
+        "bdf": "0000:c8:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "4": {
+        "bdf": "0001:0b:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "5": {
+        "bdf": "0001:81:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "6": {
+        "bdf": "0001:a5:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "7": {
+        "bdf": "0001:c9:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "owned_gpu_processes": []
+  }
+}
