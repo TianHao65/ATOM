@@ -1,0 +1,40 @@
+{
+  "atom_base": "9abc75ea907781493783e756a1513373bac7ed64",
+  "atom_runtime_commit": "3905617019a8120acd970d06db6fa797c57154a4",
+  "opt_in": "0",
+  "aiter_test_snapshot": "93381f815ea6df19a3a7560e6ceb29d0c4b12823",
+  "aiter_base": "c9d76dab6b309ab96146361de56521e526e0bb6d",
+  "result": "Release ATOM exited during sampler import, before serving. The missing sampling API is independent of the CSA switch.",
+  "traceback_excerpt": [
+    "    from atom.model_ops.sampler import AITER_TOPK_TOPP_AVAILABLE, SAMPLER_EPS",
+    "  File \"/app/ATOM/atom/model_ops/sampler.py\", line 7, in <module>",
+    "    from aiter import mixed_sample_outer_exponential, spec_verify_pick, topk_select",
+    "ImportError: cannot import name 'spec_verify_pick' from 'aiter' (/app/aiter-test/aiter/__init__.py)"
+  ],
+  "server_log_sha256": "2a41e936a10b8037a933dc8ff126f6d662e9d0dcdcd4fbb726ae98a94791230c",
+  "required_api_upstream": "https://github.com/ROCm/aiter/pull/8708",
+  "ptl_admission": {
+    "0": {
+      "bdf": "0000:0a:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "1": {
+      "bdf": "0000:80:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "2": {
+      "bdf": "0000:a4:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "3": {
+      "bdf": "0000:c8:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "idle_at_prelaunch": true,
+  "owned_contexts_after_cleanup": []
+}

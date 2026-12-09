@@ -1,0 +1,12 @@
+{
+  "official_aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+  "ported_from": "e91b7ada79204da24d50079cca7f8156d14d02af",
+  "git_apply_checked": true,
+  "patch_sha256": "d40c06ae704e98eac7f8518565688d12f50f85dffa15dc8fd33d4b594d944494",
+  "checks": {
+    "aiter/jit/optCompilerConfig.json": "All JSON entries match the serving overlay (text formatting/order differs)",
+    "aiter/ops/sparse_attn_v4_gfx942.py": "4b5fb9741c8e0851b2174fdf37e8adc7066657a8daa69b50fb359389a3213e8a",
+    "csrc/kernels/sparse_attn_v4_gfx942_kernels.cu": "7699e71fc0957391a08b4356d626692a2fc5f35aabb8f8c73cab95d087d8c1db",
+    "op_tests/test_sparse_attn_v4_gfx942.py": "7a7045030d223cfaf32f163cb1ed92c5ecd94ec537a8a4632980c7d19f4d40b7"
+  }
+}
