@@ -2,7 +2,7 @@
 
 **MI308X measurements on this page used PTL `Enabled / VECTOR,F8`.**
 
-[S0–S8 serving results](#attention-follow-up-100k-serving) · [Operator reports](#operator-reports) · [TP4 serving report](serving/tp4-100k.md) · [MI325X 304 CU porting assessment (untested)](serving/attention-mi325x-304cu.md) · [Report standard](REPORT_STANDARD.md)
+[S0–S8 serving results](#attention-follow-up-100k-serving) · [Operator reports](#operator-reports) · [AFDEAPAC vs S8 operator comparison](serving/tp4-serving-operator-comparison.md) · [TP4 serving report](serving/tp4-100k.md) · [MI325X 304 CU porting assessment (untested)](serving/attention-mi325x-304cu.md) · [Report standard](REPORT_STANDARD.md)
 
 ## Attention follow-up 100K serving
 

@@ -1,0 +1,4000 @@
+{
+  "date": "2026-12-09",
+  "comparison": "AFDEAPAC ATOM (baseline) to TianHao65 S8 (candidate)",
+  "status": "matched",
+  "qualification_issues": [],
+  "timed_foreign_overlap_observed": false,
+  "workload": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tensor_parallel_size": 4,
+    "concurrency": 1,
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "prefix_tokens": 90000,
+    "prefix_seed": 42,
+    "suffix_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "token_id_range": [
+      16,
+      120000
+    ],
+    "prefix_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+    "workload_reference": "packages/atom-v41-tp4-bench/client_con1.sh",
+    "warmup": {
+      "smoke_max_tokens": 512,
+      "reasoning_effort": 1,
+      "prefix_output_tokens": 1,
+      "target_shape_suffix_seed": 999,
+      "target_shape_output_tokens": 1500
+    },
+    "request_options": {
+      "ignore_eos": true,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "metrics": {
+      "ttft": "request start to first nonempty content or reasoning delta",
+      "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+      "e2e": "request start through SSE [DONE]",
+      "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings"
+    }
+  },
+  "cached_tokens_each": 89984,
+  "generated_tokens_each": 1500,
+  "prompt_sha256_in_order_prefix_warmup_timed": [
+    "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+    "9b7415a80631b6b0715a28982cd750acfc57295df72a93f645f0158e88d5a25a",
+    "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+    "3199d009a3f5967484a65dbac46c3be1a91b949ab1b51b6ff3c21c1aff14efc2",
+    "568373c62144da4fffa370e7e35b3c6b40f6f2aa3dd012dce2a7c7ac7ca7a730",
+    "d842a0fe4e39f89e53f8b6293fa2d75ec5b1b13986674cd532cda820e676008b",
+    "960f0525a1d344b059b6d4d109d045cb4c4819dacc6e531bac31c636da3a4999",
+    "9bb2abc645e2e328512eace929675552319efc8cbcd0d17263e1500f8e9c1b1a",
+    "1730381f0308c6671674e91a0829901d73203b62c4663415e15316113e6b0900",
+    "b789be56b03ac5697cd452e92749e7651dbe065cfd9816e62c8e2c3204b9e2cb"
+  ],
+  "arms": {
+    "afdeapac": {
+      "metrics": {
+        "p50_ttft_ms": 585.2819653227925,
+        "p50_tpot_ms": 7.204644666242849,
+        "p50_ete_s": 11.388456542044878,
+        "output_tokens_per_s": 131.67951417753608,
+        "timing_span_s": 91.13034836854786,
+        "max_inter_delta_gap_ms": 60.03222335129976
+      },
+      "runtime": {
+        "machine": "hjbog-srdc-52",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+        "model_metadata_sha256": {
+          "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+          "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+        },
+        "selected_gpu_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_gpu_bdfs": {
+          "0": "0000:0a:00.0",
+          "1": "0000:80:00.0",
+          "2": "0000:a4:00.0",
+          "3": "0000:c8:00.0"
+        },
+        "atom_commit": "9abc75ea907781493783e756a1513373bac7ed64",
+        "aiter_commit": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+        "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+        "flydsl": "0.5.5",
+        "mode": "stock FP4PTPC with branch-required routed-expert FP8 PTPC conversion",
+        "online_quant_config": {
+          "layer_quant_config": {
+            "*.ffn.experts*": "ptpc_fp8"
+          }
+        },
+        "profile": false,
+        "engine": {
+          "tensor_parallel_size": 4,
+          "kv_cache_dtype": "bf16",
+          "index_cache_dtype": "fp8",
+          "speculative_config": null,
+          "enable_prefix_caching": true,
+          "max_model_len": 102400,
+          "max_num_batched_tokens": 8192,
+          "attn_prefill_chunk_size": 8192,
+          "max_num_seqs": 64,
+          "state_checkpoint_interval_tokens": 90000,
+          "state_checkpoint_demand": true,
+          "gpu_memory_utilization": 0.85,
+          "kv_cache_block_size": 16,
+          "cudagraph_capture_sizes": [
+            1
+          ],
+          "effective_page_tokens": [
+            128
+          ],
+          "recorded_prefill_buckets": [
+            [
+              256,
+              512,
+              1024,
+              2048,
+              3072
+            ]
+          ]
+        },
+        "shard_count": 48,
+        "shard_name_size_sha256": "e7c7125f1d5b674de148524c754e3a34fcfe91c701b7b28ee74371b5f7cfb24a",
+        "source_files_sha256_digest": null
+      },
+      "s8_overlay_dependencies": null,
+      "online_quantization_receipt": {
+        "online_quant_config": {
+          "layer_quant_config": {
+            "*.ffn.experts*": "ptpc_fp8"
+          }
+        },
+        "num_layers": 40,
+        "timing_scope": "post_load_online_quantization_and_weight_processing",
+        "elapsed_seconds": 16.732,
+        "peak_gpu_memory_gb": 134.285
+      },
+      "ptl": {
+        "boundary_qualified": {
+          "before": true,
+          "before-server": true,
+          "after": true
+        },
+        "benchmark_samples": 61,
+        "unqualified_sample_times": [],
+        "per_request": {
+          "1000": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1001": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1002": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1003": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1004": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1005": {
+            "samples": 7,
+            "foreign_samples": 0
+          },
+          "1006": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1007": {
+            "samples": 6,
+            "foreign_samples": 0
+          }
+        }
+      },
+      "boundary_readbacks": {
+        "before": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "before-server": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "after": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        }
+      },
+      "timing_window_monitor": [
+        {
+          "time_unix": 1796791019.96959,
+          "phase": "benchmarking_begin",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791020.8300111,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791022.7069168,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791024.5715165,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791026.4376054,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791028.3430328,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791030.2051637,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791032.0662105,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791033.9271255,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791035.7894206,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791037.6562314,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791039.5244222,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791041.3859978,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791043.255428,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791045.1638825,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791047.0252726,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791048.936717,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791050.8132815,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791052.674288,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791054.5390208,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791056.4436798,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791058.30212,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791060.2250516,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791062.0860336,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791063.9530747,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791065.814754,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791067.702754,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791069.566071,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791071.4321074,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791073.2955287,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791075.157369,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791077.0429337,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791078.8991427,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791080.7601213,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791082.6792173,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791084.5440614,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791086.4070876,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791088.2698283,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791090.1837351,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791092.0500162,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791093.9125173,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791095.8162355,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791097.7250051,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791099.60036,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791101.4622633,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791103.3331058,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791105.1940446,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791107.1422527,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791109.015649,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791110.929012,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791112.7932081,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791114.6746862,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791116.540904,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791118.418253,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791120.2871637,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791122.1544194,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791124.0172553,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791125.913943,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791127.7783906,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791129.692591,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796791131.5568397,
+          "phase": "benchmarking_end",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        }
+      ],
+      "artifacts_sha256": {
+        "settings.json": "ba5e96e2491625d42992cde56388fd10d983251a8ce390d588fef5c590d0c7b0",
+        "server.log": "5fe92255ea7f37160ea9397d4c377f554169a9a64bf5afe934daf7a48e79deba",
+        "guard.jsonl": "61a5d23f5035c93628bfac5abdb27bb6db10a52aba60f7482831a8062751af30",
+        "cleanup.json": "711877a7cb1f8b245da92c97e03e8a0276d7a41ffc01d97229f4c8a17db936c6",
+        "client/c1/requests.jsonl": "35ab72dcedf1d83fd20625688681f31ab32a7ebf23f3b469d1ad3bdfc7c71aa7",
+        "client/c1/BENCHMARK.json": "1a7e7abee634042380c349e9407e2bded640662ad45444614fa070cff2d94a61",
+        "client/c1/WORKLOAD.json": "d16aa2434c10c5138986a4d1b65629e7e6cff13955887b7689151087ee4ded9e"
+      },
+      "scheduled_prefill": [
+        {
+          "server_request_id": 3,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (3,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (3,)"
+          ]
+        },
+        {
+          "server_request_id": 4,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (4,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (4,)"
+          ]
+        },
+        {
+          "server_request_id": 5,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (5,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (5,)"
+          ]
+        },
+        {
+          "server_request_id": 6,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (6,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (6,)"
+          ]
+        },
+        {
+          "server_request_id": 7,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (7,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (7,)"
+          ]
+        },
+        {
+          "server_request_id": 8,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (8,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (8,)"
+          ]
+        },
+        {
+          "server_request_id": 9,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (9,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (9,)"
+          ]
+        },
+        {
+          "server_request_id": 10,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (10,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (10,)"
+          ]
+        }
+      ]
+    },
+    "s8": {
+      "metrics": {
+        "p50_ttft_ms": 431.646975222975,
+        "p50_tpot_ms": 6.226781602847012,
+        "p50_ete_s": 9.7667436292395,
+        "output_tokens_per_s": 153.49541157859738,
+        "timing_span_s": 78.178232668899,
+        "max_inter_delta_gap_ms": 12.924748472869396
+      },
+      "runtime": {
+        "machine": "hjbog-srdc-52",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+        "model_metadata_sha256": {
+          "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+          "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+        },
+        "selected_gpu_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "selected_gpu_bdfs": {
+          "0": "0000:0a:00.0",
+          "1": "0000:80:00.0",
+          "2": "0000:a4:00.0",
+          "3": "0000:c8:00.0"
+        },
+        "atom_commit": "5f6bdb75c19a0e4bc57512ef425973d53f0f54f4",
+        "aiter_commit": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+        "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+        "flydsl": "0.5.3",
+        "mode": "mega_tp_m2",
+        "online_quant_config": null,
+        "profile": false,
+        "engine": {
+          "tensor_parallel_size": 4,
+          "kv_cache_dtype": "bf16",
+          "index_cache_dtype": "fp8",
+          "speculative_config": null,
+          "enable_prefix_caching": true,
+          "max_model_len": 102400,
+          "max_num_batched_tokens": 8192,
+          "attn_prefill_chunk_size": 8192,
+          "max_num_seqs": 64,
+          "state_checkpoint_interval_tokens": 90000,
+          "state_checkpoint_demand": true,
+          "gpu_memory_utilization": 0.85,
+          "kv_cache_block_size": 16,
+          "cudagraph_capture_sizes": [
+            1
+          ],
+          "effective_page_tokens": [
+            128
+          ],
+          "recorded_prefill_buckets": [
+            [
+              256,
+              512,
+              1024,
+              2048,
+              3072
+            ]
+          ]
+        },
+        "shard_count": 48,
+        "shard_name_size_sha256": "e7c7125f1d5b674de148524c754e3a34fcfe91c701b7b28ee74371b5f7cfb24a",
+        "source_files_sha256_digest": "f87fa29c99c53bb8eba0bb291bdb9e75d727df085a70b341e2d6c42b148a336e"
+      },
+      "s8_overlay_dependencies": {
+        "m2_commit": "cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb",
+        "flydsl_wheel_sha256": "f728139772e82b69a08ee291bb751fb3abea741e07045d246aeb462dd1571104",
+        "runtime_loader_sha256": "af08f88006acb47d78d9afb7c04f31360c8924a1430559353e36a2fe0bf37c8b",
+        "operator_libraries": {
+          "ATOM_DSV41_BALLOT_TOPK_LIB": {
+            "file": "libballot_topk_gfx942.so",
+            "sha256": "8ffe36042da91cdad68062b800facd364a825556f30aaea107d10ecd757f6694"
+          },
+          "ATOM_DSV41_HIP_SPARSE_ATTN_LIB": {
+            "file": "libsparse_attn_v4_gfx942.so",
+            "sha256": "a0ef196c7d6655629d3c0105bb1b6224ac473352097bf2e3b3f9dbcbd8400273"
+          },
+          "ATOM_DSV41_HIP_PREFILL_CSA_LIB": {
+            "file": "libprefill_linear_swa.so",
+            "sha256": "74e73f689d3c9e36189226eed388211033d90f2a7b1a40d7285bb8622f16fbc3"
+          }
+        }
+      },
+      "online_quantization_receipt": {},
+      "ptl": {
+        "boundary_qualified": {
+          "before": true,
+          "before-server": true,
+          "after": true
+        },
+        "benchmark_samples": 55,
+        "unqualified_sample_times": [],
+        "per_request": {
+          "1000": {
+            "samples": 5,
+            "foreign_samples": 0
+          },
+          "1001": {
+            "samples": 5,
+            "foreign_samples": 0
+          },
+          "1002": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1003": {
+            "samples": 5,
+            "foreign_samples": 0
+          },
+          "1004": {
+            "samples": 5,
+            "foreign_samples": 0
+          },
+          "1005": {
+            "samples": 6,
+            "foreign_samples": 0
+          },
+          "1006": {
+            "samples": 5,
+            "foreign_samples": 0
+          },
+          "1007": {
+            "samples": 5,
+            "foreign_samples": 0
+          }
+        }
+      },
+      "boundary_readbacks": {
+        "before": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "before-server": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "after": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        }
+      },
+      "timing_window_monitor": [
+        {
+          "time_unix": 1796790483.5829418,
+          "phase": "benchmarking_begin",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790484.450969,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790486.308841,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790488.1747963,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790490.0337434,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790491.9007998,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790493.7616982,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790495.6369534,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790497.4983296,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790499.3671448,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790501.2248964,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790503.086992,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790504.9425943,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790506.7968874,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790508.6532998,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790510.5111098,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790512.3664534,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790514.2253926,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790516.0776525,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790517.9396327,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790519.800958,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790521.6644301,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790523.5264544,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790525.3830361,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790527.2404804,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790529.0963762,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790530.9796283,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790532.8420713,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790534.6987126,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790536.5523994,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790538.4061146,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790540.2656038,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790542.1241539,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790543.9821532,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790545.8419142,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790547.6998267,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790549.5631187,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790551.4171689,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790553.274018,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790555.1314247,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790556.9906101,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790558.8464675,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790560.706583,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790562.5636013,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790564.425618,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790566.2860441,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790568.1462982,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790570.0050585,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790571.8674083,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790573.7249267,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790575.5861032,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790577.4410706,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790579.3038878,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790581.1594281,
+          "phase": "benchmarking",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        },
+        {
+          "time_unix": 1796790583.0249872,
+          "phase": "benchmarking_end",
+          "selected_gpus": {
+            "0": {
+              "bdf": "0000:0a:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "1": {
+              "bdf": "0000:80:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "2": {
+              "bdf": "0000:a4:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            },
+            "3": {
+              "bdf": "0000:c8:00.0",
+              "ptl_state": "Enabled",
+              "ptl_format": "VECTOR,F8"
+            }
+          },
+          "foreign_context_count": 0
+        }
+      ],
+      "artifacts_sha256": {
+        "settings.json": "654f47a05ee30012be94bcf91969482d5313f6f348940ea6c3d498e96186302d",
+        "server.log": "13f89f85d32d33f48a2f9049c9e708fb412b5f9210e3b3099a5d25b42dcf7ab2",
+        "guard.jsonl": "0fcf1b5d59ea501abb4aef1d5d0b90ad112fb3faa4c4316716ba5adbde576815",
+        "cleanup.json": "bc3e70b7030cfe5525760a53d77b456180c9c59d7aecd4e75158da6d3451fa30",
+        "client/c1/requests.jsonl": "84364bb14153398037664ebfe1be1128ec62d2cc94d7805070c403e681113c5d",
+        "client/c1/BENCHMARK.json": "646a389bfe91e30b5294a1a53e5d191bb4e5fe343967b99f5001b9761ce25e31",
+        "client/c1/WORKLOAD.json": "d16aa2434c10c5138986a4d1b65629e7e6cff13955887b7689151087ee4ded9e"
+      },
+      "atom_sources_sha256": {
+        "atom/model_engine/model_runner.py": "233148280df4193015bc47a901d41651e9b338d6d2bf73036bb6bc33e5aa79e0",
+        "atom/model_ops/deepseek_v41/ballot_topk.py": "235bb4343e46f0bf7f61376cb2e8548e43a082281d20f7ad167e22ad25010e7b",
+        "atom/model_ops/deepseek_v41/hip_sparse_attention.py": "dd59b7a97bd105dcc2034a749e27c1e67796e2ac22d3ed8f65d2d1b701148c68",
+        "atom/model_ops/deepseek_v41/mhc_pre_delayed.py": "77a0af4082a1ea29e31d01eb6ad6ed81a6193286999a7dfbd62140022059ebb4",
+        "atom/model_ops/deepseek_v41/paged_scoring.py": "e85c352fab9b232c2971f3907fc461cef00c6f2d29ee74f565f2e3d6662b9958",
+        "atom/model_ops/deepseek_v41/qkv_quant_mhc.py": "5231b99e335f0ae63cc7536c7f38b1cfc42e13a8404bea5efbe829aeeff9fe41",
+        "atom/model_ops/deepseek_v41/qkv_quant_reducer.py": "2341832d20e00732ec14dba6ff3e5d4f32acd7f8150a696486ac63e6781595a8",
+        "atom/model_ops/deepseek_v41/woa_m1.py": "69b5ad79d706ce43f3f7f4e6fed5e0a2eda97d860c59f7d9d5bd425b3425ce71",
+        "atom/model_ops/fused_moe/dsv41_mega_tp_m2.py": "0240d4680c3a346d860c240d2606e6219fa6d3c41f6cbba26f2a039189c0a4ba",
+        "atom/model_ops/fused_moe/mxfp8_shared_into_mxfp4.py": "6e613654bea03a354e14342e18b9604e91fcd2671f863e77f31aa3627d0475e9",
+        "atom/model_ops/indexer/score.py": "374563832970488502687463f47fe1a2ababb12c0654fb83401cc8051fe89449",
+        "atom/model_ops/linear.py": "41a5cb471db09cecac402507a473f869aa591f6e67ecaca11b59aa3d4d8a057c",
+        "atom/model_ops/moe.py": "332a50f73695940cfcd6fae7e91eac2d4d389e9b4178cceb41a0a16d3bce93cf",
+        "atom/model_ops/topK.py": "d390ffd8abfc30afd617af1562195a04acfa3211668d1da05b6395394c57b1c9",
+        "atom/models/deepseek_v41/attention.py": "f91196f87da1075366f348e2ce8b6023896a63ab834cc5d3479befe8aa132142",
+        "atom/models/deepseek_v41/model.py": "7b9ef882746c26b7669e6bd5814fdfff9750267d0fa05867a5faa82d69b08886",
+        "atom/quant_spec.py": "cae727ee357e4074f0fb4cdae75251827beea4a86539e0467900ba27eed974e4",
+        "atom/utils/envs.py": "7336a958ed1e58d05d8a6ee6cf52bb818c516b110418b5984a5d48122b5bfaaa"
+      },
+      "scheduled_prefill": [
+        {
+          "server_request_id": 3,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (3,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (3,)"
+          ]
+        },
+        {
+          "server_request_id": 4,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (4,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (4,)"
+          ]
+        },
+        {
+          "server_request_id": 5,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (5,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (5,)"
+          ]
+        },
+        {
+          "server_request_id": 6,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (6,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (6,)"
+          ]
+        },
+        {
+          "server_request_id": 7,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (7,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (7,)"
+          ]
+        },
+        {
+          "server_request_id": 8,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (8,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (8,)"
+          ]
+        },
+        {
+          "server_request_id": 9,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (9,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (9,)"
+          ]
+        },
+        {
+          "server_request_id": 10,
+          "prefill_batches": [
+            "Scheduled prefill batch: 1 reqs, 8192 new tokens (done: [89856], new: [8192]), req_ids: (10,)",
+            "Scheduled prefill batch: 1 reqs, 1952 new tokens (done: [98048], new: [1952]), req_ids: (10,)"
+          ]
+        }
+      ]
+    }
+  },
+  "s8_relative_to_afdeapac": {
+    "p50_ttft_ms": {
+      "absolute_delta": -153.63499009981751,
+      "percent": -26.2497393055816
+    },
+    "p50_tpot_ms": {
+      "absolute_delta": -0.9778630633958372,
+      "percent": -13.572675804229261
+    },
+    "p50_ete_s": {
+      "absolute_delta": -1.6217129128053784,
+      "percent": -14.23997103398692
+    },
+    "output_tokens_per_s": {
+      "absolute_delta": 21.815897401061306,
+      "percent": 16.56741941776012
+    }
+  },
+  "identical_sse_outputs": 1,
+  "request_pairs": [
+    {
+      "seed": 1000,
+      "prompt_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "same_output": false,
+      "afdeapac": {
+        "ttft_ms": 592.1977134421468,
+        "tpot_ms": 7.207259750757876,
+        "ete_s": 11.395880079828203,
+        "input_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "f2376b9815bd37c953b6ca96e7c1e6cb11735161dd25efc254f3c089aedeb7ef",
+        "started_unix": 1796791038.8498871,
+        "finished_unix": 1796791050.24577,
+        "max_inter_delta_gap_ms": 58.49756486713886
+      },
+      "s8": {
+        "ttft_ms": 452.99629401415586,
+        "tpot_ms": 6.23152474484458,
+        "ete_s": 9.794051886536181,
+        "input_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "19cf8c2fb960f05ff326a5fa483561e40848af9f0682161231a985cb0b51f6c1",
+        "started_unix": 1796790503.9530451,
+        "finished_unix": 1796790513.7470992,
+        "max_inter_delta_gap_ms": 11.887379921972752
+      }
+    },
+    {
+      "seed": 1001,
+      "prompt_sha256": "3199d009a3f5967484a65dbac46c3be1a91b949ab1b51b6ff3c21c1aff14efc2",
+      "same_output": false,
+      "afdeapac": {
+        "ttft_ms": 585.3732693940401,
+        "tpot_ms": 7.235099008559107,
+        "ete_s": 11.430786683224142,
+        "input_sha256": "3199d009a3f5967484a65dbac46c3be1a91b949ab1b51b6ff3c21c1aff14efc2",
+        "output_sha256": "098ec416d0137b22fcb6da00a968f2530319198562a10e71b7baf16641bc271d",
+        "started_unix": 1796791050.250697,
+        "finished_unix": 1796791061.6814864,
+        "max_inter_delta_gap_ms": 51.91285256296396
+      },
+      "s8": {
+        "ttft_ms": 430.5726932361722,
+        "tpot_ms": 6.221291441358551,
+        "ete_s": 9.75628856383264,
+        "input_sha256": "3199d009a3f5967484a65dbac46c3be1a91b949ab1b51b6ff3c21c1aff14efc2",
+        "output_sha256": "66bcb903b7123116b4aa3283029996a651fd5f6468c2bef18392c7149f75f4ff",
+        "started_unix": 1796790513.7522318,
+        "finished_unix": 1796790523.5085223,
+        "max_inter_delta_gap_ms": 12.924748472869396
+      }
+    },
+    {
+      "seed": 1002,
+      "prompt_sha256": "568373c62144da4fffa370e7e35b3c6b40f6f2aa3dd012dce2a7c7ac7ca7a730",
+      "same_output": true,
+      "afdeapac": {
+        "ttft_ms": 582.2185249999166,
+        "tpot_ms": 7.174626594810704,
+        "ete_s": 11.336983790621161,
+        "input_sha256": "568373c62144da4fffa370e7e35b3c6b40f6f2aa3dd012dce2a7c7ac7ca7a730",
+        "output_sha256": "d631d85ad6d790af3ec0f42729ee636f82d21f60b3fe433d7898dc4bc94f32f0",
+        "started_unix": 1796791061.686876,
+        "finished_unix": 1796791073.0238624,
+        "max_inter_delta_gap_ms": 46.0791802033782
+      },
+      "s8": {
+        "ttft_ms": 436.25579588115215,
+        "tpot_ms": 6.219121880998327,
+        "ete_s": 9.758719495497644,
+        "input_sha256": "568373c62144da4fffa370e7e35b3c6b40f6f2aa3dd012dce2a7c7ac7ca7a730",
+        "output_sha256": "d631d85ad6d790af3ec0f42729ee636f82d21f60b3fe433d7898dc4bc94f32f0",
+        "started_unix": 1796790523.51346,
+        "finished_unix": 1796790533.2721813,
+        "max_inter_delta_gap_ms": 12.675976380705833
+      }
+    },
+    {
+      "seed": 1003,
+      "prompt_sha256": "d842a0fe4e39f89e53f8b6293fa2d75ec5b1b13986674cd532cda820e676008b",
+      "same_output": false,
+      "afdeapac": {
+        "ttft_ms": 583.6710520088673,
+        "tpot_ms": 7.223479185698229,
+        "ete_s": 11.411666351370513,
+        "input_sha256": "d842a0fe4e39f89e53f8b6293fa2d75ec5b1b13986674cd532cda820e676008b",
+        "output_sha256": "92627c81197d8667d61d758089da53d71fafd1ca3fb32681465ab01d4e795c51",
+        "started_unix": 1796791073.0290408,
+        "finished_unix": 1796791084.4407094,
+        "max_inter_delta_gap_ms": 39.90622144192457
+      },
+      "s8": {
+        "ttft_ms": 435.01609377563,
+        "tpot_ms": 6.2260282001619025,
+        "ete_s": 9.767832365818322,
+        "input_sha256": "d842a0fe4e39f89e53f8b6293fa2d75ec5b1b13986674cd532cda820e676008b",
+        "output_sha256": "a1aaf6a8b1af535b36e4c5a12138b563c18b4f6f7dae1c2a678758e8a659aaf4",
+        "started_unix": 1796790533.2771087,
+        "finished_unix": 1796790543.044943,
+        "max_inter_delta_gap_ms": 11.931272223591805
+      }
+    },
+    {
+      "seed": 1004,
+      "prompt_sha256": "960f0525a1d344b059b6d4d109d045cb4c4819dacc6e531bac31c636da3a4999",
+      "same_output": false,
+      "afdeapac": {
+        "ttft_ms": 588.3486783131957,
+        "tpot_ms": 7.180991785114928,
+        "ete_s": 11.352655364200473,
+        "input_sha256": "960f0525a1d344b059b6d4d109d045cb4c4819dacc6e531bac31c636da3a4999",
+        "output_sha256": "043ec95fa2bf84ecb4277f906e049cff85e61210c66b54cd5ef7806c6743dc9d",
+        "started_unix": 1796791084.4461393,
+        "finished_unix": 1796791095.7987971,
+        "max_inter_delta_gap_ms": 36.533048376441
+      },
+      "s8": {
+        "ttft_ms": 430.57991936802864,
+        "tpot_ms": 6.227535005532121,
+        "ete_s": 9.765654892660677,
+        "input_sha256": "960f0525a1d344b059b6d4d109d045cb4c4819dacc6e531bac31c636da3a4999",
+        "output_sha256": "b3bfe88e607e34763930a28bde5a188615209223653913eaf410a4aa4ebaa396",
+        "started_unix": 1796790543.050169,
+        "finished_unix": 1796790552.815826,
+        "max_inter_delta_gap_ms": 11.866490356624126
+      }
+    },
+    {
+      "seed": 1005,
+      "prompt_sha256": "9bb2abc645e2e328512eace929675552319efc8cbcd0d17263e1500f8e9c1b1a",
+      "same_output": false,
+      "afdeapac": {
+        "ttft_ms": 584.1839089989662,
+        "tpot_ms": 7.178858968195039,
+        "ete_s": 11.34529350232333,
+        "input_sha256": "9bb2abc645e2e328512eace929675552319efc8cbcd0d17263e1500f8e9c1b1a",
+        "output_sha256": "f37a19a09e0ae9e2f743fb066d0ce94cb9f266d69f09023a2f5e7adde7546847",
+        "started_unix": 1796791095.8042552,
+        "finished_unix": 1796791107.1495512,
+        "max_inter_delta_gap_ms": 46.74828425049782
+      },
+      "s8": {
+        "ttft_ms": 430.4081592708826,
+        "tpot_ms": 6.232219622075916,
+        "ete_s": 9.77250537276268,
+        "input_sha256": "9bb2abc645e2e328512eace929675552319efc8cbcd0d17263e1500f8e9c1b1a",
+        "output_sha256": "7df88ff146782be87fa29c010e2cb5c8547de1736dac58ebf8e100ee1f9b15f9",
+        "started_unix": 1796790552.8209972,
+        "finished_unix": 1796790562.5935042,
+        "max_inter_delta_gap_ms": 11.909529566764832
+      }
+    },
+    {
+      "seed": 1006,
+      "prompt_sha256": "1730381f0308c6671674e91a0829901d73203b62c4663415e15316113e6b0900",
+      "same_output": false,
+      "afdeapac": {
+        "ttft_ms": 589.4314087927341,
+        "tpot_ms": 7.236456210222381,
+        "ete_s": 11.436879267916083,
+        "input_sha256": "1730381f0308c6671674e91a0829901d73203b62c4663415e15316113e6b0900",
+        "output_sha256": "07ed665e08f14f09b13288bbb0171dd3f1ed76fd62ae1e32d5c8ec8f4012673b",
+        "started_unix": 1796791107.1568882,
+        "finished_unix": 1796791118.59377,
+        "max_inter_delta_gap_ms": 60.03222335129976
+      },
+      "s8": {
+        "ttft_ms": 432.1975586935878,
+        "tpot_ms": 6.2218861253043665,
+        "ete_s": 9.758804860524833,
+        "input_sha256": "1730381f0308c6671674e91a0829901d73203b62c4663415e15316113e6b0900",
+        "output_sha256": "1b12cf3baac3c4e000df9c214f499a1df549ab1cfefdf771d53d4817f88dd216",
+        "started_unix": 1796790562.598647,
+        "finished_unix": 1796790572.3574538,
+        "max_inter_delta_gap_ms": 12.738978490233421
+      }
+    },
+    {
+      "seed": 1007,
+      "prompt_sha256": "b789be56b03ac5697cd452e92749e7651dbe065cfd9816e62c8e2c3204b9e2cb",
+      "same_output": false,
+      "afdeapac": {
+        "ttft_ms": 585.190661251545,
+        "tpot_ms": 7.202029581727824,
+        "ete_s": 11.381033004261553,
+        "input_sha256": "b789be56b03ac5697cd452e92749e7651dbe065cfd9816e62c8e2c3204b9e2cb",
+        "output_sha256": "026222866875b2e56d4f3bf70f693b8b80e25b96a84f8272b805c62998e31f24",
+        "started_unix": 1796791118.5992029,
+        "finished_unix": 1796791129.980238,
+        "max_inter_delta_gap_ms": 49.807505682110786
+      },
+      "s8": {
+        "ttft_ms": 431.09639175236225,
+        "tpot_ms": 6.229358750722899,
+        "ete_s": 9.768905159085989,
+        "input_sha256": "b789be56b03ac5697cd452e92749e7651dbe065cfd9816e62c8e2c3204b9e2cb",
+        "output_sha256": "3bae5de882c1cad1d181359a6a578932dc7186a840ac9eeae4b695024f684bb8",
+        "started_unix": 1796790572.362373,
+        "finished_unix": 1796790582.1312802,
+        "max_inter_delta_gap_ms": 12.021619826555252
+      }
+    }
+  ],
+  "historical_s8": {
+    "description": "December 4 reference on node 34",
+    "source": "https://github.com/TianHao65/ATOM/blob/cdc9d22/serving/attention-projections-tp4-100k.md",
+    "metrics": {
+      "p50_ttft_ms": 435.5447865091264,
+      "p50_tpot_ms": 6.223115678421539,
+      "p50_ete_s": 9.763434954482364,
+      "output_tokens_per_s": 153.55678224409297,
+      "timing_span_s": 78.14698787400266,
+      "max_inter_delta_gap_ms": 12.764231010805815
+    }
+  },
+  "client_latency_decomposition": {
+    "method": "Arithmetic means of eight paired per-request differences. For each request ETE = TTFT + 1,499 x TPOT; includes host and streaming overhead.",
+    "mean_ete_saved_s": 1.6185519308783114,
+    "mean_ttft_saved_s": 0.15143653890118003,
+    "mean_after_first_token_saved_s": 1.4671153919771311,
+    "after_first_token_fraction_of_mean_saving": 0.9064370218760897
+  }
+}
