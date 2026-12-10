@@ -155,5 +155,11 @@
         }
       ]
     }
-  ]
+  ],
+  "scored_requests": {
+    "count": 1319,
+    "min_prompt_tokens": 289,
+    "max_prompt_tokens": 922,
+    "server_log_sha256": "d8e8553b4f65cf620b9095faca1a939b9a1357b0b473b7180d04df7dbc474266"
+  }
 }
