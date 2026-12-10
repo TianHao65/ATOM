@@ -1,0 +1,112 @@
+{
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "checkpoint_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "atom_control": "9a59c3c087bd62af576b2edef3be3667b70f88ca",
+  "aiter": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+  "server_image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+  "rocm": "7.2.4",
+  "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+  "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+  "flydsl": "0.5.5",
+  "platform": "MI308X gfx942 80 CU",
+  "ptl_required": "Enabled / VECTOR,F8",
+  "node": "34",
+  "serving_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gsm8k_gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "server_args": {
+    "tensor_parallel_size": 4,
+    "kv_cache_dtype": "bf16",
+    "index_cache_dtype": "fp8",
+    "max_model_len": 102400,
+    "max_num_seqs": 64,
+    "gpu_memory_utilization": 0.85,
+    "max_num_batched_tokens": 8192,
+    "attn_prefill_chunk_size": 8192,
+    "enable_prefix_caching": true,
+    "nominal_block_size": 16,
+    "effective_kv_page_size": 128,
+    "state_checkpoint_interval_tokens": 90000,
+    "state_checkpoint_demand": true,
+    "level": 0,
+    "cudagraph_capture_sizes": [
+      1
+    ],
+    "speculative_config": null,
+    "online_quant_config": {
+      "layer_quant_config": {
+        "*.ffn.experts*": "ptpc_fp8"
+      }
+    }
+  },
+  "common_environment": {
+    "ATOM_MONO_ENABLE": "0",
+    "ATOM_DSV41_MHC_BACKEND": "auto",
+    "AITER_REUSE_IDENTICAL_COMM_GROUPS": "1",
+    "OMP_NUM_THREADS": "4"
+  },
+  "timed_client": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tensor_parallel_size": 4,
+    "concurrency": 1,
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "prefix_tokens": 90000,
+    "prefix_seed": 42,
+    "suffix_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "token_id_range": [
+      16,
+      120000
+    ],
+    "prefix_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+    "workload_reference": "packages/atom-v41-tp4-bench/client_con1.sh",
+    "warmup": {
+      "smoke_max_tokens": 512,
+      "reasoning_effort": 1,
+      "prefix_output_tokens": 1,
+      "target_shape_suffix_seed": 999,
+      "target_shape_output_tokens": 1500
+    },
+    "request_options": {
+      "ignore_eos": true,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "metrics": {
+      "ttft": "request start to first nonempty content or reasoning delta",
+      "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+      "e2e": "request start through SSE [DONE]",
+      "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings"
+    }
+  },
+  "profile": {
+    "suffix_seed": 1000,
+    "input": 100000,
+    "cached_input": 89984,
+    "output": 24,
+    "protocol": "separate instrumented server start after identical prefix prime and target-shape warmup"
+  },
+  "metrics": "P50 over 8 complete requests. TPOT=(end-first)/(1500-1). Output tok/s=12000/(last end-first start), excluding warmups."
+}
