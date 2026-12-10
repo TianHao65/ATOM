@@ -1,0 +1,27 @@
+{
+  "commit": "a0dd02fa3cf47e28affbb54a90fdcaf854adde34",
+  "command": "bash .github/scripts/run_unit_tests.sh",
+  "workers": 2,
+  "torch": "2.15.0+cpu",
+  "python": "3.12.3",
+  "gpu_devices": 0,
+  "aiter_installed": false,
+  "exit": 0,
+  "limits": {
+    "cpus": 4,
+    "memory": "12GiB",
+    "threads_per_blas": 1
+  },
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "2394",
+    "tests": "24841",
+    "time": "688.290",
+    "timestamp": "2026-12-10T04:35:24.711859+00:00",
+    "hostname": "9b0d7665a308"
+  },
+  "junit_sha256": "cd034fb5f72f161ee7e38be91dc6284a393d6fbc2456ab9d24d02123a4be7710",
+  "summary": "==== 22082 passed, 2389 skipped, 3 xfailed, 9 warnings in 688.58s (0:11:28) ===="
+}
