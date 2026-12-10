@@ -31,35 +31,35 @@
   "on": {
     "scores": {
       "exact_match,strict-match": {
-        "correct": 1223,
+        "correct": 1224,
         "total": 1319,
-        "accuracy": 0.9272175890826384
+        "accuracy": 0.9279757391963609
       },
       "exact_match,flexible-extract": {
-        "correct": 1222,
+        "correct": 1225,
         "total": 1319,
-        "accuracy": 0.9264594389689158
+        "accuracy": 0.9287338893100834
       }
     },
     "telemetry": {
       "window_unix": [
-        1796876451.553171,
-        1796877427.798601
+        1796880360.358108,
+        1796881337.75001
       ],
-      "number_of_samples_inside": 186,
+      "number_of_samples_inside": 187,
       "external_context_samples_inside": 0,
       "adjacent_unix": [
-        1796876448.968564,
-        1796877432.7761645
+        1796880357.4501593,
+        1796881342.058339
       ]
     },
-    "raw_sample_sha256": "73ad24dbaffdb34d4b6c037b8ee8d98eec34d925d244ba0e5727dc16066d8431",
-    "raw_aggregate_sha256": "4cd2bc1470a34ef05298fb752388469a1fb4ff7e40e853d793d972d7a54e1c04",
+    "raw_sample_sha256": "78f206c3db89e595e22ca30e1585f2856a3473d53677f18124a4aece8dfb870e",
+    "raw_aggregate_sha256": "fc4803d4292bd5529fbf22b5c2a90f13829ceaf81d411ccf064b67f9986ebf72",
     "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
   },
   "commits": {
     "off": "9a59c3c087bd62af576b2edef3be3667b70f88ca",
-    "on": "d798ba948238b3e0d2d2896f490b4659262c4456"
+    "on": "5650ff551a1a908820fb9f002b0f3f72cae996d8"
   },
   "stack": {
     "host": "hjbog-srdc-34",
@@ -128,8 +128,8 @@
     "tp": 4,
     "concurrency": 1,
     "dspark": false,
-    "source_tree": "3df39accbb3d275191c47f468fb475aa95c87deb",
-    "atom_commit": "d798ba948238b3e0d2d2896f490b4659262c4456",
+    "source_tree": "f60bc1ba4e3d9efe6d8333af40fdada1a7a5bb66",
+    "atom_commit": "5650ff551a1a908820fb9f002b0f3f72cae996d8",
     "aiter_commit": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
     "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
     "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
@@ -155,17 +155,17 @@
   },
   "per_filter_paired_counts": {
     "strict-match": {
-      "only_off": 18,
-      "only_on": 21,
-      "both_correct": 1202,
-      "both_incorrect": 78
+      "only_off": 19,
+      "only_on": 23,
+      "both_correct": 1201,
+      "both_incorrect": 76
     },
     "flexible-extract": {
       "only_off": 18,
-      "only_on": 20,
+      "only_on": 23,
       "both_correct": 1202,
-      "both_incorrect": 79
+      "both_incorrect": 76
     }
   },
-  "identical_completions": 427
+  "identical_completions": 396
 }

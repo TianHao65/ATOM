@@ -1,27 +1,21 @@
 {
-  "commit": "a0dd02fa3cf47e28affbb54a90fdcaf854adde34",
-  "command": "bash .github/scripts/run_unit_tests.sh",
+  "head": "5650ff551a1a908820fb9f002b0f3f72cae996d8",
+  "cmd": "bash .github/scripts/run_unit_tests.sh",
   "workers": 2,
-  "torch": "2.15.0+cpu",
+  "independent_cpu_only": true,
   "python": "3.12.3",
-  "gpu_devices": 0,
+  "torch": "2.15.0+cpu",
   "aiter_installed": false,
-  "exit": 0,
-  "limits": {
-    "cpus": 4,
-    "memory": "12GiB",
-    "threads_per_blas": 1
-  },
+  "result": "==== 22086 passed, 2389 skipped, 3 xfailed, 9 warnings in 700.19s (0:11:40) ====",
+  "junit_sha256": "0482c7e50dad2204f2bbd2ea6513f75e19ab7cf27a7b4e27717b72a7083c88f9",
   "junit": {
     "name": "pytest",
     "errors": "0",
     "failures": "0",
     "skipped": "2394",
-    "tests": "24841",
-    "time": "688.290",
-    "timestamp": "2026-12-10T04:35:24.711859+00:00",
-    "hostname": "9b0d7665a308"
-  },
-  "junit_sha256": "cd034fb5f72f161ee7e38be91dc6284a393d6fbc2456ab9d24d02123a4be7710",
-  "summary": "==== 22082 passed, 2389 skipped, 3 xfailed, 9 warnings in 688.58s (0:11:28) ===="
+    "tests": "24845",
+    "time": "699.833",
+    "timestamp": "2026-12-10T05:22:48.370869+00:00",
+    "hostname": "c097eff46fda"
+  }
 }
