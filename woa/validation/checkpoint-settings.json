@@ -1,0 +1,18 @@
+{
+  "operator": "woa",
+  "commit": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
+  "image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+  "command": [
+    "python3",
+    "-B",
+    "/operator/checkpoint_op.py"
+  ],
+  "host": "hjbog-srdc-34",
+  "expected": {
+    "4": {
+      "bdf": "0001:0b:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  }
+}

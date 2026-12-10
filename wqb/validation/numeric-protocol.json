@@ -1,0 +1,60 @@
+{
+  "sha": "d87e4c1d0a3fe2dd8e4043f015ad3c18c8d0abdf",
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "weight_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "layers": 40,
+  "tp": 4,
+  "rank": 0,
+  "device": "hjbog-srdc-34 GPU 7",
+  "ptl": "Enabled / VECTOR,F8",
+  "ptl_samples": 20,
+  "foreign_samples": 0,
+  "shape": {
+    "M": 1,
+    "N": 8192,
+    "K": 1280,
+    "heads": 16,
+    "head_dim": 512,
+    "rope": 64
+  },
+  "inputs": "Actual TP4 rank-local checkpoint weight and channel scales; seeded FP8 projection activations and BF16 KV rows.",
+  "baseline": "aiter.ops.gemm_op_a8w8.gemm_a8w8_bpreshuffle + ATOM rope_quant_window",
+  "candidate": "atom.model_ops.deepseek_v41.decode_query_window.decode_query_window, K64/two waves",
+  "clock": "AMD GPU events on graph replays",
+  "rounds": 7,
+  "replays_per_round": 64,
+  "order": "alternating by round",
+  "large_offset_bytes": 4294986752,
+  "numeric_results": [
+    {
+      "pos": 0,
+      "q_mismatches": 0,
+      "kv_mismatches": 0,
+      "max_q_abs": 0
+    },
+    {
+      "pos": 127,
+      "q_mismatches": 0,
+      "kv_mismatches": 0,
+      "max_q_abs": 0
+    },
+    {
+      "pos": 128,
+      "q_mismatches": 0,
+      "kv_mismatches": 0,
+      "max_q_abs": 0
+    },
+    {
+      "pos": 99999,
+      "q_mismatches": 0,
+      "kv_mismatches": 0,
+      "max_q_abs": 0
+    },
+    {
+      "pos": 100000,
+      "q_mismatches": 0,
+      "kv_mismatches": 0,
+      "max_q_abs": 0
+    }
+  ]
+}
