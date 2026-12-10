@@ -5,7 +5,7 @@
   "ranks": [
     {
       "rank": 0,
-      "trace_sha256": "0c5724f620c665ec3680a41332c14802525eae295f4664aae1c92dfa14b1268f",
+      "trace_sha256": "f164f3d80252dc41d4104a7bb9262a42231bb46b054b42509feeb77dc1506511",
       "prefills": [
         {
           "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
@@ -43,7 +43,7 @@
     },
     {
       "rank": 1,
-      "trace_sha256": "93b9f86ced84ea38aab9414e96d53a659c6a6514fbe9610b25ae9bbe18824961",
+      "trace_sha256": "fa273e2a1554ec6825f614922310d8c66218c371d7a560c0f556e9456cc313de",
       "prefills": [
         {
           "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
@@ -81,7 +81,7 @@
     },
     {
       "rank": 2,
-      "trace_sha256": "a971ec84d745cd9e4e74df305e39de7a6196084c87ddb9a76b7b66824cb90988",
+      "trace_sha256": "54e0a0217ac1a5f87352ea7ec5c47046657bcce95ff44c756e743cd4c3c3c761",
       "prefills": [
         {
           "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
@@ -119,7 +119,7 @@
     },
     {
       "rank": 3,
-      "trace_sha256": "8b129a48eab9e49791714494898b5239c22ce5e65afba1269d6b7d63f12e8099",
+      "trace_sha256": "d5c5352af94feb6bfa61538ca14d96262864cc321cf236db237ae2811e3a8b52",
       "prefills": [
         {
           "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",

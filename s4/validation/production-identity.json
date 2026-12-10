@@ -1,6 +1,10 @@
 {
-  "benchmarked": "d798ba948238b3e0d2d2896f490b4659262c4456",
-  "final": "a0dd02fa3cf47e28affbb54a90fdcaf854adde34",
-  "atom_tree": "40244531cf86d351dce104a3878cb19564e9495e",
-  "followup_test_file": "tests/models/deepseek_v41/test_indexer.py"
+  "review_head": "5650ff551a1a908820fb9f002b0f3f72cae996d8",
+  "atom_parent": "9a59c3c087bd62af576b2edef3be3667b70f88ca",
+  "optimization": "TP4 row partition for FP8 paged Indexer",
+  "review_adjustments": [
+    "Shared V4 and V4.1 KV consumer detection for TP-split eligibility",
+    "Document measured physical score widths and require flag uniformity across ranks"
+  ],
+  "validation": "Long-shape numerical checks, short GSM8K capture, full serving profiles and client validation rerun on the review commit"
 }

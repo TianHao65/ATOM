@@ -78,8 +78,8 @@
     ]
   },
   "after": {
-    "revision": "d798ba948238b3e0d2d2896f490b4659262c4456",
-    "tree": "3df39accbb3d275191c47f468fb475aa95c87deb",
+    "revision": "5650ff551a1a908820fb9f002b0f3f72cae996d8",
+    "tree": "f60bc1ba4e3d9efe6d8333af40fdada1a7a5bb66",
     "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
     "ptl": {
       "4": {
@@ -109,49 +109,49 @@
       "output_tokens": 24,
       "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
       "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f",
-      "started_unix": 1796876111.2627194,
-      "finished_unix": 1796876111.9823077
+      "started_unix": 1796880461.2236598,
+      "finished_unix": 1796880461.9419966
     },
     "timing": {
       "window_unix": [
-        1796876111.2627194,
-        1796876111.9823077
+        1796880461.2236598,
+        1796880461.9419966
       ],
       "number_of_samples_inside": 0,
       "external_context_samples_inside": 0,
       "adjacent_unix": [
-        1796876109.7962532,
-        1796876113.0246365
+        1796880458.9984598,
+        1796880462.2655737
       ]
     },
     "traces": [
       {
         "rank": 0,
-        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_041512_233.pt.trace.json.gz",
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_052742_258.pt.trace.json.gz",
         "filename": "after.rank0.trace.json.gz",
-        "sha256": "f37dcb075527e9e0cde199d8272be5cd00ac1e013397c59cf44bdce416eb5f70",
-        "bytes": 1319297
+        "sha256": "6710ebd4a2ca27899cd97abbc69c014ec9d94d17f48fae79499b71636dcfe744",
+        "bytes": 1319109
       },
       {
         "rank": 1,
-        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_041512_233.pt.trace.json.gz",
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_052742_256.pt.trace.json.gz",
         "filename": "after.rank1.trace.json.gz",
-        "sha256": "dc094f108437e1bd93925a7ee248ec2566769d80f0f996b340cea83bf8ea741f",
-        "bytes": 1317165
+        "sha256": "6b2e74922870b7d58fd8a89ba3865f34208413aa0ae50e94509ae496a45616a4",
+        "bytes": 1321002
       },
       {
         "rank": 2,
-        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_041512_230.pt.trace.json.gz",
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_052742_257.pt.trace.json.gz",
         "filename": "after.rank2.trace.json.gz",
-        "sha256": "bb7a5344282f878710134ab83c687dac6cf5dd0cf05ceb4cde136c0e7d78ddbb",
-        "bytes": 1317863
+        "sha256": "6f8d9f330c343422e859305ab08c224c66c51e772bf113e2aaf52f7a9ee9317e",
+        "bytes": 1318644
       },
       {
         "rank": 3,
-        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_041512_231.pt.trace.json.gz",
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_052742_256.pt.trace.json.gz",
         "filename": "after.rank3.trace.json.gz",
-        "sha256": "e79a18e09e5346ff3b310c9949d3432def6bfa7fbbf84120c21a5cd4e45b8b4f",
-        "bytes": 1318328
+        "sha256": "412eae13d37ee4286d5806a587ab6bdab20862e62e8d1399d063c9068881567c",
+        "bytes": 1318827
       }
     ]
   }

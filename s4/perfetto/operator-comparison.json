@@ -34,31 +34,31 @@
     "after": [
       {
         "rank": 0,
-        "prefill_8192_ms": 12.960066,
-        "prefill_2048_ms": 3.825252,
-        "prefill_sum_ms": 16.785318,
-        "decode_k512_p50_us": 356.674
+        "prefill_8192_ms": 12.875267,
+        "prefill_2048_ms": 3.825854,
+        "prefill_sum_ms": 16.701121,
+        "decode_k512_p50_us": 360.275
       },
       {
         "rank": 1,
-        "prefill_8192_ms": 13.098507,
-        "prefill_2048_ms": 3.727213,
-        "prefill_sum_ms": 16.82572,
-        "decode_k512_p50_us": 357.034
+        "prefill_8192_ms": 12.972628,
+        "prefill_2048_ms": 3.769014,
+        "prefill_sum_ms": 16.741642,
+        "decode_k512_p50_us": 358.434
       },
       {
         "rank": 2,
-        "prefill_8192_ms": 13.132227,
-        "prefill_2048_ms": 3.862573,
-        "prefill_sum_ms": 16.9948,
-        "decode_k512_p50_us": 355.555
+        "prefill_8192_ms": 12.988867,
+        "prefill_2048_ms": 3.771214,
+        "prefill_sum_ms": 16.760081,
+        "decode_k512_p50_us": 357.954
       },
       {
         "rank": 3,
-        "prefill_8192_ms": 13.127226,
-        "prefill_2048_ms": 3.754373,
-        "prefill_sum_ms": 16.881599,
-        "decode_k512_p50_us": 356.114
+        "prefill_8192_ms": 13.048227,
+        "prefill_2048_ms": 3.779133,
+        "prefill_sum_ms": 16.82736,
+        "decode_k512_p50_us": 359.394
       }
     ]
   },
