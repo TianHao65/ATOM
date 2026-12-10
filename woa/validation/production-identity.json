@@ -1,0 +1,14 @@
+{
+  "measured": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
+  "review_head": "5ce882694d5ea5ea29660c0657ae8fc3d8fb2f04",
+  "runtime_files_changed": [
+    "atom/model_ops/deepseek_v41/woa_m1.py"
+  ],
+  "change": "AMD source header comment",
+  "identical_executable_ast": true,
+  "ast_sha256": "0e3561afcb75e640d1969f0ccf91a32048b01782a8d3be7daeb4d3e2ba6ba92b",
+  "test_changes": [
+    "tests/models/deepseek_v41/test_woa_m1.py",
+    "tests/test_v41_attention_projection.py"
+  ]
+}
