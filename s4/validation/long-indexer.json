@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "seed": 5713,
+  "heads": 32,
+  "head_dim": 128,
+  "topk": 512,
+  "page_tokens": 128,
+  "ranks": [
+    [
+      {
+        "rank": 0,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "a84573c09c8ef5ac06a992ace299b04be19b99e1c6ae0a9b4075214f2b961f23"
+      },
+      {
+        "rank": 0,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1fb40ccfb0a1642d38487519ab0ac40d9cca47b7b97df840a5b83ec0e0dbc1a9"
+      }
+    ],
+    [
+      {
+        "rank": 1,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "a84573c09c8ef5ac06a992ace299b04be19b99e1c6ae0a9b4075214f2b961f23"
+      },
+      {
+        "rank": 1,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1fb40ccfb0a1642d38487519ab0ac40d9cca47b7b97df840a5b83ec0e0dbc1a9"
+      }
+    ],
+    [
+      {
+        "rank": 2,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "a84573c09c8ef5ac06a992ace299b04be19b99e1c6ae0a9b4075214f2b961f23"
+      },
+      {
+        "rank": 2,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1fb40ccfb0a1642d38487519ab0ac40d9cca47b7b97df840a5b83ec0e0dbc1a9"
+      }
+    ],
+    [
+      {
+        "rank": 3,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "a84573c09c8ef5ac06a992ace299b04be19b99e1c6ae0a9b4075214f2b961f23"
+      },
+      {
+        "rank": 3,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "tie_order_mismatches": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1fb40ccfb0a1642d38487519ab0ac40d9cca47b7b97df840a5b83ec0e0dbc1a9"
+      }
+    ]
+  ]
+}

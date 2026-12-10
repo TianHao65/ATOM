@@ -1,0 +1,478 @@
+{
+  "off": {
+    "workload": {
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "tensor_parallel_size": 4,
+      "concurrency": 1,
+      "input_tokens": 100000,
+      "output_tokens": 1500,
+      "prefix_tokens": 90000,
+      "prefix_seed": 42,
+      "suffix_seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007
+      ],
+      "token_id_range": [
+        16,
+        120000
+      ],
+      "prefix_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+      "workload_reference": "packages/atom-v41-tp4-bench/client_con1.sh",
+      "warmup": {
+        "smoke_max_tokens": 512,
+        "reasoning_effort": 1,
+        "prefix_output_tokens": 1,
+        "target_shape_suffix_seed": 999,
+        "target_shape_output_tokens": 1500
+      },
+      "request_options": {
+        "ignore_eos": true,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "metrics": {
+        "ttft": "request start to first nonempty content or reasoning delta",
+        "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+        "e2e": "request start through SSE [DONE]",
+        "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings"
+      }
+    },
+    "metrics": {
+      "ttft_ms": 584.7869224962778,
+      "tpot_ms": 7.359814663772397,
+      "e2e_ms": 11618.619038024917,
+      "output_tokens_per_s": 128.81141301190146
+    },
+    "elapsed_s": 93.15944697300438,
+    "requests": [
+      {
+        "label": "c1-r0",
+        "suffix_seed": 1000,
+        "started_unix": 1796875096.6551526,
+        "finished_unix": 1796875108.1431394,
+        "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "f2376b9815bd37c953b6ca96e7c1e6cb11735161dd25efc254f3c089aedeb7ef",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 591.6967299999669,
+        "tpot_ms": 7.269038015363329,
+        "e2e_ms": 11487.984715029597
+      },
+      {
+        "label": "c1-r1",
+        "suffix_seed": 1001,
+        "started_unix": 1796875108.1479175,
+        "finished_unix": 1796875119.6537151,
+        "input_ids_sha256": "3199d009a3f5967484a65dbac46c3be1a91b949ab1b51b6ff3c21c1aff14efc2",
+        "output_sha256": "6a13458aa3b2ee308894f56bfff7da2cb0b0898d8d8b9da08eaed1ad34e97b14",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 584.5723049715161,
+        "tpot_ms": 7.28567235357873,
+        "e2e_ms": 11505.795162986033
+      },
+      {
+        "label": "c1-r2",
+        "suffix_seed": 1002,
+        "started_unix": 1796875119.6610878,
+        "finished_unix": 1796875131.3403952,
+        "input_ids_sha256": "568373c62144da4fffa370e7e35b3c6b40f6f2aa3dd012dce2a7c7ac7ca7a730",
+        "output_sha256": "d631d85ad6d790af3ec0f42729ee636f82d21f60b3fe433d7898dc4bc94f32f0",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 585.0015400210395,
+        "tpot_ms": 7.401136861224997,
+        "e2e_ms": 11679.30569499731
+      },
+      {
+        "label": "c1-r3",
+        "suffix_seed": 1003,
+        "started_unix": 1796875131.3454173,
+        "finished_unix": 1796875143.1324975,
+        "input_ids_sha256": "d842a0fe4e39f89e53f8b6293fa2d75ec5b1b13986674cd532cda820e676008b",
+        "output_sha256": "e43ccdb0456f2623b40fd963c99ea0dc9a231c088683c7f8510bcf0978aa26c5",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 584.345091949217,
+        "tpot_ms": 7.473471118764749,
+        "e2e_ms": 11787.078298977576
+      },
+      {
+        "label": "c1-r4",
+        "suffix_seed": 1004,
+        "started_unix": 1796875143.1377182,
+        "finished_unix": 1796875154.9397507,
+        "input_ids_sha256": "960f0525a1d344b059b6d4d109d045cb4c4819dacc6e531bac31c636da3a4999",
+        "output_sha256": "8661313655eb18c8d3a9d6604128c670001fe8431104c016c2804493a113fa41",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 582.8075900208205,
+        "tpot_ms": 7.484471334860206,
+        "e2e_ms": 11802.03012097627
+      },
+      {
+        "label": "c1-r5",
+        "suffix_seed": 1005,
+        "started_unix": 1796875154.9449828,
+        "finished_unix": 1796875166.7701173,
+        "input_ids_sha256": "9bb2abc645e2e328512eace929675552319efc8cbcd0d17263e1500f8e9c1b1a",
+        "output_sha256": "4fc041cec6e284c27ad3943f54047ac46eacedc22307d72e4021d6410b885022",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 592.0102939708158,
+        "tpot_ms": 7.493744117426521,
+        "e2e_ms": 11825.132725993171
+      },
+      {
+        "label": "c1-r6",
+        "suffix_seed": 1006,
+        "started_unix": 1796875166.7753682,
+        "finished_unix": 1796875178.3333027,
+        "input_ids_sha256": "1730381f0308c6671674e91a0829901d73203b62c4663415e15316113e6b0900",
+        "output_sha256": "d2419c9657e72ae77e1753034c148e85e64a2d58318416853844c19b4c083f76",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 587.5121740391478,
+        "tpot_ms": 7.318492466319797,
+        "e2e_ms": 11557.932381052524
+      },
+      {
+        "label": "c1-r7",
+        "suffix_seed": 1007,
+        "started_unix": 1796875178.3385036,
+        "finished_unix": 1796875189.8146014,
+        "input_ids_sha256": "b789be56b03ac5697cd452e92749e7651dbe065cfd9816e62c8e2c3204b9e2cb",
+        "output_sha256": "4804cda8973837198eea65b65504b49e0dc52c15c5b36e0dc0dc6abc23f74148",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 583.6795800132677,
+        "tpot_ms": 7.266455068699693,
+        "e2e_ms": 11476.095727994107
+      }
+    ],
+    "telemetry": {
+      "window_unix": [
+        1796875096.6551526,
+        1796875189.8146014
+      ],
+      "number_of_samples_inside": 29,
+      "external_context_samples_inside": 0,
+      "adjacent_unix": [
+        1796875094.1950457,
+        1796875191.5732982
+      ]
+    },
+    "max_inter_content_gap_ms": 60.99940196145326,
+    "requests_with_gap_over_100ms": 0
+  },
+  "on": {
+    "workload": {
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "tensor_parallel_size": 4,
+      "concurrency": 1,
+      "input_tokens": 100000,
+      "output_tokens": 1500,
+      "prefix_tokens": 90000,
+      "prefix_seed": 42,
+      "suffix_seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007
+      ],
+      "token_id_range": [
+        16,
+        120000
+      ],
+      "prefix_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+      "workload_reference": "packages/atom-v41-tp4-bench/client_con1.sh",
+      "warmup": {
+        "smoke_max_tokens": 512,
+        "reasoning_effort": 1,
+        "prefix_output_tokens": 1,
+        "target_shape_suffix_seed": 999,
+        "target_shape_output_tokens": 1500
+      },
+      "request_options": {
+        "ignore_eos": true,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "metrics": {
+        "ttft": "request start to first nonempty content or reasoning delta",
+        "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+        "e2e": "request start through SSE [DONE]",
+        "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings"
+      }
+    },
+    "metrics": {
+      "ttft_ms": 542.8255284787156,
+      "tpot_ms": 7.113287880250363,
+      "e2e_ms": 11203.896120481659,
+      "output_tokens_per_s": 133.81319293853844
+    },
+    "elapsed_s": 89.6772563039558,
+    "requests": [
+      {
+        "label": "c1-r0",
+        "suffix_seed": 1000,
+        "started_unix": 1796875749.795686,
+        "finished_unix": 1796875760.8899267,
+        "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "f2376b9815bd37c953b6ca96e7c1e6cb11735161dd25efc254f3c089aedeb7ef",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 545.588148990646,
+        "tpot_ms": 7.037125002009406,
+        "e2e_ms": 11094.238527002744
+      },
+      {
+        "label": "c1-r1",
+        "suffix_seed": 1001,
+        "started_unix": 1796875760.894659,
+        "finished_unix": 1796875772.159429,
+        "input_ids_sha256": "3199d009a3f5967484a65dbac46c3be1a91b949ab1b51b6ff3c21c1aff14efc2",
+        "output_sha256": "d58f0e0c9738ce19d5f174d603b85b493f41bb674f42dc487b1ab44ffc4a372b",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 540.9380299970508,
+        "tpot_ms": 7.153989288805573,
+        "e2e_ms": 11264.767973916605
+      },
+      {
+        "label": "c1-r2",
+        "suffix_seed": 1002,
+        "started_unix": 1796875772.1646123,
+        "finished_unix": 1796875783.35838,
+        "input_ids_sha256": "568373c62144da4fffa370e7e35b3c6b40f6f2aa3dd012dce2a7c7ac7ca7a730",
+        "output_sha256": "d631d85ad6d790af3ec0f42729ee636f82d21f60b3fe433d7898dc4bc94f32f0",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 541.8872679583728,
+        "tpot_ms": 7.105989177497582,
+        "e2e_ms": 11193.765045027249
+      },
+      {
+        "label": "c1-r3",
+        "suffix_seed": 1003,
+        "started_unix": 1796875783.363581,
+        "finished_unix": 1796875794.547313,
+        "input_ids_sha256": "d842a0fe4e39f89e53f8b6293fa2d75ec5b1b13986674cd532cda820e676008b",
+        "output_sha256": "1111bd882dbec9ada422a32da773d192d6d23465305109be810d66447b1194ec",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 537.7473449334502,
+        "tpot_ms": 7.102056600438,
+        "e2e_ms": 11183.730188990012
+      },
+      {
+        "label": "c1-r4",
+        "suffix_seed": 1004,
+        "started_unix": 1796875794.552527,
+        "finished_unix": 1796875805.816827,
+        "input_ids_sha256": "960f0525a1d344b059b6d4d109d045cb4c4819dacc6e531bac31c636da3a4999",
+        "output_sha256": "3c33df7bf81b2384ce0ae1170294385b9fa67b89dcbe3dead4a30d82f29d7f61",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 548.2197219971567,
+        "tpot_ms": 7.148818050003583,
+        "e2e_ms": 11264.297978952527
+      },
+      {
+        "label": "c1-r5",
+        "suffix_seed": 1005,
+        "started_unix": 1796875805.8222563,
+        "finished_unix": 1796875817.1741562,
+        "input_ids_sha256": "9bb2abc645e2e328512eace929675552319efc8cbcd0d17263e1500f8e9c1b1a",
+        "output_sha256": "b15620b16803de1955484050856f6df65cbf0158eeeed427d55ee0664dc37d1a",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 544.0126060275361,
+        "tpot_ms": 7.2100633108246575,
+        "e2e_ms": 11351.897508953698
+      },
+      {
+        "label": "c1-r6",
+        "suffix_seed": 1006,
+        "started_unix": 1796875817.1795301,
+        "finished_unix": 1796875828.3935592,
+        "input_ids_sha256": "1730381f0308c6671674e91a0829901d73203b62c4663415e15316113e6b0900",
+        "output_sha256": "d2419c9657e72ae77e1753034c148e85e64a2d58318416853844c19b4c083f76",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 540.2679080143571,
+        "tpot_ms": 7.120586583003143,
+        "e2e_ms": 11214.027195936069
+      },
+      {
+        "label": "c1-r7",
+        "suffix_seed": 1007,
+        "started_unix": 1796875828.3988256,
+        "finished_unix": 1796875839.472944,
+        "input_ids_sha256": "b789be56b03ac5697cd452e92749e7651dbe065cfd9816e62c8e2c3204b9e2cb",
+        "output_sha256": "20bc8610988c0c503b183a61be4a891fea8ff03cbe4337e7aec8de6f88469084",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "ttft_ms": 543.7637889990583,
+        "tpot_ms": 7.024918471632638,
+        "e2e_ms": 11074.116577976383
+      }
+    ],
+    "telemetry": {
+      "window_unix": [
+        1796875749.795686,
+        1796875839.472944
+      ],
+      "number_of_samples_inside": 28,
+      "external_context_samples_inside": 0,
+      "adjacent_unix": [
+        1796875748.2076788,
+        1796875841.954634
+      ]
+    },
+    "max_inter_content_gap_ms": 47.991437022574246,
+    "requests_with_gap_over_100ms": 0
+  },
+  "commits": {
+    "off": "9a59c3c087bd62af576b2edef3be3667b70f88ca",
+    "on": "d798ba948238b3e0d2d2896f490b4659262c4456"
+  },
+  "stack": {
+    "host": "hjbog-srdc-34",
+    "ptl_expected": {
+      "4": {
+        "bdf": "0001:0b:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "5": {
+        "bdf": "0001:81:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "6": {
+        "bdf": "0001:a5:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "7": {
+        "bdf": "0001:c9:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "gpu_topology": [
+      {
+        "kfd_node": 6,
+        "gpu_id": 61984,
+        "drm_render_minor": 160,
+        "numa_node": 1,
+        "physical_gpu_index": 4
+      },
+      {
+        "kfd_node": 7,
+        "gpu_id": 62919,
+        "drm_render_minor": 168,
+        "numa_node": 1,
+        "physical_gpu_index": 5
+      },
+      {
+        "kfd_node": 8,
+        "gpu_id": 61148,
+        "drm_render_minor": 176,
+        "numa_node": 1,
+        "physical_gpu_index": 6
+      },
+      {
+        "kfd_node": 9,
+        "gpu_id": 50161,
+        "drm_render_minor": 184,
+        "numa_node": 1,
+        "physical_gpu_index": 7
+      }
+    ],
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "model_metadata_sha256": {
+      "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+      "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+    },
+    "tokenizer_hashes": {
+      "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+      "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+    },
+    "tp": 4,
+    "concurrency": 1,
+    "dspark": false,
+    "source_tree": "3df39accbb3d275191c47f468fb475aa95c87deb",
+    "atom_commit": "d798ba948238b3e0d2d2896f490b4659262c4456",
+    "aiter_commit": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+    "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "server_script_sha256": "c50c429b227bfa7e4339aab0bdfa1448d33da11297a971151329a89c2999e821",
+    "online_quant_config": {
+      "layer_quant_config": {
+        "*.ffn.experts*": "ptpc_fp8"
+      }
+    },
+    "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+    "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+    "flydsl": "0.5.5",
+    "evaluator_sha256": "04f1b45e7e33a18f308744cb80605e8ae0d16eae0187c43e4b98c7fbcd7a2e76",
+    "dataset_sha256": {
+      "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+      "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+    },
+    "flag": "ATOM_DSV41_PREFILL_INDEXER_TP"
+  },
+  "dispatch_logs": {
+    "off": {},
+    "on": {}
+  },
+  "deltas_pct": {
+    "ttft_ms": -7.17550143536757,
+    "tpot_ms": -3.3496330381188266,
+    "e2e_ms": -3.569468249074792,
+    "output_tokens_per_s": 3.883025432051457
+  },
+  "better_pairs": {
+    "ttft_ms": 8,
+    "tpot_ms": 8,
+    "e2e_ms": 8
+  },
+  "identical_output_hashes": 3
+}

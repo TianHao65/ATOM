@@ -1,0 +1,86 @@
+{
+  "method": "Layer 2/8/14 score\u2192K512\u2192optional RCCL gather by order between adjacent layer attention groups. Rank-local GPU kernel duration, sum of three per chunk. Decode P50 sums eight stable K512 selectors in each of the 23 M1 replays. Each rank captured two Prefills and 23 independent graph launches.",
+  "ranks": {
+    "before": [
+      {
+        "rank": 0,
+        "prefill_8192_ms": 48.300916,
+        "prefill_2048_ms": 12.540546,
+        "prefill_sum_ms": 60.841462,
+        "decode_k512_p50_us": 358.595
+      },
+      {
+        "rank": 1,
+        "prefill_8192_ms": 48.160795,
+        "prefill_2048_ms": 12.423467,
+        "prefill_sum_ms": 60.584262,
+        "decode_k512_p50_us": 356.594
+      },
+      {
+        "rank": 2,
+        "prefill_8192_ms": 47.981633,
+        "prefill_2048_ms": 12.310906,
+        "prefill_sum_ms": 60.292539000000005,
+        "decode_k512_p50_us": 355.273
+      },
+      {
+        "rank": 3,
+        "prefill_8192_ms": 48.191075,
+        "prefill_2048_ms": 12.293186,
+        "prefill_sum_ms": 60.484261,
+        "decode_k512_p50_us": 354.915
+      }
+    ],
+    "after": [
+      {
+        "rank": 0,
+        "prefill_8192_ms": 12.960066,
+        "prefill_2048_ms": 3.825252,
+        "prefill_sum_ms": 16.785318,
+        "decode_k512_p50_us": 356.674
+      },
+      {
+        "rank": 1,
+        "prefill_8192_ms": 13.098507,
+        "prefill_2048_ms": 3.727213,
+        "prefill_sum_ms": 16.82572,
+        "decode_k512_p50_us": 357.034
+      },
+      {
+        "rank": 2,
+        "prefill_8192_ms": 13.132227,
+        "prefill_2048_ms": 3.862573,
+        "prefill_sum_ms": 16.9948,
+        "decode_k512_p50_us": 355.555
+      },
+      {
+        "rank": 3,
+        "prefill_8192_ms": 13.127226,
+        "prefill_2048_ms": 3.754373,
+        "prefill_sum_ms": 16.881599,
+        "decode_k512_p50_us": 356.114
+      }
+    ]
+  },
+  "output_hashes_match": true,
+  "requests": {
+    "before": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f",
+      "suffix_seed": 1000,
+      "finish_reason": "length"
+    },
+    "after": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f",
+      "suffix_seed": 1000,
+      "finish_reason": "length"
+    }
+  }
+}
