@@ -1,0 +1,13 @@
+{
+  "commit": "ba4ac34fdba3d5a435059e7e0f522662eeba272b",
+  "command": "bash .github/scripts/run_unit_tests.sh",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.3",
+  "gpu_devices": 0,
+  "aiter_installed": false,
+  "passed": 22067,
+  "skipped": 2390,
+  "xfailed": 3,
+  "exit": 0,
+  "junit_sha256": "a29b6888a3a0fc0c9e6b01695b65bf2e63ba8eefc67687fe58c98fe4969bdb1e"
+}

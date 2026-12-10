@@ -1,0 +1,29 @@
+{
+  "commit": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
+  "command": "bash .github/scripts/run_unit_tests.sh",
+  "workers": 2,
+  "python": "3.12.3",
+  "torch": "2.15.0+cpu",
+  "aiter_installed": false,
+  "gpu_devices": 0,
+  "limits": {
+    "cpu_quota": 2.0,
+    "nice": 10,
+    "memory_gib": 12,
+    "blas_threads": 1
+  },
+  "image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+  "runner": "official local CPU precheck (unsharded)",
+  "started_utc": "2026-12-10T04:51:57.303368085Z",
+  "exit": 0,
+  "junit": {
+    "tests": "24828",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "2395",
+    "time": "716.815",
+    "timestamp": "2026-12-10T04:52:02.864509+00:00"
+  },
+  "junit_sha256": "0cd142f8f183daf1c66fe99506222491c5f5e1648b72d0891fb67c0fada7cdfd",
+  "summary": "22068 passed, 2390 skipped, 3 xfailed, 9 warnings in 717.11s (0:11:57)"
+}

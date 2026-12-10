@@ -1,5 +1,5 @@
 {
-  "sha": "d87e4c1d0a3fe2dd8e4043f015ad3c18c8d0abdf",
+  "sha": "ba4ac34fdba3d5a435059e7e0f522662eeba272b",
   "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
   "weight_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
   "layers": 40,
@@ -7,7 +7,7 @@
   "rank": 0,
   "device": "hjbog-srdc-34 GPU 7",
   "ptl": "Enabled / VECTOR,F8",
-  "ptl_samples": 20,
+  "ptl_samples": 18,
   "foreign_samples": 0,
   "shape": {
     "M": 1,
@@ -19,7 +19,7 @@
   },
   "inputs": "Actual TP4 rank-local checkpoint weight and channel scales; seeded FP8 projection activations and BF16 KV rows.",
   "baseline": "aiter.ops.gemm_op_a8w8.gemm_a8w8_bpreshuffle + ATOM rope_quant_window",
-  "candidate": "atom.model_ops.deepseek_v41.decode_query_window.decode_query_window, K64/two waves",
+  "candidate": "atom.model_ops.deepseek_v41.decode_query_window.decode_query_window, 4 wave64/workgroup, 128 GEMV CTAs of 64 columns + 1 KV CTA, two 8-byte FP8 lane packs per K64",
   "clock": "AMD GPU events on graph replays",
   "rounds": 7,
   "replays_per_round": 64,

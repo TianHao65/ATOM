@@ -1,0 +1,2276 @@
+[
+  {
+    "seed": 942,
+    "variants": [
+      "reference",
+      "current",
+      "legacy",
+      "fly"
+    ],
+    "errors": {},
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.15791860682657e-05
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 2,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.324865090486128e-05
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.15791860682657e-05
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 2,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.324865090486128e-05
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.15791860682657e-05
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 2,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.324865090486128e-05
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          }
+        }
+      },
+      {
+        "position": 139,
+        "slot": 0,
+        "batch": -1,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.15791860682657e-05
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 2,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.001953125,
+              "rmse": 2.324865090486128e-05
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 1,
+              "max_bf16_ulp": 1,
+              "max_abs": 0.000244140625,
+              "rmse": 2.8836400360887637e-06
+            }
+          }
+        }
+      }
+    ],
+    "probe_channel": {
+      "linear_channel": 639,
+      "head_channel": [
+        1,
+        127
+      ],
+      "exact_dot_fp64": 13.5029296875,
+      "x_scale": 0.019999999552965164,
+      "weight_scale": 1.0378000736236572,
+      "scaled_fp32": 0.2802668511867523,
+      "fp64_rounded_to_bf16": 0.279296875,
+      "official_before_rotation": 0.279296875,
+      "variants": {
+        "reference": 0.279296875,
+        "current": 0.28125,
+        "legacy": 0.279296875,
+        "fly": 0.279296875
+      }
+    }
+  },
+  {
+    "seed": 943,
+    "variants": [
+      "reference",
+      "current",
+      "legacy",
+      "fly"
+    ],
+    "errors": {},
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 139,
+        "slot": 0,
+        "batch": -1,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "probe_channel": {
+      "linear_channel": 639,
+      "head_channel": [
+        1,
+        127
+      ],
+      "exact_dot_fp64": -11730.7998046875,
+      "x_scale": 0.019999999552965164,
+      "weight_scale": 0.5146507620811462,
+      "scaled_fp32": -120.74530029296875,
+      "fp64_rounded_to_bf16": -120.5,
+      "official_before_rotation": -120.5,
+      "variants": {
+        "reference": -120.5,
+        "current": -120.5,
+        "legacy": -120.5,
+        "fly": -120.5
+      }
+    }
+  },
+  {
+    "seed": 944,
+    "variants": [
+      "reference",
+      "current",
+      "legacy",
+      "fly"
+    ],
+    "errors": {},
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 139,
+        "slot": 0,
+        "batch": -1,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "probe_channel": {
+      "linear_channel": 639,
+      "head_channel": [
+        1,
+        127
+      ],
+      "exact_dot_fp64": -2050.7998046875,
+      "x_scale": 0.019999999552965164,
+      "weight_scale": 0.30784523487091064,
+      "scaled_fp32": -12.626578330993652,
+      "fp64_rounded_to_bf16": -12.625,
+      "official_before_rotation": -12.625,
+      "variants": {
+        "reference": -12.625,
+        "current": -12.625,
+        "legacy": -12.625,
+        "fly": -12.625
+      }
+    }
+  },
+  {
+    "seed": 945,
+    "variants": [
+      "reference",
+      "current",
+      "legacy",
+      "fly"
+    ],
+    "errors": {},
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 139,
+        "slot": 0,
+        "batch": -1,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "probe_channel": {
+      "linear_channel": 639,
+      "head_channel": [
+        1,
+        127
+      ],
+      "exact_dot_fp64": -11093.319458007812,
+      "x_scale": 0.019999999552965164,
+      "weight_scale": 2.4577229022979736,
+      "scaled_fp32": -545.2860717773438,
+      "fp64_rounded_to_bf16": -544.0,
+      "official_before_rotation": -544.0,
+      "variants": {
+        "reference": -544.0,
+        "current": -544.0,
+        "legacy": -544.0,
+        "fly": -544.0
+      }
+    }
+  },
+  {
+    "seed": 946,
+    "variants": [
+      "reference",
+      "current",
+      "legacy",
+      "fly"
+    ],
+    "errors": {},
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 139,
+        "slot": 0,
+        "batch": -1,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "probe_channel": {
+      "linear_channel": 639,
+      "head_channel": [
+        1,
+        127
+      ],
+      "exact_dot_fp64": 7689.935302734375,
+      "x_scale": 0.019999999552965164,
+      "weight_scale": 0.12040228396654129,
+      "scaled_fp32": 18.517715454101562,
+      "fp64_rounded_to_bf16": 18.5,
+      "official_before_rotation": 18.5,
+      "variants": {
+        "reference": 18.5,
+        "current": 18.5,
+        "legacy": 18.5,
+        "fly": 18.5
+      }
+    }
+  },
+  {
+    "seed": 31415,
+    "variants": [
+      "reference",
+      "current",
+      "legacy",
+      "fly"
+    ],
+    "errors": {},
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      },
+      {
+        "position": 139,
+        "slot": 0,
+        "batch": -1,
+        "variants": {
+          "reference": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "current": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "legacy": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          },
+          "fly": {
+            "q_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "ring_vs_official": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            },
+            "q_nope_vs_fp64_rounded": {
+              "different_bits": 0,
+              "max_bf16_ulp": 0,
+              "max_abs": 0.0,
+              "rmse": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "probe_channel": {
+      "linear_channel": 639,
+      "head_channel": [
+        1,
+        127
+      ],
+      "exact_dot_fp64": 7198.45703125,
+      "x_scale": 0.019999999552965164,
+      "weight_scale": 0.38730040192604065,
+      "scaled_fp32": 55.75930404663086,
+      "fp64_rounded_to_bf16": 55.75,
+      "official_before_rotation": 55.75,
+      "variants": {
+        "reference": 55.75,
+        "current": 55.75,
+        "legacy": 55.75,
+        "fly": 55.75
+      }
+    }
+  }
+]

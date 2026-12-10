@@ -1,11 +1,11 @@
 {
   "operator": "wqb",
-  "commit": "d87e4c1d0a3fe2dd8e4043f015ad3c18c8d0abdf",
+  "commit": "ba4ac34fdba3d5a435059e7e0f522662eeba272b",
   "image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
   "command": [
     "python3",
     "-B",
-    "/operator/bench.py"
+    "/operator/bench_final.py"
   ],
   "host": "hjbog-srdc-34",
   "expected": {
