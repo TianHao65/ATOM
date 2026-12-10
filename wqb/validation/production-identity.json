@@ -1,0 +1,10 @@
+{
+  "micro": "d87e4c1d0a3fe2dd8e4043f015ad3c18c8d0abdf",
+  "serving": "0e8bb7ecc506b07da623b84dae6bc592834f0d04",
+  "atom_tree": "2a65b051d480108ce930022a5935b61d7a5ed5db",
+  "test_only_files": [
+    "tests/attentions/deepseek_v41/test_a8w4_attention.py",
+    "tests/models/deepseek_v41/test_attention_streams.py",
+    "tests/test_deepseek_v41_a8w4_attention.py"
+  ]
+}

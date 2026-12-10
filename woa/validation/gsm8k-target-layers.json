@@ -1,0 +1,108 @@
+{
+  "doc_id": 0,
+  "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+  "protocol": {
+    "until": [
+      "Question:",
+      "</s>",
+      "<|im_end|>"
+    ],
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_gen_toks": 256
+  },
+  "counts": [
+    {
+      "rank": 0,
+      "file": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043425_372.pt.trace.json.gz",
+      "sha256": "38702339836bd2de5c34797d62c609d04c5d88e1fb548866736cdab6d1e54f2f",
+      "prefill_forwards": 1,
+      "prefill_split_gemv": 0,
+      "prefill_fp8_combine": 0,
+      "decode_forwards": 58,
+      "decode_split_gemv": 2320,
+      "decode_fp8_combine": 2320,
+      "examples": {
+        "prefill": {
+          "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "gemv_grid": null,
+          "combine_grid": null
+        },
+        "decode": {
+          "scope": "decode[bs=1 tok=1 d=1]",
+          "gemv_grid": null,
+          "combine_grid": null
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "file": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043425_373.pt.trace.json.gz",
+      "sha256": "a7a1a6ab81d25b3cb649f83e1461aee7f86de5e1539751d8a4edb75a02eaeccf",
+      "prefill_forwards": 1,
+      "prefill_split_gemv": 0,
+      "prefill_fp8_combine": 0,
+      "decode_forwards": 58,
+      "decode_split_gemv": 2320,
+      "decode_fp8_combine": 2320,
+      "examples": {
+        "prefill": {
+          "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "gemv_grid": null,
+          "combine_grid": null
+        },
+        "decode": {
+          "scope": "decode[bs=1 tok=1 d=1]",
+          "gemv_grid": null,
+          "combine_grid": null
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "file": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043425_373.pt.trace.json.gz",
+      "sha256": "c96db0a6922a985ba8c61332258a878935c5fb36cf566dc607fc6070b0b7a68e",
+      "prefill_forwards": 1,
+      "prefill_split_gemv": 0,
+      "prefill_fp8_combine": 0,
+      "decode_forwards": 58,
+      "decode_split_gemv": 2320,
+      "decode_fp8_combine": 2320,
+      "examples": {
+        "prefill": {
+          "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "gemv_grid": null,
+          "combine_grid": null
+        },
+        "decode": {
+          "scope": "decode[bs=1 tok=1 d=1]",
+          "gemv_grid": null,
+          "combine_grid": null
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "file": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043425_373.pt.trace.json.gz",
+      "sha256": "fc62e5e6fb4c6c7565353446ce6f35350d96c6fd4c2b8e9593943680f1f3d6e7",
+      "prefill_forwards": 1,
+      "prefill_split_gemv": 0,
+      "prefill_fp8_combine": 0,
+      "decode_forwards": 58,
+      "decode_split_gemv": 2320,
+      "decode_fp8_combine": 2320,
+      "examples": {
+        "prefill": {
+          "scope": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "gemv_grid": null,
+          "combine_grid": null
+        },
+        "decode": {
+          "scope": "decode[bs=1 tok=1 d=1]",
+          "gemv_grid": null,
+          "combine_grid": null
+        }
+      }
+    }
+  ]
+}

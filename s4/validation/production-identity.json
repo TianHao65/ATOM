@@ -1,0 +1,6 @@
+{
+  "benchmarked": "d798ba948238b3e0d2d2896f490b4659262c4456",
+  "final": "a0dd02fa3cf47e28affbb54a90fdcaf854adde34",
+  "atom_tree": "40244531cf86d351dce104a3878cb19564e9495e",
+  "followup_test_file": "tests/models/deepseek_v41/test_indexer.py"
+}

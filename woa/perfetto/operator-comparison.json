@@ -1,0 +1,132 @@
+{
+  "phase_method": "Sum all wo_a + downstream FP8 input quant kernels per rank across the two Prefill forwards (20 + 40 layers). Take P50 of the per-step sums over the first matched M1 Decode replays. Each Decode step covers 40 layers.",
+  "before": {
+    "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+    "input_tokens": 100000,
+    "output_tokens": 24,
+    "cached_tokens": 89984,
+    "finish_reason": "length",
+    "suffix_seed": 1000,
+    "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f"
+  },
+  "after": {
+    "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+    "input_tokens": 100000,
+    "output_tokens": 24,
+    "cached_tokens": 89984,
+    "finish_reason": "length",
+    "suffix_seed": 1000,
+    "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f"
+  },
+  "rank_order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "decode_replays": {
+    "before": 23,
+    "after": 23
+  },
+  "matched_decode_replays": 23,
+  "operator": {
+    "prefill_two_chunks_ms": {
+      "before": [
+        39.64451,
+        39.647552,
+        39.609592,
+        39.732633
+      ],
+      "after": [
+        39.646551,
+        39.637352,
+        39.614992,
+        39.753387
+      ],
+      "change_after_minus_before": [
+        0.0020410000000055106,
+        -0.010199999999997544,
+        0.005400000000001626,
+        0.02075399999999661
+      ]
+    },
+    "decode_median_step_us": {
+      "before": [
+        657.562,
+        661.522,
+        650.002,
+        652.803
+      ],
+      "after": [
+        461.686,
+        463.045,
+        459.561,
+        458.681
+      ],
+      "change_after_minus_before": [
+        -195.87600000000003,
+        -198.47700000000003,
+        -190.44099999999997,
+        -194.122
+      ]
+    }
+  },
+  "source_shapes": {
+    "G": 2,
+    "K": 4096,
+    "N": 1024,
+    "M_optimized": 1
+  },
+  "before_traces": [
+    {
+      "rank": 0,
+      "file": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_040437_449.pt.trace.json.gz",
+      "sha256": "e3602fe4988825a2c5a99386f5c3fe5ee75cd4e9d92ae09e277aabb496c5ac74",
+      "bytes": 1310872
+    },
+    {
+      "rank": 1,
+      "file": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_040437_451.pt.trace.json.gz",
+      "sha256": "27cb6f7eaae8dae7b270ed72f79813cbf1bbafc2eb7e1963943bc6a5bcd83af1",
+      "bytes": 1309806
+    },
+    {
+      "rank": 2,
+      "file": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_040437_450.pt.trace.json.gz",
+      "sha256": "cc09cf1f787dbe1afb5966e525de1756e719c136cd2303d1bb5c142e56905aae",
+      "bytes": 1310992
+    },
+    {
+      "rank": 3,
+      "file": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_040437_450.pt.trace.json.gz",
+      "sha256": "2ab513595d186db516959908749cbb81bcac95dc7833f5b1851497371bf6de37",
+      "bytes": 1311607
+    }
+  ],
+  "after_traces": [
+    {
+      "rank": 0,
+      "file": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043422_819.pt.trace.json.gz",
+      "sha256": "5711b4ec61783b82ecba47868485778d034fdb191cdab3f265ce9107b600b3e8",
+      "bytes": 1292505
+    },
+    {
+      "rank": 1,
+      "file": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043422_821.pt.trace.json.gz",
+      "sha256": "ff1224b9bbec2d1bcd570d45f75741d416e7f0e5aa41bed6f1e2e7e7e212010c",
+      "bytes": 1294792
+    },
+    {
+      "rank": 2,
+      "file": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043422_823.pt.trace.json.gz",
+      "sha256": "fb66cdd53549eedd6ecd6dbf6f2adbc2b07a9fe2f681c82eea9328c218036099",
+      "bytes": 1293349
+    },
+    {
+      "rank": 3,
+      "file": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261210_043422_823.pt.trace.json.gz",
+      "sha256": "a97b04a043f7c3eb155feec65fff0a9fb876ce6ba63f0295f4b06ac3d3706195",
+      "bytes": 1294453
+    }
+  ]
+}

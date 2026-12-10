@@ -1,0 +1,83 @@
+{
+  "source_revision": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
+  "doc_id": 0,
+  "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+  "usage": {
+    "prompt_tokens": 551,
+    "completion_tokens": 58,
+    "total_tokens": 609,
+    "ttft_s": 0.2038,
+    "tpot_s": 0.0074,
+    "latency_s": 0.6235
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "original_trace_sha256": "38702339836bd2de5c34797d62c609d04c5d88e1fb548866736cdab6d1e54f2f",
+      "prefill": [
+        {
+          "separate_q_rope_window": 41
+        }
+      ],
+      "decode_steps": 58,
+      "distinct_decode_counts": [
+        {
+          "separate_q_rope_window": 40,
+          "woa_combine": 40,
+          "woa_gemv": 40
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "original_trace_sha256": "a7a1a6ab81d25b3cb649f83e1461aee7f86de5e1539751d8a4edb75a02eaeccf",
+      "prefill": [
+        {
+          "separate_q_rope_window": 41
+        }
+      ],
+      "decode_steps": 58,
+      "distinct_decode_counts": [
+        {
+          "separate_q_rope_window": 40,
+          "woa_combine": 40,
+          "woa_gemv": 40
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "original_trace_sha256": "c96db0a6922a985ba8c61332258a878935c5fb36cf566dc607fc6070b0b7a68e",
+      "prefill": [
+        {
+          "separate_q_rope_window": 41
+        }
+      ],
+      "decode_steps": 58,
+      "distinct_decode_counts": [
+        {
+          "separate_q_rope_window": 40,
+          "woa_combine": 40,
+          "woa_gemv": 40
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "original_trace_sha256": "fc62e5e6fb4c6c7565353446ce6f35350d96c6fd4c2b8e9593943680f1f3d6e7",
+      "prefill": [
+        {
+          "separate_q_rope_window": 41
+        }
+      ],
+      "decode_steps": 58,
+      "distinct_decode_counts": [
+        {
+          "separate_q_rope_window": 40,
+          "woa_combine": 40,
+          "woa_gemv": 40
+        }
+      ]
+    }
+  ]
+}
