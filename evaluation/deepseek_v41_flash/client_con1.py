@@ -15,6 +15,10 @@ import aiohttp
 import numpy as np
 
 
+MODEL = "DeepSeek-V4.1-Flash-1017-FP4PTPC"
+HOST = "127.0.0.1"
+PORT = 28657
+OUTPUT_TOKENS = 1_500
 INPUT_TOKENS = 100_000
 PREFIX_TOKENS = 90_000
 PREFIX_SEED = 42
@@ -253,18 +257,18 @@ async def benchmark(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int)
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--host", default=HOST)
+    parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--output-tokens", type=int, default=1500)
+    parser.add_argument("--output-tokens", type=int, default=OUTPUT_TOKENS)
     parser.add_argument("--check-inputs", action="store_true")
     args = parser.parse_args()
     if args.check_inputs:
         print(json.dumps({f"c1-r{index}": input_hash(prompt_ids(index)) for index in REQUEST_INDICES}, indent=2))
         return
-    if args.model is None or args.port is None or args.out is None:
-        parser.error("--model, --port and --out are required for a benchmark")
+    if args.out is None:
+        parser.error("--out is required for a benchmark")
     if not 1 <= args.port <= 65535 or args.output_tokens < 2:
         parser.error("port must be in 1..65535 and output length must allow TPOT measurement")
     asyncio.run(benchmark(args))
