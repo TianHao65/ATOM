@@ -1,0 +1,76 @@
+{
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "model_url": "https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "platform": "4 x MI308X (gfx942, 80 CU)",
+  "ptl": "Enabled / VECTOR,F8",
+  "parallelism": "TP4",
+  "speculative": "Off",
+  "pd_disaggregation": false,
+  "trackedRepos": [
+    {
+      "name": "ATOM",
+      "repo": "TianHao65/ATOM",
+      "branch": "dsv41-flash-mi308x-opt"
+    },
+    {
+      "name": "AITER",
+      "repo": "TianHao65/aiter",
+      "branch": "dsv41-flash-mi308x-opt"
+    }
+  ],
+  "stack": {
+    "atom": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
+    "aiter": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "rocm": "7.2.4",
+    "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+    "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+    "flydsl": "0.5.5",
+    "server_image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+    "transformers": "5.16.1",
+    "feature_flags": {
+      "ATOM_DSV41_DECODE_WOA_FP8": "1"
+    },
+    "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
+    "flydsl_repo": "https://github.com/ROCm/FlyDSL",
+    "lm_eval": "0.4.13",
+    "datasets": "5.2.0",
+    "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866"
+  },
+  "weekly_results": [
+    {
+      "date": "2026-12-10",
+      "key": "mi308x-tp4-mtp0-c1-100000-89984-1500-bf16kv-fp8idx",
+      "label": "MI308X TP4 C1 100K/1.5K",
+      "config": {
+        "tp": 4,
+        "mtp": 0,
+        "concurrency": 1,
+        "requests": 8,
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "kv_cache": "bf16",
+        "index_cache": "fp8"
+      },
+      "stat": "P50",
+      "source": [
+        "ATOM",
+        "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6"
+      ],
+      "pr_url": "https://github.com/ROCm/ATOM/pull/4385",
+      "run": "primary",
+      "arm": "after",
+      "ttft_ms": 585.470727005,
+      "tpot_ms": 7.052609598,
+      "qps_total": 0.089295524,
+      "qps_per_gpu": 0.022323881,
+      "e2e_ms": 11156.072500045,
+      "output_tokens_per_s": 133.943286332,
+      "evidence": "https://github.com/TianHao65/ATOM/blob/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/woa/serving/ete.json",
+      "atom_sha": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
+      "aiter_sha": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0"
+    }
+  ],
+  "guide": "deepseek-v4.1-flash-1017-evaluation-guide.md"
+}
