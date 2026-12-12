@@ -88,93 +88,134 @@ Excel 每周每个配置取 [dashboard.json](dashboard.json) 的一条 `weekly_r
 
 ## Reproduce
 
+复现 [#4385][woa]。模型和端口 `28657` 已写在脚本中。默认 TP4、C1，每条压测请求生成 1,500 个 token。每次只需给客户端指定一个新的结果目录。
+
 ### 1. 准备环境
 
-以下示例复现 #4385。使用上表镜像和独立工作目录，取本指南所在版本的 `evaluation/deepseek_v41_flash` 作为客户端目录。模型按上表版本挂到 `/models/DeepSeek-V4.1-Flash-1017-FP4PTPC`。按 digest 获取镜像并核对[实测镜像 ID][protocol]。已有对应镜像时可跳过拉取。
-
-```bash
-IMAGE=rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
-docker pull "$IMAGE"
-docker image inspect --format '{{.Id}}' "$IMAGE"
-git clone --single-branch --branch dsv41-flash-mi308x-opt https://github.com/TianHao65/ATOM.git ATOM
-git -C ATOM worktree add --detach ../before 9a59c3c087bd62af576b2edef3be3667b70f88ca
-git -C ATOM worktree add --detach ../after fdec29b7bf9d18ccd25611edac1ab40e73d20cc6
-```
-
-在宿主机只读查询 `amd-smi static --limit --bus --gpu all --json`，按 BDF 核对所选四卡。启动前立即核对利用率、显存和进程归属，只用已确认空闲的卡。全程保存每卡 PTL 和占用记录。PTL 无法核实或不符合要求时保留 pending 状态，禁止修改 PTL。
-
-### 2. 启动 ATOM
-
-先运行 before，再独立启动 after。镜像只映射所选的四个 render 设备和 `/dev/kfd`，容器内编号为 0–3。每次把对应目录只读挂到 `/app/ATOM`，共享同一份模型。通过[原实测工具](numa_exec.py)为服务进程设置 NUMA interleave。两个终端共享本机回环接口和空闲端口。
-
 <details>
-<summary>在已分配的四张卡上准备容器</summary>
+<summary>首次使用时下载镜像和两个实测版本</summary>
 
-在上一步的宿主机工作目录执行。先设置 `MODEL_DIR` 为 checkpoint 目录的绝对路径，`RENDER_NODES` 为四个已核验的 render 设备路径，用空格隔开。前台运行，退出后自动清理本次容器。
+在宿主机的空目录执行。镜像内已包含 [AITER e62e1a7e][aiter-sha]，[启动脚本](server_tp4.sh)会核对版本。
 
 ```bash
-set -euo pipefail
-ARM=before
-MODEL=DeepSeek-V4.1-Flash-1017-FP4PTPC
-read -r -a nodes <<< "${RENDER_NODES:?Set four verified render device paths}"
-test "${#nodes[@]}" = 4
-devices=()
-for device in "${nodes[@]}"; do
-  [[ "$device" =~ ^/dev/dri/renderD[0-9]+$ && -c "$device" ]]
-  devices+=("--device=$device")
-done
-docker run --rm -it --init --network=host --ipc=host --cap-add SYS_NICE \
-  --ulimit memlock=-1 --device=/dev/kfd "${devices[@]}" \
-  -e ARM="$ARM" -v "$PWD/$ARM:/app/ATOM:ro" \
-  -v "$PWD/ATOM/evaluation/deepseek_v41_flash:/evaluation:ro" \
-  -v "${MODEL_DIR:?Set checkpoint directory}:/models/$MODEL:ro" \
-  --workdir /app/ATOM --entrypoint /bin/bash "$IMAGE"
+docker pull \
+  rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
+
+git clone \
+  --single-branch \
+  --branch dsv41-flash-mi308x-opt \
+  https://github.com/TianHao65/ATOM.git
+
+git -C ATOM worktree add \
+  --detach ../before \
+  9a59c3c087bd62af576b2edef3be3667b70f88ca
+
+git -C ATOM worktree add \
+  --detach ../after \
+  fdec29b7bf9d18ccd25611edac1ab40e73d20cc6
 ```
 
 </details>
 
+启动前按 BDF 核对四张卡的 PTL、利用率、显存和进程归属。只使用已确认空闲且 PTL 为 `Enabled / VECTOR,F8` 的卡。全程保存只读记录。无法核验时标记 pending，禁止修改 PTL。
+
 <details>
-<summary>容器内的服务端命令，ARM 从宿主机传入</summary>
+<summary>宿主机启动容器，示例为优化版</summary>
+
+从上面的工作目录运行。把 `/data/models` 换成存放[模型目录][model]的父目录。四个 `renderD` 路径是原性能测试机的示例，按实际核验结果替换。容器内四张卡编号为 0–3。
+
+- **基线**用 `$PWD/before`，删掉 `--env ATOM_DSV41_DECODE_WOA_FP8=1` 这一行。
+- **优化版**用 `$PWD/after`，保留该行。
 
 ```bash
-set -euo pipefail
-[[ "$ARM" = before || "$ARM" = after ]]
-cd /app/ATOM
-test "$(git -c safe.directory=/app/aiter-test -C /app/aiter-test rev-parse HEAD)" = e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0
-MODEL=DeepSeek-V4.1-Flash-1017-FP4PTPC
-export PYTHONPATH=/app/ATOM HIP_VISIBLE_DEVICES=0,1,2,3 CUDA_VISIBLE_DEVICES=0,1,2,3
-export ATOM_DSV41_MHC_BACKEND=auto AITER_REUSE_IDENTICAL_COMM_GROUPS=1
-export ATOM_MONO_ENABLE=0 ATOM_DISABLE_MMAP=false OMP_NUM_THREADS=4
-export AITER_LOG_LEVEL=WARNING HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-export ATOM_ONLINE_QUANT_INFO_DIR="$(mktemp -d)"
-unset ATOM_DSV41_PREFILL_INDEXER_TP ATOM_DSV41_DECODE_WQ_B_Q_KV ATOM_DSV41_HIP_CSA
-unset ATOM_DSV41_DECODE_WOA_FP8 ATOM_TORCH_PROFILER_DIR
-if [ "$ARM" = after ]; then
-  export ATOM_DSV41_DECODE_WOA_FP8=1
-fi
-python3 /evaluation/numa_exec.py python3 -m atom.entrypoints.openai_server \
-  --model "/models/$MODEL" --served-model-name "$MODEL" --trust-remote-code \
-  --host 127.0.0.1 --server-port 28657 --tensor-parallel-size 4 \
-  --kv_cache_dtype bf16 --index-cache-dtype fp8 --max-model-len 102400 \
-  --max-num-seqs 64 --gpu-memory-utilization 0.85 --max-num-batched-tokens 8192 \
-  --attn-prefill-chunk-size 8192 --enable-prefix-caching --block-size 16 \
-  --state-checkpoint-interval-tokens 90000 --state-checkpoint-demand \
-  --level 0 --cudagraph-capture-sizes '[1]' \
+amd-smi static \
+  --limit \
+  --bus \
+  --gpu all \
+  --json
+```
+
+```bash
+docker run \
+  --rm \
+  -it \
+  --init \
+  --network host \
+  --ipc host \
+  --cap-add SYS_NICE \
+  --ulimit memlock=-1 \
+  --device /dev/kfd \
+  --device /dev/dri/renderD160 \
+  --device /dev/dri/renderD168 \
+  --device /dev/dri/renderD176 \
+  --device /dev/dri/renderD184 \
+  --volume "$PWD/after:/app/ATOM:ro" \
+  --env ATOM_DSV41_DECODE_WOA_FP8=1 \
+  --volume "$PWD/ATOM/evaluation/deepseek_v41_flash:/evaluation:ro" \
+  --volume /data/models:/models:ro \
+  --workdir /app/ATOM \
+  --entrypoint /bin/bash \
+  rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
+```
+
+</details>
+
+### 2. 启动 ATOM
+
+容器内执行 [server_tp4.sh](server_tp4.sh)。两版使用相同命令。
+
+```bash
+bash /evaluation/server_tp4.sh
+```
+
+<details>
+<summary>查看 TP4 服务端参数</summary>
+
+脚本通过 [numa_exec.py](numa_exec.py) 为服务进程设置 NUMA interleave。以下参数已写入脚本，启动时无需再传。
+
+```bash
+exec python3 /evaluation/numa_exec.py python3 -m atom.entrypoints.openai_server \
+  --model /models/DeepSeek-V4.1-Flash-1017-FP4PTPC \
+  --served-model-name DeepSeek-V4.1-Flash-1017-FP4PTPC \
+  --trust-remote-code \
+  --host 127.0.0.1 \
+  --server-port 28657 \
+  --tensor-parallel-size 4 \
+  --kv_cache_dtype bf16 \
+  --index-cache-dtype fp8 \
+  --max-model-len 102400 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.85 \
+  --max-num-batched-tokens 8192 \
+  --attn-prefill-chunk-size 8192 \
+  --enable-prefix-caching \
+  --block-size 16 \
+  --state-checkpoint-interval-tokens 90000 \
+  --state-checkpoint-demand \
+  --level 0 \
+  --cudagraph-capture-sizes '[1]' \
   --online_quant_config '{"layer_quant_config":{"*.ffn.experts*":"ptpc_fp8"}}'
 ```
 
 </details>
 
-### 3. 客户端和统计口径
+### 3. 运行 C1 压测
 
-从宿主机的 `ATOM/evaluation/deepseek_v41_flash` 目录运行[客户端](client_con1.py)。依赖 NumPy 和 aiohttp。为每次运行指定新的输出目录。测完 `before` 后将容器启动命令和客户端的 `ARM` 都改为 `after` 再跑一次。每次结束只清理本次启动的服务并确认端口、GPU 已释放。
+在宿主机的 `ATOM/evaluation/deepseek_v41_flash` 目录执行 [client_con1.py](client_con1.py)。依赖 NumPy 和 aiohttp。根据正在运行的服务选一条命令。
 
 ```bash
-ARM=before
-python3 client_con1.py --model DeepSeek-V4.1-Flash-1017-FP4PTPC \
-  --host 127.0.0.1 --port 28657 --output-tokens 1500 --out "timing-$ARM"
+# 基线
+python3 client_con1.py \
+  --out timing-before
 ```
+
+```bash
+# 优化版
+python3 client_con1.py \
+  --out timing-after
+```
+
+每次测完只清理本次启动的服务，确认端口和 GPU 释放后再启动下一版。
 
 - 先做算术检查，预填 90,000 tokens，再用种子 999 预热 100K / 1,500。实测使用相同前缀种子 42 和后缀种子 1000–1007。温度 0，忽略 EOS，流式返回。
 - TTFT 从发出请求到首个非空正文或推理片段。TPOT 为首片段到流结束的用时除以 1,499。E2E 到 SSE `[DONE]`。三个延迟均取 8 条请求的 P50。
@@ -202,11 +243,23 @@ python3 client_con1.py --model DeepSeek-V4.1-Flash-1017-FP4PTPC \
 <details>
 <summary>复现完整 GSM8K</summary>
 
-在独立的评估环境使用 Python 3.11 或更高版本，准备上表的评估依赖和同版 tokenizer。下载固定版本的 [GSM8K main][dataset] 两个 Parquet 文件，分别命名为 `gsm8k/train.parquet`、`gsm8k/test.parquet`。每个版本新启相同配置的服务，从同一目录使用[评估脚本](eval_gsm8k.py) 请求 `/v1/completions`。脚本核对数据、任务和提示哈希，并逐题复算两种得分。
+在 Python 3.11 或更高版本的独立评估环境中安装上表的依赖。从 `evaluation/deepseek_v41_flash` 目录运行[评估脚本](eval_gsm8k.py)，模型和 tokenizer 位于 `/models/DeepSeek-V4.1-Flash-1017-FP4PTPC`。将固定版本的 [GSM8K main][dataset] 两个文件放在以下位置。
+
+```text
+gsm8k/train.parquet
+gsm8k/test.parquet
+```
+
+每个版本单独启动服务，选择对应命令。脚本校验数据、任务和提示哈希，并逐题复算两种得分。
 
 ```bash
-ARM=before
-python3 eval_gsm8k.py "accuracy-$ARM" --cache ./gsm8k --port 28657 --concurrency 1
+# 基线
+python3 eval_gsm8k.py accuracy-before
+```
+
+```bash
+# 优化版
+python3 eval_gsm8k.py accuracy-after
 ```
 
 </details>

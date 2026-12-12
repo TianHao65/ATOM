@@ -17,6 +17,9 @@ import time
 
 
 MODEL = 'DeepSeek-V4.1-Flash-1017-FP4PTPC'
+PORT = 28657
+CACHE = Path('gsm8k')
+CONCURRENCY = 1
 LM_EVAL_VERSION = '0.4.13'
 TASK_SHA256 = '82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833'
 DATASET_REVISION = '740312add88f781978c0658806c59bc2815b9866'
@@ -93,14 +96,27 @@ def prepare_task(output, cache):
 
 def command(task_file, output, args, endpoint):
     model_args = (
-        f'model={args.model},tokenizer={args.tokenizer},tokenizer_backend=huggingface,base_url={endpoint},'
-        f'num_concurrent={args.concurrency},max_retries=3,tokenized_requests=False,trust_remote_code=True'
+        f'model={args.model},'
+        f'tokenizer={args.tokenizer},'
+        'tokenizer_backend=huggingface,'
+        f'base_url={endpoint},'
+        f'num_concurrent={args.concurrency},'
+        'max_retries=3,'
+        'tokenized_requests=False,'
+        'trust_remote_code=True'
     )
     return [
-        sys.executable, '-B', '-m', 'lm_eval', '--model', 'local-completions', '--model_args', model_args,
-        '--tasks', 'gsm8k', '--include_path', str(task_file.parent), '--num_fewshot', str(FEWSHOT),
-        '--batch_size', '1', '--seed', SEEDS, '--gen_kwargs', f'max_gen_toks={MAX_TOKENS}',
-        '--log_samples', '--output_path', str(output),
+        sys.executable, '-B', '-m', 'lm_eval',
+        '--model', 'local-completions',
+        '--model_args', model_args,
+        '--tasks', 'gsm8k',
+        '--include_path', str(task_file.parent),
+        '--num_fewshot', str(FEWSHOT),
+        '--batch_size', '1',
+        '--seed', SEEDS,
+        '--gen_kwargs', f'max_gen_toks={MAX_TOKENS}',
+        '--log_samples',
+        '--output_path', str(output),
     ]
 
 
@@ -188,9 +204,9 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--model', default=MODEL)
     parser.add_argument('--tokenizer', type=Path)
-    parser.add_argument('--port', type=int, required=True)
-    parser.add_argument('--cache', type=Path, default=Path('/bench/eval_cache'))
-    parser.add_argument('--concurrency', type=int, default=1)
+    parser.add_argument('--port', type=int, default=PORT)
+    parser.add_argument('--cache', type=Path, default=CACHE)
+    parser.add_argument('--concurrency', type=int, default=CONCURRENCY)
     parser.add_argument('--preflight', action='store_true', help='Validate frozen data and task on CPU without calling ATOM')
     args = parser.parse_args()
     if not 1 <= args.port <= 65535 or args.concurrency < 1:
