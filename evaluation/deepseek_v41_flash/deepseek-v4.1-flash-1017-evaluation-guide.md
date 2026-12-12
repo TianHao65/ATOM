@@ -2,13 +2,39 @@
 
 **MI308X × 4 · TP4 · C1 · 100K 输入 / 1,500 输出 · 命中 89,984 tokens**
 
-[周报数据 JSON](dashboard.json) · [全部 PR 对照 CSV](pr-comparisons.csv) · [运行环境](#runtime) · [复现步骤](#reproduce) · [GSM8K](#validation) · [PR 模板](#weekly-updates)
+[周报数据 JSON](dashboard.json) · [全部 PR 对照 CSV](pr-comparisons.csv) · [跟踪分支](#tracked-repositories) · [运行环境](#runtime) · [复现步骤](#reproduce) · [GSM8K](#validation) · [PR 模板](#weekly-updates)
 
 ## Dashboard
 
-2026-12-10 的周报样例取 [ROCm/ATOM #4385][woa] 首轮开启 `wo_a` 融合后的完整窗口。该版本与两个跟踪分支的初始运行代码一致。首轮和独立重启后，P50 TPOT 分别降低 **4.17%** 和 **1.12%**。
+| Field | Value |
+|---|---|
+| Project | DeepSeek-V4.1-Flash-1017 |
+| Model | [ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC][model] · `97cc9b32` |
+| Platform | 4 × AMD Instinct MI308X，gfx942，80 CU / GPU |
+| Parallelism | TP4 |
+| Speculative | Off · DSpark 关闭，MTP 0 |
+| PD disaggregation | No · Prefill 和 Decode 单机合部 |
+| Serving framework | ATOM |
+| Deployment guide | [DeepSeek-V4.1-Flash-1017 · ATOM Evaluation Guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) |
 
-| 指标 | 基线 | #4385 | 变化 |
+客户归属和 KPI 目标由项目台账维护。
+
+### Tracked repositories
+
+| 组件 | 持续跟踪的仓库和分支 | 2026-12-10 实测提交 |
+|---|---|---|
+| ATOM | [TianHao65/ATOM @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | [`fdec29b7`][woa-sha] · `ATOM_DSV41_DECODE_WOA_FP8=1` |
+| AITER | [TianHao65/aiter @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | [`e62e1a7e`][aiter-sha] · 镜像内原版 |
+
+后续优化跟踪上面两个分支的 PR 和提交。[历史 PR](#operator-prs) 提供各算子的对照数据，原始 PR 所在仓库与跟踪仓库分开记录。
+
+### Weekly performance
+
+**2026-12-07 至 2026-12-13** · 12 月 10 日实测 · [ROCm/ATOM #4385][woa] · TP4 C1 · 每组 8 条请求
+
+本周只取首轮 **After** 一列。重启复测用于核对波动。两轮 P50 TPOT 分别降低 **4.17%** 和 **1.12%**。
+
+| Metric | Before | After · #4385 | Change |
 |---|---:|---:|---:|
 | TTFT P50 (ms) | 584.79 | **585.47** | +0.12% |
 | TPOT P50 (ms/token) | 7.360 | **7.053** | −4.17% |
@@ -19,33 +45,26 @@
 
 [首轮逐请求数据][woa-run] · [独立重启复测][woa-repeat] · [计时协议][protocol] · [PTL 记录][woa-timeptl]
 
-Excel 每周每个配置取 [dashboard.json](dashboard.json) 的一条 `weekly_results`。对应 [pr-comparisons.csv](pr-comparisons.csv) 中 `weekly_source=1` 的 `*_after` 列。计算变化率时使用舍入前的数值。历史 [S0–S8 累计优化报告][history] 使用另一套运行代码，单独保留。
+[周报 JSON 原文](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) 中每周每个配置对应一条 `weekly_results`。[对照 CSV 原文](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv) 中对应行的 `weekly_source=1`，取 `*_after` 列。QPS 单位为 req/s。历史 [S0–S8 累计优化报告][history] 单独统计。
 
 ## Runtime
 
-### 持续跟踪的代码分支
-
-| 组件 | 仓库 | 长期 PR 目标分支 | 本周实测版本 |
-|---|---|---|---|
-| ATOM | [TianHao65/ATOM](https://github.com/TianHao65/ATOM) | `dsv41-flash-mi308x-opt` | [`fdec29b7`][woa-sha]，启用 `ATOM_DSV41_DECODE_WOA_FP8=1` |
-| AITER | [TianHao65/aiter](https://github.com/TianHao65/aiter) | `dsv41-flash-mi308x-opt` | [`e62e1a7e`][aiter-sha]，镜像内原版 |
-
-跟踪分支用于收集后续优化 PR。复现历史数据时，固定该行实测的两个 SHA 和开关。12 月 10 日的三项 PR 各自对比 [ROCm/ATOM main 的 `9a59c3c0`][parent]，共用同一 AITER。周报版本只包含其中的 #4385。
-
 | 组件 | 版本和用途 |
 |---|---|
-| Model | [ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC @ 97cc9b32][model]，模型和 tokenizer 同版本 |
-| Platform | AMD Instinct MI308X，gfx942，80 CU / GPU。PTL `Enabled / VECTOR,F8` |
-| Parallelism | TP4，单机 Prefill / Decode 合部，PD disaggregation 关闭，Speculative / DSpark 关闭，MTP 0 |
+| PTL | `Enabled / VECTOR,F8` |
 | Cache / MoE | BF16 KV，FP8 Indexer，128-token KV 页，按 `ptpc_fp8` 在线转换路由专家 |
 | Server | `rocm/atom-dev:nightly_202612071510`，ROCm 7.2.4，[镜像 ID、启动参数及请求种子][protocol] |
-| Framework | [PyTorch](https://github.com/pytorch/pytorch) `2.10.0+rocm7.2.4.lw.git3d3aa833`，[Transformers](https://github.com/huggingface/transformers) `5.16.1` |
-| Kernels | [Triton](https://github.com/triton-lang/triton) `3.9.0+amd.rocm7.2.0.git24d5394c`，#4385 采用 [Triton GEMV][woa-src]。镜像内 [ROCm/FlyDSL v0.5.5](https://github.com/ROCm/FlyDSL/tree/v0.5.5) 用于 #4386 的融合算子。运行记录中没有单独的 PyHIP 仓库或补丁 |
+| PyTorch / Transformers | [PyTorch](https://github.com/pytorch/pytorch) `2.10.0+rocm7.2.4.lw.git3d3aa833`，[Transformers](https://github.com/huggingface/transformers) `5.16.1` |
+| Kernels | [Triton](https://github.com/triton-lang/triton) `3.9.0+amd.rocm7.2.0.git24d5394c`，#4385 采用 [Triton GEMV][woa-src] |
+| FlyDSL | 镜像内 [ROCm/FlyDSL v0.5.5](https://github.com/ROCm/FlyDSL/tree/v0.5.5) 用于 #4386 的融合算子 |
+| MoRI / PyHIP | 这组测试没有单独指定 MoRI 或 PyHIP 仓库及版本 |
 | Evaluator | [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) `0.4.13`，[datasets](https://github.com/huggingface/datasets) `5.2.0`，[openai/gsm8k @ 740312ad][dataset] |
 
 ## Operator PRs
 
 ### 版本和算子耗时
+
+12 月 10 日的三项 PR 各自对比 [ROCm/ATOM main 的 `9a59c3c0`][parent]，共用同一 AITER。周报版本只包含其中的 #4385。
 
 点击 PR 编号查看改动，点击耗时查看各卡的测量记录。算子耗时来自单独采集的 100K / 24-token profile，取 rank 0。Prefill 合计两个 chunk，Decode 取每步 40 层合计的中位数。
 
