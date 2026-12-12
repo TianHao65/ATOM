@@ -1,150 +1,76 @@
-# DeepSeek-V4.1-Flash-1017 · ATOM Evaluation Guide
+# DeepSeek-V4.1-Flash-1017 ATOM Evaluation Guide
 
-**MI308X × 4 · TP4 · C1 · 100K 输入 / 1,500 输出 · 命中 89,984 tokens**
+Run [DeepSeek-V4.1-Flash-1017-FP4PTPC][model] on four AMD Instinct MI308X GPUs with TP4 and one request at a time.
+Each request has 100,000 input tokens, 89,984 cached tokens and 1,500 output tokens.
 
-[周报数据 JSON](dashboard.json) · [全部 PR 对照 CSV](pr-comparisons.csv) · [跟踪分支](#tracked-repositories) · [运行环境](#runtime) · [复现步骤](#reproduce) · [GSM8K](#validation) · [PR 模板](#weekly-updates)
+[Tracked repositories](#tracked-repositories) · [Dashboard](#dashboard) · [Weekly performance](#weekly-performance) · [Operator PRs](#operator-prs) · [GSM8K results](#validation) · [Dashboard JSON](dashboard.json) · [PR comparisons CSV](pr-comparisons.csv)
 
-## Dashboard
+<a name="reproduce"></a>
 
-| Field | Value |
-|---|---|
-| Project | DeepSeek-V4.1-Flash-1017 |
-| Model | [ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC][model] · `97cc9b32` |
-| Platform | 4 × AMD Instinct MI308X，gfx942，80 CU / GPU |
-| Parallelism | TP4 |
-| Speculative | Off · DSpark 关闭，MTP 0 |
-| PD disaggregation | No · Prefill 和 Decode 单机合部 |
-| Serving framework | ATOM |
-| Deployment guide | [DeepSeek-V4.1-Flash-1017 · ATOM Evaluation Guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) |
+## 1. Prepare the DeepSeek-V4.1-Flash-1017 image for MI308X (gfx942)
 
-客户归属和 KPI 目标由项目台账维护。
+### Pull the ROCm 7.2.4 image
+
+Pull `rocm/atom-dev:nightly_202612071510` by digest. The image includes AITER, Triton and FlyDSL.
+Run the host commands in this section from an empty working directory.
+
+```bash
+IMAGE=rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
+docker pull "$IMAGE"
+```
 
 ### Tracked repositories
 
-| 组件 | 持续跟踪的仓库和分支 | 2026-12-10 实测提交 |
+Track PRs and commits on these branches. The benchmark on 2026-12-10 used the following revisions.
+
+| Component | Tracking branch | Tested revision |
 |---|---|---|
-| ATOM | [TianHao65/ATOM @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | [`fdec29b7`][woa-sha] · `ATOM_DSV41_DECODE_WOA_FP8=1` |
-| AITER | [TianHao65/aiter @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | [`e62e1a7e`][aiter-sha] · 镜像内原版 |
+| ATOM | [TianHao65/ATOM @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | [`9a59c3c0`][parent] → [`fdec29b7`][woa-sha] ([#4385][woa]) |
+| AITER | [TianHao65/aiter @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | [`e62e1a7e`][aiter-sha] in both runs |
 
-后续优化跟踪上面两个分支的 PR 和提交。[历史 PR](#operator-prs) 提供各算子的对照数据，原始 PR 所在仓库与跟踪仓库分开记录。
+### Check out the ATOM baseline and candidate
 
-### Weekly performance
-
-**2026-12-07 至 2026-12-13** · 12 月 10 日实测 · [ROCm/ATOM #4385][woa] · TP4 C1 · 每组 8 条请求
-
-本周只取首轮 **After** 一列。重启复测用于核对波动。两轮 P50 TPOT 分别降低 **4.17%** 和 **1.12%**。
-
-| Metric | Before | After · #4385 | Change |
-|---|---:|---:|---:|
-| TTFT P50 (ms) | 584.79 | **585.47** | +0.12% |
-| TPOT P50 (ms/token) | 7.360 | **7.053** | −4.17% |
-| QPS total (req/s) | 0.085874 | **0.089296** | +3.98% |
-| QPS / GPU (req/s) | 0.021469 | **0.022324** | +3.98% |
-| E2E P50 (s) | 11.619 | **11.156** | −3.98% |
-| Output (tok/s) | 128.81 | **133.94** | +3.98% |
-
-[首轮逐请求数据][woa-run] · [独立重启复测][woa-repeat] · [计时协议][protocol] · [PTL 记录][woa-timeptl]
-
-[周报 JSON 原文](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) 中每周每个配置对应一条 `weekly_results`。[对照 CSV 原文](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv) 中对应行的 `weekly_source=1`，取 `*_after` 列。QPS 单位为 req/s。历史 [S0–S8 累计优化报告][history] 单独统计。
-
-## Runtime
-
-| 组件 | 版本和用途 |
-|---|---|
-| PTL | `Enabled / VECTOR,F8` |
-| Cache / MoE | BF16 KV，FP8 Indexer，128-token KV 页，按 `ptpc_fp8` 在线转换路由专家 |
-| Server | `rocm/atom-dev:nightly_202612071510`，ROCm 7.2.4，[镜像 ID、启动参数及请求种子][protocol] |
-| PyTorch / Transformers | [PyTorch](https://github.com/pytorch/pytorch) `2.10.0+rocm7.2.4.lw.git3d3aa833`，[Transformers](https://github.com/huggingface/transformers) `5.16.1` |
-| Kernels | [Triton](https://github.com/triton-lang/triton) `3.9.0+amd.rocm7.2.0.git24d5394c`，#4385 采用 [Triton GEMV][woa-src] |
-| FlyDSL | 镜像内 [ROCm/FlyDSL v0.5.5](https://github.com/ROCm/FlyDSL/tree/v0.5.5) 用于 #4386 的融合算子 |
-| MoRI / PyHIP | 这组测试没有单独指定 MoRI 或 PyHIP 仓库及版本 |
-| Evaluator | [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) `0.4.13`，[datasets](https://github.com/huggingface/datasets) `5.2.0`，[openai/gsm8k @ 740312ad][dataset] |
-
-## Operator PRs
-
-### 版本和算子耗时
-
-12 月 10 日的三项 PR 各自对比 [ROCm/ATOM main 的 `9a59c3c0`][parent]，共用同一 AITER。周报版本只包含其中的 #4385。
-
-点击 PR 编号查看改动，点击耗时查看各卡的测量记录。算子耗时来自单独采集的 100K / 24-token profile，取 rank 0。Prefill 合计两个 chunk，Decode 取每步 40 层合计的中位数。
-
-| PR 和实测 ATOM | 该次唯一打开的优化 | GPU 耗时，优化前 → 后 |
-|---|---|---:|
-| [#4384][s4] · [`5650ff55`][s4-sha] | Prefill Indexer 按行分片，含 K512 汇总 | [60.84 → 16.70 ms (−72.55%)][s4-op] |
-| [#4385][woa] · [`fdec29b7`][woa-sha] | Decode `wo_a` 分组投影融合 FP8 量化 | [657.56 → 461.69 µs (−29.79%)][woa-op] |
-| [#4386][wqb] · [`ba4ac34f`][wqb-sha] | Decode `wq_b` 融合 Q RoPE 和 KV 写入 | [410.76 → 310.80 µs (−24.34%)][wqb-op] |
-| [ATOM #1][csa] + [AITER #2][csa-aiter] · [`b27a7fec`][csa-sha] | Decode HIP CSA 融合 inverse RoPE | [1,200.99 → 573.74 µs (−52.23%)][csa-op] |
-
-### 整模结果
-
-首轮和重启复测分别使用各自的基线，三项独立 PR 的变化不能累加。每个窗口各 8 条请求，点击轮次查看原始值。#4384 两轮 TTFT 都降低了 7% 以上。#4386 的吞吐变化方向不一致。
-
-| PR | 轮次 | TTFT (ms) | TPOT (ms/token) | QPS total (req/s) |
-|---|---|---:|---:|---:|
-| [#4384][s4] | [首轮][s4-run] | 584.79 → 540.28 (−7.61%) | 7.360 → 7.032 (−4.46%) | 0.085874 → 0.090213 (+5.05%) |
-| [#4384][s4] | [复测][s4-repeat] | 584.13 → 541.62 (−7.28%) | 7.041 → 7.218 (+2.52%) | 0.089750 → 0.088141 (−1.79%) |
-| [#4385][woa] | [首轮][woa-run] | 584.79 → 585.47 (+0.12%) | 7.360 → 7.053 (−4.17%) | 0.085874 → 0.089296 (+3.98%) |
-| [#4385][woa] | [复测][woa-repeat] | 584.13 → 583.81 (−0.05%) | 7.041 → 6.962 (−1.12%) | 0.089750 → 0.090989 (+1.38%) |
-| [#4386][wqb] | [首轮][wqb-run] | 584.79 → 585.87 (+0.19%) | 7.360 → 7.278 (−1.11%) | 0.085874 → 0.087113 (+1.44%) |
-| [#4386][wqb] | [复测][wqb-repeat] | 584.13 → 585.04 (+0.16%) | 7.041 → 7.038 (−0.04%) | 0.089750 → 0.089252 (−0.55%) |
-| [CSA][csa] | [首轮][csa-run] | 586.50 → 493.08 (−15.93%) | 7.191 → 6.565 (−8.70%) | 0.087960 → 0.096682 (+9.92%) |
-
-12 月 9 日的 CSA 是一组跨仓试验，两个 PR 只记一次。两侧固定 [ATOM `b27a7fec`][csa-sha] 和 AITER `e62e1a7e` 加[兼容补丁][patch]，仅切换 `ATOM_DSV41_HIP_CSA=0/1`。补丁来自 [AITER `e91b7ada`][csa-provider]。原 PR 目标分支[缺少启动所需的接口][compat]。该次吞吐提高 9.92%，GSM8K 严格匹配少了 6 题。
-
-<details>
-<summary>源码分支、开关和评审更新</summary>
-
-| 历史来源 | TianHao65 的 PR 源分支 | 运行时开关 |
-|---|---|---|
-| #4384 | [feat/dsv41-gfx942-prefill-indexer-row-split][s4-branch] | `ATOM_DSV41_PREFILL_INDEXER_TP=1`，四个 rank 取值一致 |
-| #4385 | [perf/dsv41-gfx942-decode-woa-fp8][woa-branch] | `ATOM_DSV41_DECODE_WOA_FP8=1` |
-| #4386 | [perf/dsv41-gfx942-decode-q-kv-window][wqb-branch] | `ATOM_DSV41_DECODE_WQ_B_Q_KV=1` |
-| CSA | [ATOM feat/dsv41-gfx942-hip-csa][csa-branch] · [AITER feat/gfx942-dsv41-hip-csa][provider-branch] | `ATOM_DSV41_HIP_CSA=1` |
-
-#4384 后续 [`9f73faba`][s4-review] 增加了回归测试。#4385 后续 [`5ce88269`][woa-review] 补充了测试和版权注释，[可执行代码一致][woa-id]。上表使用实际运行的提交。
-
-</details>
-
-## Reproduce
-
-复现 [#4385][woa]。模型和端口 `28657` 已写在脚本中。默认 TP4、C1，每条压测请求生成 1,500 个 token。每次只需给客户端指定一个新的结果目录。
-
-### 1. 准备环境
-
-<details>
-<summary>首次使用时下载镜像和两个实测版本</summary>
-
-在宿主机的空目录执行。镜像内已包含 [AITER e62e1a7e][aiter-sha]，[启动脚本](server_tp4.sh)会核对版本。
+Clone the tracking branch for the evaluation scripts. Create two worktrees to keep the measured revisions fixed as the branch advances.
 
 ```bash
-docker pull \
-  rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
-
 git clone \
   --single-branch \
   --branch dsv41-flash-mi308x-opt \
   https://github.com/TianHao65/ATOM.git
 
 git -C ATOM worktree add \
-  --detach ../before \
+  --detach \
+  ../before \
   9a59c3c087bd62af576b2edef3be3667b70f88ca
 
 git -C ATOM worktree add \
-  --detach ../after \
+  --detach \
+  ../after \
   fdec29b7bf9d18ccd25611edac1ab40e73d20cc6
 ```
 
-</details>
+## 2. Set up the ATOM environment
 
-启动前按 BDF 核对四张卡的 PTL、利用率、显存和进程归属。只使用已确认空闲且 PTL 为 `Enabled / VECTOR,F8` 的卡。全程保存只读记录。无法核验时标记 pending，禁止修改 PTL。
+### Runtime
 
-<details>
-<summary>宿主机启动容器，示例为优化版</summary>
+The [server launcher](server_tp4.sh) checks the AITER commit in the image before starting ATOM.
+The [serving protocol][protocol] records the image ID, server options and request seeds.
 
-从上面的工作目录运行。把 `/data/models` 换成存放[模型目录][model]的父目录。四个 `renderD` 路径是原性能测试机的示例，按实际核验结果替换。容器内四张卡编号为 0–3。
+| Component | Version or setting |
+|---|---|
+| Checkpoint | [ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC][model] at `97cc9b32` |
+| GPUs | 4 × MI308X, gfx942, 80 CUs per GPU, PTL `Enabled / VECTOR,F8` |
+| Cache and experts | BF16 KV cache, 128-token KV pages, FP8 index cache, online `ptpc_fp8` conversion for routed experts |
+| [PyTorch](https://github.com/pytorch/pytorch) | `2.10.0+rocm7.2.4.lw.git3d3aa833` |
+| [Transformers](https://github.com/huggingface/transformers) | `5.16.1` |
+| [Triton](https://github.com/triton-lang/triton) | `3.9.0+amd.rocm7.2.0.git24d5394c` for the [grouped GEMV in #4385][woa-src] |
+| [FlyDSL](https://github.com/ROCm/FlyDSL/tree/v0.5.5) | `0.5.5` in the image, used by the separate [#4386][wqb] experiment |
+| PyHIP and MoRI | No separate repository or revision was specified for either component. |
 
-- **基线**用 `$PWD/before`，删掉 `--env ATOM_DSV41_DECODE_WOA_FP8=1` 这一行。
-- **优化版**用 `$PWD/after`，保留该行。
+### Check the GPUs on the host
+
+Before each launch, check utilization, VRAM and process ownership. Match the four idle GPUs to their PCI bus IDs and render devices.
+Record PTL state and formats with read-only queries before and throughout each run.
 
 ```bash
 amd-smi static \
@@ -154,7 +80,32 @@ amd-smi static \
   --json
 ```
 
+Use only GPUs verified as `Enabled / VECTOR,F8`. Never change PTL. If a reading is unavailable, record it as unavailable and keep the evaluation pending.
+
+### Launch the Docker container
+
+Use the same host shell as in section 1. Set `MODEL_DIR` to the directory containing the pinned checkpoint files.
+Replace the four example render devices with the ones verified above.
+
+Select **one** configuration before each launch. Start with the baseline.
+
 ```bash
+# Baseline
+ATOM_DIR="$PWD/before"
+unset ATOM_DSV41_DECODE_WOA_FP8
+```
+
+```bash
+# Candidate with fused wo_a projection and FP8 quantization
+ATOM_DIR="$PWD/after"
+export ATOM_DSV41_DECODE_WOA_FP8=1
+```
+
+Use the same Docker command for both runs. The container sees GPUs 0–3.
+
+```bash
+MODEL_DIR=/data/models/DeepSeek-V4.1-Flash-1017-FP4PTPC
+
 docker run \
   --rm \
   -it \
@@ -168,29 +119,30 @@ docker run \
   --device /dev/dri/renderD168 \
   --device /dev/dri/renderD176 \
   --device /dev/dri/renderD184 \
-  --volume "$PWD/after:/app/ATOM:ro" \
-  --env ATOM_DSV41_DECODE_WOA_FP8=1 \
+  --volume "$ATOM_DIR:/app/ATOM:ro" \
   --volume "$PWD/ATOM/evaluation/deepseek_v41_flash:/evaluation:ro" \
-  --volume /data/models:/models:ro \
+  --volume "$MODEL_DIR:/models/DeepSeek-V4.1-Flash-1017-FP4PTPC:ro" \
+  --env ATOM_DSV41_DECODE_WOA_FP8 \
   --workdir /app/ATOM \
   --entrypoint /bin/bash \
-  rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
+  "$IMAGE"
 ```
 
-</details>
+## 3. Run the single-node TP4 benchmark
 
-### 2. 启动 ATOM
+### 3.1. Launch the ATOM server
 
-容器内执行 [server_tp4.sh](server_tp4.sh)。两版使用相同命令。
+In the container, run [server_tp4.sh](server_tp4.sh). One server handles both prefill and decode.
+DSpark and MTP are off. The launcher sets the model, port and TP4 options.
 
 ```bash
 bash /evaluation/server_tp4.sh
 ```
 
 <details>
-<summary>查看 TP4 服务端参数</summary>
+<summary>Show the fixed server arguments</summary>
 
-脚本通过 [numa_exec.py](numa_exec.py) 为服务进程设置 NUMA interleave。以下参数已写入脚本，启动时无需再传。
+[numa_exec.py](numa_exec.py) interleaves memory across the NUMA nodes available to the server process.
 
 ```bash
 exec python3 /evaluation/numa_exec.py python3 -m atom.entrypoints.openai_server \
@@ -218,79 +170,210 @@ exec python3 /evaluation/numa_exec.py python3 -m atom.entrypoints.openai_server 
 
 </details>
 
-### 3. 运行 C1 压测
+### 3.2. Run the C1 client
 
-在宿主机的 `ATOM/evaluation/deepseek_v41_flash` 目录执行 [client_con1.py](client_con1.py)。依赖 NumPy 和 aiohttp。根据正在运行的服务选一条命令。
+Once the server is ready at `http://127.0.0.1:28657`, open a second host terminal in the working directory from section 1.
+The [benchmark client](client_con1.py) needs NumPy and aiohttp. Run it once for the active server.
 
 ```bash
-# 基线
+cd ATOM/evaluation/deepseek_v41_flash
+
 python3 client_con1.py \
   --out timing-before
 ```
 
+After each run, stop only your own server and exit its container. Verify that the port and GPUs are free.
+Repeat section 2 with the candidate, restart the server as in section 3.1 and run the client from the same directory.
+
 ```bash
-# 优化版
 python3 client_con1.py \
   --out timing-after
 ```
 
-每次测完只清理本次启动的服务，确认端口和 GPU 释放后再启动下一版。
+### 3.3. Check the benchmark results
 
-- 先做算术检查，预填 90,000 tokens，再用种子 999 预热 100K / 1,500。实测使用相同前缀种子 42 和后缀种子 1000–1007。温度 0，忽略 EOS，流式返回。
-- TTFT 从发出请求到首个非空正文或推理片段。TPOT 为首片段到流结束的用时除以 1,499。E2E 到 SSE `[DONE]`。三个延迟均取 8 条请求的 P50。
-- 总 QPS = 8 ÷ 整个计时窗口秒数，每卡 QPS = 总 QPS ÷ 4。输出吞吐 = 12,000 ÷ 窗口秒数。只收录客户端成功退出、`succeeded=8`、`cache_target_met=true` 且无外部争用的完整窗口。
-- 本页客户端把历史 PR 使用的中位数直接写入 `BENCHMARK.json`。核对 `requests.jsonl` 的 `c1-r0` 至 `c1-r7`。独立重启复测时更换目录，保留两轮。
-
-### 4. Profiling
-
-另启服务，设置 `ATOM_TORCH_PROFILER_DIR` 和同路径的 `--torch-profiler-dir`，执行相同预热。向 `/start_profile` 发 POST 后用种子 1000 请求 100K / 24，再向 `/stop_profile` 发 POST，保存四个 rank 的 trace。用 [#4385 的 GPU 记录][woa-op] 核对 Decode 每步 40 层的 GEMV 和 FP8 combine。此窗口仅用于算子分析。
-
-## Validation
-
-完整 GSM8K 测试集，3-shot，C1，贪心解码，温度 0，最多 256 个生成 token。每对使用相同的 checkpoint、tokenizer、评估器、题序、提示和停止规则，采样期间四卡 PTL 均为 `Enabled / VECTOR,F8`。每行按基线 → 候选列出正确数。
-
-| 优化 | strict-match | flexible-extract | 证据 |
-|---|---:|---:|---|
-| [#4384][s4] | 1220/1319 → 1224/1319 | 1220/1319 → 1225/1319 | [协议][s4-gsm8k-protocol] · [总分][s4-gsm] · [逐题][s4-gsm8k-per-question] · [PTL][s4-gsm-ptl] |
-| [#4385][woa] | 1220/1319 → 1220/1319 | 1220/1319 → 1220/1319 | [协议][woa-gsm8k-protocol] · [总分][woa-gsm] · [逐题][woa-gsm8k-per-question] · [PTL][woa-gsm-ptl] |
-| [#4386][wqb] | 1220/1319 → 1233/1319 | 1220/1319 → 1233/1319 | [协议][wqb-gsm8k-protocol] · [总分][wqb-gsm] · [逐题][wqb-gsm8k-per-question] · [PTL][wqb-gsm-ptl] |
-| [CSA][csa] | 1223/1319 → 1217/1319 | 1222/1319 → 1217/1319 | [协议][csa-gsm8k-protocol] · [总分][csa-gsm] · [逐题][csa-gsm8k-per-question] · [PTL][csa-gsm-ptl] |
-
-- [#4384 的全部短题][s4-path] 走常规 Prefill。单独在 [8,192 × 49,024 和 2,048 × 50,048 两个目标形状][s4-check] 核对了每个 rank 的 5,242,880 个 K512 索引，含 96 个 padding 行，逐项一致。
-- 独立回放第 0 题时，[#4385][woa-path]、[#4386][wqb-path] 在四个 rank 的 40 层单 token Decode 都命中优化，[CSA][csa-path] 在 Prefill 和 Decode 都命中。单题回放只说明该题的执行路径。[#4385 数值检查][woa-check] · [#4386 数值检查][wqb-check] · [CSA 目标形状][csa-check]
+Each output directory contains `BENCHMARK.json`, `metrics.csv` and `requests.jsonl`.
+Check that the client exited successfully, `succeeded=8` and `cache_target_met=true`.
+Keep all eight requests (`c1-r0` through `c1-r7`). Flag any overlap with other workloads and exclude affected windows from weekly reporting.
 
 <details>
-<summary>复现完整 GSM8K</summary>
+<summary>Warmup and metric definitions</summary>
 
-在 Python 3.11 或更高版本的独立评估环境中安装上表的依赖。从 `evaluation/deepseek_v41_flash` 目录运行[评估脚本](eval_gsm8k.py)，模型和 tokenizer 位于 `/models/DeepSeek-V4.1-Flash-1017-FP4PTPC`。将固定版本的 [GSM8K main][dataset] 两个文件放在以下位置。
+The client checks a simple arithmetic prompt, primes a 90,000-token prefix (seed 42), then warms up the full 100K/1,500 shape (suffix seed 999).
+The eight timed requests use suffix seeds 1000–1007, temperature 0, streaming and `ignore_eos=true`.
+
+- **TTFT** measures the time from request start to the first nonempty content or reasoning chunk.
+- **TPOT** is the time from that first chunk to the end of the stream divided by 1,499.
+- **E2E** measures the time from request start through the SSE `[DONE]` event.
+- **P50** applies to the three latencies. Divide 8 requests and 12,000 output tokens by the full timed window in seconds to get total QPS and output tokens/s. Divide total QPS by 4 for QPS per GPU.
+
+Use fresh output directories for the independent restart. Keep both comparisons.
+
+</details>
+
+## 4. Profiling and analysis
+
+For [#4385][woa], rank 0 spent **657.56 → 461.69 µs per decode step (−29.79%)** on `wo_a` and FP8 quantization across 40 layers.
+Inspect the [raw traces for all four ranks][woa-traces] or use `jq` to read the [per-rank comparison][woa-op].
+
+```bash
+PROFILE=https://raw.githubusercontent.com/TianHao65/ATOM/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/woa/perfetto/operator-comparison.json
+curl -fsSL "$PROFILE" |
+  jq '.operator.decode_median_step_us | {before, after}'
+```
+
+<details>
+<summary>Capture a separate 100K/24 profile</summary>
+
+1. Use a separate copy of [server_tp4.sh](server_tp4.sh) for profiling. Replace `unset ATOM_TORCH_PROFILER_DIR` with `export ATOM_TORCH_PROFILER_DIR=/trace`, add `--torch-profiler-dir /trace` to the server arguments and mount a fresh writable directory at `/trace`.
+2. On a fresh server, run only the warmup portion of [client_con1.py](client_con1.py). Stop after the cache check in `benchmark()`, before the eight timed requests. Keep the warmup at 1,500 output tokens (suffix seed 999).
+3. Send `POST /start_profile`. Issue one request with `prompt_ids(0)` (suffix seed 1000), 100,000 input tokens and 24 output tokens. Verify 89,984 cached tokens. Send `POST /stop_profile` and save all four rank traces.
+4. Sum prefill kernel times over both chunks. For decode, sum the kernel times across 40 layers per step, then take the median over matching steps. Use the unprofiled runs from section 3 for end-to-end metrics.
+
+</details>
+
+## 5. Run the GSM8K accuracy evaluation
+
+Use a fresh TP4 server for each revision. Run [eval_gsm8k.py](eval_gsm8k.py) from `ATOM/evaluation/deepseek_v41_flash` in a separate Python 3.11+ environment.
+Install [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) with its API dependencies for `local-completions`, [datasets](https://github.com/huggingface/datasets) and Transformers.
+
+```bash
+python3 -m pip install \
+  'lm-eval[api]==0.4.13' \
+  'datasets==5.2.0' \
+  'transformers==5.16.1'
+```
+
+Make the checkpoint tokenizer available at `/models/DeepSeek-V4.1-Flash-1017-FP4PTPC` in the evaluation environment.
+Save the train and test files from [openai/gsm8k at `740312ad`][dataset] under these names.
 
 ```text
 gsm8k/train.parquet
 gsm8k/test.parquet
 ```
 
-每个版本单独启动服务，选择对应命令。脚本校验数据、任务和提示哈希，并逐题复算两种得分。
+Run the command that matches the active server.
 
 ```bash
-# 基线
+# Baseline
 python3 eval_gsm8k.py accuracy-before
 ```
 
 ```bash
-# 优化版
+# Candidate
 python3 eval_gsm8k.py accuracy-after
 ```
 
-</details>
+The evaluator runs all 1,319 test questions with 3-shot prompts, greedy decoding, temperature 0, C1 and a 256-token generation cap.
+Keep the checkpoint, tokenizer, evaluator, dataset, prompts, order, stop rules and serving options fixed across each pair.
+Check `EVAL_STATUS.json` for `complete`. The evaluator verifies the task, data and prompt hashes and recomputes both exact-match scores from individual answers.
 
-## Weekly updates
+### Validation
 
-1. 后续 ATOM、AITER 算子优化分别向上面的同名分支提交 PR。每项优化在 PR 描述中列出两版 SHA、唯一变更、算子耗时、整模数据和验证链接。跨仓配套 PR 互链，共用一个测量结果。
-2. 将同配置的每轮 A/B 写入 [pr-comparisons.csv](pr-comparisons.csv)。变化百分比按 `100 × (after / before − 1)` 计算，延迟负值、吞吐正值表示改善。重启复测保留单独一行。
-3. 仅将当周选定的实测组合写入 [dashboard.json](dashboard.json)。按配置和日期区分历史记录，保留实际 SHA。多个优化合并后需另测组合效果。未测或缺少 PTL、质量证据的项目标记为 pending。
+Each cell shows correct answers **before → after**. All four MI308X GPUs reported PTL `Enabled / VECTOR,F8` throughout the scored runs.
+
+| PR | strict-match | flexible-extract | Evidence |
+|---|---:|---:|---|
+| [#4384][s4] | 1220/1319 → 1224/1319 | 1220/1319 → 1225/1319 | [Protocol][s4-gsm8k-protocol] · [Scores][s4-gsm] · [Per question][s4-gsm8k-per-question] · [PTL][s4-gsm-ptl] |
+| [#4385][woa] | 1220/1319 → 1220/1319 | 1220/1319 → 1220/1319 | [Protocol][woa-gsm8k-protocol] · [Scores][woa-gsm] · [Per question][woa-gsm8k-per-question] · [PTL][woa-gsm-ptl] |
+| [#4386][wqb] | 1220/1319 → 1233/1319 | 1220/1319 → 1233/1319 | [Protocol][wqb-gsm8k-protocol] · [Scores][wqb-gsm] · [Per question][wqb-gsm8k-per-question] · [PTL][wqb-gsm-ptl] |
+| [CSA][csa] | 1223/1319 → 1217/1319 | 1222/1319 → 1217/1319 | [Protocol][csa-gsm8k-protocol] · [Scores][csa-gsm] · [Per question][csa-gsm8k-per-question] · [PTL][csa-gsm-ptl] |
+
+- [#4384][s4-path] used the fallback for all 1,319 short prompts (289–922 tokens). At the [two target shapes][s4-check], 8,192 × 49,024 and 2,048 × 50,048, all 5,242,880 top-512 indices per rank matched, including 96 padding rows.
+- In separate replays of question 0, [#4385][woa-path] and [#4386][wqb-path] ran their optimized single-token decode kernels in all 40 layers on all four ranks. [CSA][csa-path] ran in both prefill and decode. These traces cover question 0 only. See the numerical checks for [#4385][woa-check], [#4386][wqb-check] and [CSA][csa-check].
+
+## 6. Report weekly performance and operator changes
+
+### Dashboard
+
+| Field | Value |
+|---|---|
+| Project | DeepSeek-V4.1-Flash-1017 |
+| Model | [ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC][model] · `97cc9b32` |
+| Platform | 4 × AMD Instinct MI308X (gfx942, 80 CUs per GPU) |
+| Parallelism | TP4 |
+| Speculative | Off (DSpark disabled, MTP 0) |
+| PD disaggregation | No (prefill and decode share one server) |
+| Serving framework | ATOM |
+| Deployment guide | [DeepSeek-V4.1-Flash-1017 ATOM Evaluation Guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) |
+
+Use the [tracked repositories](#tracked-repositories) for branch and revision information. Customer and KPI targets come from the project tracker.
+
+### Weekly performance
+
+**2026-12-07 to 2026-12-13** · Measured on 2026-12-10 · [ROCm/ATOM #4385][woa] · TP4, C1, 8 requests per run
+
+Use the **After** column from the primary run for this week's dashboard entry.
+The fused `wo_a` projection reduced median TPOT by **4.17%**. After an independent server restart, TPOT fell **1.12%** and total QPS rose **1.38%**.
+
+| Metric | Before | After | Change |
+|---|---:|---:|---:|
+| TTFT P50 (ms) | 584.79 | **585.47** | +0.12% |
+| TPOT P50 (ms/token) | 7.360 | **7.053** | −4.17% |
+| QPS total (req/s) | 0.085874 | **0.089296** | +3.98% |
+| QPS per GPU (req/s) | 0.021469 | **0.022324** | +3.98% |
+| E2E P50 (s) | 11.619 | **11.156** | −3.98% |
+| Output (tokens/s) | 128.81 | **133.94** | +3.98% |
+
+[Primary run][woa-run] · [Restart][woa-repeat] · [Timing protocol][protocol] · [PTL records][woa-timeptl]
+
+Read one `weekly_results` entry per week and configuration from the [raw dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json).
+The matching row in the [raw comparisons CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv) has `weekly_source=1`. Use its `*_after` values. Both files store E2E in milliseconds.
+
+### Operator PRs
+
+Each December 10 PR used the same [ATOM baseline][parent] and [AITER revision][aiter-sha].
+The weekly result includes only [#4385][woa]. The following comparisons measure each change independently.
+
+| PR and tested ATOM revision | Operator change | Rank 0 GPU time, before → after |
+|---|---|---:|
+| [#4384][s4] · [`5650ff55`][s4-sha] | Shard prefill Indexer rows across TP4 and gather top-512 indices | [60.84 → 16.70 ms (−72.55%)][s4-op] |
+| [#4385][woa] · [`fdec29b7`][woa-sha] | Fuse decode `wo_a` grouped projection and FP8 quantization | [657.56 → 461.69 µs (−29.79%)][woa-op] |
+| [#4386][wqb] · [`ba4ac34f`][wqb-sha] | Fuse decode `wq_b`, query RoPE and KV writes | [410.76 → 310.80 µs (−24.34%)][wqb-op] |
+| [ATOM #1][csa] + [AITER #2][csa-aiter] · [`b27a7fec`][csa-sha] | Fuse HIP CSA and inverse RoPE during decode | [1,200.99 → 573.74 µs (−52.23%)][csa-op] |
+
+Prefill times cover both chunks. Decode times are medians per step across 40 layers.
+The [end-to-end comparisons](pr-comparisons.csv) use eight requests per run. Each restart has its own baseline.
+[#4384][s4] reduced TTFT by more than 7% in both runs. For [#4386][wqb], the change in QPS reversed direction after restart.
+
+| PR | Run | TTFT P50 (ms) | TPOT P50 (ms/token) | Total QPS (req/s) |
+|---|---|---:|---:|---:|
+| [#4384][s4] | [Primary][s4-run] | 584.79 → 540.28 (−7.61%) | 7.360 → 7.032 (−4.46%) | 0.085874 → 0.090213 (+5.05%) |
+| [#4384][s4] | [Restart][s4-repeat] | 584.13 → 541.62 (−7.28%) | 7.041 → 7.218 (+2.52%) | 0.089750 → 0.088141 (−1.79%) |
+| [#4385][woa] | [Primary][woa-run] | 584.79 → 585.47 (+0.12%) | 7.360 → 7.053 (−4.17%) | 0.085874 → 0.089296 (+3.98%) |
+| [#4385][woa] | [Restart][woa-repeat] | 584.13 → 583.81 (−0.05%) | 7.041 → 6.962 (−1.12%) | 0.089750 → 0.090989 (+1.38%) |
+| [#4386][wqb] | [Primary][wqb-run] | 584.79 → 585.87 (+0.19%) | 7.360 → 7.278 (−1.11%) | 0.085874 → 0.087113 (+1.44%) |
+| [#4386][wqb] | [Restart][wqb-repeat] | 584.13 → 585.04 (+0.16%) | 7.041 → 7.038 (−0.04%) | 0.089750 → 0.089252 (−0.55%) |
+| [CSA][csa] | [Primary][csa-run] | 586.50 → 493.08 (−15.93%) | 7.191 → 6.565 (−8.70%) | 0.087960 → 0.096682 (+9.92%) |
+
+The December 9 CSA experiment counts once across both PRs. It increased QPS by 9.92% and reduced the GSM8K strict-match count by six.
+Both runs used [ATOM `b27a7fec`][csa-sha] and AITER `e62e1a7e` with a [compatibility patch][patch] from [`e91b7ada`][csa-provider].
+The original AITER base [lacked `spec_verify_pick`][compat]. Only `ATOM_DSV41_HIP_CSA` changed from `0` to `1`.
 
 <details>
-<summary>可复制到优化 PR 描述的英文模板</summary>
+<summary>Historical PR branches, flags and review changes</summary>
+
+| PR | Source branch | Enabled setting |
+|---|---|---|
+| [#4384][s4] | [feat/dsv41-gfx942-prefill-indexer-row-split][s4-branch] | `ATOM_DSV41_PREFILL_INDEXER_TP=1` on all ranks |
+| [#4385][woa] | [perf/dsv41-gfx942-decode-woa-fp8][woa-branch] | `ATOM_DSV41_DECODE_WOA_FP8=1` |
+| [#4386][wqb] | [perf/dsv41-gfx942-decode-q-kv-window][wqb-branch] | `ATOM_DSV41_DECODE_WQ_B_Q_KV=1` |
+| CSA | [ATOM feat/dsv41-gfx942-hip-csa][csa-branch] · [AITER feat/gfx942-dsv41-hip-csa][provider-branch] | `ATOM_DSV41_HIP_CSA=1` |
+
+After measurement, [`9f73faba`][s4-review] added regression tests for [#4384][s4].
+For [#4385][woa], [`5ce88269`][woa-review] added tests and a source header. The [executable code stayed identical][woa-id].
+The [S0–S8 cumulative report][history] used a different software stack.
+
+</details>
+
+### Weekly updates
+
+1. Target the [tracking branch](#tracked-repositories) in the relevant ATOM or AITER repository. Include a before/after table and percentage change for each optimization in the PR description. Cross-link paired PRs and count the measurement once.
+2. Add each comparison to [pr-comparisons.csv](pr-comparisons.csv), with a separate row for each restart. Compute change as `100 × (after / before − 1)`. Lower latency and higher throughput indicate improvement.
+3. Update [dashboard.json](dashboard.json) with the selected run and tested commits. Measure combined changes together before reporting a combined result. Mark incomplete evaluations and runs with missing PTL or accuracy evidence as pending.
+
+<details>
+<summary>Operator PR description template</summary>
 
 ```markdown
 ## What
@@ -311,11 +394,13 @@ Before and after ATOM / AITER SHAs, plus any patches and paired PR.
 | QPS / GPU (req/s) | | | |
 | Output (tok/s) | | | |
 
-Link both runs, per-request timings, PTL receipts and separate Prefill / Decode profiles.
+Link both runs, per-request timings and PTL receipts.
+Include before and after screenshots for prefill and decode, each with a direct Perfetto link.
 Report repeat results separately and flag any regressions or contention.
 
 ## Validation
-GSM8K strict-match and flexible-extract before and after, each out of 1,319.
+Run matched 3-shot GSM8K at C1, temperature 0, with a 256-token generation cap.
+Report strict-match and flexible-extract before and after, each out of 1,319.
 Link the protocol, aggregate scores, per-question results and PTL receipts.
 Describe dispatch coverage and link numerical checks for any fallback shapes.
 ```
@@ -373,6 +458,7 @@ Describe dispatch coverage and link numerical checks for any fallback shapes.
 [woa-sha]: https://github.com/TianHao65/ATOM/commit/fdec29b7bf9d18ccd25611edac1ab40e73d20cc6
 [woa-src]: https://github.com/TianHao65/ATOM/blob/fdec29b7bf9d18ccd25611edac1ab40e73d20cc6/atom/model_ops/deepseek_v41/woa_m1.py
 [woa-timeptl]: https://github.com/TianHao65/ATOM/blob/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/woa/serving/ete-ptl.jsonl.gz
+[woa-traces]: https://github.com/TianHao65/ATOM/tree/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/woa/perfetto
 [wqb]: https://github.com/ROCm/ATOM/pull/4386
 [wqb-branch]: https://github.com/TianHao65/ATOM/tree/perf/dsv41-gfx942-decode-q-kv-window
 [wqb-check]: https://github.com/TianHao65/ATOM/blob/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/wqb/validation/wqb.json
