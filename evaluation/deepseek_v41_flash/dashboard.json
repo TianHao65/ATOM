@@ -1,4 +1,8 @@
 {
+  "project_name": "DeepSeek-V4.1-Flash-1017",
+  "serving_framework": "ATOM",
+  "guide_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md",
+  "comparisons_url": "https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv",
   "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
   "model_url": "https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36",
   "platform": "4 x MI308X (gfx942, 80 CU)",
@@ -10,12 +14,14 @@
     {
       "name": "ATOM",
       "repo": "TianHao65/ATOM",
-      "branch": "dsv41-flash-mi308x-opt"
+      "branch": "dsv41-flash-mi308x-opt",
+      "branch_url": "https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt"
     },
     {
       "name": "AITER",
       "repo": "TianHao65/aiter",
-      "branch": "dsv41-flash-mi308x-opt"
+      "branch": "dsv41-flash-mi308x-opt",
+      "branch_url": "https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt"
     }
   ],
   "stack": {
@@ -69,7 +75,9 @@
       "output_tokens_per_s": 133.943286332,
       "evidence": "https://github.com/TianHao65/ATOM/blob/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/woa/serving/ete.json",
       "atom_sha": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
-      "aiter_sha": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0"
+      "aiter_sha": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+      "week_start": "2026-12-07",
+      "week_end": "2026-12-13"
     }
   ],
   "guide": "deepseek-v4.1-flash-1017-evaluation-guide.md"
