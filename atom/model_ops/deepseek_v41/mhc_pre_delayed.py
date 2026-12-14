@@ -106,6 +106,7 @@ def pre_delayed(
     norm_eps,
     w_preshuffle_bf16=False,
     fuse_quant=False,
+    fuse_ptpc_quant=False,
     sublayer_output=None,
     post_mix=None,
     combination=None,
@@ -117,9 +118,12 @@ def pre_delayed(
     `hc_fn` is a HIP BF16 hi/lo pack when `w_preshuffle_bf16=True`,
     or the original FP32 weight otherwise (Triton, or gfx942's ASM seam for
     seams with a post, see `use_asm_seam`).
+    With `fuse_ptpc_quant`, the QKV input uses E4M3FNUZ with one FP32 scale.
     With `fuse_quant`, `normed_input` is `(bf16, fp8, e8m0_scale)` with
     row-major scales; it needs the HIP backend and `fuse_quant_supported()`.
     """
+    if fuse_ptpc_quant and (fuse_quant or w_preshuffle_bf16):
+        raise ValueError("The per-token mHC reducer requires unpacked FP32 weights")
     outputs = v41_mhc_pre_delayed(
         residual,
         pre_mix,
@@ -134,16 +138,17 @@ def pre_delayed(
         norm_eps=norm_eps,
         w_preshuffle_bf16=w_preshuffle_bf16,
         fuse_quant=fuse_quant,
+        fuse_ptpc_quant=fuse_ptpc_quant,
         sublayer_output=sublayer_output,
         post_mix=post_mix,
         combination=combination,
     )
     # Keep the guarded op's outputs flat and preserve the no-post input alias
     # outside it. Only the attention-facing wrapper groups the norm outputs.
-    if fuse_quant:
+    if fuse_quant or fuse_ptpc_quant:
         outputs, quant, scale = outputs[:-2], outputs[-2], outputs[-1]
     outputs = (residual, *outputs) if sublayer_output is None else tuple(outputs)
-    if fuse_quant:
+    if fuse_quant or fuse_ptpc_quant:
         outputs = (outputs[0], (outputs[1], quant, scale), *outputs[2:])
     return outputs
 
@@ -158,6 +163,7 @@ def _pre_delayed_fake(
     *,
     sublayer_output=None,
     fuse_quant=False,
+    fuse_ptpc_quant=False,
     **kwargs,
 ):
     *outer, hc, hidden = residual.shape
@@ -167,11 +173,24 @@ def _pre_delayed_fake(
         residual.new_empty((*outer, hc), dtype=torch.float32),
         residual.new_empty((*outer, hc, hc), dtype=torch.float32),
     ]
-    if fuse_quant:
+    if fuse_quant or fuse_ptpc_quant:
         outputs.extend(
             [
-                residual.new_empty((*outer, hidden), dtype=torch.float8_e4m3fn),
-                residual.new_empty((*outer, hidden // 32), dtype=torch.float8_e8m0fnu),
+                residual.new_empty(
+                    (*outer, hidden),
+                    dtype=(
+                        torch.float8_e4m3fnuz
+                        if fuse_ptpc_quant
+                        else torch.float8_e4m3fn
+                    ),
+                ),
+                (
+                    residual.new_empty((*outer, 1), dtype=torch.float32)
+                    if fuse_ptpc_quant
+                    else residual.new_empty(
+                        (*outer, hidden // 32), dtype=torch.float8_e8m0fnu
+                    )
+                ),
             ]
         )
     return (
@@ -195,6 +214,7 @@ def v41_mhc_pre_delayed(
     norm_eps: float,
     w_preshuffle_bf16: bool = False,
     fuse_quant: bool = False,
+    fuse_ptpc_quant: bool = False,
     sublayer_output: torch.Tensor | None = None,
     post_mix: torch.Tensor | None = None,
     combination: torch.Tensor | None = None,
@@ -214,7 +234,12 @@ def v41_mhc_pre_delayed(
     # mega_mhc for a packed BF16 fn (HIP, gfx950/gfx1250), or for a raw FP32 fn
     # on gfx942 where it runs AITER's ASM seam and RMSNorm. fuse_quant implies
     # w_preshuffle_bf16, so the ASM branch always resolves to BF16.
-    if w_preshuffle_bf16 or (with_post and use_asm_seam(hc_mult, hidden)):
+    if fuse_ptpc_quant:
+        # Keep the ordinary ASM dispatch for FFN and all other shapes.
+        from atom.model_ops.deepseek_v41.qkv_quant_mhc import (
+            mhc_fused_post_pre_delayed_rmsnorm as kernel,
+        )
+    elif w_preshuffle_bf16 or (with_post and use_asm_seam(hc_mult, hidden)):
         kernel = mega_mhc
         options["out_dtype"] = "mxfp8" if fuse_quant else "bf16"
         if w_preshuffle_bf16:
@@ -241,7 +266,7 @@ def v41_mhc_pre_delayed(
         norm_eps=norm_eps,
         **options,
     )
-    if fuse_quant:
+    if fuse_quant or fuse_ptpc_quant:
         normed, quant, scale = normed
     outputs = [
         normed.view(*outer, hidden),
@@ -249,11 +274,15 @@ def v41_mhc_pre_delayed(
         post.view(*outer, hc_mult),
         comb.view(*outer, hc_mult, hc_mult),
     ]
-    if fuse_quant:
+    if fuse_quant or fuse_ptpc_quant:
         outputs.extend(
             [
                 quant.view(*outer, hidden),
-                scale.view(torch.float8_e8m0fnu).view(*outer, hidden // 32),
+                (
+                    scale.view(*outer, 1)
+                    if fuse_ptpc_quant
+                    else scale.view(torch.float8_e8m0fnu).view(*outer, hidden // 32)
+                ),
             ]
         )
     return outputs if not with_post else [new_residual.view_as(residual), *outputs]
