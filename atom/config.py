@@ -4186,6 +4186,12 @@ class Config:
         factors.append(self.index_cache_dtype)
         if envs.ATOM_DSV41_DECODE_WOA_FP8:
             factors.append("dsv41_decode_woa_fp8")
+        if (
+            envs.ATOM_DSV41_PREFILL_INDEXER_TP
+            and getattr(self.hf_config, "model_type", None) == "deepseek_v41_text"
+            and self.tensor_parallel_size == 4
+        ):
+            factors.append("dsv41_prefill_indexer_tp")
         # DeepSeek-V4.1 decoder SWA bounded replay compiles the backbone as two
         # graphs (early + late layers) instead of one; both compile under the
         # `backbone` tag, so the flag must key the artifacts.
