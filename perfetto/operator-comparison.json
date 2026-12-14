@@ -1,0 +1,2335 @@
+{
+  "arms": {
+    "before": {
+      "request": {
+        "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "aae0adb0d9aa9cb00d8c510ce6a6f385ef5dde387c76d3f4a80b59ec3252b448",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 24,
+        "finish_reason": "length"
+      },
+      "ranks": [
+        {
+          "rank": 0,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_918.pt.trace.json.gz",
+          "sha256": "722d265b5c7d4743067ac1258f74966da03b0881a4afdc2973293a400847dc24",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9359154,
+              "layer9_ns": 476279,
+              "layer9_calls_ns": [
+                43879,
+                398320,
+                34080
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2711753,
+              "layer9_ns": 139797,
+              "layer9_calls_ns": [
+                13719,
+                114399,
+                11679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 591241,
+              "layer9_ns": 14797,
+              "layer9_calls_ns": [
+                4559,
+                5559,
+                4679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588126,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4599,
+                5479,
+                4679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588843,
+              "layer9_ns": 15077,
+              "layer9_calls_ns": [
+                4639,
+                5519,
+                4919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589325,
+              "layer9_ns": 14758,
+              "layer9_calls_ns": [
+                4519,
+                5559,
+                4680
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590204,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4599,
+                5439,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588843,
+              "layer9_ns": 14557,
+              "layer9_calls_ns": [
+                4479,
+                5439,
+                4639
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589284,
+              "layer9_ns": 14677,
+              "layer9_calls_ns": [
+                4399,
+                5519,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587522,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4359,
+                5439,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588844,
+              "layer9_ns": 14877,
+              "layer9_calls_ns": [
+                4439,
+                5599,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588045,
+              "layer9_ns": 14837,
+              "layer9_calls_ns": [
+                4399,
+                5599,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586322,
+              "layer9_ns": 14677,
+              "layer9_calls_ns": [
+                4399,
+                5479,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588045,
+              "layer9_ns": 14517,
+              "layer9_calls_ns": [
+                4279,
+                5479,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587524,
+              "layer9_ns": 14837,
+              "layer9_calls_ns": [
+                4399,
+                5599,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588481,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4439,
+                5519,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588445,
+              "layer9_ns": 14797,
+              "layer9_calls_ns": [
+                4479,
+                5519,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588043,
+              "layer9_ns": 14437,
+              "layer9_calls_ns": [
+                4359,
+                5439,
+                4639
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588245,
+              "layer9_ns": 14917,
+              "layer9_calls_ns": [
+                4639,
+                5519,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587963,
+              "layer9_ns": 14597,
+              "layer9_calls_ns": [
+                4359,
+                5559,
+                4679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588044,
+              "layer9_ns": 14598,
+              "layer9_calls_ns": [
+                4359,
+                5559,
+                4680
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587766,
+              "layer9_ns": 14877,
+              "layer9_calls_ns": [
+                4399,
+                5479,
+                4999
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590243,
+              "layer9_ns": 14797,
+              "layer9_calls_ns": [
+                4639,
+                5399,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589085,
+              "layer9_ns": 14677,
+              "layer9_calls_ns": [
+                4279,
+                5639,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587524,
+              "layer9_ns": 14797,
+              "layer9_calls_ns": [
+                4399,
+                5599,
+                4799
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 12.070907,
+          "layer9_p50_us": 14.757,
+          "decode_p50_us": 588.245
+        },
+        {
+          "rank": 1,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_918.pt.trace.json.gz",
+          "sha256": "9c2f1e81038c5fb55d04113548349fc9ddbf5904baa25499267cb7caecab15cd",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9363233,
+              "layer9_ns": 477359,
+              "layer9_calls_ns": [
+                42239,
+                401001,
+                34119
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2720675,
+              "layer9_ns": 140078,
+              "layer9_calls_ns": [
+                13879,
+                115280,
+                10919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589843,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4559,
+                5399,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587325,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4319,
+                5599,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588522,
+              "layer9_ns": 14677,
+              "layer9_calls_ns": [
+                4399,
+                5559,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590521,
+              "layer9_ns": 14677,
+              "layer9_calls_ns": [
+                4799,
+                5159,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589445,
+              "layer9_ns": 14558,
+              "layer9_calls_ns": [
+                4440,
+                5399,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588805,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4439,
+                5519,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589842,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4399,
+                5479,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588603,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4399,
+                5319,
+                4919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588725,
+              "layer9_ns": 14917,
+              "layer9_calls_ns": [
+                4359,
+                5679,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589642,
+              "layer9_ns": 14477,
+              "layer9_calls_ns": [
+                4399,
+                5359,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587882,
+              "layer9_ns": 14597,
+              "layer9_calls_ns": [
+                4359,
+                5519,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589446,
+              "layer9_ns": 14518,
+              "layer9_calls_ns": [
+                4280,
+                5479,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 585885,
+              "layer9_ns": 14437,
+              "layer9_calls_ns": [
+                4319,
+                5439,
+                4679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587722,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4399,
+                5639,
+                4679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586841,
+              "layer9_ns": 14597,
+              "layer9_calls_ns": [
+                4399,
+                5519,
+                4679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 583804,
+              "layer9_ns": 14557,
+              "layer9_calls_ns": [
+                4479,
+                5479,
+                4599
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 583323,
+              "layer9_ns": 14277,
+              "layer9_calls_ns": [
+                4199,
+                5559,
+                4519
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589124,
+              "layer9_ns": 14477,
+              "layer9_calls_ns": [
+                4399,
+                5359,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589082,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4399,
+                5439,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587563,
+              "layer9_ns": 14557,
+              "layer9_calls_ns": [
+                4319,
+                5479,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587366,
+              "layer9_ns": 14397,
+              "layer9_calls_ns": [
+                4319,
+                5359,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589126,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4399,
+                5519,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589762,
+              "layer9_ns": 14517,
+              "layer9_calls_ns": [
+                4319,
+                5479,
+                4719
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 12.083908,
+          "layer9_p50_us": 14.597,
+          "decode_p50_us": 588.725
+        },
+        {
+          "rank": 2,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_918.pt.trace.json.gz",
+          "sha256": "04ce32132431ead2cb1affbcf4e102f011e7193f7cd131b9a1430d7e4052ad25",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9377554,
+              "layer9_ns": 473039,
+              "layer9_calls_ns": [
+                41759,
+                397320,
+                33960
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2655988,
+              "layer9_ns": 132517,
+              "layer9_calls_ns": [
+                13439,
+                108639,
+                10439
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587762,
+              "layer9_ns": 15157,
+              "layer9_calls_ns": [
+                4639,
+                5639,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588083,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4439,
+                5519,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587161,
+              "layer9_ns": 14677,
+              "layer9_calls_ns": [
+                4359,
+                5439,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588527,
+              "layer9_ns": 14677,
+              "layer9_calls_ns": [
+                4439,
+                5479,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587963,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4479,
+                5439,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587362,
+              "layer9_ns": 15037,
+              "layer9_calls_ns": [
+                4679,
+                5519,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588124,
+              "layer9_ns": 14917,
+              "layer9_calls_ns": [
+                4479,
+                5479,
+                4959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588561,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4359,
+                5519,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586403,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4519,
+                5519,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586084,
+              "layer9_ns": 14597,
+              "layer9_calls_ns": [
+                4479,
+                5399,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 583606,
+              "layer9_ns": 14557,
+              "layer9_calls_ns": [
+                4319,
+                5479,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587842,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4399,
+                5479,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586964,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4399,
+                5519,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587766,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4359,
+                5519,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586442,
+              "layer9_ns": 14877,
+              "layer9_calls_ns": [
+                4399,
+                5439,
+                5039
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 585123,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4399,
+                5559,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586564,
+              "layer9_ns": 14957,
+              "layer9_calls_ns": [
+                4519,
+                5519,
+                4919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587962,
+              "layer9_ns": 14957,
+              "layer9_calls_ns": [
+                4679,
+                5519,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586766,
+              "layer9_ns": 14837,
+              "layer9_calls_ns": [
+                4399,
+                5679,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587362,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4439,
+                5479,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588524,
+              "layer9_ns": 14798,
+              "layer9_calls_ns": [
+                4519,
+                5520,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 587962,
+              "layer9_ns": 14597,
+              "layer9_calls_ns": [
+                4399,
+                5439,
+                4759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 586683,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4399,
+                5519,
+                4719
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 12.033542,
+          "layer9_p50_us": 14.717,
+          "decode_p50_us": 587.362
+        },
+        {
+          "rank": 3,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_919.pt.trace.json.gz",
+          "sha256": "6452e872e4e02b32c46a5498909f077cb643e21a864c6a9e491e0f5f3706e1ae",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9321032,
+              "layer9_ns": 476360,
+              "layer9_calls_ns": [
+                42439,
+                400361,
+                33560
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2700397,
+              "layer9_ns": 140038,
+              "layer9_calls_ns": [
+                13879,
+                115440,
+                10719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 593403,
+              "layer9_ns": 14837,
+              "layer9_calls_ns": [
+                4439,
+                5519,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 591004,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4439,
+                5479,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589883,
+              "layer9_ns": 15037,
+              "layer9_calls_ns": [
+                4519,
+                5679,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 592964,
+              "layer9_ns": 14917,
+              "layer9_calls_ns": [
+                4399,
+                5599,
+                4919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590203,
+              "layer9_ns": 14997,
+              "layer9_calls_ns": [
+                4639,
+                5479,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 591721,
+              "layer9_ns": 14917,
+              "layer9_calls_ns": [
+                4519,
+                5559,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588883,
+              "layer9_ns": 14917,
+              "layer9_calls_ns": [
+                4479,
+                5519,
+                4919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 591483,
+              "layer9_ns": 14877,
+              "layer9_calls_ns": [
+                4439,
+                5439,
+                4999
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590283,
+              "layer9_ns": 14797,
+              "layer9_calls_ns": [
+                4399,
+                5519,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 591804,
+              "layer9_ns": 14877,
+              "layer9_calls_ns": [
+                4359,
+                5599,
+                4919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588963,
+              "layer9_ns": 14638,
+              "layer9_calls_ns": [
+                4359,
+                5479,
+                4800
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588405,
+              "layer9_ns": 14957,
+              "layer9_calls_ns": [
+                4599,
+                5479,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 591802,
+              "layer9_ns": 14917,
+              "layer9_calls_ns": [
+                4439,
+                5599,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590364,
+              "layer9_ns": 14637,
+              "layer9_calls_ns": [
+                4359,
+                5559,
+                4719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588883,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4439,
+                5479,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589603,
+              "layer9_ns": 15157,
+              "layer9_calls_ns": [
+                4479,
+                5559,
+                5119
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590923,
+              "layer9_ns": 15077,
+              "layer9_calls_ns": [
+                4559,
+                5439,
+                5079
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 588242,
+              "layer9_ns": 14717,
+              "layer9_calls_ns": [
+                4359,
+                5559,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589564,
+              "layer9_ns": 14878,
+              "layer9_calls_ns": [
+                4519,
+                5480,
+                4879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590884,
+              "layer9_ns": 14957,
+              "layer9_calls_ns": [
+                4679,
+                5479,
+                4799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 589642,
+              "layer9_ns": 14757,
+              "layer9_calls_ns": [
+                4439,
+                5479,
+                4839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 591124,
+              "layer9_ns": 14997,
+              "layer9_calls_ns": [
+                4479,
+                5599,
+                4919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 120,
+              "work_ns": 590441,
+              "layer9_ns": 15237,
+              "layer9_calls_ns": [
+                4599,
+                5599,
+                5039
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 12.021429,
+          "layer9_p50_us": 14.917,
+          "decode_p50_us": 590.364
+        }
+      ]
+    },
+    "after": {
+      "request": {
+        "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f",
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 24,
+        "finish_reason": "length"
+      },
+      "ranks": [
+        {
+          "rank": 0,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_921.pt.trace.json.gz",
+          "sha256": "b09c1e1952895ab6c0b0e62874f50c505c64eff3f731986ab074fadd2ae8c375",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9352627,
+              "layer9_ns": 460399,
+              "layer9_calls_ns": [
+                39639,
+                387001,
+                33759
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2722994,
+              "layer9_ns": 136877,
+              "layer9_calls_ns": [
+                13839,
+                112479,
+                10559
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347843,
+              "layer9_ns": 8839,
+              "layer9_calls_ns": [
+                8839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344521,
+              "layer9_ns": 8719,
+              "layer9_calls_ns": [
+                8719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344720,
+              "layer9_ns": 8639,
+              "layer9_calls_ns": [
+                8639
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 345561,
+              "layer9_ns": 8719,
+              "layer9_calls_ns": [
+                8719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 342921,
+              "layer9_ns": 8599,
+              "layer9_calls_ns": [
+                8599
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344840,
+              "layer9_ns": 8599,
+              "layer9_calls_ns": [
+                8599
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346283,
+              "layer9_ns": 8639,
+              "layer9_calls_ns": [
+                8639
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344963,
+              "layer9_ns": 8679,
+              "layer9_calls_ns": [
+                8679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 345962,
+              "layer9_ns": 8520,
+              "layer9_calls_ns": [
+                8520
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347201,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346123,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344600,
+              "layer9_ns": 8479,
+              "layer9_calls_ns": [
+                8479
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346601,
+              "layer9_ns": 8639,
+              "layer9_calls_ns": [
+                8639
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346122,
+              "layer9_ns": 8919,
+              "layer9_calls_ns": [
+                8919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 345203,
+              "layer9_ns": 8919,
+              "layer9_calls_ns": [
+                8919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346560,
+              "layer9_ns": 8839,
+              "layer9_calls_ns": [
+                8839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344723,
+              "layer9_ns": 8759,
+              "layer9_calls_ns": [
+                8759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344164,
+              "layer9_ns": 9119,
+              "layer9_calls_ns": [
+                9119
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344443,
+              "layer9_ns": 8719,
+              "layer9_calls_ns": [
+                8719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 345041,
+              "layer9_ns": 8679,
+              "layer9_calls_ns": [
+                8679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344721,
+              "layer9_ns": 8679,
+              "layer9_calls_ns": [
+                8679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344963,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344240,
+              "layer9_ns": 8479,
+              "layer9_calls_ns": [
+                8479
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 12.075621,
+          "layer9_p50_us": 8.719,
+          "decode_p50_us": 344.963
+        },
+        {
+          "rank": 1,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_921.pt.trace.json.gz",
+          "sha256": "b304ca3b1916c8adf61d5ae042fe610e8c6f42e3fad51780f73f5d1494909147",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9386829,
+              "layer9_ns": 472558,
+              "layer9_calls_ns": [
+                41719,
+                397000,
+                33839
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2660115,
+              "layer9_ns": 136477,
+              "layer9_calls_ns": [
+                13919,
+                111839,
+                10719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 350280,
+              "layer9_ns": 8999,
+              "layer9_calls_ns": [
+                8999
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 352365,
+              "layer9_ns": 9159,
+              "layer9_calls_ns": [
+                9159
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 350760,
+              "layer9_ns": 8879,
+              "layer9_calls_ns": [
+                8879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 353203,
+              "layer9_ns": 8999,
+              "layer9_calls_ns": [
+                8999
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 351482,
+              "layer9_ns": 9079,
+              "layer9_calls_ns": [
+                9079
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 351522,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 352201,
+              "layer9_ns": 9079,
+              "layer9_calls_ns": [
+                9079
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 352361,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 352683,
+              "layer9_ns": 8920,
+              "layer9_calls_ns": [
+                8920
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 353682,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 349762,
+              "layer9_ns": 9119,
+              "layer9_calls_ns": [
+                9119
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 350521,
+              "layer9_ns": 8999,
+              "layer9_calls_ns": [
+                8999
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 351920,
+              "layer9_ns": 8879,
+              "layer9_calls_ns": [
+                8879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 350841,
+              "layer9_ns": 8759,
+              "layer9_calls_ns": [
+                8759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 349644,
+              "layer9_ns": 8679,
+              "layer9_calls_ns": [
+                8679
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 350642,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 352003,
+              "layer9_ns": 8919,
+              "layer9_calls_ns": [
+                8919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 350880,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 350962,
+              "layer9_ns": 9119,
+              "layer9_calls_ns": [
+                9119
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 352083,
+              "layer9_ns": 9119,
+              "layer9_calls_ns": [
+                9119
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 353643,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 352602,
+              "layer9_ns": 8759,
+              "layer9_calls_ns": [
+                8759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 354123,
+              "layer9_ns": 9159,
+              "layer9_calls_ns": [
+                9159
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 12.046944,
+          "layer9_p50_us": 8.959,
+          "decode_p50_us": 351.92
+        },
+        {
+          "rank": 2,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_920.pt.trace.json.gz",
+          "sha256": "2a0aabac15d64ac28b3de9ffb280e140f71706aeccba0a98dfe3d04c9537479a",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9335308,
+              "layer9_ns": 467718,
+              "layer9_calls_ns": [
+                41439,
+                392320,
+                33959
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2693675,
+              "layer9_ns": 140118,
+              "layer9_calls_ns": [
+                13999,
+                114720,
+                11399
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 349527,
+              "layer9_ns": 8759,
+              "layer9_calls_ns": [
+                8759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347803,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347802,
+              "layer9_ns": 8719,
+              "layer9_calls_ns": [
+                8719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348601,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 344801,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348081,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348601,
+              "layer9_ns": 8759,
+              "layer9_calls_ns": [
+                8759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347401,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348562,
+              "layer9_ns": 8960,
+              "layer9_calls_ns": [
+                8960
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348002,
+              "layer9_ns": 8719,
+              "layer9_calls_ns": [
+                8719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348202,
+              "layer9_ns": 8839,
+              "layer9_calls_ns": [
+                8839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348242,
+              "layer9_ns": 9039,
+              "layer9_calls_ns": [
+                9039
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347122,
+              "layer9_ns": 8759,
+              "layer9_calls_ns": [
+                8759
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346160,
+              "layer9_ns": 8879,
+              "layer9_calls_ns": [
+                8879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 345123,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346922,
+              "layer9_ns": 8999,
+              "layer9_calls_ns": [
+                8999
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348203,
+              "layer9_ns": 8839,
+              "layer9_calls_ns": [
+                8839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 349001,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347601,
+              "layer9_ns": 9039,
+              "layer9_calls_ns": [
+                9039
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 345884,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348321,
+              "layer9_ns": 8839,
+              "layer9_calls_ns": [
+                8839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348762,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347362,
+              "layer9_ns": 8919,
+              "layer9_calls_ns": [
+                8919
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 12.028983,
+          "layer9_p50_us": 8.799,
+          "decode_p50_us": 348.002
+        },
+        {
+          "rank": 3,
+          "file": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_921.pt.trace.json.gz",
+          "sha256": "b1cbfa6d5c8f51fd9a4e9badd112faf87b7d26d7b76c22904ed25f13361e7885",
+          "steps": [
+            {
+              "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 9317188,
+              "layer9_ns": 479559,
+              "layer9_calls_ns": [
+                42400,
+                402480,
+                34679
+              ]
+            },
+            {
+              "scope": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "chains": 20,
+              "launches": 60,
+              "work_ns": 2664594,
+              "layer9_ns": 137598,
+              "layer9_calls_ns": [
+                13719,
+                112160,
+                11719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346601,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347280,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348401,
+              "layer9_ns": 8879,
+              "layer9_calls_ns": [
+                8879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 351360,
+              "layer9_ns": 9279,
+              "layer9_calls_ns": [
+                9279
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347122,
+              "layer9_ns": 8879,
+              "layer9_calls_ns": [
+                8879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 349444,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347401,
+              "layer9_ns": 8719,
+              "layer9_calls_ns": [
+                8719
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348603,
+              "layer9_ns": 9000,
+              "layer9_calls_ns": [
+                9000
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348081,
+              "layer9_ns": 8760,
+              "layer9_calls_ns": [
+                8760
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347360,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 349443,
+              "layer9_ns": 9039,
+              "layer9_calls_ns": [
+                9039
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348160,
+              "layer9_ns": 8919,
+              "layer9_calls_ns": [
+                8919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347882,
+              "layer9_ns": 8799,
+              "layer9_calls_ns": [
+                8799
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347722,
+              "layer9_ns": 9039,
+              "layer9_calls_ns": [
+                9039
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347881,
+              "layer9_ns": 8879,
+              "layer9_calls_ns": [
+                8879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 349604,
+              "layer9_ns": 8999,
+              "layer9_calls_ns": [
+                8999
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348042,
+              "layer9_ns": 9079,
+              "layer9_calls_ns": [
+                9079
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347202,
+              "layer9_ns": 8879,
+              "layer9_calls_ns": [
+                8879
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347922,
+              "layer9_ns": 8919,
+              "layer9_calls_ns": [
+                8919
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 346603,
+              "layer9_ns": 9199,
+              "layer9_calls_ns": [
+                9199
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 345404,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 348202,
+              "layer9_ns": 8839,
+              "layer9_calls_ns": [
+                8839
+              ]
+            },
+            {
+              "scope": "decode[bs=1 tok=1 d=1]",
+              "chains": 40,
+              "launches": 40,
+              "work_ns": 347604,
+              "layer9_ns": 8959,
+              "layer9_calls_ns": [
+                8959
+              ]
+            }
+          ],
+          "decode_replays": 23,
+          "prefill_ms": 11.981782,
+          "layer9_p50_us": 8.919,
+          "decode_p50_us": 347.882
+        }
+      ]
+    }
+  },
+  "common_decode_replays": 23,
+  "prefill_measurement": "20 large-shape dual norm, projection and window chains in each chunk; excludes bounded replay",
+  "decode_measurement": "First 23 or 24 common M1 replays; each replay has 40 layers"
+}

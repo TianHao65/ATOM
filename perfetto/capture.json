@@ -1,0 +1,158 @@
+{
+  "before": {
+    "revision": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+    "tree": "df0ae26bde16c43942aad227918fd390c04a1772",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "ptl": {
+      "4": {
+        "bdf": "0001:0b:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "5": {
+        "bdf": "0001:81:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "6": {
+        "bdf": "0001:a5:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "7": {
+        "bdf": "0001:c9:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "aae0adb0d9aa9cb00d8c510ce6a6f385ef5dde387c76d3f4a80b59ec3252b448",
+      "started_unix": 1797229772.907902,
+      "finished_unix": 1797229773.6725328
+    },
+    "timing": {
+      "window_unix": [
+        1797229772.907902,
+        1797229773.6725328
+      ],
+      "number_of_samples_inside": 0,
+      "external_context_samples_inside": 0,
+      "adjacent_unix": [
+        1797229771.0901666,
+        1797229774.3163402
+      ]
+    },
+    "traces": [
+      {
+        "rank": 0,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_918.pt.trace.json.gz",
+        "filename": "before.rank0.trace.json.gz",
+        "sha256": "722d265b5c7d4743067ac1258f74966da03b0881a4afdc2973293a400847dc24",
+        "bytes": 1280702
+      },
+      {
+        "rank": 1,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_918.pt.trace.json.gz",
+        "filename": "before.rank1.trace.json.gz",
+        "sha256": "9c2f1e81038c5fb55d04113548349fc9ddbf5904baa25499267cb7caecab15cd",
+        "bytes": 1281696
+      },
+      {
+        "rank": 2,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_918.pt.trace.json.gz",
+        "filename": "before.rank2.trace.json.gz",
+        "sha256": "04ce32132431ead2cb1affbcf4e102f011e7193f7cd131b9a1430d7e4052ad25",
+        "bytes": 1282109
+      },
+      {
+        "rank": 3,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_062933_919.pt.trace.json.gz",
+        "filename": "before.rank3.trace.json.gz",
+        "sha256": "6452e872e4e02b32c46a5498909f077cb643e21a864c6a9e491e0f5f3706e1ae",
+        "bytes": 1281883
+      }
+    ]
+  },
+  "after": {
+    "revision": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+    "tree": "3a38b4569f236e081139581aacde255593fb953b",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "ptl": {
+      "4": {
+        "bdf": "0001:0b:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "5": {
+        "bdf": "0001:81:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "6": {
+        "bdf": "0001:a5:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "7": {
+        "bdf": "0001:c9:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f",
+      "started_unix": 1797230757.9238153,
+      "finished_unix": 1797230758.679339
+    },
+    "timing": {
+      "window_unix": [
+        1797230757.9238153,
+        1797230758.679339
+      ],
+      "number_of_samples_inside": 0,
+      "external_context_samples_inside": 0,
+      "adjacent_unix": [
+        1797230756.43566,
+        1797230759.6842039
+      ]
+    },
+    "traces": [
+      {
+        "rank": 0,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_921.pt.trace.json.gz",
+        "filename": "after.rank0.trace.json.gz",
+        "sha256": "b09c1e1952895ab6c0b0e62874f50c505c64eff3f731986ab074fadd2ae8c375",
+        "bytes": 1253627
+      },
+      {
+        "rank": 1,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_921.pt.trace.json.gz",
+        "filename": "after.rank1.trace.json.gz",
+        "sha256": "b304ca3b1916c8adf61d5ae042fe610e8c6f42e3fad51780f73f5d1494909147",
+        "bytes": 1253296
+      },
+      {
+        "rank": 2,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_920.pt.trace.json.gz",
+        "filename": "after.rank2.trace.json.gz",
+        "sha256": "2a0aabac15d64ac28b3de9ffb280e140f71706aeccba0a98dfe3d04c9537479a",
+        "bytes": 1252743
+      },
+      {
+        "rank": 3,
+        "original": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261214_064558_921.pt.trace.json.gz",
+        "filename": "after.rank3.trace.json.gz",
+        "sha256": "b1cbfa6d5c8f51fd9a4e9badd112faf87b7d26d7b76c22904ed25f13361e7885",
+        "bytes": 1252828
+      }
+    ]
+  }
+}

@@ -1,0 +1,1893 @@
+{
+  "three_op_source_sha256": "36df0ceff5761fb467db7e26278a427b9cb5668a7e44549ff1a3b3ae446e0bba",
+  "protocol": {
+    "checkpoint": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "checkpoint_index_sha256": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50",
+    "sources": {
+      "chain.py": "3d64f30b6b15aab3904c1e6ffe0bbc77a9458fda9a5e316d4b44fd3026535454",
+      "fixture.py": "2328c5654b5f89c03e18f018d6b2ff0f95bf86b84d17caa133567e4f34c6f51a",
+      "checkpoint.py": "afa9a1a447d5a80d9864e821848a5f49c970c51e649e224b4f73980378f41a9e",
+      "decode_query_window.py": "da8052036fea93d94eb56fd6a4534f439b275f281bfb567aeb3ab5c829331b39"
+    },
+    "tp": 4,
+    "rank": 0,
+    "seed": 61027,
+    "rms_norm_eps": 1e-20,
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+    "flydsl": "0.5.5",
+    "inputs": "Seeded BF16 [1,1792] split into Q and KV, real layer weights.",
+    "units": "GPU microseconds per complete chain replay.",
+    "arms": {
+      "main": "DualRMSNormPerToken, wq_b and rope_quant_window",
+      "three": "DualRMSNormPerToken and original projection/window fusion",
+      "five": "Fused dual RMSNorm, Q quantization, wq_b, Q RoPE and KV ring"
+    }
+  },
+  "first": {
+    "layers": 1,
+    "layer_indices": [
+      9
+    ],
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 1,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 126,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 511,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 512,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 1022,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 1023,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 99999,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 524288,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": -1,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 100000,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      }
+    ],
+    "position": 100000,
+    "rounds": 12,
+    "orders": [
+      [
+        "main",
+        "three",
+        "five"
+      ],
+      [
+        "main",
+        "five",
+        "three"
+      ],
+      [
+        "three",
+        "main",
+        "five"
+      ],
+      [
+        "three",
+        "five",
+        "main"
+      ],
+      [
+        "five",
+        "main",
+        "three"
+      ],
+      [
+        "five",
+        "three",
+        "main"
+      ],
+      [
+        "main",
+        "three",
+        "five"
+      ],
+      [
+        "main",
+        "five",
+        "three"
+      ],
+      [
+        "three",
+        "main",
+        "five"
+      ],
+      [
+        "three",
+        "five",
+        "main"
+      ],
+      [
+        "five",
+        "main",
+        "three"
+      ],
+      [
+        "five",
+        "three",
+        "main"
+      ]
+    ],
+    "repeats": 256,
+    "summary": {
+      "main": {
+        "median_us": 16.762888990342617,
+        "cv": 0.0028251090417956847,
+        "delta_to_five_pct": -37.6857178017797
+      },
+      "three": {
+        "median_us": 15.818120911717415,
+        "cv": 0.0007508542442076423,
+        "delta_to_five_pct": -33.96387593498055
+      },
+      "five": {
+        "median_us": 10.445673950016499,
+        "cv": 0.000996742934975846
+      }
+    },
+    "raw": {
+      "main": [
+        {
+          "start": 1797230343.6328082,
+          "stop": 1797230343.6371536,
+          "us": 16.79445244371891
+        },
+        {
+          "start": 1797230343.6440947,
+          "stop": 1797230343.64843,
+          "us": 16.76742173731327
+        },
+        {
+          "start": 1797230343.659478,
+          "stop": 1797230343.6638188,
+          "us": 16.77164062857628
+        },
+        {
+          "start": 1797230343.6734672,
+          "stop": 1797230343.6777773,
+          "us": 16.656797379255295
+        },
+        {
+          "start": 1797230343.6805413,
+          "stop": 1797230343.6848874,
+          "us": 16.798511147499084
+        },
+        {
+          "start": 1797230343.6959393,
+          "stop": 1797230343.7002602,
+          "us": 16.703516244888306
+        },
+        {
+          "start": 1797230343.7002957,
+          "stop": 1797230343.7046149,
+          "us": 16.6788287460804
+        },
+        {
+          "start": 1797230343.7115448,
+          "stop": 1797230343.7158487,
+          "us": 16.693828627467155
+        },
+        {
+          "start": 1797230343.7268739,
+          "stop": 1797230343.7312117,
+          "us": 16.758356243371964
+        },
+        {
+          "start": 1797230343.7408366,
+          "stop": 1797230343.7451804,
+          "us": 16.777578741312027
+        },
+        {
+          "start": 1797230343.7479503,
+          "stop": 1797230343.752295,
+          "us": 16.79554209113121
+        },
+        {
+          "start": 1797230343.7633255,
+          "stop": 1797230343.767659,
+          "us": 16.738511621952057
+        }
+      ],
+      "three": [
+        {
+          "start": 1797230343.6371999,
+          "stop": 1797230343.6412957,
+          "us": 15.830695629119873
+        },
+        {
+          "start": 1797230343.651222,
+          "stop": 1797230343.655315,
+          "us": 15.81726223230362
+        },
+        {
+          "start": 1797230343.6553488,
+          "stop": 1797230343.6594427,
+          "us": 15.824293717741966
+        },
+        {
+          "start": 1797230343.6666062,
+          "stop": 1797230343.670696,
+          "us": 15.812573954463005
+        },
+        {
+          "start": 1797230343.6849563,
+          "stop": 1797230343.689045,
+          "us": 15.815692022442818
+        },
+        {
+          "start": 1797230343.6918108,
+          "stop": 1797230343.695902,
+          "us": 15.806792303919792
+        },
+        {
+          "start": 1797230343.7046835,
+          "stop": 1797230343.7087588,
+          "us": 15.798980370163918
+        },
+        {
+          "start": 1797230343.718614,
+          "stop": 1797230343.7227094,
+          "us": 15.825226902961731
+        },
+        {
+          "start": 1797230343.722746,
+          "stop": 1797230343.7268388,
+          "us": 15.823351219296455
+        },
+        {
+          "start": 1797230343.7339864,
+          "stop": 1797230343.7380772,
+          "us": 15.81897959113121
+        },
+        {
+          "start": 1797230343.752329,
+          "stop": 1797230343.7564228,
+          "us": 15.81554301083088
+        },
+        {
+          "start": 1797230343.7591937,
+          "stop": 1797230343.763292,
+          "us": 15.848351642489433
+        }
+      ],
+      "five": [
+        {
+          "start": 1797230343.6413555,
+          "stop": 1797230343.6440513,
+          "us": 10.43645292520523
+        },
+        {
+          "start": 1797230343.6484895,
+          "stop": 1797230343.6511884,
+          "us": 10.451609268784523
+        },
+        {
+          "start": 1797230343.663877,
+          "stop": 1797230343.666572,
+          "us": 10.434265248477459
+        },
+        {
+          "start": 1797230343.6707292,
+          "stop": 1797230343.673432,
+          "us": 10.450519621372223
+        },
+        {
+          "start": 1797230343.6778119,
+          "stop": 1797230343.6805067,
+          "us": 10.433484800159931
+        },
+        {
+          "start": 1797230343.6890793,
+          "stop": 1797230343.6917791,
+          "us": 10.440828278660774
+        },
+        {
+          "start": 1797230343.708792,
+          "stop": 1797230343.7114954,
+          "us": 10.450519621372223
+        },
+        {
+          "start": 1797230343.7158837,
+          "stop": 1797230343.7185802,
+          "us": 10.437547229230404
+        },
+        {
+          "start": 1797230343.7312458,
+          "stop": 1797230343.7339501,
+          "us": 10.465359315276146
+        },
+        {
+          "start": 1797230343.7381105,
+          "stop": 1797230343.740805,
+          "us": 10.429113171994686
+        },
+        {
+          "start": 1797230343.745215,
+          "stop": 1797230343.747915,
+          "us": 10.450984351336956
+        },
+        {
+          "start": 1797230343.7564576,
+          "stop": 1797230343.7591574,
+          "us": 10.455046780407429
+        }
+      ]
+    }
+  },
+  "all_layers": {
+    "layers": 40,
+    "layer_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "cases": [
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 1,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 126,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 127,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 128,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 511,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 512,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 1022,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 1023,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 99999,
+        "slot": 0,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 524288,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 0,
+        "slot": 0,
+        "batch": -1,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      },
+      {
+        "position": 100000,
+        "slot": 1,
+        "batch": 0,
+        "bitwise_equal": true,
+        "expected_ring_writes": {
+          "main": true,
+          "three": true,
+          "five": true
+        },
+        "comparisons": {
+          "three": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          },
+          "five": {
+            "bitwise_equal": true,
+            "mismatches": {
+              "q": 0,
+              "kv": 0,
+              "qr": 0,
+              "scale": 0
+            },
+            "max_abs": {
+              "q": 0.0,
+              "kv": 0.0,
+              "qr": 0.0,
+              "scale": 0.0
+            },
+            "errors": []
+          }
+        }
+      }
+    ],
+    "position": 100000,
+    "rounds": 12,
+    "orders": [
+      [
+        "main",
+        "three",
+        "five"
+      ],
+      [
+        "main",
+        "five",
+        "three"
+      ],
+      [
+        "three",
+        "main",
+        "five"
+      ],
+      [
+        "three",
+        "five",
+        "main"
+      ],
+      [
+        "five",
+        "main",
+        "three"
+      ],
+      [
+        "five",
+        "three",
+        "main"
+      ],
+      [
+        "main",
+        "three",
+        "five"
+      ],
+      [
+        "main",
+        "five",
+        "three"
+      ],
+      [
+        "three",
+        "main",
+        "five"
+      ],
+      [
+        "three",
+        "five",
+        "main"
+      ],
+      [
+        "five",
+        "main",
+        "three"
+      ],
+      [
+        "five",
+        "three",
+        "main"
+      ]
+    ],
+    "repeats": 64,
+    "summary": {
+      "main": {
+        "median_us": 448.38425517082214,
+        "cv": 0.0001390554480814549,
+        "delta_to_five_pct": -21.31210727298577
+      },
+      "three": {
+        "median_us": 421.831950545311,
+        "cv": 0.0013483645425861088,
+        "delta_to_five_pct": -16.359080610765687
+      },
+      "five": {
+        "median_us": 352.8241217136383,
+        "cv": 0.0009945110399611813
+      }
+    },
+    "raw": {
+      "main": [
+        {
+          "start": 1797230343.94888,
+          "stop": 1797230343.9793305,
+          "us": 448.33144545555115
+        },
+        {
+          "start": 1797230344.0320644,
+          "stop": 1797230344.0625145,
+          "us": 448.4770596027374
+        },
+        {
+          "start": 1797230344.1440222,
+          "stop": 1797230344.1744792,
+          "us": 448.35519790649414
+        },
+        {
+          "start": 1797230344.2511437,
+          "stop": 1797230344.2815905,
+          "us": 448.3720660209656
+        },
+        {
+          "start": 1797230344.3056831,
+          "stop": 1797230344.3361201,
+          "us": 448.2589364051819
+        },
+        {
+          "start": 1797230344.41763,
+          "stop": 1797230344.4480953,
+          "us": 448.47768545150757
+        },
+        {
+          "start": 1797230344.4481416,
+          "stop": 1797230344.4786057,
+          "us": 448.4545588493347
+        },
+        {
+          "start": 1797230344.5313194,
+          "stop": 1797230344.5617728,
+          "us": 448.43268394470215
+        },
+        {
+          "start": 1797230344.6433191,
+          "stop": 1797230344.6737792,
+          "us": 448.3951926231384
+        },
+        {
+          "start": 1797230344.7504904,
+          "stop": 1797230344.7809384,
+          "us": 448.37331771850586
+        },
+        {
+          "start": 1797230344.805024,
+          "stop": 1797230344.8354814,
+          "us": 448.44332337379456
+        },
+        {
+          "start": 1797230344.9169927,
+          "stop": 1797230344.947452,
+          "us": 448.369562625885
+        }
+      ],
+      "three": [
+        {
+          "start": 1797230343.9794106,
+          "stop": 1797230344.0080285,
+          "us": 421.35006189346313
+        },
+        {
+          "start": 1797230344.0865889,
+          "stop": 1797230344.1152132,
+          "us": 421.6144382953644
+        },
+        {
+          "start": 1797230344.115255,
+          "stop": 1797230344.1439753,
+          "us": 422.7769374847412
+        },
+        {
+          "start": 1797230344.198493,
+          "stop": 1797230344.2270744,
+          "us": 421.2556779384613
+        },
+        {
+          "start": 1797230344.3361785,
+          "stop": 1797230344.3648946,
+          "us": 422.76570200920105
+        },
+        {
+          "start": 1797230344.3889506,
+          "stop": 1797230344.41758,
+          "us": 421.9738245010376
+        },
+        {
+          "start": 1797230344.478647,
+          "stop": 1797230344.5072725,
+          "us": 421.63193225860596
+        },
+        {
+          "start": 1797230344.5858781,
+          "stop": 1797230344.6145053,
+          "us": 421.7563271522522
+        },
+        {
+          "start": 1797230344.6145504,
+          "stop": 1797230344.643271,
+          "us": 422.68943786621094
+        },
+        {
+          "start": 1797230344.6978137,
+          "stop": 1797230344.7264192,
+          "us": 421.6463267803192
+        },
+        {
+          "start": 1797230344.8355298,
+          "stop": 1797230344.8642533,
+          "us": 422.8781759738922
+        },
+        {
+          "start": 1797230344.8883252,
+          "stop": 1797230344.9169426,
+          "us": 421.90757393836975
+        }
+      ],
+      "five": [
+        {
+          "start": 1797230344.0080924,
+          "stop": 1797230344.0320075,
+          "us": 352.0447313785553
+        },
+        {
+          "start": 1797230344.0625577,
+          "stop": 1797230344.0865438,
+          "us": 352.8241217136383
+        },
+        {
+          "start": 1797230344.1745238,
+          "stop": 1797230344.1984487,
+          "us": 352.0703613758087
+        },
+        {
+          "start": 1797230344.2271147,
+          "stop": 1797230344.251089,
+          "us": 352.8241217136383
+        },
+        {
+          "start": 1797230344.281636,
+          "stop": 1797230344.3056295,
+          "us": 352.9534935951233
+        },
+        {
+          "start": 1797230344.3649454,
+          "stop": 1797230344.3889098,
+          "us": 352.64474153518677
+        },
+        {
+          "start": 1797230344.507316,
+          "stop": 1797230344.531263,
+          "us": 352.31974720954895
+        },
+        {
+          "start": 1797230344.561817,
+          "stop": 1797230344.5858214,
+          "us": 353.08724641799927
+        },
+        {
+          "start": 1797230344.6738243,
+          "stop": 1797230344.6977696,
+          "us": 352.3634970188141
+        },
+        {
+          "start": 1797230344.7264607,
+          "stop": 1797230344.7504432,
+          "us": 352.9385030269623
+        },
+        {
+          "start": 1797230344.780982,
+          "stop": 1797230344.8049753,
+          "us": 352.9778718948364
+        },
+        {
+          "start": 1797230344.864299,
+          "stop": 1797230344.8882778,
+          "us": 352.8716266155243
+        }
+      ]
+    }
+  },
+  "large_ring": {
+    "layer": 9,
+    "byte_offset": 4294986752,
+    "cases": [
+      {
+        "arm": "three",
+        "batch": 0,
+        "low_alias_untouched": true,
+        "non_target_rows_untouched": true,
+        "correct_write": true,
+        "comparison": {
+          "bitwise_equal": true,
+          "mismatches": {
+            "q": 0,
+            "kv": 0,
+            "qr": 0,
+            "scale": 0
+          },
+          "max_abs": {
+            "q": 0.0,
+            "kv": 0.0,
+            "qr": 0.0,
+            "scale": 0.0
+          },
+          "errors": []
+        },
+        "passed": true
+      },
+      {
+        "arm": "five",
+        "batch": 0,
+        "low_alias_untouched": true,
+        "non_target_rows_untouched": true,
+        "correct_write": true,
+        "comparison": {
+          "bitwise_equal": true,
+          "mismatches": {
+            "q": 0,
+            "kv": 0,
+            "qr": 0,
+            "scale": 0
+          },
+          "max_abs": {
+            "q": 0.0,
+            "kv": 0.0,
+            "qr": 0.0,
+            "scale": 0.0
+          },
+          "errors": []
+        },
+        "passed": true
+      },
+      {
+        "arm": "three",
+        "batch": -1,
+        "low_alias_untouched": true,
+        "non_target_rows_untouched": true,
+        "correct_write": true,
+        "comparison": {
+          "bitwise_equal": true,
+          "mismatches": {
+            "q": 0,
+            "kv": 0,
+            "qr": 0,
+            "scale": 0
+          },
+          "max_abs": {
+            "q": 0.0,
+            "kv": 0.0,
+            "qr": 0.0,
+            "scale": 0.0
+          },
+          "errors": []
+        },
+        "passed": true
+      },
+      {
+        "arm": "five",
+        "batch": -1,
+        "low_alias_untouched": true,
+        "non_target_rows_untouched": true,
+        "correct_write": true,
+        "comparison": {
+          "bitwise_equal": true,
+          "mismatches": {
+            "q": 0,
+            "kv": 0,
+            "qr": 0,
+            "scale": 0
+          },
+          "max_abs": {
+            "q": 0.0,
+            "kv": 0.0,
+            "qr": 0.0,
+            "scale": 0.0
+          },
+          "errors": []
+        },
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "passed": true
+}

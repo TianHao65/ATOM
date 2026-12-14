@@ -1,0 +1,740 @@
+[
+  {
+    "side": "before",
+    "phase": "prefill",
+    "source": "before.rank0.trace.json.gz",
+    "source_sha256": "722d265b5c7d4743067ac1258f74966da03b0881a4afdc2973293a400847dc24",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 9,
+    "sample_decode_replay": null,
+    "area_start_ns": 6372747136332229,
+    "area_end_ns": 6372747136808510,
+    "area_ns": 476281,
+    "window_start_ns": 6372747135570369,
+    "window_end_ns": 6372747137570369,
+    "anchor": {
+      "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+      "ts_ns": 6372747136332229,
+      "dur_ns": 43879,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 929,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    "selected": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6372747136332229,
+        "dur_ns": 43879,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 929,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6372747136376109,
+        "dur_ns": 398320,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 930,
+        "grid": [
+          128,
+          43,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6372747136774430,
+        "dur_ns": 34080,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 937,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6372747136332229,
+        "dur_ns": 43879,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 929,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6372747136376109,
+        "dur_ns": 398320,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 930,
+        "grid": [
+          128,
+          43,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6372747136774430,
+        "dur_ns": 34080,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 937,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected_gpu_work_ns": 476279,
+    "area_gpu_slices": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6372747136332229,
+        "dur_ns": 43879,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 929,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6372747136376109,
+        "dur_ns": 398320,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 930,
+        "grid": [
+          128,
+          43,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6372747136774430,
+        "dur_ns": 34080,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 937,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 17969,
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts": "6372747136332229",
+        "dur": "43879",
+        "track_id": 3
+      },
+      {
+        "id": 17970,
+        "name": "kernel_gemm_0",
+        "ts": "6372747136376109",
+        "dur": "398320",
+        "track_id": 3
+      },
+      {
+        "id": 18003,
+        "name": "_rope_window_kernel",
+        "ts": "6372747136774430",
+        "dur": "34080",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 65
+      }
+    ],
+    "slice_count": 48022,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6372747135570369",
+      "end": "6372747137570369"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "5273084cae3129e8f9b8e3dbd991f45101ecf916462d0ed1f5eaf51f79a2acf8"
+  },
+  {
+    "side": "before",
+    "phase": "decode",
+    "source": "before.rank0.trace.json.gz",
+    "source_sha256": "722d265b5c7d4743067ac1258f74966da03b0881a4afdc2973293a400847dc24",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 9,
+    "sample_decode_replay": 13,
+    "area_start_ns": 6372747584985419,
+    "area_end_ns": 6372747585000258,
+    "area_ns": 14839,
+    "window_start_ns": 6372747584947838,
+    "window_end_ns": 6372747585037838,
+    "anchor": {
+      "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+      "ts_ns": 6372747584985419,
+      "dur_ns": 4399,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 4818,
+      "grid": null,
+      "block": null
+    },
+    "selected": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6372747584985419,
+        "dur_ns": 4399,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6372747584989819,
+        "dur_ns": 5599,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6372747584995419,
+        "dur_ns": 4839,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6372747584985419,
+        "dur_ns": 4399,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6372747584989819,
+        "dur_ns": 5599,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6372747584995419,
+        "dur_ns": 4839,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected_gpu_work_ns": 14837,
+    "area_gpu_slices": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6372747584985419,
+        "dur_ns": 4399,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6372747584989819,
+        "dur_ns": 5599,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6372747584995419,
+        "dur_ns": 4839,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 35065,
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts": "6372747584985419",
+        "dur": "4399",
+        "track_id": 3
+      },
+      {
+        "id": 35066,
+        "name": "kernel_gemm_0",
+        "ts": "6372747584989819",
+        "dur": "5599",
+        "track_id": 3
+      },
+      {
+        "id": 35067,
+        "name": "_rope_window_kernel",
+        "ts": "6372747584995419",
+        "dur": "4839",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 65
+      }
+    ],
+    "slice_count": 48022,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6372747584947838",
+      "end": "6372747585037838"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "b80dbc7f0615e2a25fc459d59e1136a87e742927ab9809eb53055f0596b3bb5f"
+  },
+  {
+    "side": "after",
+    "phase": "prefill",
+    "source": "after.rank0.trace.json.gz",
+    "source_sha256": "b09c1e1952895ab6c0b0e62874f50c505c64eff3f731986ab074fadd2ae8c375",
+    "rank": 0,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "sample_layer": 9,
+    "sample_decode_replay": null,
+    "area_start_ns": 6373732151833151,
+    "area_end_ns": 6373732152293552,
+    "area_ns": 460401,
+    "window_start_ns": 6373732151063351,
+    "window_end_ns": 6373732153063351,
+    "anchor": {
+      "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+      "ts_ns": 6373732151833151,
+      "dur_ns": 39639,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 929,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    "selected": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6373732151833151,
+        "dur_ns": 39639,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 929,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6373732151872791,
+        "dur_ns": 387001,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 930,
+        "grid": [
+          128,
+          43,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6373732152259793,
+        "dur_ns": 33759,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 937,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6373732151833151,
+        "dur_ns": 39639,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 929,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6373732151872791,
+        "dur_ns": 387001,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 930,
+        "grid": [
+          128,
+          43,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6373732152259793,
+        "dur_ns": 33759,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 937,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected_gpu_work_ns": 460399,
+    "area_gpu_slices": [
+      {
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts_ns": 6373732151833151,
+        "dur_ns": 39639,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 929,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 6373732151872791,
+        "dur_ns": 387001,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 930,
+        "grid": [
+          128,
+          43,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "_rope_window_kernel",
+        "ts_ns": 6373732152259793,
+        "dur_ns": 33759,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 937,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 18126,
+        "name": "_ZN5aiter35fused_qk_rmsnorm_group_quant_kernelIDF16bDB8_Li256ELi8ELi1ELb0ELb0ELb0ELb0ELb1ELb1ELb0EEEvPT0_PvPT_S6_S6_PKS5_S8_S8_S8_S8_ffiiiiiiiiiiiii",
+        "ts": "6373732151833151",
+        "dur": "39639",
+        "track_id": 3
+      },
+      {
+        "id": 18127,
+        "name": "kernel_gemm_0",
+        "ts": "6373732151872791",
+        "dur": "387001",
+        "track_id": 3
+      },
+      {
+        "id": 18128,
+        "name": "_rope_window_kernel",
+        "ts": "6373732152259793",
+        "dur": "33759",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 65
+      }
+    ],
+    "slice_count": 46182,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6373732151063351",
+      "end": "6373732153063351"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "59b4611eac5e4ddc02f570345c14f8170905f8930e419732cf57d18eb8e46217"
+  },
+  {
+    "side": "after",
+    "phase": "decode",
+    "source": "after.rank0.trace.json.gz",
+    "source_sha256": "b09c1e1952895ab6c0b0e62874f50c505c64eff3f731986ab074fadd2ae8c375",
+    "rank": 0,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "sample_layer": 9,
+    "sample_decode_replay": 13,
+    "area_start_ns": 6373732596521551,
+    "area_end_ns": 6373732596530190,
+    "area_ns": 8639,
+    "window_start_ns": 6373732596480870,
+    "window_end_ns": 6373732596570870,
+    "anchor": {
+      "name": "qknr_kernel_0",
+      "ts_ns": 6373732596521551,
+      "dur_ns": 8639,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 4818,
+      "grid": null,
+      "block": null
+    },
+    "selected": [
+      {
+        "name": "qknr_kernel_0",
+        "ts_ns": 6373732596521551,
+        "dur_ns": 8639,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_events": [
+      {
+        "name": "qknr_kernel_0",
+        "ts_ns": 6373732596521551,
+        "dur_ns": 8639,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected_gpu_work_ns": 8639,
+    "area_gpu_slices": [
+      {
+        "name": "qknr_kernel_0",
+        "ts_ns": 6373732596521551,
+        "dur_ns": 8639,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4818,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 34084,
+        "name": "qknr_kernel_0",
+        "ts": "6373732596521551",
+        "dur": "8639",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 65
+      }
+    ],
+    "slice_count": 46182,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6373732596480870",
+      "end": "6373732596570870"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "e4a2629fd0aebad310f08e0caf2e8c762daa86c9af97de91ca47a934172ec938"
+  }
+]

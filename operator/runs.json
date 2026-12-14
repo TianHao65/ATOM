@@ -1,0 +1,71 @@
+[
+  {
+    "test": "chain.py",
+    "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+    "host": "hjbog-srdc-34",
+    "image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+    "admission": {
+      "3": {
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "product": "AMD Instinct MI308X",
+        "gfx": "gfx942"
+      }
+    },
+    "after": {
+      "3": {
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "product": "AMD Instinct MI308X",
+        "gfx": "gfx942"
+      }
+    },
+    "samples": 24
+  },
+  {
+    "test": "-m",
+    "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+    "host": "hjbog-srdc-34",
+    "image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+    "admission": {
+      "2": {
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "product": "AMD Instinct MI308X",
+        "gfx": "gfx942"
+      }
+    },
+    "after": {
+      "2": {
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "product": "AMD Instinct MI308X",
+        "gfx": "gfx942"
+      }
+    },
+    "samples": 24
+  },
+  {
+    "test": "matrix.py",
+    "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+    "host": "hjbog-srdc-34",
+    "image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+    "admission": {
+      "1": {
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "product": "AMD Instinct MI308X",
+        "gfx": "gfx942"
+      }
+    },
+    "after": {
+      "1": {
+        "utilization_percent": 0,
+        "vram_bytes": 297623552,
+        "product": "AMD Instinct MI308X",
+        "gfx": "gfx942"
+      }
+    },
+    "samples": 36
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "candidate": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+  "captured_separately": true,
+  "doc_id": 0,
+  "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+  "usage": {
+    "prompt_tokens": 551,
+    "completion_tokens": 58,
+    "total_tokens": 609,
+    "ttft_s": 0.2062,
+    "tpot_s": 0.0076,
+    "latency_s": 0.6391
+  },
+  "protocol": {
+    "until": [
+      "Question:",
+      "</s>",
+      "<|im_end|>"
+    ],
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_gen_toks": 256
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "original_sha256": "cc52ae2814a6c3ce5326d4a478f36c2a2ed98a308060a1d4ed3da3bd638b3833",
+      "prefill": [
+        {
+          "fused": 0,
+          "_rope_window_kernel": 41,
+          "dual_norm": 40
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "_rope_window_kernel": 0,
+        "dual_norm": 0
+      }
+    },
+    {
+      "rank": 1,
+      "original_sha256": "0468ca3a3c11f240497d389738a0a304d2d3774c8b178262b1d985d2abdc210b",
+      "prefill": [
+        {
+          "fused": 0,
+          "_rope_window_kernel": 41,
+          "dual_norm": 40
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "_rope_window_kernel": 0,
+        "dual_norm": 0
+      }
+    },
+    {
+      "rank": 2,
+      "original_sha256": "9bb3b147b9f5da090b9307d7f37cf3ce3a0cbcb922cd2f7f058f6a9d993ac85e",
+      "prefill": [
+        {
+          "fused": 0,
+          "_rope_window_kernel": 41,
+          "dual_norm": 40
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "_rope_window_kernel": 0,
+        "dual_norm": 0
+      }
+    },
+    {
+      "rank": 3,
+      "original_sha256": "7f7ff7b241b9e13f1b6440bb9b35689cb6fb7a865092f41a29605c22bc540806",
+      "prefill": [
+        {
+          "fused": 0,
+          "_rope_window_kernel": 41,
+          "dual_norm": 40
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "_rope_window_kernel": 0,
+        "dual_norm": 0
+      }
+    }
+  ]
+}
