@@ -14,6 +14,7 @@ from atom.model_ops.triton_topk_softmax import triton_topk_softmax
 from atom.model_ops.utils import _has_module
 from atom.quant_spec import (
     fuses_mxfp8_shared_into_mxfp4,
+    fuses_ptpc_shared_into_m2,
     fuses_ptpc_shared_into_online_ptpc,
 )
 from atom.utils import envs
@@ -82,6 +83,9 @@ def is_rocm_aiter_fusion_shared_expert_enabled_for_quant_config(
                 and shared_spec.is_dynamic == routed_spec.is_dynamic
             )
             or fuses_mxfp8_shared_into_mxfp4(shared_spec, routed_spec)
+            or fuses_ptpc_shared_into_m2(
+                getattr(config, "hf_config", None), shared_spec, routed_spec
+            )
             or (
                 routed_expert_prefix is not None
                 # The FP8 online method has no all2all shared-expert dispatch.

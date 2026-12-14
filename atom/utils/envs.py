@@ -594,6 +594,8 @@ environment_variables: dict[str, Callable[[], Any]] = {
     "ATOM_DSV41_MHC_BACKEND": lambda: os.getenv(
         "ATOM_DSV41_MHC_BACKEND", "auto"
     ).lower(),
+    # Opt in to the mixed MXFP4/FP8 Mega MoE TP4 implementation on gfx942.
+    "ATOM_DSV41_LUOCHENG_MOE": lambda: os.getenv("ATOM_DSV41_LUOCHENG_MOE", "off"),
     # --- Kernel Fusion Toggles ---
     # fused_compress_attn: switch between Triton (default historical) and a
     # flydsl drop-in for V4-Pro Compressor (Main BF16 + Indexer FP8) paths.

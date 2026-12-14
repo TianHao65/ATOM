@@ -1310,8 +1310,16 @@ class ModelRunner:
     def _maybe_warmup(self):
         """Run model warmup. Override point: the rapidserve decode process
         skips warmup since it imports weights/kvcache from prefill later."""
+        self._check_mega_m2_startup("before_model_warmup", prepare=True)
         self.warmup_model()
+        self._check_mega_m2_startup("model_warmup")
         logger.info(f"Model warmup done: {self.config.model}")
+
+    def _check_mega_m2_startup(self, stage, *, prepare=False):
+        if envs.ATOM_DSV41_LUOCHENG_MOE == "mega_tp_m2":
+            from atom.model_ops.fused_moe.dsv41_mega_tp_m2 import m2_startup_check
+
+            m2_startup_check(self.model, stage, prepare=prepare)
 
     def _kv_budget_extra_reserve(self, total_bytes: int) -> int:
         """Extra GPU bytes to hold back from the KV cache budget beyond the
@@ -1495,6 +1503,10 @@ class ModelRunner:
         # and SP MegaMoE's runtime on the SP group; destroy_dist_env() destroys
         # both. A close error propagates once the rest of the teardown has run.
         try:
+            if envs.ATOM_DSV41_LUOCHENG_MOE == "mega_tp_m2" and hasattr(self, "model"):
+                from atom.model_ops.fused_moe.dsv41_mega_tp_m2 import close_m2_layers
+
+                close_m2_layers(self.model)
             sp_mega_moe = getattr(self, "sp_mega_moe", None)
             if sp_mega_moe is not None:
                 sp_mega_moe.close()
@@ -5325,6 +5337,7 @@ class ModelRunner:
                         # the head a step runs after this forward, warmed
                         # with it: its kernels compile here, not mid-serving
                         self.verify_head.sample_token_ids(outputs[:running_tokens])
+                    self._check_mega_m2_startup(f"decode_eager_m{running_tokens}")
 
                     if tr_hybrid:
                         # TR_HYBRID: no manual whole-forward graph. The model's
@@ -5359,6 +5372,7 @@ class ModelRunner:
                             full_forward, key=request_bucket(bs, max_q_len)
                         )
                     torch.cuda.synchronize()
+                    self._check_mega_m2_startup(f"decode_record_m{running_tokens}")
                     # After the sync: the warmup forward's kernels must have
                     # completed before the window closes, or they spill into the
                     # next bs's file.

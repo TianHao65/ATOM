@@ -4169,6 +4169,8 @@ class Config:
         factors.append(
             ("moe_backend", getattr(self, "moe_backend", None) or "standard")
         )
+        if envs.ATOM_DSV41_LUOCHENG_MOE == "mega_tp_m2":
+            factors.append("dsv41_mega_tp_m2")
         # MiniMax-M3 TP MegaMoE: the paired layers' input norm is another op
         # in the traced graph (`MiniMaxM3Model._wire_tp_small_moe`), where the
         # switch is on and the installed aiter has the small-M entries.

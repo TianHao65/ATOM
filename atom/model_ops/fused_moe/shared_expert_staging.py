@@ -142,17 +142,9 @@ class SharedExpertStaging:
         self.loaded.add((name, expert_id, shard_id))
         return True
 
-    def fuse(self, layer) -> None:
-        """Write the staged shared experts into their slots (re-quantized to
-        MXFP4, or copied with ``ptpc``), then free the staging.
-
-        Runs after loading and before the quant method's own post-processing
-        (shuffle) covers every expert; the gate/up halves are laid out as the
-        routed experts' (``[0, I)`` and ``[half, half + I)``)."""
-        if self.ptpc and not self.loaded and get_current_atom_config().load_dummy:
-            # `--load_dummy` loads nothing; the slot keeps its dummy values.
-            self.staged = None
-            return
+    def _take_staged(self, layer) -> dict[str, torch.Tensor]:
+        if self.staged is None:
+            raise RuntimeError(f"{layer.prefix}: shared expert already consumed.")
         expected = {
             (name, self.shared_lo + i, shard)
             for i in range(self.num_shared)
@@ -166,6 +158,33 @@ class SharedExpertStaging:
                 f"loaded from the checkpoint: {sorted(missing)}"
             )
         staged, self.staged = self.staged, None
+        return staged
+
+    def take_ptpc(self, layer) -> tuple[torch.Tensor, ...]:
+        """Consume one shared FP8 expert, normalized to gfx942's FNUZ."""
+        if not self.ptpc or self.num_shared != 1:
+            raise ValueError(f"{layer.prefix}: expected one staged FP8 PTPC expert.")
+        staged = self._take_staged(layer)
+        w13, s13, _ = normalize_e4m3fn_to_e4m3fnuz(
+            staged["w13_weight"][0], staged["w13_weight_scale"][0]
+        )
+        w2, s2, _ = normalize_e4m3fn_to_e4m3fnuz(
+            staged["w2_weight"][0], staged["w2_weight_scale"][0]
+        )
+        return w13, s13.reshape(-1), w2, s2.reshape(-1)
+
+    def fuse(self, layer) -> None:
+        """Write the staged shared experts into their slots (re-quantized to
+        MXFP4, or copied with ``ptpc``), then free the staging.
+
+        Runs after loading and before the quant method's own post-processing
+        (shuffle) covers every expert; the gate/up halves are laid out as the
+        routed experts' (``[0, I)`` and ``[half, half + I)``)."""
+        if self.ptpc and not self.loaded and get_current_atom_config().load_dummy:
+            # `--load_dummy` loads nothing; the slot keeps its dummy values.
+            self.staged = None
+            return
+        staged = self._take_staged(layer)
         if self.ptpc:
             self._copy(layer, staged)
             return
