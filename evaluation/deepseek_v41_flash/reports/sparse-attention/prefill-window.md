@@ -10,7 +10,11 @@ The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. This path is part of the CS
 
 The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
 
-### Prefill CSA kernel experiments
+## What
+
+For contiguous sliding windows, derive each KV address from the first row. When the window wraps or contains padding, use the original CSR lookup. The integrated AITER provider checks the window on device.
+
+## Data
 
 Measured on 2026-12-03 with image `cfd987217fc4`, ROCm 7.2.4, and
 PyTorch 2.10.0. The HIP libraries used `-O3 --offload-arch=gfx942 -std=c++17 -shared -fPIC`.
@@ -64,7 +68,9 @@ specializations' largest baseline difference was 0.0001221. The monitor
 recorded 36 qualifying PTL samples, zero foreign GPU contexts, and clean
 resource release. [Validation evidence](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/prefill-csa-study/run-877f34929260.json)
 
-#### Continuous sliding-window addresses
+## Benchmarking and Profiling
+
+### Contiguous sliding-window addresses
 
 The wave-local variant checks each 64–128-entry current-window CSR row
 once. For consecutive slots it computes KV addresses directly. Rows with
