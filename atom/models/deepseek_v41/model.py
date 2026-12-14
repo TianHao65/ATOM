@@ -96,6 +96,7 @@ class Block(nn.Module):
         # Set with the packs: attention's fused MXFP8 norm output, where the
         # HIP kernel can write row-major scales (`fuse_quant_supported`).
         self.hc_fuse_quant = False
+        self.hc_fuse_ptpc = False
         # Set with the packs: the FFN seam's MXFP8 norm output too, for a
         # shared expert that reads it (`MoE.takes_mxfp8_input`).
         self.hc_ffn_fuse_quant = False
@@ -132,6 +133,21 @@ class Block(nn.Module):
             and self.attn.wqkv_a.native_a8_group_rows is not None
             and not self.attn.wqkv_a.runs_bf16
         )
+        if envs.ATOM_DSV41_DECODE_MHC_FP8:
+            from aiter import QuantType, dtypes
+            from aiter.jit.utils.chip_info import get_gfx_runtime
+
+            wqkv = self.attn.wqkv_a
+            self.hc_fuse_ptpc = (
+                self.hc_attn_fn_packed is None
+                and get_gfx_runtime() == "gfx942"
+                and wqkv.native_a8_group_rows is None
+                and not wqkv.runs_bf16
+                and wqkv.quant_type.value == QuantType.per_Token.value
+                and wqkv.params_dtype == dtypes.fp8 == torch.float8_e4m3fnuz
+                and getattr(wqkv, "input_scale", None) is None
+                and (wqkv.output_size, wqkv.input_size) == (1792, 5120)
+            )
         # The shared expert's gate_up reads the same pair of the FFN input
         # (bit for bit what it would quantize x to) on target and draft layers,
         # through the routed MegaMoE call where that computes it.
@@ -157,7 +173,9 @@ class Block(nn.Module):
             residual, embeddings, None if image_mask is None else ~image_mask
         )
 
-    def prepare_attention(self, state, embeddings, image_mask):
+    def prepare_attention(
+        self, state, embeddings, image_mask, *, fuse_ptpc_quant=False
+    ):
         if self.engram is not None:
             # Engram reads the residual between the post and the pre, so this
             # is the one seam that cannot fold: settling leaves nothing owed
@@ -179,6 +197,7 @@ class Block(nn.Module):
             norm_eps=self.attn_norm.eps,
             w_preshuffle_bf16=hc_fn is not None,
             fuse_quant=self.hc_fuse_quant,
+            fuse_ptpc_quant=fuse_ptpc_quant,
             sublayer_output=state.pending,
             post_mix=state.post_mix,
             combination=state.combination,
@@ -217,8 +236,21 @@ class Block(nn.Module):
         """``queries``: bounded replay's `QueryRows`, the rows the rest of the
         layer runs on, those the attention outputs (the runtime's reads them
         off the forward context, `runtime.v41_attention`)."""
+        fuse_ptpc = False
+        if (
+            self.hc_fuse_ptpc
+            and queries is None
+            and state.residual.numel() == 4 * 5120
+            and state.residual.shape[-2:] == (4, 5120)
+            and state.residual.dtype == torch.bfloat16
+            and state.residual.is_contiguous()
+        ):
+            live = (
+                step if step is not None else get_forward_context().attn_metadata.step
+            )
+            fuse_ptpc = live.decode and not live.tentative
         normed, residual, pre, post, comb = self.prepare_attention(
-            state, embeddings, image_mask
+            state, embeddings, image_mask, fuse_ptpc_quant=fuse_ptpc
         )
         output = self.attention_forward(normed, cache, step, rope)
         if queries is not None:
