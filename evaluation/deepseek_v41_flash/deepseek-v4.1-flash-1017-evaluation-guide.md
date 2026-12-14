@@ -3,11 +3,32 @@
 Run [DeepSeek-V4.1-Flash-1017-FP4PTPC][model] on four AMD Instinct MI308X GPUs with TP4 and one request at a time.
 Each request has 100,000 input tokens, 89,984 cached tokens and 1,500 output tokens.
 
-[Tracked repositories](#tracked-repositories) · [Dashboard](#dashboard) · [Weekly performance](#weekly-performance) · [Operator PRs](#operator-prs) · [GSM8K results](#validation) · [Dashboard JSON](dashboard.json) · [PR comparisons CSV](pr-comparisons.csv)
+[Integrated branches](#tracked-repositories) · [Reports by module](reports/README.md) · [Dashboard](#dashboard) · [Weekly performance](#weekly-performance) · [Operator PRs](#operator-prs) · [GSM8K results](#validation) · [Dashboard JSON](dashboard.json) · [PR comparisons CSV](pr-comparisons.csv)
 
 <a name="reproduce"></a>
 
 ## 1. Prepare the DeepSeek-V4.1-Flash-1017 image for MI308X (gfx942)
+
+### Tracked repositories
+
+Use the same long-lived branch in both repositories for new operator PRs. The pinned commits below contain the integrated runtime.
+
+| Repository | Integrated branch | Runtime commit |
+|---|---|---|
+| [TianHao65/ATOM](https://github.com/TianHao65/ATOM) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | [`79dbdf88`](https://github.com/TianHao65/ATOM/commit/79dbdf88c75a7ec277af88dfee9a0bd627acf178) |
+| [TianHao65/aiter](https://github.com/TianHao65/aiter) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | [`0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) |
+
+**Integrated performance and full GSM8K are pending.** The [December 10 weekly result](#weekly-performance) measured [#4385][woa] alone.
+
+| Module | Optimizations enabled by [server_tp4.sh](server_tp4.sh) on eligible shapes |
+|---|---|
+| MoE | [Mixed A8W4 and TP4 reduction](reports/fused-moe/mixed-a8w4-tp4.md) |
+| Indexer | [Prefill row sharding](reports/indexer/prefill-tp4.md) · [Decode Wave-Ballot top-512](reports/indexer/decode-ballot.md) |
+| Sparse attention | [HIP CSA and inverse RoPE](reports/sparse-attention/hip-csa.md) · [Contiguous KV window](reports/sparse-attention/prefill-window.md) · [Full 512-slot prefix](reports/sparse-attention/prefill-full-prefix.md) |
+| Input projection | [Four-wave mHC and FP8](reports/input-projection/decode-mhc-four-wave.md) · [Decode `wq_b`, RoPE and KV](reports/input-projection/decode-wqb-rope-kv.md) |
+| Output projection | [Decode `wo_a` and FP8](reports/output-projection/decode-woa-fp8.md) · [Prefill BF16 `wo_a`](reports/output-projection/prefill-woa.md) · [Prefill `wo_b` RCCL](reports/output-projection/prefill-wob-rccl.md) |
+
+[Feature commits and historical comparisons](reports/README.md) · [S0–S8 validation](reports/validation/README.md) · [Integration tests](https://github.com/TianHao65/ATOM/commit/71dc9c2a862e68b7e4768ab7816003e8e93577a5)
 
 ### Pull the ROCm 7.2.4 image
 
@@ -19,18 +40,9 @@ IMAGE=rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7
 docker pull "$IMAGE"
 ```
 
-### Tracked repositories
+### Check out the integrated branches
 
-Track PRs and commits on these branches. The benchmark on 2026-12-10 used the following revisions.
-
-| Component | Tracking branch | Tested revision |
-|---|---|---|
-| ATOM | [TianHao65/ATOM @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | [`9a59c3c0`][parent] → [`fdec29b7`][woa-sha] ([#4385][woa]) |
-| AITER | [TianHao65/aiter @ dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | [`e62e1a7e`][aiter-sha] in both runs |
-
-### Check out the ATOM baseline and candidate
-
-Clone the tracking branch for the evaluation scripts. Create two worktrees to keep the measured revisions fixed as the branch advances.
+Clone both repositories into the same directory. Use the pinned ATOM worktree for serving and keep the branch checkout for the guide and scripts.
 
 ```bash
 git clone \
@@ -38,6 +50,26 @@ git clone \
   --branch dsv41-flash-mi308x-opt \
   https://github.com/TianHao65/ATOM.git
 
+git clone \
+  --single-branch \
+  --branch dsv41-flash-mi308x-opt \
+  https://github.com/TianHao65/aiter.git
+
+git -C ATOM worktree add \
+  --detach \
+  ../integrated \
+  79dbdf88c75a7ec277af88dfee9a0bd627acf178
+
+ATOM_DIR="$PWD/integrated"
+```
+
+<details>
+<summary>Reproduce the December 10 comparison for #4385 only</summary>
+
+This pair used ATOM [`9a59c3c0`][parent] → [`fdec29b7`][woa-sha] and the original AITER [`e62e1a7e`][aiter-sha] in both arms.
+Use [server_tp4_4385.sh](server_tp4_4385.sh) for both launches. It converts routed experts to `ptpc_fp8` online.
+
+```bash
 git -C ATOM worktree add \
   --detach \
   ../before \
@@ -49,22 +81,46 @@ git -C ATOM worktree add \
   fdec29b7bf9d18ccd25611edac1ab40e73d20cc6
 ```
 
+Before each Docker launch in section 2, select one arm in the host shell.
+
+```bash
+# Baseline
+ATOM_DIR="$PWD/before"
+unset ATOM_DSV41_DECODE_WOA_FP8
+```
+
+```bash
+# Candidate
+ATOM_DIR="$PWD/after"
+export ATOM_DSV41_DECODE_WOA_FP8=1
+```
+
+Inside each fresh container, run the historical launcher.
+
+```bash
+bash /evaluation/server_tp4_4385.sh
+```
+
+Use `timing-before` and `timing-after` as separate client output directories, and `accuracy-before` and `accuracy-after` for the corresponding fresh GSM8K starts.
+
+</details>
+
 ## 2. Set up the ATOM environment
 
 ### Runtime
 
-The [server launcher](server_tp4.sh) checks the AITER commit in the image before starting ATOM.
+The [integrated launcher](server_tp4.sh) verifies the image’s AITER base at [`e62e1a7e`][aiter-sha]. It extracts 23 pinned provider files from the read-only AITER clone into the disposable container. This preserves prebuilt native extensions.
 The [serving protocol][protocol] records the image ID, server options and request seeds.
 
 | Component | Version or setting |
 |---|---|
 | Checkpoint | [ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC][model] at `97cc9b32` |
 | GPUs | 4 × MI308X, gfx942, 80 CUs per GPU, PTL `Enabled / VECTOR,F8` |
-| Cache and experts | BF16 KV cache, 128-token KV pages, FP8 index cache, online `ptpc_fp8` conversion for routed experts |
+| Cache and experts | BF16 KV cache, 128-token KV pages, FP8 index cache, MXFP4 routed experts and one shared FP8 expert |
 | [PyTorch](https://github.com/pytorch/pytorch) | `2.10.0+rocm7.2.4.lw.git3d3aa833` |
 | [Transformers](https://github.com/huggingface/transformers) | `5.16.1` |
 | [Triton](https://github.com/triton-lang/triton) | `3.9.0+amd.rocm7.2.0.git24d5394c` for the [grouped GEMV in #4385][woa-src] |
-| [FlyDSL](https://github.com/ROCm/FlyDSL/tree/v0.5.5) | `0.5.5` in the image, used by the separate [#4386][wqb] experiment |
+| [FlyDSL](https://github.com/ROCm/FlyDSL/tree/v0.5.5) | `0.5.5` in the image, used by mixed MoE and the [#4386][wqb] query projection |
 | PyHIP and MoRI | No separate repository or revision was specified for either component. |
 
 ### Check the GPUs on the host
@@ -87,21 +143,7 @@ Use only GPUs verified as `Enabled / VECTOR,F8`. Never change PTL. If a reading 
 Use the same host shell as in section 1. Set `MODEL_DIR` to the directory containing the pinned checkpoint files.
 Replace the four example render devices with the ones verified above.
 
-Select **one** configuration before each launch. Start with the baseline.
-
-```bash
-# Baseline
-ATOM_DIR="$PWD/before"
-unset ATOM_DSV41_DECODE_WOA_FP8
-```
-
-```bash
-# Candidate with fused wo_a projection and FP8 quantization
-ATOM_DIR="$PWD/after"
-export ATOM_DSV41_DECODE_WOA_FP8=1
-```
-
-Use the same Docker command for both runs. The container sees GPUs 0–3.
+Use a fresh container for each run. The container sees GPUs 0–3. The host mounts both repositories read-only.
 
 ```bash
 MODEL_DIR=/data/models/DeepSeek-V4.1-Flash-1017-FP4PTPC
@@ -120,6 +162,7 @@ docker run \
   --device /dev/dri/renderD176 \
   --device /dev/dri/renderD184 \
   --volume "$ATOM_DIR:/app/ATOM:ro" \
+  --volume "$PWD/aiter:/integration/aiter:ro" \
   --volume "$PWD/ATOM/evaluation/deepseek_v41_flash:/evaluation:ro" \
   --volume "$MODEL_DIR:/models/DeepSeek-V4.1-Flash-1017-FP4PTPC:ro" \
   --env ATOM_DSV41_DECODE_WOA_FP8 \
@@ -132,7 +175,7 @@ docker run \
 
 ### 3.1. Launch the ATOM server
 
-In the container, run [server_tp4.sh](server_tp4.sh). One server handles both prefill and decode.
+For the integrated build, run [server_tp4.sh](server_tp4.sh) inside the container. One server handles both prefill and decode.
 DSpark and MTP are off. The launcher sets the model, port and TP4 options.
 
 ```bash
@@ -164,8 +207,8 @@ exec python3 /evaluation/numa_exec.py python3 -m atom.entrypoints.openai_server 
   --state-checkpoint-interval-tokens 90000 \
   --state-checkpoint-demand \
   --level 0 \
-  --cudagraph-capture-sizes '[1]' \
-  --online_quant_config '{"layer_quant_config":{"*.ffn.experts*":"ptpc_fp8"}}'
+  --cudagraph-capture-sizes '[1]'
+
 ```
 
 </details>
@@ -179,16 +222,11 @@ The [benchmark client](client_con1.py) needs NumPy and aiohttp. Run it once for 
 cd ATOM/evaluation/deepseek_v41_flash
 
 python3 client_con1.py \
-  --out timing-before
+  --out timing-integrated
 ```
 
 After each run, stop only your own server and exit its container. Verify that the port and GPUs are free.
-Repeat section 2 with the candidate, restart the server as in section 3.1 and run the client from the same directory.
-
-```bash
-python3 client_con1.py \
-  --out timing-after
-```
+To reproduce [#4385][woa], follow the two-arm instructions in section 1.
 
 ### 3.3. Check the benchmark results
 
@@ -252,16 +290,10 @@ gsm8k/train.parquet
 gsm8k/test.parquet
 ```
 
-Run the command that matches the active server.
+For the integrated build, run the full evaluation on a fresh server.
 
 ```bash
-# Baseline
-python3 eval_gsm8k.py accuracy-before
-```
-
-```bash
-# Candidate
-python3 eval_gsm8k.py accuracy-after
+python3 eval_gsm8k.py accuracy-integrated
 ```
 
 The evaluator runs all 1,319 test questions with 3-shot prompts, greedy decoding, temperature 0, C1 and a 256-token generation cap.
@@ -270,7 +302,7 @@ Check `EVAL_STATUS.json` for `complete`. The evaluator verifies the task, data a
 
 ### Validation
 
-Each cell shows correct answers **before → after**. All four MI308X GPUs reported PTL `Enabled / VECTOR,F8` throughout the scored runs.
+The integrated pair still needs matched baseline and candidate runs, PTL receipts and dispatch checks. The table covers the original PRs. Each cell shows correct answers **before → after**. All four MI308X GPUs reported PTL `Enabled / VECTOR,F8` throughout the scored runs.
 
 | PR | strict-match | flexible-extract | Evidence |
 |---|---:|---:|---|
@@ -297,7 +329,7 @@ Each cell shows correct answers **before → after**. All four MI308X GPUs repor
 | Serving framework | ATOM |
 | Deployment guide | [DeepSeek-V4.1-Flash-1017 ATOM Evaluation Guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) |
 
-Use the [tracked repositories](#tracked-repositories) for branch and revision information. Customer and KPI targets come from the project tracker.
+Use `trackedRepos` and `integration` in [dashboard.json](dashboard.json) for the current branches, feature commits and validation status. The `stack` object describes the historical weekly run. Read measured values only from `weekly_results`. Customer and KPI targets come from the project tracker.
 
 ### Weekly performance
 
@@ -321,6 +353,8 @@ Read one `weekly_results` entry per week and configuration from the [raw dashboa
 The matching row in the [raw comparisons CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv) has `weekly_source=1`. Use its `*_after` values. Both files store E2E in milliseconds.
 
 ### Operator PRs
+
+[All operator reports by module, with individual commits](reports/README.md)
 
 Each December 10 PR used the same [ATOM baseline][parent] and [AITER revision][aiter-sha].
 The weekly result includes only [#4385][woa]. The following comparisons measure each change independently.
@@ -368,7 +402,7 @@ The [S0–S8 cumulative report][history] used a different software stack.
 
 ### Weekly updates
 
-1. Target the [tracking branch](#tracked-repositories) in the relevant ATOM or AITER repository. Include a before/after table and percentage change for each optimization in the PR description. Cross-link paired PRs and count the measurement once.
+1. Give each feature its own commit and English report in [reports](reports/README.md). Target the [tracking branch](#tracked-repositories) in the relevant ATOM or AITER repository. Include a before/after table and percentage change for each optimization in the PR description. Cross-link paired PRs and count the measurement once.
 2. Add each comparison to [pr-comparisons.csv](pr-comparisons.csv), with a separate row for each restart. Compute change as `100 × (after / before − 1)`. Lower latency and higher throughput indicate improvement.
 3. Update [dashboard.json](dashboard.json) with the selected run and tested commits. Measure combined changes together before reporting a combined result. Mark incomplete evaluations and runs with missing PTL or accuracy evidence as pending.
 
