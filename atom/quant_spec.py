@@ -262,6 +262,31 @@ def fuses_mxfp8_shared_into_mxfp4(
     )
 
 
+def dsv41_m2_requested(hf_config) -> bool:
+    """Restrict the experimental MoE backend to V4.1 models."""
+    from atom.utils import envs
+
+    return envs.ATOM_DSV41_LUOCHENG_MOE == "mega_tp_m2" and getattr(
+        hf_config, "model_type", None
+    ) in ("deepseek_v41", "deepseek_v41_text")
+
+
+def fuses_ptpc_shared_into_m2(
+    hf_config, shared: LayerQuantConfig, routed: LayerQuantConfig
+) -> bool:
+    """Route one FP8 shared expert alongside the checkpoint's MXFP4 experts."""
+    return (
+        dsv41_m2_requested(hf_config)
+        and getattr(hf_config, "fp4ptpc", False)
+        and shared.quant_type == QuantType.per_Token
+        and shared.quant_dtype == d_dtypes.get("fp8")
+        and shared.is_dynamic
+        and routed.quant_type == QuantType.per_1x32
+        and routed.quant_dtype == d_dtypes.get("fp4x2")
+        and routed.is_dynamic
+    )
+
+
 def fuses_ptpc_shared_into_online_ptpc(
     quant_config, routed_prefix: str, shared: LayerQuantConfig, routed: LayerQuantConfig
 ) -> bool:

@@ -101,7 +101,9 @@ from atom.quant_spec import (
     NVFP4_DTYPE,
     NVFP4_GROUP_SIZE,
     LayerQuantConfig,
+    dsv41_m2_requested,
     fuses_mxfp8_shared_into_mxfp4,
+    fuses_ptpc_shared_into_m2,
     fuses_ptpc_shared_into_online_ptpc,
     should_skip_online_quant,
     should_stream_online_quant,
@@ -3798,6 +3800,7 @@ class FusedMoE(torch.nn.Module):
 
     # Set in __init__ for a shared expert staged into its fused slot.
     shared_expert_staging: SharedExpertStaging | None = None
+    use_dsv41_m2: bool = False
     # Set by a model that routes and places a step in one launch (V4.1's
     # `FusedRoute`): logits -> placed `(weights, ids)`, or None for a step it
     # does not take. Used where no gather comes between routing and placement.
@@ -3876,7 +3879,9 @@ class FusedMoE(torch.nn.Module):
         # Attached by `initialize_sp_mega_moe` under -sp --moe-backend mega.
         self.sp_mega_moe = None
         self._comm_fused_moe = None
-        if enable_comm_fused:
+        hf_config = getattr(atom_config, "hf_config", None)
+        self.use_dsv41_m2 = dsv41_m2_requested(hf_config)
+        if enable_comm_fused and not self.use_dsv41_m2:
             from atom.model_ops.fused_moe.comm_fused_moe import (
                 create_comm_fused_moe_backend,
             )
@@ -3914,8 +3919,16 @@ class FusedMoE(torch.nn.Module):
             if num_fused_shared_experts and layer_quant_config is not None
             else None
         )
-        stage_shared_ptpc = shared_spec is not None and (
-            fuses_ptpc_shared_into_online_ptpc(
+        if self.use_dsv41_m2:
+            if shared_spec is None or not fuses_ptpc_shared_into_m2(
+                hf_config, shared_spec, layer_quant_config
+            ):
+                raise ValueError("Mega MoE TP M2 requires a V4.1 FP4PTPC checkpoint")
+            if quant_config.online_quant:
+                raise ValueError("Omit --online_quant_config for Mega MoE TP M2")
+        stage_shared_ptpc = self.use_dsv41_m2 or (
+            shared_spec is not None
+            and fuses_ptpc_shared_into_online_ptpc(
                 quant_config, prefix, shared_spec, layer_quant_config
             )
         )
@@ -4129,6 +4142,10 @@ class FusedMoE(torch.nn.Module):
             self.quant_method = Nvfp4MoEMethod(layer_quant_config, moe)
         elif layer_quant_config.quant_dtype == dtypes.fp8:
             self.quant_method = Fp8MoEMethod(layer_quant_config, moe)
+        elif self.use_dsv41_m2:
+            from atom.model_ops.fused_moe.dsv41_mega_tp_m2 import Dsv41M2Method
+
+            self.quant_method = Dsv41M2Method(layer_quant_config, moe)
         elif layer_quant_config.quant_dtype == dtypes.fp4x2:
             self.quant_method = _make_mxfp4_moe_method(layer_quant_config, moe)
         else:
@@ -4153,7 +4170,10 @@ class FusedMoE(torch.nn.Module):
         # Override weight padding alignment before create_weights consumes it.
         # Must happen here (pre-create_weights) — setting it on quant_method
         # after FusedMoE construction is a no-op since weights are already sized.
-        if pad_align is not None:
+        if self.use_dsv41_m2:
+            # M2 expects the checkpoint's 576 columns per rank without padding.
+            self.quant_method.pad_align = 64
+        elif pad_align is not None:
             self.quant_method.pad_align = pad_align
 
         self.apply_router_weight_on_input = apply_router_weight_on_input
@@ -4278,7 +4298,8 @@ class FusedMoE(torch.nn.Module):
 
     def process_weights_after_loading(self):
         self._online_quant()
-        if self.shared_expert_staging is not None:
+        # M2 consumes the staged FP8 expert separately during weight preparation.
+        if self.shared_expert_staging is not None and not self.use_dsv41_m2:
             self.shared_expert_staging.fuse(self)
         self._validate_moe_backend()
 
@@ -5973,7 +5994,8 @@ class FusedMoE(torch.nn.Module):
                 True,
             )
         if shared_ready is None:
-            return self(hidden_states, router_logits), False
+            # M2 always returns the shared contribution and the TP sum.
+            return self(hidden_states, router_logits), self.use_dsv41_m2
         if shared_partial is None or not self.combine_accepts_shared(
             hidden_states.shape[0]
         ):
