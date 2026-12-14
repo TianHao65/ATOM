@@ -58,6 +58,7 @@ def score_topk(
     stable: bool = False,
     on_band=None,
     band_topk=None,
+    decode_topk=None,
     out: torch.Tensor | None = None,
     request_local: bool = True,
 ) -> torch.Tensor:
@@ -119,6 +120,7 @@ def score_topk(
             on_band,
             mine,
             band_topk,
+            decode_topk,
         )
     _gather_split(out, split)
     return out
@@ -175,6 +177,7 @@ def _score_paged(
     on_band,
     out,
     band_topk=None,
+    decode_topk=None,
 ):
     """Paged rows, band by band into the plane, each band top-k'd at once."""
     workspace = rows.workspace
@@ -237,6 +240,17 @@ def _score_paged(
         if on_band is not None:
             on_band(scores, span)
         if offsets is None:
+            # The optional selector writes stable ascending IDs in place.
+            # Unsupported layouts still take the standard AITER path.
+            if (
+                decode_topk is not None
+                and stable
+                and topk == 512
+                and group == count == 1
+                and not cache.fp4
+                and decode_topk(scores, rows.row_ends[items], out[span])
+            ):
+                continue
             top_k_per_row_decode(
                 scores,
                 group,

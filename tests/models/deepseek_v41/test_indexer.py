@@ -1084,8 +1084,19 @@ def test_score_topk_paged_gathers_four_prefill_partitions(
         (3, False, False, 1, None),
         (3, True, True, 1, None),
         (3, True, False, 2, None),
+        (3, False, True, 1, None),
+        (3, False, False, 2, None),
     ],
-    ids=["rank-zero", "rank-three", "disabled", "decode", "tentative", "batched"],
+    ids=[
+        "rank-zero",
+        "rank-three",
+        "disabled",
+        "decode",
+        "tentative",
+        "batched",
+        "verify",
+        "batched-decode",
+    ],
 )
 def test_indexer_score_forwards_rank_only_for_single_prefill(
     prefill_indexer_modules,
@@ -1104,6 +1115,7 @@ def test_indexer_score_forwards_rank_only_for_single_prefill(
     monkeypatch.setattr(attention, "score_topk_paged", scorer)
     indexer = SimpleNamespace(
         prefill_tp_rank=rank,
+        decode_topk=Mock(),
         topk=512,
         weights_scale=1.0,
         _plane=lambda cache, step: (None, None, None),
@@ -1112,11 +1124,20 @@ def test_indexer_score_forwards_rank_only_for_single_prefill(
     )
     cache = SimpleNamespace(geometry=SimpleNamespace(index_fp4=False), workspace=None)
     step = SimpleNamespace(
-        is_prefill=prefill, tentative=tentative, scheduled_bs=batch_size
+        is_prefill=prefill,
+        decode=not prefill,
+        tentative=tentative,
+        scheduled_bs=batch_size,
+        running_tokens=batch_size,
+        max_q_len=1,
     )
     attention.Indexer.score(indexer, None, None, cache, step)
     scorer.assert_called_once()
     assert scorer.call_args.kwargs.get("prefill_tp_rank") == expected_rank
+    eligible = not prefill and not tentative and batch_size == 1
+    assert scorer.call_args.kwargs["decode_topk"] is (
+        indexer.decode_topk if eligible else None
+    )
 
 
 @pytest.mark.parametrize(

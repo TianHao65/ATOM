@@ -127,6 +127,11 @@ class Indexer(nn.Module):
         # an `os.getenv` there would cost ~1.5us every step.
         self.fuse_weights_proj = envs.ATOM_DSV41_FUSE_WEIGHTS_PROJ
         self.prefill_tp_rank = self._prefill_tp_rank()
+        self.decode_topk = None
+        if envs.ATOM_DSV41_BALLOT_TOPK and self.topk == 512:
+            from aiter.ops.topk_ballot_gfx942 import try_ballot_topk
+
+            self.decode_topk = try_ballot_topk
         if spec.mode == AttentionMode.FULL:
             self.wk = ReplicatedLinear(config.head_dim, self.head_dim, bias=False)
             self.k_norm = RMSNorm(self.head_dim, config.rms_norm_eps)
@@ -258,6 +263,14 @@ class Indexer(nn.Module):
                 topk=self.topk,
                 weights_scale=self.weights_scale,
                 workspace=cache.workspace,
+                decode_topk=(
+                    self.decode_topk
+                    if self.decode_topk is not None
+                    and step.decode
+                    and not step.tentative
+                    and step.scheduled_bs == step.running_tokens == step.max_q_len == 1
+                    else None
+                ),
                 prefill_tp_rank=(
                     self.prefill_tp_rank
                     if self.prefill_tp_rank is not None
