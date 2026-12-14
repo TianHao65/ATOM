@@ -40,7 +40,7 @@ def mhc_fused_post_pre_delayed_rmsnorm(
     residual_out: torch.Tensor | None = None,
     config: dict | None = None,
     vector: bool = True,
-    reduce_warps: int = 1,
+    reduce_warps: int = 4,
 ):
     """Fused delayed mHC seam with one FP32-scale E4M3FNUZ output row.
 
