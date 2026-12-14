@@ -122,6 +122,22 @@ def _log_woa_quant_path(fused: bool, why: str, *, final: bool = True) -> None:
     logger.info("dsv41 wo_a quant: %s (%s)", "fused" if fused else "unfused", why)
 
 
+def _supports_prefill_wo_b_rccl(step, rows, x, wo_b):
+    return (
+        step is not None
+        and not step.decode
+        and not step.tentative
+        and rows == 2048
+        and x.dtype == torch.bfloat16
+        and x.shape[-1] == 2048
+        and wo_b.weight.shape == (5120, 2048)
+        and wo_b.tp_size == 4
+        and wo_b.reduce_results
+        and wo_b.quant_type.value == QuantType.per_Token.value
+        and wo_b.params_dtype == torch.float8_e4m3fnuz
+    )
+
+
 class Indexer(nn.Module):
     def __init__(self, config, spec):
         super().__init__()
@@ -483,6 +499,16 @@ class Attention(nn.Module):
             quant_config=converted_linear_config(config),
             reduce_results=True,
         )
+        self._prefill_wo_b_reduce = None
+        if (
+            envs.ATOM_DSV41_PREFILL_WOB_RCCL
+            and tp_size == 4
+            and woa_m1_supported_device()
+            and not get_current_atom_config().enable_tbo
+        ):
+            from atom.model_ops.deepseek_v41.prefill_wob import prefill_wo_b_reduce
+
+            self._prefill_wo_b_reduce = prefill_wo_b_reduce
         self._prefill_woa_bmm = None
         if (
             envs.ATOM_DSV41_PREFILL_WOA_BMM
@@ -633,7 +659,13 @@ class Attention(nn.Module):
                 self._prefill_woa_bmm(x, w, y)
             else:
                 torch.bmm(x.transpose(0, 1), w.transpose(1, 2), out=y.transpose(0, 1))
-            return self.wo_b(y.view(*output.shape[:-2], -1))
+            wo_b_input = y.view(*output.shape[:-2], -1)
+            if self._prefill_wo_b_reduce is not None and _supports_prefill_wo_b_rccl(
+                step, rows, wo_b_input, self.wo_b
+            ):
+                local = self.wo_b(wo_b_input, defer_tp_reduce=True)
+                return self._prefill_wo_b_reduce(local.view(rows, 5120)).view_as(local)
+            return self.wo_b(wo_b_input)
         x_fp8, x_scale = inverse_rope_group_quant(
             output.reshape(rows, self.heads, self.head_dim),
             positions.flatten(),

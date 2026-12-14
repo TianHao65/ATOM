@@ -891,6 +891,7 @@ environment_variables: dict[str, Callable[[], Any]] = {
     "ATOM_DSV41_BALLOT_TOPK": lambda: _flag_env("ATOM_DSV41_BALLOT_TOPK"),
     "ATOM_DSV41_DECODE_MHC_FP8": lambda: _flag_env("ATOM_DSV41_DECODE_MHC_FP8"),
     "ATOM_DSV41_PREFILL_WOA_BMM": lambda: _flag_env("ATOM_DSV41_PREFILL_WOA_BMM"),
+    "ATOM_DSV41_PREFILL_WOB_RCCL": lambda: _flag_env("ATOM_DSV41_PREFILL_WOB_RCCL"),
     "ATOM_DSV41_DECODE_WQ_B_Q_KV": lambda: _flag_env("ATOM_DSV41_DECODE_WQ_B_Q_KV"),
     "ATOM_DSV41_SIDE_STREAMS": lambda: int(os.getenv("ATOM_DSV41_SIDE_STREAMS", "0")),
     # Gfx942 80-CU single-row BF16 output projection feeding per-token FP8 wo_b.

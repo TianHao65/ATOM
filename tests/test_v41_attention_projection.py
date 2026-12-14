@@ -144,6 +144,7 @@ def test_single_row_bf16_projection_handoff(projection_code, monkeypatch, case):
         head_dim=512,
         groups=2,
         o_rank=1024,
+        _prefill_wo_b_reduce=None,
         _prefill_woa_bmm=None,
         _decode_woa_fp8=case != "flag-off",
         wo_a=SimpleNamespace(
