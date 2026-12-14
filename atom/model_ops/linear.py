@@ -1698,6 +1698,8 @@ class LinearBase(nn.Module):
         x_scale: torch.Tensor | None = None,
         otype=dtypes.bf16,
         out: torch.Tensor | None = None,
+        *,
+        defer_tp_reduce: bool = False,
     ) -> torch.Tensor:
         if self.params_dtype == NVFP4_DTYPE:
             raise RuntimeError(
@@ -1875,7 +1877,13 @@ class LinearBase(nn.Module):
         if self.is_output_padded:
             # Drop the padded output rows
             y = y[..., : self._output_size_before_padding]
-        if self.tp_dim == 1 and self.tp_size > 1 and self.reduce_results:
+        # A caller requesting rank-local output owns the final TP reduction.
+        if (
+            self.tp_dim == 1
+            and self.tp_size > 1
+            and self.reduce_results
+            and not defer_tp_reduce
+        ):
             y = tensor_model_parallel_all_reduce(y)
         if lead is not None:
             y = y.reshape(*lead, y.shape[-1])
