@@ -468,6 +468,11 @@ class Attention(nn.Module):
             quant_config=converted_linear_config(config),
             reduce_results=True,
         )
+        self._prefill_woa_bmm = None
+        if envs.ATOM_DSV41_PREFILL_WOA_BMM and tp_size == 4 and woa_m1_supported_device():
+            from atom.model_ops.deepseek_v41.prefill_woa import prefill_woa
+
+            self._prefill_woa_bmm = prefill_woa
         self._decode_woa_fp8 = (
             envs.ATOM_DSV41_DECODE_WOA_FP8
             and tp_size == 4
@@ -601,7 +606,22 @@ class Attention(nn.Module):
             y = torch.empty(
                 rows, self.groups, self.o_rank, dtype=output.dtype, device=output.device
             )
-            torch.bmm(x.transpose(0, 1), w.transpose(1, 2), out=y.transpose(0, 1))
+            if (
+                self._prefill_woa_bmm is not None
+                and step is not None
+                and not step.decode
+                and not step.tentative
+                and rows in (2048, 8192)
+                and x.shape == (rows, 2, 4096)
+                and w.shape == (2, 1024, 4096)
+                and x.dtype == w.dtype == torch.bfloat16
+                and x.is_cuda
+                and x.is_contiguous()
+                and w.is_contiguous()
+            ):
+                self._prefill_woa_bmm(x, w, y)
+            else:
+                torch.bmm(x.transpose(0, 1), w.transpose(1, 2), out=y.transpose(0, 1))
             return self.wo_b(y.view(*output.shape[:-2], -1))
         x_fp8, x_scale = inverse_rope_group_quant(
             output.reshape(rows, self.heads, self.head_dim),
