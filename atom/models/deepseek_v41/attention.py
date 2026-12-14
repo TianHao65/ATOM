@@ -731,8 +731,11 @@ class Attention(nn.Module):
             )
         return self._fused_attention_support
 
-    def _try_decode_query_window(self, q, q_scale, kv, cache, step, rope):
-        """Return a rotated query after writing KV, or None for ordinary projection."""
+    def _try_decode_query_window(
+        self, q, kv, cache, step, rope
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor] | None:
+        """Run the single-row query/window kernel when the layout qualifies."""
+        norm = self.qk_norm
         if not (
             step.decode
             and not step.tentative
@@ -740,36 +743,68 @@ class Attention(nn.Module):
             and not cache.kv_fp8
             and not cache.window_fp8
             and not cache.packed
-            and rope.rope_dim == 64
-            and q.shape[-1] == q.numel() == 1280
-            and q.is_contiguous()
-            and q.storage_offset() % 16 == 0
-            and q.dtype == torch.float8_e4m3fnuz
-            and q_scale is not None
-            and q_scale.dtype == torch.float32
-            and q_scale.numel() == 1
-            and kv.dtype == torch.bfloat16
-            and kv.shape[-1] == kv.numel() == 512
-            and kv.is_contiguous()
-            and step.positions.dtype == torch.int64
-            and step.batch_ids.dtype == torch.int32
-            and step.cu_seqlens_q.dtype == torch.int32
-            and step.cu_seqlens_q.is_contiguous()
-            and step.slots.dtype == torch.int32
-            and step.slots.is_contiguous()
-            and rope.cos_cache.dtype == rope.sin_cache.dtype == torch.bfloat16
-            and rope.cos_cache.is_contiguous()
-            and rope.sin_cache.is_contiguous()
+            and isinstance(norm, DualRMSNormPerToken)
+            and norm.quant_dtype == torch.float8_e4m3fnuz
+            and norm.q_norm.eps == norm.k_norm.eps == 1e-20
         ):
             return None
+
+        # The kernel reads contiguous BF16 latents in 16-byte vectors.
+        if not (
+            rope.rope_dim == 64
+            and q.shape[-1] == q.numel() == 1280
+            and q.is_contiguous()
+            and q.storage_offset() % 8 == 0
+            and q.dtype == kv.dtype == torch.bfloat16
+            and kv.shape[-1] == kv.numel() == 512
+            and kv.is_contiguous()
+            and kv.storage_offset() % 8 == 0
+        ):
+            return None
+
+        positions = step.positions
+        cos, sin = rope.cos_cache, rope.sin_cache
+        # The launch reads one position and indexes 32 adjacent values per RoPE row.
+        if not (
+            positions.dtype == torch.int64
+            and positions.numel() > 0
+            and positions.is_contiguous()
+            and step.batch_ids.dtype == torch.int32
+            and step.batch_ids.numel() == 1
+            and step.cu_seqlens_q.dtype == torch.int32
+            and step.cu_seqlens_q.is_contiguous()
+            and step.cu_seqlens_q.numel() >= 2
+            and step.slots.dtype == torch.int32
+            and step.slots.is_contiguous()
+            and step.slots.numel() >= 1
+            and cos.dtype == sin.dtype == torch.bfloat16
+            and cos.ndim == 2
+            and cos.shape == sin.shape
+            and cos.shape[0] > 0
+            and cos.shape[1] == 32
+            and cos.is_contiguous()
+            and sin.is_contiguous()
+        ):
+            return None
+
+        q_weight, kv_weight = norm.q_norm.weight, norm.k_norm.weight
         weight, scale = self.wq_b.weight, self.wq_b.weight_scale
         if not (
-            self.wq_b.bias is None
+            q_weight is not None
+            and kv_weight is not None
+            and q_weight.dtype == kv_weight.dtype == torch.bfloat16
+            and q_weight.shape == (1280,)
+            and kv_weight.shape == (512,)
+            and q_weight.is_contiguous()
+            and kv_weight.is_contiguous()
+            and q_weight.storage_offset() % 8 == 0
+            and kv_weight.storage_offset() % 8 == 0
+            and self.wq_b.bias is None
             and not self.wq_b.is_output_padded
             and self.wq_b.native_a8_group_rows is None
             and getattr(weight, "is_shuffled", False)
             and weight.shape == (8192, 1280)
-            and weight.dtype == q.dtype
+            and weight.dtype == torch.float8_e4m3fnuz
             and weight.is_contiguous()
             and weight.storage_offset() % 16 == 0
             and scale.dtype == torch.float32
@@ -784,20 +819,21 @@ class Attention(nn.Module):
         if not window.ring_slots == window.ring_stride == window.run_rows == 128:
             return None
         return self._decode_query_window_op(
-            q,
-            weight,
-            q_scale,
-            scale,
-            rope.cos_cache,
-            rope.sin_cache,
-            step.positions,
-            kv,
-            cache.pool,
-            step.batch_ids,
-            step.cu_seqlens_q,
-            step.slots,
-            window.ring_start,
-            window.slot_rows,
+            q=q,
+            weight=weight,
+            q_norm_weight=q_weight,
+            kv_norm_weight=kv_weight,
+            weight_scale=scale,
+            cos=cos,
+            sin=sin,
+            positions=positions,
+            kv=kv,
+            pool=cache.pool,
+            batches=step.batch_ids,
+            cu=step.cu_seqlens_q,
+            slots=step.slots,
+            ring_start=window.ring_start,
+            slot_rows=window.slot_rows,
         )
 
     def _use_a8w4_attention(self, query, cache):
@@ -844,16 +880,13 @@ class Attention(nn.Module):
         self._compress_batch(hidden, cache, step, rope)
 
     def _fork_select(self, hidden, qr, qr_scale, cache, step, rope, *, compressed):
-        """The scorer, and the compressor's join, wherever those two run.
+        """Launch Indexer work once the quantized query latent is ready.
 
-        Moving the indexer off the main stream buys nothing by itself; what it
-        buys is the other side, where the query projection and the fused
-        rope/window launch stop being in front of it. Where it is not forked,
-        the scorer runs on the main stream and its wait is that stream's join
-        with the compressor -- the same edge, drawn on one stream fewer.
-
-        Both waits are lines here: the projections cannot precede `qk_norm`,
-        the scorer cannot precede the compressor's index row.
+        A separate index stream can overlap the ordinary query projection.
+        Five-operation Decode produces the Indexer latent and the projected
+        query in the same kernel, so the Indexer waits for that kernel.
+        The scorer always waits for its compressor's index row, on whichever
+        stream runs it.
         """
         if self.indexer is not None:
             self._select(hidden, qr, qr_scale, cache, step, rope, compressed)
@@ -877,12 +910,18 @@ class Attention(nn.Module):
         q_lora, kv_pre = self.project_qkv(
             hidden if hidden_fp8 is None else hidden_fp8, hidden_scale
         )
-        # The fused kernel rotates and quantizes Q itself, which leaves the
-        # KV row alone on `rope_quant_window`; it rides on the dual RMSNorm
-        # instead. A decode's window store moving ahead of the scorer is
-        # safe: the scorer reads the index plane, the compressor its arena.
         fused = self._use_fused_attention(hidden, cache, rope)
-        if fused:
+        # The single-row query/window kernel produces the Indexer's FP8
+        # latent and scale before the scorer starts. The ring write can also
+        # precede the scorer, which reads the separate index plane.
+        query_window = None
+        if not fused and self._decode_q_window_enabled and queries is None:
+            query_window = self._try_decode_query_window(
+                q_lora, kv_pre, cache, step, rope
+            )
+        if query_window is not None:
+            query, qr, qr_scale = query_window
+        elif fused:
             qr, qr_scale = self._prepare_fused_attention(
                 q_lora, kv_pre, cache, step, rope
             )
@@ -893,12 +932,7 @@ class Attention(nn.Module):
         )
         if queries is not None:
             qr, qr_scale = queries.take(qr, qr_scale)
-        query = None
-        if not fused and self._decode_q_window_enabled and queries is None:
-            query = self._try_decode_query_window(
-                qr, qr_scale, kv_normed, cache, step, rope
-            )
-        if query is None:
+        if query_window is None:
             query = self.wq_b(qr, x_scale=qr_scale).unflatten(
                 -1, (self.heads, self.head_dim)
             )
@@ -910,12 +944,8 @@ class Attention(nn.Module):
                 )
             )
         else:
-            prepared = (
-                False,
-                None,
-                None,
-                None,
-            )  # the BF16 Decode ring is already written
+            # The BF16 ring already contains this step's KV row.
+            prepared = (False, None, None, None)
         # A forked compressor was already waited at the scorer; it is named
         # too because a TR recording holds every forked stream until it is
         # joined -- with or without a forked scorer (`ATOM_DSV41_SIDE_STREAMS`
