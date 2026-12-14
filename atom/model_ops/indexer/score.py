@@ -58,6 +58,7 @@ def score_topk(
     stable: bool = False,
     on_band=None,
     band_topk=None,
+    decode_topk=None,
     out: torch.Tensor | None = None,
     request_local: bool = True,
 ) -> torch.Tensor:
@@ -76,7 +77,10 @@ def score_topk(
     its successors' candidate blocks) does it there. `band_topk(scores,
     span, out, row_starts, row_ends)`, when given, may take a packed band's
     top-k itself (into `out`, the band's rows) and returns whether it did;
-    the plain per-row top-k runs otherwise. FP8 concat rows' keys
+    the plain per-row top-k runs otherwise. ``decode_topk(scores, row_ends,
+    out)`` may write the stable top-512 for one unpacked FP8 Decode row.
+    It returns true after writing the result, or false to use the usual
+    AITER selector. FP8 concat rows' keys
     are gathered here, packed ones pass by pass (`rows.passes`), every rank
     its share of each pass.
 
@@ -118,7 +122,8 @@ def score_topk(
             stable,
             on_band,
             mine,
-            band_topk,
+            band_topk=band_topk,
+            decode_topk=decode_topk,
         )
     _gather_split(out, split)
     return out
@@ -175,6 +180,7 @@ def _score_paged(
     on_band,
     out,
     band_topk=None,
+    decode_topk=None,
 ):
     """Paged rows, band by band into the plane, each band top-k'd at once."""
     workspace = rows.workspace
@@ -237,6 +243,17 @@ def _score_paged(
         if on_band is not None:
             on_band(scores, span)
         if offsets is None:
+            # The optional selector writes stable ascending IDs in place.
+            # Unsupported layouts still take the standard AITER path.
+            if (
+                decode_topk is not None
+                and stable
+                and topk == 512
+                and group == count == 1
+                and not cache.fp4
+                and decode_topk(scores, rows.row_ends[items], out[span])
+            ):
+                continue
             top_k_per_row_decode(
                 scores,
                 group,
