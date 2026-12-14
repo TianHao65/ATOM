@@ -4198,6 +4198,8 @@ class Config:
             factors.append("dsv41_ballot_topk")
         if envs.ATOM_DSV41_DECODE_MHC_FP8:
             factors.append("dsv41_decode_mhc_fp8")
+        if envs.ATOM_DSV41_PREFILL_WOA_BMM:
+            factors.append("dsv41_prefill_woa_bmm")
         if envs.ATOM_DSV41_DECODE_WQ_B_Q_KV:
             factors.append("dsv41_decode_wq_b_q_kv")
         # DeepSeek-V4.1 decoder SWA bounded replay compiles the backbone as two
