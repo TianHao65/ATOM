@@ -1,0 +1,38 @@
+[
+  {
+    "phase": "prefill",
+    "side": "before",
+    "label": "Open prefill before in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/6a0d554590c1215af01a230326cf0face2508c43/perfetto/before.rank0.trace.json.gz",
+    "window_start_ns": "6372747135570369",
+    "window_end_ns": "6372747137570369",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F6a0d554590c1215af01a230326cf0face2508c43%2Fperfetto%2Fbefore.rank0.trace.json.gz&visStart=6372747135570369&visEnd=6372747137570369"
+  },
+  {
+    "phase": "decode",
+    "side": "before",
+    "label": "Open decode before in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/6a0d554590c1215af01a230326cf0face2508c43/perfetto/before.rank0.trace.json.gz",
+    "window_start_ns": "6372747584947838",
+    "window_end_ns": "6372747585037838",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F6a0d554590c1215af01a230326cf0face2508c43%2Fperfetto%2Fbefore.rank0.trace.json.gz&visStart=6372747584947838&visEnd=6372747585037838"
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "label": "Open prefill after in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/6a0d554590c1215af01a230326cf0face2508c43/perfetto/after.rank0.trace.json.gz",
+    "window_start_ns": "6373732151063351",
+    "window_end_ns": "6373732153063351",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F6a0d554590c1215af01a230326cf0face2508c43%2Fperfetto%2Fafter.rank0.trace.json.gz&visStart=6373732151063351&visEnd=6373732153063351"
+  },
+  {
+    "phase": "decode",
+    "side": "after",
+    "label": "Open decode after in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/6a0d554590c1215af01a230326cf0face2508c43/perfetto/after.rank0.trace.json.gz",
+    "window_start_ns": "6373732596480870",
+    "window_end_ns": "6373732596570870",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F6a0d554590c1215af01a230326cf0face2508c43%2Fperfetto%2Fafter.rank0.trace.json.gz&visStart=6373732596480870&visEnd=6373732596570870"
+  }
+]

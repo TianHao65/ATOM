@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-14",
+  "pr": "https://github.com/ROCm/ATOM/pull/4386",
+  "checkpoint": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "tp": 4,
+  "gpu": "MI308X",
+  "ptl": "Enabled / VECTOR,F8",
+  "feature": "ATOM_DSV41_DECODE_WQ_B_Q_KV",
+  "atom_parent": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+  "atom_previous_pr": "ba4ac34fdba3d5a435059e7e0f522662eeba272b",
+  "atom_candidate": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+  "aiter": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+  "flydsl": "0.5.5",
+  "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+  "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+  "activation": "Ordinary M1 Decode. Prefill and multi-row Decode use the parent path.",
+  "operator_change": "Fuse Q/KV RMSNorm and Q FP8 quantization with wq_b, Q RoPE and the KV ring update.",
+  "warm_prefix_serving": {
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "cached_tokens": 89984,
+    "requests_per_arm": 8,
+    "concurrency": 1,
+    "primary_statistics": "request P50 latency, total output tokens divided by whole window duration",
+    "parent": {
+      "ttft_ms": 582.6846479903907,
+      "tpot_ms": 7.002129389241517,
+      "e2e_ms": 11079.693633364514,
+      "output_tokens_per_s": 135.318410520106,
+      "qps": 0.09021227368007066,
+      "qps_gpu": 0.022553068420017666
+    },
+    "candidate": {
+      "ttft_ms": 583.6476570693776,
+      "tpot_ms": 6.888108906954939,
+      "e2e_ms": 10909.292316995561,
+      "output_tokens_per_s": 137.28841383987296,
+      "qps": 0.09152560922658198,
+      "qps_gpu": 0.022881402306645496
+    },
+    "change_pct": {
+      "ttft_ms": 0.165271,
+      "tpot_ms": -1.628369,
+      "e2e_ms": -1.537961,
+      "output_tokens_per_s": 1.455828
+    }
+  },
+  "end_to_end_sweep": {
+    "output_tokens": 128,
+    "cached_tokens": 0,
+    "lengths_at_c1": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      131072,
+      262144,
+      524288
+    ],
+    "concurrency_at_1024": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "table": "sweep/results.csv"
+  },
+  "decode_operator_microseconds": {
+    "all_layers": {
+      "main": {
+        "median_us": 448.38425517082214,
+        "cv": 0.0001390554480814549,
+        "delta_to_five_pct": -21.31210727298577
+      },
+      "three": {
+        "median_us": 421.831950545311,
+        "cv": 0.0013483645425861088,
+        "delta_to_five_pct": -16.359080610765687
+      },
+      "five": {
+        "median_us": 352.8241217136383,
+        "cv": 0.0009945110399611813
+      }
+    },
+    "layer10_alone": {
+      "main": {
+        "median_us": 16.762888990342617,
+        "cv": 0.0028251090417956847,
+        "delta_to_five_pct": -37.6857178017797
+      },
+      "three": {
+        "median_us": 15.818120911717415,
+        "cv": 0.0007508542442076423,
+        "delta_to_five_pct": -33.96387593498055
+      },
+      "five": {
+        "median_us": 10.445673950016499,
+        "cv": 0.000996742934975846
+      }
+    }
+  },
+  "rank0_profile_p50_us": {
+    "before": {
+      "layer10": 14.757,
+      "all_layers": 588.245
+    },
+    "after": {
+      "layer10": 8.719,
+      "all_layers": 344.963
+    }
+  },
+  "gsm8k": {
+    "parent": {
+      "exact_match,strict-match": {
+        "correct": 1230,
+        "total": 1319,
+        "accuracy": 0.9325246398786959
+      },
+      "exact_match,flexible-extract": {
+        "correct": 1229,
+        "total": 1319,
+        "accuracy": 0.9317664897649734
+      }
+    },
+    "candidate": {
+      "exact_match,strict-match": {
+        "correct": 1227,
+        "total": 1319,
+        "accuracy": 0.9302501895375285
+      },
+      "exact_match,flexible-extract": {
+        "correct": 1226,
+        "total": 1319,
+        "accuracy": 0.9294920394238059
+      }
+    }
+  }
+}

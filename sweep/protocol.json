@@ -1,0 +1,115 @@
+{
+  "gpu_topology": [
+    {
+      "kfd_node": 6,
+      "gpu_id": 61984,
+      "drm_render_minor": 160,
+      "numa_node": 1,
+      "physical_gpu_index": 4
+    },
+    {
+      "kfd_node": 7,
+      "gpu_id": 62919,
+      "drm_render_minor": 168,
+      "numa_node": 1,
+      "physical_gpu_index": 5
+    },
+    {
+      "kfd_node": 8,
+      "gpu_id": 61148,
+      "drm_render_minor": 176,
+      "numa_node": 1,
+      "physical_gpu_index": 6
+    },
+    {
+      "kfd_node": 9,
+      "gpu_id": 50161,
+      "drm_render_minor": 184,
+      "numa_node": 1,
+      "physical_gpu_index": 7
+    }
+  ],
+  "ptl_expected": {
+    "4": {
+      "bdf": "0001:0b:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "5": {
+      "bdf": "0001:81:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "6": {
+      "bdf": "0001:a5:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "7": {
+      "bdf": "0001:c9:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "tp": 4,
+  "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+  "aiter_commit": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+  "server_script_sha256": "d663d29ad63f2601f08cc3690cf116835fd8389e7a2e67cfbedd5ae631591ea5",
+  "client_sha256": {
+    "client_con1.py": "e3a6f599cf72844ffd247840ddbbae9c3615be088f4ce5ddbfa4980344274703",
+    "shape_sweep.py": "964b355205d32b505571bc12583665e69b475015bd3bcc67ce0c2adbb74d4b10"
+  },
+  "tokenizer_hashes": {
+    "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+    "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+  },
+  "online_quant_config": {
+    "layer_quant_config": {
+      "*.ffn.experts*": "ptpc_fp8"
+    }
+  },
+  "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+  "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+  "flydsl": "0.5.5",
+  "parent": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+  "candidate": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+  "candidate_flag": "ATOM_DSV41_DECODE_WQ_B_Q_KV",
+  "sampling": "Full warmup per shape, 3 timed waves, report all data and flag throughput CV > 5%.",
+  "scope": "length at concurrency one, concurrency at length 1024",
+  "input_lengths": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072,
+    262144,
+    524288
+  ],
+  "output_tokens": 128,
+  "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "context_limit": 524544,
+  "graph_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ]
+}

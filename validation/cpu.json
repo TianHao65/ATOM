@@ -1,0 +1,20 @@
+{
+  "command": "bash .github/scripts/run_unit_tests.sh",
+  "local": true,
+  "torch": "2.15.0+cpu",
+  "python": "3.12.3",
+  "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce",
+  "workers": 2,
+  "junit_sha256": "cdc2896380f970671435db1015ccde341222e810969c341b2b4689da923aec34",
+  "passed": 23066,
+  "skipped": 2452,
+  "xfailed": 5,
+  "warnings": 31,
+  "pytest_terminal_summary": "=== 23066 passed, 2452 skipped, 5 xfailed, 31 warnings in 772.99s (0:12:52) ====",
+  "junit_testcase_elements": {
+    "skipped": 2453,
+    "passed": 23065,
+    "xfailed": 5
+  },
+  "note": "The pytest terminal and JUnit agree on zero failures and total outcomes. One item is a pass in the terminal and a skip in the XML element tally. Reported counts follow pytest."
+}
