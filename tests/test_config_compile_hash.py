@@ -214,3 +214,24 @@ def test_a_factor_alone_changes_the_hash(no_extension_state):
     base = _hash()
     no_extension_state._factors["ext"] = "recipe-a"
     assert _hash() != base
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "HIP_CSA",
+        "BALLOT_TOPK",
+        "DECODE_MHC_FP8",
+        "PREFILL_WOA_BMM",
+        "PREFILL_WOB_RCCL",
+        "DECODE_WOA_FP8",
+        "DECODE_WQ_B_Q_KV",
+        "LUOCHENG_MOE",
+    ],
+)
+def test_mi308x_operator_choices_key_compile_cache(monkeypatch, name):
+    key = "ATOM_DSV41_" + name
+    monkeypatch.delenv(key, raising=False)
+    before = _hash()
+    monkeypatch.setenv(key, "mega_tp_m2" if name == "LUOCHENG_MOE" else "1")
+    assert before != _hash()

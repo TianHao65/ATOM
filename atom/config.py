@@ -4194,6 +4194,8 @@ class Config:
             and self.tensor_parallel_size == 4
         ):
             factors.append("dsv41_prefill_indexer_tp")
+        if envs.ATOM_DSV41_HIP_CSA:
+            factors.append("dsv41_hip_csa")
         if envs.ATOM_DSV41_BALLOT_TOPK:
             factors.append("dsv41_ballot_topk")
         if envs.ATOM_DSV41_DECODE_MHC_FP8:
