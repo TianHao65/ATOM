@@ -888,6 +888,7 @@ environment_variables: dict[str, Callable[[], Any]] = {
     # Default 0 because forking measured slower per layer, not faster -- the
     # periods and the noise floor under them are in the environment doc, and
     # end-to-end throughput is too coarse to see an effect that size.
+    "ATOM_DSV41_DECODE_WQ_B_Q_KV": lambda: _flag_env("ATOM_DSV41_DECODE_WQ_B_Q_KV"),
     "ATOM_DSV41_SIDE_STREAMS": lambda: int(os.getenv("ATOM_DSV41_SIDE_STREAMS", "0")),
     # Gfx942 80-CU single-row BF16 output projection feeding per-token FP8 wo_b.
     "ATOM_DSV41_DECODE_WOA_FP8": lambda: _flag_env("ATOM_DSV41_DECODE_WOA_FP8"),
