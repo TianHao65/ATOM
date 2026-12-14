@@ -892,6 +892,8 @@ environment_variables: dict[str, Callable[[], Any]] = {
     "ATOM_DSV41_SIDE_STREAMS": lambda: int(os.getenv("ATOM_DSV41_SIDE_STREAMS", "0")),
     # Gfx942 80-CU single-row BF16 output projection feeding per-token FP8 wo_b.
     "ATOM_DSV41_DECODE_WOA_FP8": lambda: _flag_env("ATOM_DSV41_DECODE_WOA_FP8"),
+    # Opt-in gfx942 BF16 two-source attention with fused inverse RoPE.
+    "ATOM_DSV41_HIP_CSA": lambda: _flag_env("ATOM_DSV41_HIP_CSA"),
     # Direct NVFP4 CSA / MXFP8 SWA attention; off retains the BF16 adapter.
     "ATOM_DSV41_A8W4_ATTN": lambda: os.getenv("ATOM_DSV41_A8W4_ATTN", "auto")
     .strip()

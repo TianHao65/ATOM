@@ -4192,6 +4192,8 @@ class Config:
             and self.tensor_parallel_size == 4
         ):
             factors.append("dsv41_prefill_indexer_tp")
+        if envs.ATOM_DSV41_HIP_CSA:
+            factors.append("dsv41_hip_csa")
         if envs.ATOM_DSV41_DECODE_WQ_B_Q_KV:
             factors.append("dsv41_decode_wq_b_q_kv")
         # DeepSeek-V4.1 decoder SWA bounded replay compiles the backbone as two
