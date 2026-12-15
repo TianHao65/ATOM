@@ -1,0 +1,104 @@
+{
+  "doc_id": 0,
+  "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+  "usage": {
+    "prompt_tokens": 551,
+    "completion_tokens": 58,
+    "total_tokens": 609,
+    "ttft_s": 1.253,
+    "tpot_s": 0.0076,
+    "latency_s": 1.6843
+  },
+  "protocol": {
+    "until": [
+      "Question:",
+      "</s>",
+      "<|im_end|>"
+    ],
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_gen_toks": 256
+  },
+  "finish_reason": "stop",
+  "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+  "started_utc": "2026-12-15T15:50:13.330116+00:00",
+  "finished_utc": "2026-12-15T15:50:16.186309+00:00",
+  "arm": "three",
+  "candidate": "64a504d806248e2ec35bf8337a4f737bc2d77152",
+  "source_tree": "93ab91c491c879c1e21749b2ad35653a20a2f3d3",
+  "aiter_commit": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+  "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "captured_separately": true,
+  "fused_kernel": "wq_b_q_kv_lane",
+  "ranks": [
+    {
+      "rank": 0,
+      "original_sha256": "34ada3c206a8921693dc87e2134d0159619eea7cc4b3ccd6d2ef02a9f940f50a",
+      "prefill": [
+        {
+          "fused": 0,
+          "dual_norm": 40,
+          "_rope_window_kernel": 41
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "dual_norm": 40,
+        "_rope_window_kernel": 0
+      }
+    },
+    {
+      "rank": 1,
+      "original_sha256": "e18cfef31db78873fe07109173fdc69f3805f185eb796646517666040440a35f",
+      "prefill": [
+        {
+          "fused": 0,
+          "dual_norm": 40,
+          "_rope_window_kernel": 41
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "dual_norm": 40,
+        "_rope_window_kernel": 0
+      }
+    },
+    {
+      "rank": 2,
+      "original_sha256": "6ab9a12528e9e2c2f110a199792e1523edbcec35efb13883cb2cfb7b34094439",
+      "prefill": [
+        {
+          "fused": 0,
+          "dual_norm": 40,
+          "_rope_window_kernel": 41
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "dual_norm": 40,
+        "_rope_window_kernel": 0
+      }
+    },
+    {
+      "rank": 3,
+      "original_sha256": "57e508bc2ab21819e1ce2e6ec7a64e10e50907a987f4d03c3c15f18c77ea38f0",
+      "prefill": [
+        {
+          "fused": 0,
+          "dual_norm": 40,
+          "_rope_window_kernel": 41
+        }
+      ],
+      "decode_steps": 58,
+      "per_step": {
+        "fused": 40,
+        "dual_norm": 40,
+        "_rope_window_kernel": 0
+      }
+    }
+  ],
+  "ptl_receipts": "three-dispatch-ptl.jsonl.gz"
+}

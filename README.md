@@ -1,8 +1,8 @@
 # DeepSeek-V4.1 Flash 1017 · Query normalization and projection
 
-[ROCm/ATOM #4386](https://github.com/ROCm/ATOM/pull/4386) · December 14, 2026 · MI308X · [Metrics JSON](metrics.json) · [Workbook](ATOM-4386-MI308X-20261214.xlsx)
+[ROCm/ATOM #4386](https://github.com/ROCm/ATOM/pull/4386) · December 14–16, 2026 · MI308X · [Metrics JSON](metrics.json) · [Three-version workbook](ATOM-4386-PTL34-20261216.xlsx) · [Original workbook](ATOM-4386-MI308X-20261214.xlsx)
 
-The isolated 40-layer chain took 421.83 → 352.82 µs (-16.36%) versus the original PR. At 100K input with a warm prefix, output throughput changed by +1.46% and TPOT by -1.63% versus main.
+The isolated 40-layer chain took 421.83 → 352.82 µs (-16.36%) versus the original PR. At 100,000 input tokens and C1, median end-to-end latency with five operations changed by **-1.54% vs no PR** and **-3.39% vs three operations** in round 1. Round 2 measured **-3.56% vs no PR** and **-1.06% vs three operations**.
 
 ## What
 
@@ -10,51 +10,94 @@ This change targets one-token Decode on MI308X with TP4, BF16 KV and a per-token
 
 Enable with `ATOM_DSV41_DECODE_WQ_B_Q_KV=1`. The switch stays off by default while validation is limited to this 80-CU gfx942 configuration. Prefill, multi-row Decode, tentative steps and unsupported layouts retain their existing paths. AITER [#7219](https://github.com/ROCm/aiter/pull/7219) introduced [`current_stream_arg`](https://github.com/ROCm/aiter/commit/83476281f4ccae485a3934336d7308ab2127b341). An unavailable FlyDSL backend or stream helper leaves fusion disabled.
 
-We compared official ATOM [`10fb33f8`](https://github.com/TianHao65/ATOM/commit/10fb33f8de3674b70d7cdd7ed8a4b349f9efa368) with [`4b7ec190`](https://github.com/TianHao65/ATOM/commit/4b7ec1904244a773fc7bbd53d888754bc568c4ce). The isolated three-way test also includes the original [`ba4ac34f`](https://github.com/TianHao65/ATOM/commit/ba4ac34fdba3d5a435059e7e0f522662eeba272b) kernel with external normalization. The three launches on main are dual RMSNorm with FP8 quantization, preshuffled FP8 GEMM and the RoPE/window update. The original PR reduced these to two launches. This revision uses one.
+The three launches on main are dual RMSNorm with FP8 quantization, preshuffled FP8 GEMM and the RoPE/window update. The original PR reduced these to two launches. This revision uses one.
 
 ## Data
 
 DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32` on four AMD Instinct MI308X GPUs, TP4, PTL `Enabled / VECTOR,F8`. ROCm 7.2.4, PyTorch 2.10.0, Triton 3.9, [AITER e62e1a7e](https://github.com/ROCm/aiter/commit/e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0) and FlyDSL 0.5.5. BF16 KV, FP8 Indexer cache, online PTPC FP8 routed experts and DSpark off.
 
-Each arm used one server start per protocol. Reported latencies are request medians. Throughput includes every output token over the complete timed windows. Negative latency changes are faster. These serving results are observations from a single pair of starts.
+The no-PR version is unmodified ATOM [`10fb33f8`](https://github.com/ROCm/ATOM/commit/10fb33f8de3674b70d7cdd7ed8a4b349f9efa368). The three-operation version [`64a504d8`](https://github.com/TianHao65/ATOM/commit/64a504d806248e2ec35bf8337a4f737bc2d77152) brings the original [`ba4ac34f`](https://github.com/TianHao65/ATOM/commit/ba4ac34fdba3d5a435059e7e0f522662eeba272b) kernel onto that same base. The five-operation version is [`4b7ec190`](https://github.com/TianHao65/ATOM/commit/4b7ec1904244a773fc7bbd53d888754bc568c4ce). Both PR builds enabled `ATOM_DSV41_DECODE_WQ_B_Q_KV=1`.
 
-### Warm-prefix serving
+### End-to-end serving
 
-On GPUs 0–3, each server primed 90,000 tokens, warmed up once at full length and served eight matched timed requests with 100,000 input tokens, 89,984 cached tokens and 1,500 output tokens each. The output hashes agreed on 2/8 requests.
+At 100,000 input tokens and C1, median end-to-end latency with five operations changed by **-1.54% vs no PR** and **-3.39% vs three operations** in round 1. Round 2 measured **-3.56% vs no PR** and **-1.06% vs three operations**.
 
-| C | Output tok/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
-|---:|---:|---:|---:|---:|
-| 1 | 135.32 → 137.29 (+1.46%) | 582.68 → 583.65 (+0.17%) | 7.002 → 6.888 (-1.63%) | 11.080 → 10.909 (-1.54%) |
+| Round | Version | E2E (s) | TTFT (ms) | TPOT (ms/token) | Output tok/s | QPS | QPS/GPU |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | No PR | **11.080** | 582.68 | 7.002 | 135.32 | 0.09021 | 0.02255 |
+| 1 | Three operations | **11.292** | 583.24 | 7.144 | 132.95 | 0.08864 | 0.02216 |
+| 1 | Five operations | **10.909** | 583.65 | 6.888 | 137.29 | 0.09153 | 0.02288 |
+| 2 | No PR | **11.344** | 582.90 | 7.177 | 132.25 | 0.08817 | 0.02204 |
+| 2 | Three operations | **11.057** | 581.90 | 6.988 | 135.57 | 0.09038 | 0.02260 |
+| 2 | Five operations | **10.940** | 582.85 | 6.909 | 136.07 | 0.09071 | 0.02268 |
 
-[Requests, QPS, QPS/GPU and measurements](serving/ete.json) · [Serving PTL checks](serving/ete-ptl.jsonl.gz)
+The original three-operation version changed latency by +1.91% and -2.52% vs no PR. Each round used independent server starts. Two starts per version provide limited evidence about run-to-run variation. Output hashes for no PR and five operations agreed on 2/8 and 5/8 warm requests in rounds 1 and 2. Input IDs matched throughout. Different generated tokens can change MoE routing and influence small performance differences.
 
-### End-to-end input length and concurrency
+GPUs 0–3 served C1 with 100,000 input tokens, 89,984 cached tokens and 1,500 generated tokens. Each server primed a 90,000-token prefix, warmed up once at the full shape and served eight timed requests. Latency is the median per request from start through the end of the response stream. Throughput covers the complete timed window. Negative latency changes mean faster responses.
 
-GPUs 4–7. We varied input length at C1 and client concurrency at 1K input. Each shape generated 128 tokens per request with zero prefix hits. Each shape ran one warmup wave and three measured waves. Each arm completed 264 warmup and 792 timed requests. K = 1,024 tokens. All requests in each measured wave overlapped during generation. Client concurrency and instantaneous Decode batch size can differ. C1 TPOT fell by 1.45%–5.26% across the ten lengths. For C2–128, throughput changes ranged from −0.51% to +0.17%. Multi-row batches fall back to the regular path. Throughput CV stayed within 5% for every shape on both arms.
+[Detailed report](three-way/README.md) · [Original two-version latency and throughput table](https://github.com/TianHao65/ATOM/blob/71efcd72cad034c69422b26cde993eba97d5670d/README.md#end-to-end-input-length-and-concurrency) · [Excel workbook](ATOM-4386-PTL34-20261216.xlsx) · [Round 1 CSV](three-way/results.csv) · [Round 2 CSV](three-way/round2-results.csv)
 
-| Input | C | Output tok/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
-|---:|---:|---:|---:|---:|---:|
-| 1K | 1 | 131.22 → 137.31 (+4.65%) | 101.51 → 100.71 (-0.79%) | 6.866 → 6.547 (-4.64%) | 0.973 → 0.932 (-4.16%) |
-| 2K | 1 | 129.23 → 134.62 (+4.17%) | 120.24 → 118.64 (-1.33%) | 6.833 → 6.551 (-4.12%) | 0.988 → 0.951 (-3.76%) |
-| 4K | 1 | 120.22 → 123.12 (+2.41%) | 204.92 → 203.82 (-0.53%) | 6.805 → 6.577 (-3.35%) | 1.070 → 1.040 (-2.85%) |
-| 8K | 1 | 102.73 → 105.73 (+2.92%) | 370.12 → 369.71 (-0.11%) | 6.879 → 6.621 (-3.74%) | 1.244 → 1.211 (-2.65%) |
-| 16K | 1 | 79.24 → 80.82 (+1.99%) | 734.47 → 733.88 (-0.08%) | 6.951 → 6.692 (-3.72%) | 1.618 → 1.584 (-2.11%) |
-| 32K | 1 | 53.47 → 54.70 (+2.30%) | 1,487.85 → 1,485.67 (-0.15%) | 7.094 → 6.721 (-5.26%) | 2.389 → 2.340 (-2.05%) |
-| 64K | 1 | 32.34 → 32.66 (+1.01%) | 3,061.70 → 3,060.57 (-0.04%) | 6.997 → 6.761 (-3.38%) | 3.950 → 3.919 (-0.79%) |
-| 128K | 1 | 17.48 → 17.60 (+0.69%) | 6,407.10 → 6,403.28 (-0.06%) | 7.087 → 6.820 (-3.77%) | 7.320 → 7.270 (-0.68%) |
-| 256K | 1 | 8.63 → 8.68 (+0.50%) | 13,925.87 → 13,876.26 (-0.36%) | 7.209 → 6.891 (-4.42%) | 14.838 → 14.751 (-0.59%) |
-| 512K | 1 | 3.89 → 3.90 (+0.16%) | 31,978.08 → 31,974.86 (-0.01%) | 7.065 → 6.963 (-1.45%) | 32.877 → 32.858 (-0.06%) |
-| 1K | 2 | 238.36 → 238.76 (+0.17%) | 124.87 → 124.08 (-0.63%) | 7.463 → 7.467 (+0.06%) | 1.072 → 1.072 (-0.04%) |
-| 1K | 4 | 365.98 → 366.21 (+0.06%) | 249.25 → 242.27 (-2.80%) | 9.056 → 9.061 (+0.06%) | 1.396 → 1.392 (-0.26%) |
-| 1K | 8 | 566.64 → 566.36 (-0.05%) | 415.91 → 402.64 (-3.19%) | 11.049 → 11.105 (+0.51%) | 1.819 → 1.812 (-0.37%) |
-| 1K | 16 | 797.77 → 797.61 (-0.02%) | 505.23 → 505.03 (-0.04%) | 16.255 → 16.014 (-1.48%) | 2.558 → 2.569 (+0.44%) |
-| 1K | 32 | 1,056.96 → 1,054.65 (-0.22%) | 851.65 → 841.67 (-1.17%) | 23.349 → 23.117 (-0.99%) | 3.837 → 3.914 (+2.01%) |
-| 1K | 64 | 1,263.09 → 1,259.74 (-0.27%) | 1,571.06 → 1,628.40 (+3.65%) | 37.847 → 37.709 (-0.37%) | 6.484 → 6.550 (+1.02%) |
-| 1K | 128 | 1,461.63 → 1,454.12 (-0.51%) | 3,249.11 → 3,215.52 (-1.03%) | 62.433 → 63.493 (+1.70%) | 11.171 → 11.219 (+0.43%) |
+### Input length and concurrency
 
-The 512K run uses a 524,544-token model limit, 128 sequence slots, 8,192-token Prefill chunks and Decode graph sizes 1 through 128 in powers of two. The 100K warm-prefix test uses the original 102,400-token limit, 64 sequence slots and a single-row graph. Both arms match within each protocol. Only ordinary single-row Decode is eligible for this optimization.
+GPUs 4–7 served 128 generated tokens per request with zero prefix hits. We varied input length at C1 and client concurrency at 1K input. Each of the 17 shapes used one warmup and three measured waves. Each version completed 264 warmup and 792 timed requests per round. In the sweep tables, K means 1,024 tokens. Client concurrency can differ from the Decode batch size. Only eligible single-row Decode steps use the fusion. At 512K/C1 the E2E improvement over main was below 0.1% in both rounds. We saw no consistent E2E benefit at higher concurrency. In round 2, E2E at C2 and C4 was 2.13% and 1.39% higher than main.
 
-[Wave-level measurements](sweep/README.md) · [Full CSV](sweep/results.csv) · [Configuration](sweep/protocol.json) · [PTL checks](sweep/ptl.jsonl.gz)
+† Review round 1, Three operations 2K/C1 (6.10% CV). For three operations at 2K/C1, the E2E median was 962.60 ms then 961.55 ms. Wave throughput CV was 6.10% then 0.003%. Both rounds retain every timed wave. All 51 second-round sweep results met the 5% threshold.
+
+The two TP4 groups shared one host. In round 2, all eight five-operation warm requests and all five-operation C2–128 waves coincided with server startup on the other GPU group. Startup also overlapped several no-PR windows. No external GPU context was observed on the selected cards during the performance windows. Host activity and different generated tokens can affect comparisons. All requests are retained. [Timing windows](three-way/windows.json)
+
+<details>
+<summary>Round 1 · Median E2E and changes for 17 shapes</summary>
+
+| Input | C | No PR (s) | Three (s) | Five (s) | Three vs no PR | Five vs no PR | Five vs three | Max CV |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1K | 1 | 0.973 | 0.946 | 0.932 | -2.77% | -4.16% | -1.43% | 3.60% |
+| 2K † | 1 | 0.988 | 0.963 | 0.951 | -2.57% | -3.76% | -1.21% | 6.10% |
+| 4K | 1 | 1.070 | 1.052 | 1.040 | -1.73% | -2.85% | -1.14% | 3.90% |
+| 8K | 1 | 1.244 | 1.276 | 1.211 | +2.60% | -2.65% | -5.12% | 3.78% |
+| 16K | 1 | 1.618 | 1.614 | 1.584 | -0.28% | -2.11% | -1.84% | 0.89% |
+| 32K | 1 | 2.389 | 2.366 | 2.340 | -0.93% | -2.05% | -1.13% | 0.80% |
+| 64K | 1 | 3.950 | 3.962 | 3.919 | +0.29% | -0.79% | -1.07% | 0.53% |
+| 128K | 1 | 7.320 | 7.301 | 7.270 | -0.26% | -0.68% | -0.43% | 0.30% |
+| 256K | 1 | 14.838 | 14.778 | 14.751 | -0.41% | -0.59% | -0.18% | 0.27% |
+| 512K | 1 | 32.877 | 32.876 | 32.858 | -0.00% | -0.06% | -0.05% | 0.14% |
+| 1K | 2 | 1.072 | 1.072 | 1.072 | -0.05% | -0.04% | +0.01% | 0.26% |
+| 1K | 4 | 1.396 | 1.413 | 1.392 | +1.23% | -0.26% | -1.47% | 0.55% |
+| 1K | 8 | 1.819 | 1.814 | 1.812 | -0.29% | -0.37% | -0.07% | 1.27% |
+| 1K | 16 | 2.558 | 2.567 | 2.569 | +0.33% | +0.44% | +0.11% | 1.35% |
+| 1K | 32 | 3.837 | 3.870 | 3.914 | +0.86% | +2.01% | +1.14% | 1.61% |
+| 1K | 64 | 6.484 | 6.447 | 6.550 | -0.58% | +1.02% | +1.61% | 1.50% |
+| 1K | 128 | 11.171 | 11.244 | 11.219 | +0.65% | +0.43% | -0.22% | 0.57% |
+
+[All metrics](three-way/results.json) · [Pairwise changes](three-way/changes.csv) · [Settings](three-way/protocol.json) · [Warm PTL](three-way/warm-ptl.jsonl.gz) · [Sweep PTL](three-way/sweep-ptl.jsonl.gz)
+
+</details>
+
+<details>
+<summary>Round 2 · Median E2E and changes for 17 shapes</summary>
+
+| Input | C | No PR (s) | Three (s) | Five (s) | Three vs no PR | Five vs no PR | Five vs three | Max CV |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1K | 1 | 0.950 | 0.942 | 0.935 | -0.85% | -1.54% | -0.69% | 0.10% |
+| 2K | 1 | 0.966 | 0.962 | 0.953 | -0.49% | -1.42% | -0.94% | 0.08% |
+| 4K | 1 | 1.055 | 1.050 | 1.041 | -0.50% | -1.36% | -0.86% | 0.05% |
+| 8K | 1 | 1.226 | 1.221 | 1.212 | -0.44% | -1.15% | -0.71% | 0.09% |
+| 16K | 1 | 1.599 | 1.593 | 1.586 | -0.36% | -0.85% | -0.48% | 0.03% |
+| 32K | 1 | 2.355 | 2.348 | 2.342 | -0.33% | -0.56% | -0.23% | 0.05% |
+| 64K | 1 | 3.932 | 3.924 | 3.921 | -0.20% | -0.28% | -0.08% | 0.05% |
+| 128K | 1 | 7.320 | 7.282 | 7.278 | -0.52% | -0.58% | -0.06% | 0.09% |
+| 256K | 1 | 14.804 | 14.768 | 14.784 | -0.24% | -0.13% | +0.11% | 0.14% |
+| 512K | 1 | 32.914 | 32.872 | 32.902 | -0.13% | -0.04% | +0.09% | 0.05% |
+| 1K | 2 | 1.120 | 1.072 | 1.144 | -4.23% | +2.13% | +6.64% | 4.41% |
+| 1K | 4 | 1.440 | 1.400 | 1.460 | -2.81% | +1.39% | +4.32% | 2.53% |
+| 1K | 8 | 1.806 | 1.819 | 1.841 | +0.76% | +1.96% | +1.19% | 1.70% |
+| 1K | 16 | 2.565 | 2.590 | 2.625 | +0.96% | +2.33% | +1.36% | 2.28% |
+| 1K | 32 | 3.865 | 3.858 | 3.942 | -0.19% | +2.00% | +2.19% | 1.83% |
+| 1K | 64 | 6.574 | 6.522 | 6.526 | -0.79% | -0.74% | +0.05% | 0.87% |
+| 1K | 128 | 11.171 | 11.277 | 11.316 | +0.95% | +1.30% | +0.35% | 0.96% |
+
+[All metrics](three-way/round2.json) · [Pairwise changes](three-way/round2-changes.csv) · [Settings](three-way/round2-protocol.json) · [Warm PTL](three-way/round2-warm-ptl.jsonl.gz) · [Sweep PTL](three-way/round2-sweep-ptl.jsonl.gz)
+
+</details>
 
 ### Isolated Decode
 
@@ -121,13 +164,14 @@ This sample saves 6.198 µs in summed HIP kernel time. Perfetto reports overlapp
 
 The local pytest summary recorded 23,066 passed, 2,452 skipped and 5 expected failures. The MI308X graph replay test passed. The isolated 40-layer comparison matched projected Q, FP8 Q, its scale and the KV ring bit for bit at all 13 test points, including padding. The separate write above 4 GiB left all other rows unchanged.
 
-Both arms ran all 1,319 GSM8K test questions with 3-shot prompts, C1, greedy decoding at temperature 0 and a 256-token limit. Prompt hashes, model, evaluator, dataset, seeds and stop rules matched. The candidate scored three fewer correct answers on both metrics (−0.23 percentage points). For either scoring rule, 25 questions were correct only on main and 22 only on the candidate.
+All three versions completed 1,319 matched GSM8K questions with 3-shot prompts, greedy decoding, temperature 0, C1 and a 256-token generation limit. We verified the dataset, evaluator, checkpoint, prompts and stopping rules, then recomputed both scores per question. Five operations scored three fewer correct answers than main under both rules (−0.23 percentage points). On strict match, 25 questions were correct only on main and 22 only on the five-operation version. Five operations tied the original fusion on strict match and scored one fewer on flexible extract. The feature stays off by default.
 
 | Version | Strict-match exact match | Flexible-extract exact match |
 |---|---:|---:|
-| Official parent | 1,230/1,319 (93.25%) | 1,229/1,319 (93.18%) |
+| No PR | 1,230/1,319 (93.25%) | 1,229/1,319 (93.18%) |
+| Three operations | 1,227/1,319 (93.03%) | 1,227/1,319 (93.03%) |
 | Five operations | 1,227/1,319 (93.03%) | 1,226/1,319 (92.95%) |
 
-On a separately traced 3-shot GSM8K prompt, all four ranks kept the ordinary Prefill path and ran the fused kernel in every layer of all 58 Decode replays. We verified dispatch on this prompt only. The scored runs used profiling off. Generation hashes agreed on 406/1,319 questions.
+A separate capture of the same first GSM8K prompt showed 40 three-operation launches and 40 separate dual-normalization launches per Decode step for 58 steps per rank. Five operations used 40 fused launches and no separate normalization per step for 58 steps per rank. All four ranks kept the regular Prefill path. This dispatch check covers the traced question. Scoring ran with profiling off.
 
-[Protocol](serving/gsm8k-protocol.json) · [Aggregate scores](serving/gsm.json) · [Per-question results](serving/gsm8k-per-question.csv.gz) · [PTL checks](serving/gsm-ptl.jsonl.gz) · [GSM8K dispatch](validation/gsm8k-dispatch.json) · [CPU tests](validation/cpu.json)
+[Protocol](three-way/gsm8k-protocol.json) · [Aggregate scores](three-way/gsm8k.json) · [Per-question scores](three-way/gsm8k-per-question.csv.gz) · [Scored PTL receipts](three-way/gsm8k-ptl.jsonl.gz) · [Three-operation dispatch](three-way/three-dispatch.json) · [Dispatch PTL](three-way/three-dispatch-ptl.jsonl.gz) · [Five-operation dispatch](validation/gsm8k-dispatch.json) · [CPU tests](validation/cpu.json)

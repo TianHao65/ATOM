@@ -142,5 +142,151 @@
         "accuracy": 0.9294920394238059
       }
     }
+  },
+  "updated": "2026-12-16",
+  "three_way_ete": {
+    "workbook": "ATOM-4386-PTL34-20261216.xlsx",
+    "overview": "three-way/README.md",
+    "arms": {
+      "main": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+      "three": "64a504d806248e2ec35bf8337a4f737bc2d77152",
+      "five": "4b7ec1904244a773fc7bbd53d888754bc568c4ce"
+    },
+    "rounds": [
+      {
+        "index": 1,
+        "results": "three-way/results.json",
+        "changes": "three-way/changes.csv",
+        "csv": "three-way/results.csv",
+        "protocol": "three-way/protocol.json",
+        "warm": [
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "main",
+            "date": "2026-12-14",
+            "requests": 8,
+            "ttft_ms": 582.6846479903907,
+            "tpot_ms": 7.002129389241517,
+            "e2e_ms": 11079.693633364514,
+            "output_tps": 135.318410520106,
+            "qps": 0.09021227368007066,
+            "qps_gpu": 0.022553068420017666,
+            "cv_pct": 0.06397412240398309,
+            "commit": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "three",
+            "date": "2026-12-15",
+            "requests": 8,
+            "ttft_ms": 583.240385982208,
+            "tpot_ms": 7.143918956674044,
+            "e2e_ms": 11291.813716525212,
+            "output_tps": 132.95454710345683,
+            "qps": 0.08863636473563788,
+            "qps_gpu": 0.02215909118390947,
+            "cv_pct": 0.5671413112670514,
+            "commit": "64a504d806248e2ec35bf8337a4f737bc2d77152"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "five",
+            "date": "2026-12-14",
+            "requests": 8,
+            "ttft_ms": 583.6476570693776,
+            "tpot_ms": 6.888108906954939,
+            "e2e_ms": 10909.292316995561,
+            "output_tps": 137.288413839873,
+            "qps": 0.09152560922658198,
+            "qps_gpu": 0.022881402306645496,
+            "cv_pct": 0.32059909942947723,
+            "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "results": "three-way/round2.json",
+        "changes": "three-way/round2-changes.csv",
+        "csv": "three-way/round2-results.csv",
+        "protocol": "three-way/round2-protocol.json",
+        "warm": [
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "main",
+            "date": "2026-12-16",
+            "requests": 8,
+            "ttft_ms": 582.9023504629731,
+            "tpot_ms": 7.177159488322294,
+            "e2e_ms": 11343.784229015,
+            "output_tps": 132.2477940568733,
+            "qps": 0.08816519603791553,
+            "qps_gpu": 0.022041299009478883,
+            "cv_pct": 0.5486793596783226,
+            "commit": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "three",
+            "date": "2026-12-15",
+            "requests": 8,
+            "ttft_ms": 581.8990806583315,
+            "tpot_ms": 6.988481628793037,
+            "e2e_ms": 11057.423085090704,
+            "output_tps": 135.5747315302878,
+            "qps": 0.0903831543535252,
+            "qps_gpu": 0.0225957885883813,
+            "cv_pct": 0.05796652440927368,
+            "commit": "64a504d806248e2ec35bf8337a4f737bc2d77152"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "five",
+            "date": "2026-12-16",
+            "requests": 8,
+            "ttft_ms": 582.8527349513024,
+            "tpot_ms": 6.909403556695654,
+            "e2e_ms": 10940.048666438088,
+            "output_tps": 136.07028807476584,
+            "qps": 0.09071352538317723,
+            "qps_gpu": 0.022678381345794307,
+            "cv_pct": 1.1339000921221833,
+            "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce"
+          }
+        ]
+      }
+    ],
+    "gsm8k": "three-way/gsm8k.json",
+    "scored_ptl": "three-way/gsm8k-ptl.jsonl.gz"
   }
 }

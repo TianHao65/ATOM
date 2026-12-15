@@ -1,0 +1,149 @@
+{
+  "commits": {
+    "main": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+    "three": "64a504d806248e2ec35bf8337a4f737bc2d77152",
+    "five": "4b7ec1904244a773fc7bbd53d888754bc568c4ce"
+  },
+  "by_arm": {
+    "main": {
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1230,
+          "total": 1319,
+          "accuracy": 0.9325246398786959
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1229,
+          "total": 1319,
+          "accuracy": 0.9317664897649734
+        }
+      },
+      "telemetry": {
+        "window_unix": [
+          1797229341.799648,
+          1797230303.903953
+        ],
+        "number_of_samples_inside": 184,
+        "external_context_samples_inside": 0,
+        "adjacent_unix": [
+          1797229338.708363,
+          1797230308.041478
+        ]
+      },
+      "raw_sample_sha256": "4978b42422e9c8ca31565b888650a51b7d20e43f038c8cdc45ded6f892f7d319",
+      "raw_aggregate_sha256": "065111c782fb5a23174d803da73fc47f8d6161d0d2357e34680e1ba11a4ef0a6",
+      "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
+    },
+    "three": {
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1227,
+          "total": 1319,
+          "accuracy": 0.9302501895375285
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1227,
+          "total": 1319,
+          "accuracy": 0.9302501895375285
+        }
+      },
+      "telemetry": {
+        "window_unix": [
+          1797349302.35418,
+          1797350259.621485
+        ],
+        "number_of_samples_inside": 182,
+        "external_context_samples_inside": 0,
+        "adjacent_unix": [
+          1797349299.0826523,
+          1797350259.7549448
+        ]
+      },
+      "raw_sample_sha256": "2f61ef0db8197f490049af2de312f2377cac3a327759b38919a9692df71dff38",
+      "raw_aggregate_sha256": "6c3df2633ac8d800446de2d2c25f8a7f26f2eddb904d47bd1685236112a66ba6",
+      "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
+    },
+    "five": {
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1227,
+          "total": 1319,
+          "accuracy": 0.9302501895375285
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1226,
+          "total": 1319,
+          "accuracy": 0.9294920394238059
+        }
+      },
+      "telemetry": {
+        "window_unix": [
+          1797230697.582654,
+          1797231648.062033
+        ],
+        "number_of_samples_inside": 182,
+        "external_context_samples_inside": 0,
+        "adjacent_unix": [
+          1797230694.625275,
+          1797231652.4260805
+        ]
+      },
+      "raw_sample_sha256": "82ef274ba765a076b8268e01100a7069357bd5cdd975113d97844fa957ca1cdc",
+      "raw_aggregate_sha256": "55643b0b8b0122d1dac504cf0fce8979ac89bc4c8c89fab97a33598757baae82",
+      "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
+    }
+  },
+  "pairs": {
+    "main_vs_three": {
+      "filters": {
+        "strict-match": {
+          "only_before": 28,
+          "only_after": 25,
+          "both": 1202,
+          "neither": 64
+        },
+        "flexible-extract": {
+          "only_before": 27,
+          "only_after": 25,
+          "both": 1202,
+          "neither": 65
+        }
+      },
+      "matched_outputs": 410
+    },
+    "three_vs_five": {
+      "filters": {
+        "strict-match": {
+          "only_before": 21,
+          "only_after": 21,
+          "both": 1206,
+          "neither": 71
+        },
+        "flexible-extract": {
+          "only_before": 21,
+          "only_after": 20,
+          "both": 1206,
+          "neither": 72
+        }
+      },
+      "matched_outputs": 391
+    },
+    "main_vs_five": {
+      "filters": {
+        "strict-match": {
+          "only_before": 25,
+          "only_after": 22,
+          "both": 1205,
+          "neither": 67
+        },
+        "flexible-extract": {
+          "only_before": 25,
+          "only_after": 22,
+          "both": 1204,
+          "neither": 68
+        }
+      },
+      "matched_outputs": 406
+    }
+  }
+}
