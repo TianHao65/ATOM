@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2`. The mixed MoE
 |---|---:|---:|---:|
 | S0 → S1 output tokens/s, eight 100K/1.5K requests | 126.67 | 134.85 | +6.46% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3** for the
 checkpoint-layer probe and paired serving test. The initial full-fusion

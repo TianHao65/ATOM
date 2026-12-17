@@ -8,7 +8,7 @@ This trial is archived. The integrated launcher keeps the faster control path. T
 |---|---:|---:|---:|
 | Rank-local ms for 2,048 × 49,024 | 3.855 | 4.340 | +12.59% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` throughout the benchmark.** TianHao65/ATOM
 tested a tiled composition of the existing AITER scorer and stable radix

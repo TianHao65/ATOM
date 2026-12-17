@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. The December 9 A/B test cha
 |---|---:|---:|---:|
 | Rank 0 µs per decode step, paired CSA PRs | 1,200.99 | 573.74 | −52.23% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 ## What
 

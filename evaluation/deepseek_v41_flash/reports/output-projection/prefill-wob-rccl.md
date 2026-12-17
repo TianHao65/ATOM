@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_PREFILL_WOB_RCCL=1`. The serving arms g
 |---|---:|---:|---:|
 | Isolated µs per 2,048-row reduction | 277.797 | 257.468 | −7.32% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` for all operator measurements.**
 TianHao65/ATOM evaluated AITER's FlyDSL and custom collectives and added a shape-specific RCCL dispatch for Prefill `wo_b`. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L468) · [AITER collective dispatch](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/dist/device_communicators/communicator_cuda.py#L253-L300) · [AITER FlyDSL one-shot](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/flydsl/allreduce_policy.py#L309) · [Scoped ATOM patch](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/evidence/wo-b-tp4/prefill-wo-b.patch) · [Report overview](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md)

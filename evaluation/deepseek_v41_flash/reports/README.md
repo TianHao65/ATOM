@@ -2,9 +2,13 @@
 
 [Evaluation guide](../deepseek-v4.1-flash-1017-evaluation-guide.md) · [S0–S8 GSM8K evidence](validation/README.md) · [Dashboard JSON](../dashboard.json) · [PR comparisons](../pr-comparisons.csv)
 
-The [TP4 launcher](../server_tp4.sh) pairs ATOM [`79dbdf88`](https://github.com/TianHao65/ATOM/commit/79dbdf88c75a7ec277af88dfee9a0bd627acf178) with AITER [`0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98). Each feature has a separate ATOM commit. The AITER column links the provider revision for that feature. For Wave-Ballot, see the [initial implementation](https://github.com/TianHao65/aiter/commit/7617a970c4d1d46695a469cdd92237dfe2e952bf) and the symbol export fix in the table.
+The [TP4 launcher](../server_tp4.sh) pairs ATOM [`ab924e22`](https://github.com/TianHao65/ATOM/commit/ab924e224e88e72de45c2634551e44223db4bd47) with AITER [`0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98). Each feature has a separate ATOM commit. The AITER column links the provider revision for that feature. For Wave-Ballot, see the [initial implementation](https://github.com/TianHao65/aiter/commit/7617a970c4d1d46695a469cdd92237dfe2e952bf) and the symbol export fix in the table.
 
-**Combined performance and GSM8K are pending.** Each comparison below comes from its own historical study. Open the report for scope, units, repeats, coverage and traces. Only the selected run in `weekly_results` feeds the weekly table.
+**December 14 · Integrated serving** — [16 timed requests](serving/integrated-20261214/README.md) · **161.62 tokens/s** · **9.205 s E2E** · [Excel](serving/integrated-20261214/integrated.xlsx). Matched GSM8K for the integrated build is pending.
+
+**December 16 · [#4386 three-version results](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/README.md)** — [Two rounds of serving measurements](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/ATOM-4386-PTL34-20261216.xlsx) and [matched GSM8K](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k.json). The integrated build still uses the three-operation query kernel.
+
+The feature tables below preserve the historical comparison used for each implementation. Only the integrated serving measurement feeds the current week.
 
 ## Enabled in the integrated launcher
 
@@ -17,7 +21,7 @@ The [TP4 launcher](../server_tp4.sh) pairs ATOM [`79dbdf88`](https://github.com/
 | Sparse attention | [Contiguous KV window](sparse-attention/prefill-window.md) | [`185e0485`](https://github.com/TianHao65/ATOM/commit/185e048558d369bd8bd6a85569fbea56b85bd7a3) | [`b74467e1`](https://github.com/TianHao65/aiter/commit/b74467e100e2d0e77e16fcb277a23a0fef4de444) | Weighted ms for 60 calls, first address sweep | 84.792 → 83.296 | −1.76% |
 | Sparse attention | [Full 512-slot prefix](sparse-attention/prefill-full-prefix.md) | [`47796cce`](https://github.com/TianHao65/ATOM/commit/47796ccefbbb07be9f4ac3dcb45dc318ddd1892b) | [`d88e0158`](https://github.com/TianHao65/aiter/commit/d88e0158894f31b05a2663a2b8e6c85a3ad2dad4) | Weighted ms for 60 prefill calls | 83.687 → 80.203 | −4.16% |
 | Input projection | [Four-wave mHC and FP8](input-projection/decode-mhc-four-wave.md) | [`2526071f`](https://github.com/TianHao65/ATOM/commit/2526071fea9e18a10c40770bfcf57dd7a11d5896) | — | Isolated µs per layer through `wqkv_a`, S8 comparison | 26.910 → 26.302 | −2.26% |
-| Input projection | [Decode `wq_b`, RoPE and KV](input-projection/decode-wqb-rope-kv.md) | [`9f52e055`](https://github.com/TianHao65/ATOM/commit/9f52e055266279ac6d0d9de1d40ded03d6e60133) | — | Rank 0 µs per decode step, #4386 | 410.76 → 310.80 | −24.34% |
+| Input projection | [Decode `wq_b`, RoPE and KV](input-projection/decode-wqb-rope-kv.md) | [`9f52e055`](https://github.com/TianHao65/ATOM/commit/9f52e055266279ac6d0d9de1d40ded03d6e60133) | — | Rank 0 µs per Decode step, original three-operation #4386 | 410.76 → 310.80 | −24.34% |
 | Output projection | [Decode `wo_a` and FP8](output-projection/decode-woa-fp8.md) | [`0b9bc28d`](https://github.com/TianHao65/ATOM/commit/0b9bc28d3e863334aa2d1822831a2a03c5eda920) | — | Rank 0 µs per decode step, #4385 | 657.56 → 461.69 | −29.79% |
 | Output projection | [Prefill BF16 `wo_a`](output-projection/prefill-woa.md) | [`1fd077ac`](https://github.com/TianHao65/ATOM/commit/1fd077ac4cedbccf13966b44d4127eb13f432368) | — | Isolated µs per 8,192-row call including quantization | 1,575.694 → 735.446 | −53.33% |
 | Output projection | [Prefill `wo_b` RCCL](output-projection/prefill-wob-rccl.md) | [`465f9455`](https://github.com/TianHao65/ATOM/commit/465f945594481b3e492fbe520c67c38f9f9c2759) | — | Isolated µs per 2,048-row reduction | 277.797 → 257.468 | −7.32% |

@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_PREFILL_WOA_BMM=1`. Both tuned shapes r
 |---|---:|---:|---:|
 | Isolated µs per 8,192-row call including quantization | 1,575.694 | 735.446 | −53.33% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 0.**
 [Device and ownership audit](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/evidence/prefill/isolated-benchmark-audit.json)

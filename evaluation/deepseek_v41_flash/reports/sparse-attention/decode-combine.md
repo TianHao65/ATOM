@@ -8,7 +8,7 @@ This trial is archived. The integrated launcher keeps the faster control path. T
 |---|---:|---:|---:|
 | Weighted time relative to the same-round pinned control, eight heads per group | 100% | 100.24–100.72% | +0.24% to +0.72% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` throughout both runs.** TianHao65/ATOM
 tested alternative combine mappings on top of Tianxing Wu's AITER HIP CSA

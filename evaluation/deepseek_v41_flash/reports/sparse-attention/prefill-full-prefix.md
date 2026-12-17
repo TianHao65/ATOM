@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. The provider keeps the mask
 |---|---:|---:|---:|
 | Weighted ms for 60 prefill calls | 83.687 | 80.203 | −4.16% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted Tianxing Wu's AITER HIP sparse attention kernel.
