@@ -8,7 +8,7 @@ The integrated launcher uses the subsequent four-wave version. S7 used one wave 
 |---|---:|---:|---:|
 | Isolated µs per layer through `wqkv_a`, S7 | 29.035 | 26.894 | −7.38% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 1.** [Device and ownership audit](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/evidence/isolated-benchmark-audit.json)
 

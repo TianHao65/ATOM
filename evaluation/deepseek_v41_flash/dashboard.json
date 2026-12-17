@@ -16,8 +16,8 @@
       "repo": "TianHao65/ATOM",
       "branch": "dsv41-flash-mi308x-opt",
       "branch_url": "https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt",
-      "integration_sha": "79dbdf88c75a7ec277af88dfee9a0bd627acf178",
-      "integration_url": "https://github.com/TianHao65/ATOM/commit/79dbdf88c75a7ec277af88dfee9a0bd627acf178"
+      "integration_sha": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89",
+      "integration_url": "https://github.com/TianHao65/ATOM/commit/d86f764caa4a0ba458ec0f9a162d0a0688b20f89"
     },
     {
       "name": "AITER",
@@ -29,8 +29,8 @@
     }
   ],
   "stack": {
-    "atom": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
-    "aiter": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "atom": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89",
+    "aiter": "0077ce2197d28d671554e3a22891637644946f98",
     "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
     "rocm": "7.2.4",
     "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
@@ -39,15 +39,632 @@
     "server_image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
     "transformers": "5.16.1",
     "feature_flags": {
-      "ATOM_DSV41_DECODE_WOA_FP8": "1"
+      "ATOM_DSV41_MHC_BACKEND": "auto",
+      "ATOM_USE_TRITON_MOE": "0",
+      "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+      "ATOM_DSV41_BALLOT_TOPK": "1",
+      "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+      "ATOM_DSV41_HIP_CSA": "1",
+      "ATOM_DSV41_DECODE_MHC_FP8": "1",
+      "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+      "ATOM_DSV41_DECODE_WOA_FP8": "1",
+      "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+      "ATOM_DSV41_PREFILL_WOB_RCCL": "1"
     },
     "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
     "flydsl_repo": "https://github.com/ROCm/FlyDSL",
     "lm_eval": "0.4.13",
     "datasets": "5.2.0",
-    "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866"
+    "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "image_aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "expert_weights": "MXFP4 routed, FP8 shared"
   },
   "weekly_results": [
+    {
+      "date": "2026-12-18",
+      "week_start": "2026-12-14",
+      "week_end": "2026-12-20",
+      "key": "mi308x-tp4-mtp0-c1-100000-89984-1500-bf16kv-fp8idx",
+      "label": "MI308X TP4 C1 100K/1.5K",
+      "config": {
+        "tp": 4,
+        "mtp": 0,
+        "concurrency": 1,
+        "requests": 16,
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "kv_cache": "bf16",
+        "index_cache": "fp8"
+      },
+      "stat": "P50",
+      "source": [
+        "ATOM",
+        "d86f764caa4a0ba458ec0f9a162d0a0688b20f89"
+      ],
+      "pr_url": "",
+      "run": "combined",
+      "arm": "after",
+      "ttft_ms": 398.04320922121406,
+      "tpot_ms": 5.840511242980218,
+      "e2e_ms": 9153.410807717592,
+      "qps_total": 0.1090394217688424,
+      "qps_per_gpu": 0.0272598554422106,
+      "output_tokens_per_s": 163.5591326532636,
+      "evidence": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/performance.json",
+      "atom_sha": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89",
+      "aiter_sha": "0077ce2197d28d671554e3a22891637644946f98",
+      "scope": "integrated",
+      "starts": 2,
+      "requests_per_start": 8,
+      "performance_status": "measured",
+      "gsm8k_status": "measured",
+      "ptl_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/ptl.jsonl.gz",
+      "workbook_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/integrated.xlsx",
+      "host": "PTL52",
+      "gsm8k_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/gsm8k.json",
+      "gsm8k_measured_on": "2026-12-17"
+    }
+  ],
+  "guide": "deepseek-v4.1-flash-1017-evaluation-guide.md",
+  "integration": {
+    "atom_sha": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89",
+    "aiter_sha": "0077ce2197d28d671554e3a22891637644946f98",
+    "image_aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
+    "flydsl": "0.5.5",
+    "expert_weights": "MXFP4 routed, FP8 shared",
+    "feature_flags": {
+      "ATOM_DSV41_MHC_BACKEND": "auto",
+      "ATOM_USE_TRITON_MOE": "0",
+      "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+      "ATOM_DSV41_BALLOT_TOPK": "1",
+      "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+      "ATOM_DSV41_HIP_CSA": "1",
+      "ATOM_DSV41_DECODE_MHC_FP8": "1",
+      "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+      "ATOM_DSV41_DECODE_WOA_FP8": "1",
+      "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+      "ATOM_DSV41_PREFILL_WOB_RCCL": "1"
+    },
+    "launcher_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/server_tp4.sh",
+    "performance_status": "measured",
+    "gsm8k_status": "measured",
+    "weekly_source": true,
+    "reports_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/README.md",
+    "validation_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md#validation",
+    "operator_reports": [
+      {
+        "name": "Fuse decode `wo_a` and FP8 quantization",
+        "module": "output-projection",
+        "status": "enabled",
+        "report": "reports/output-projection/decode-woa-fp8.md",
+        "atom_commit": "9c34511235b53b1d05f52a37516427934d906a0c",
+        "aiter_commit": null,
+        "setting": "ATOM_DSV41_DECODE_WOA_FP8=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/woa-m1-tp4.md",
+        "historical_comparison": {
+          "metric": "Rank 0 µs per decode step, #4385",
+          "before": "657.56",
+          "after": "461.69",
+          "change": "−29.79%",
+          "context": "The measured #4385 kernel was already present. This commit adds the review tests and report."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/decode-woa-fp8.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Shard prefill Indexer rows across TP4",
+        "module": "indexer",
+        "status": "enabled",
+        "report": "reports/indexer/prefill-tp4.md",
+        "atom_commit": "760c0fd96579b7d2cfb7e0e19ff0d478875766dd",
+        "aiter_commit": null,
+        "setting": "ATOM_DSV41_PREFILL_INDEXER_TP=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md",
+        "historical_comparison": {
+          "metric": "Rank 0 ms across two prefill chunks, #4384",
+          "before": "60.84",
+          "after": "16.70",
+          "change": "−72.55%",
+          "context": "The current second tile spans 50,048 columns. The earlier study below used 50,000."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/prefill-tp4.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Fuse decode `wq_b`, query RoPE and KV writes",
+        "module": "input-projection",
+        "status": "superseded",
+        "report": "reports/input-projection/decode-wqb-rope-kv.md",
+        "atom_commit": "1650bcc85d2b54d912826ec6cc2e5a4308bec979",
+        "aiter_commit": null,
+        "setting": "ATOM_DSV41_DECODE_WQ_B_Q_KV=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/wqb-rope-tp4.md",
+        "historical_comparison": {
+          "metric": "Rank 0 µs per Decode step, original three-operation #4386 (December 10)",
+          "before": "410.76",
+          "after": "310.80",
+          "change": "−24.34%",
+          "context": "The December 14 integration used the three-operation query kernel. This earlier comparison used the original #4386 baseline."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-wqb-rope-kv.md",
+        "weekly_source": false,
+        "later_study_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md"
+      },
+      {
+        "name": "Fuse Q/KV RMSNorm, FP8 Q quantization, wq_b, Q RoPE and KV window writes",
+        "module": "input-projection",
+        "status": "enabled",
+        "report": "reports/serving/integrated-20261218/README.md",
+        "atom_commit": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89",
+        "aiter_commit": "0077ce2197d28d671554e3a22891637644946f98",
+        "setting": "ATOM_DSV41_DECODE_WQ_B_Q_KV=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/fd95ce7faae4f44c621072c907a8c16ccd63c0c4/integrated-20261218/README.md",
+        "historical_comparison": {
+          "metric": "Rank 0 µs per Decode step, integrated 100K profile",
+          "before": "490.323",
+          "after": "353.680",
+          "change": "−27.87%",
+          "context": "Query chain across 40 layers. Separate PTL34 profile with 24 generated tokens and all 23 single-row Decode replays."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Fuse HIP compressed sparse attention and inverse RoPE",
+        "module": "sparse-attention",
+        "status": "enabled",
+        "report": "reports/sparse-attention/hip-csa.md",
+        "atom_commit": "cc328cee9beb44c2e308493967fc06499f535599",
+        "aiter_commit": "b74467e100e2d0e77e16fcb277a23a0fef4de444",
+        "setting": "ATOM_DSV41_HIP_CSA=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
+        "historical_comparison": {
+          "metric": "Rank 0 µs per decode step, paired CSA PRs",
+          "before": "1,200.99",
+          "after": "573.74",
+          "change": "−52.23%",
+          "context": "The December 9 A/B test changed the CSA switch. Strict GSM8K fell by six answers. Count the two PRs once."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/hip-csa.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Select stable decode top-512 with Wave-Ballot",
+        "module": "indexer",
+        "status": "enabled",
+        "report": "reports/indexer/decode-ballot.md",
+        "atom_commit": "c82b668ea53b545b969bab9aac74c2e2ff6979d9",
+        "aiter_commit": "e9f461c012f971bb7bd4844f00cb9b49c564a601",
+        "setting": "ATOM_DSV41_BALLOT_TOPK=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md",
+        "historical_comparison": {
+          "metric": "TPOT P50 in ms/token, original 100K/150 pair",
+          "before": "7.691",
+          "after": "7.300",
+          "change": "−5.08%",
+          "context": "The current selector uses AITER JIT. The earlier shared library and a contended profiling run are documented below."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/decode-ballot.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Fuse decode mHC, RMSNorm and FP8 quantization",
+        "module": "input-projection",
+        "status": "superseded",
+        "report": "reports/input-projection/decode-mhc.md",
+        "atom_commit": "feb39820d426987c1f9eb8d3b6468a38d658e09b",
+        "aiter_commit": null,
+        "setting": null,
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md",
+        "historical_comparison": {
+          "metric": "Isolated µs per layer through `wqkv_a`, S7",
+          "before": "29.035",
+          "after": "26.894",
+          "change": "−7.38%",
+          "context": "S7 used one wave per token."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-mhc.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Use four waves for the decode mHC reduction",
+        "module": "input-projection",
+        "status": "enabled",
+        "report": "reports/input-projection/decode-mhc-four-wave.md",
+        "atom_commit": "ea986e89794cc89485c304c1854fdd07fb107602",
+        "aiter_commit": null,
+        "setting": "ATOM_DSV41_DECODE_MHC_FP8=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md",
+        "historical_comparison": {
+          "metric": "Isolated µs per layer through `wqkv_a`, S8 comparison",
+          "before": "26.910",
+          "after": "26.302",
+          "change": "−2.26%",
+          "context": "The control used the S8 single-wave reducer."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-mhc-four-wave.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Tune the BF16 grouped prefill `wo_a` projection",
+        "module": "output-projection",
+        "status": "enabled",
+        "report": "reports/output-projection/prefill-woa.md",
+        "atom_commit": "b9dad8fbe1953e07a4e3a23a95cbd604a0a2b480",
+        "aiter_commit": null,
+        "setting": "ATOM_DSV41_PREFILL_WOA_BMM=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/woa-m1-tp4.md",
+        "historical_comparison": {
+          "metric": "Isolated µs per 8,192-row call including quantization",
+          "before": "1,575.694",
+          "after": "735.446",
+          "change": "−53.33%",
+          "context": "Both tuned shapes retain a strided output view. GSM8K used the short-input fallback."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/prefill-woa.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Use RCCL for the 20 MiB prefill `wo_b` reduction",
+        "module": "output-projection",
+        "status": "enabled",
+        "report": "reports/output-projection/prefill-wob-rccl.md",
+        "atom_commit": "ea2723213ed7e340afd87448574f56320bd1e5a4",
+        "aiter_commit": null,
+        "setting": "ATOM_DSV41_PREFILL_WOB_RCCL=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/wo-b-tp4.md",
+        "historical_comparison": {
+          "metric": "Isolated µs per 2,048-row reduction",
+          "before": "277.797",
+          "after": "257.468",
+          "change": "−7.32%",
+          "context": "The serving arms generated different output sequences. Short GSM8K prompts missed the target shape."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/prefill-wob-rccl.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Fuse mixed A8W4 MoE and TP4 decode reduction",
+        "module": "fused-moe",
+        "status": "enabled",
+        "report": "reports/fused-moe/mixed-a8w4-tp4.md",
+        "atom_commit": "67280d0b8dba4ffc90c352668c00f09484ae1441",
+        "aiter_commit": "0077ce2197d28d671554e3a22891637644946f98",
+        "setting": "ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/fused-a8w4-moe-tp4.md",
+        "historical_comparison": {
+          "metric": "S0 → S1 output tokens/s, eight 100K/1.5K requests",
+          "before": "126.67",
+          "after": "134.85",
+          "change": "+6.46%",
+          "context": "The mixed MoE keeps routed MXFP4 and shared FP8 weights. Prefill uses rank-local computation and ATOM reduction."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/fused-moe/mixed-a8w4-tp4.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Address contiguous sliding-window KV during prefill",
+        "module": "sparse-attention",
+        "status": "enabled",
+        "report": "reports/sparse-attention/prefill-window.md",
+        "atom_commit": "cc94d497018d9bd60653cc286572bf56170ef2c4",
+        "aiter_commit": "b74467e100e2d0e77e16fcb277a23a0fef4de444",
+        "setting": "ATOM_DSV41_HIP_CSA=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
+        "historical_comparison": {
+          "metric": "Weighted ms for 60 calls, first address sweep",
+          "before": "84.792",
+          "after": "83.296",
+          "change": "−1.76%",
+          "context": "This path is part of the CSA provider. Irregular windows use CSR addressing."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/prefill-window.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Specialize fully populated 512-slot CSA prefixes",
+        "module": "sparse-attention",
+        "status": "enabled",
+        "report": "reports/sparse-attention/prefill-full-prefix.md",
+        "atom_commit": "c205608314c13355dcdea633d9ca99dab6a1de94",
+        "aiter_commit": "d88e0158894f31b05a2663a2b8e6c85a3ad2dad4",
+        "setting": "ATOM_DSV41_HIP_CSA=1",
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
+        "historical_comparison": {
+          "metric": "Weighted ms for 60 prefill calls",
+          "before": "83.687",
+          "after": "80.203",
+          "change": "−4.16%",
+          "context": "The provider keeps the masked path for invalid entries. S8 supplied the historical control."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/prefill-full-prefix.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Evaluate tiled FP8 scoring with exact K512",
+        "module": "indexer",
+        "status": "study",
+        "report": "reports/indexer/tiled-scoring.md",
+        "atom_commit": "d5a9586d06d9d9f9ab7b66e4d873b8f5e471159b",
+        "aiter_commit": null,
+        "setting": null,
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md",
+        "historical_comparison": {
+          "metric": "Rank-local ms for 2,048 × 49,024",
+          "before": "3.855",
+          "after": "4.340",
+          "change": "+12.59%",
+          "context": "The fastest tile still increased latency at both target shapes. Full model validation is pending."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/tiled-scoring.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Evaluate split-KV combine layouts",
+        "module": "sparse-attention",
+        "status": "study",
+        "report": "reports/sparse-attention/decode-combine.md",
+        "atom_commit": "c2f0ef0cbd98a2c2dd2849b2d67e7be7a8619453",
+        "aiter_commit": null,
+        "setting": null,
+        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
+        "historical_comparison": {
+          "metric": "Weighted time relative to the same-round pinned control, eight heads per group",
+          "before": "100%",
+          "after": "100.24–100.72%",
+          "change": "+0.24% to +0.72%",
+          "context": "The eight-head variant was slower than the pinned baseline on both seeds. Full model validation is pending."
+        },
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/decode-combine.md",
+        "weekly_source": false
+      }
+    ],
+    "serving_reports": [
+      {
+        "name": "December 18 PTL52 integration, three vs five operations",
+        "report": "reports/serving/integrated-20261218/README.md",
+        "atom_commit": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89",
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md",
+        "weekly_source": true
+      },
+      {
+        "name": "Compare TP4 serving configurations at 100K input tokens",
+        "report": "reports/serving/tp4-100k.md",
+        "atom_commit": "ac18f54291f62e720097b54c1afa0bfd05dc9e7b",
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/tp4-100k.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Compare S6 through S8 attention projections on TP4",
+        "report": "reports/serving/attention-projections-tp4-100k.md",
+        "atom_commit": "a97edfdb2fc1c39ca0785d1b3780325c3ef9dfc9",
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/attention-projections-tp4-100k.md",
+        "weekly_source": false
+      },
+      {
+        "name": "Compare S8 and AFDEAPAC across prefill and decode",
+        "report": "reports/serving/tp4-serving-operator-comparison.md",
+        "atom_commit": "7290a70112665dccbd8dc6a8d7f21111c3b00902",
+        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/tp4-serving-operator-comparison.md",
+        "weekly_source": false
+      }
+    ],
+    "measured_on": "2026-12-18",
+    "query_window": "Five operations (Q/KV RMSNorm, FP8 Q quantization, wq_b, Q RoPE, KV window write)",
+    "performance_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/performance.json",
+    "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md",
+    "historical_validation_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/README.md",
+    "method": "PTL52 TP4 C1 100000/89984/1500. P50 over 16 individual requests per arm, with fresh starts in three, five, five, three order. Throughput uses the complete timed windows.",
+    "runs": [
+      {
+        "run": "after-solo1",
+        "status": "pass",
+        "ttft_ms": 398.4626973979175,
+        "tpot_ms": 5.9091488494002835,
+        "e2e_ms": 9257.618150208145,
+        "duration_s": 74.22431909106672,
+        "qps_total": 0.10778138618132291,
+        "qps_per_gpu": 0.026945346545330727,
+        "output_tokens_per_s": 161.67207927198436,
+        "cv_pct_ttft_ms": 0.8501167430444293,
+        "cv_pct_tpot_ms": 0.5146351713533565,
+        "cv_pct_e2e_ms": 0.5207494998993953,
+        "max_inter_content_gap_ms": 70.81771269440651,
+        "ptl_verified": true,
+        "guard_samples_in_window": 33,
+        "foreign_samples": 0,
+        "cleanup_ok": true
+      },
+      {
+        "run": "after-solo2",
+        "status": "pass",
+        "ttft_ms": 398.04320922121406,
+        "tpot_ms": 5.7757532586274625,
+        "e2e_ms": 9058.553219307214,
+        "duration_s": 72.51160210557282,
+        "qps_total": 0.1103271720345173,
+        "qps_per_gpu": 0.027581793008629327,
+        "output_tokens_per_s": 165.49075805177597,
+        "cv_pct_ttft_ms": 0.6365857182243951,
+        "cv_pct_tpot_ms": 0.10818933570005589,
+        "cv_pct_e2e_ms": 0.0997200239413707,
+        "max_inter_content_gap_ms": 17.294767312705517,
+        "ptl_verified": true,
+        "guard_samples_in_window": 32,
+        "foreign_samples": 0,
+        "cleanup_ok": true
+      }
+    ],
+    "combined_all_completed_windows": {
+      "ttft_ms": 398.04320922121406,
+      "tpot_ms": 5.840511242980218,
+      "e2e_ms": 9153.410807717592,
+      "output_tokens_per_s": 163.5591326532636,
+      "qps_total": 0.1090394217688424,
+      "qps_per_gpu": 0.0272598554422106,
+      "duration_s": 146.73592119663954
+    },
+    "host": "PTL52",
+    "performance_raw_url": "https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/performance.json",
+    "current_source": {
+      "branch_url": "https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt",
+      "operator_validation_atom_sha": "bdb2c08acf975a2cbe8a0534ae4015f533dbe6de",
+      "operator_validation": "Target-shape GPU graph replay and GPU code object comparison"
+    },
+    "comparison": {
+      "atom_commits": {
+        "before": "93687554acd89688e7a642e4a041b88e83bb12da",
+        "after": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89"
+      },
+      "requests_per_arm": 16,
+      "before": {
+        "ttft_ms": 398.24955398216844,
+        "tpot_ms": 6.014259128251657,
+        "e2e_ms": 9412.200066726655,
+        "output_tokens_per_s": 158.76783668373074,
+        "qps_total": 0.1058452244558205,
+        "qps_per_gpu": 0.026461306113955124,
+        "duration_s": 151.16411800589412
+      },
+      "after": {
+        "ttft_ms": 398.04320922121406,
+        "tpot_ms": 5.840511242980218,
+        "e2e_ms": 9153.410807717592,
+        "output_tokens_per_s": 163.5591326532636,
+        "qps_total": 0.1090394217688424,
+        "qps_per_gpu": 0.0272598554422106,
+        "duration_s": 146.73592119663954
+      },
+      "change_pct": {
+        "ttft_ms": -0.05181292957923134,
+        "tpot_ms": -2.8889324780714487,
+        "e2e_ms": -2.7495086927010526,
+        "output_tokens_per_s": 3.0178001222484596,
+        "qps_total": 3.0178001222484596,
+        "qps_per_gpu": 3.0178001222484596
+      },
+      "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md",
+      "streaming_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/streaming.json",
+      "profile_url": "https://github.com/TianHao65/ATOM/blob/fd95ce7faae4f44c621072c907a8c16ccd63c0c4/integrated-20261218/README.md"
+    },
+    "gsm8k": {
+      "measured_on": "2026-12-17",
+      "host": "PTL34",
+      "atom_commits": {
+        "before": "93687554acd89688e7a642e4a041b88e83bb12da",
+        "after": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89"
+      },
+      "matched_outputs": 1319,
+      "total": 1319,
+      "scores": {
+        "before": {
+          "exact_match,strict-match": {
+            "correct": 1220,
+            "total": 1319,
+            "accuracy": 0.9249431387414708
+          },
+          "exact_match,flexible-extract": {
+            "correct": 1220,
+            "total": 1319,
+            "accuracy": 0.9249431387414708
+          }
+        },
+        "after": {
+          "exact_match,strict-match": {
+            "correct": 1220,
+            "total": 1319,
+            "accuracy": 0.9249431387414708
+          },
+          "exact_match,flexible-extract": {
+            "correct": 1220,
+            "total": 1319,
+            "accuracy": 0.9249431387414708
+          }
+        }
+      },
+      "protocol_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/gsm8k-protocol.json",
+      "scores_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/gsm8k.json",
+      "per_question_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/gsm8k-per-question.csv.gz",
+      "ptl_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/gsm8k-ptl.jsonl.gz",
+      "dispatch_url": "https://github.com/TianHao65/ATOM/blob/fd95ce7faae4f44c621072c907a8c16ccd63c0c4/integrated-20261218/dispatch.json"
+    }
+  },
+  "weekly_history": [
+    {
+      "date": "2026-12-14",
+      "week_start": "2026-12-14",
+      "week_end": "2026-12-20",
+      "key": "mi308x-tp4-mtp0-c1-100000-89984-1500-bf16kv-fp8idx",
+      "label": "MI308X TP4 C1 100K/1.5K",
+      "config": {
+        "tp": 4,
+        "mtp": 0,
+        "concurrency": 1,
+        "requests": 16,
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "kv_cache": "bf16",
+        "index_cache": "fp8"
+      },
+      "stat": "P50",
+      "source": [
+        "ATOM",
+        "ab924e224e88e72de45c2634551e44223db4bd47"
+      ],
+      "pr_url": "",
+      "run": "combined",
+      "arm": "after",
+      "ttft_ms": 399.5270385639742,
+      "tpot_ms": 5.875230103677103,
+      "e2e_ms": 9204.829313908704,
+      "qps_total": 0.10774681656370091,
+      "qps_per_gpu": 0.02693670414092523,
+      "output_tokens_per_s": 161.62022484555138,
+      "evidence": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261214/performance.json",
+      "atom_sha": "ab924e224e88e72de45c2634551e44223db4bd47",
+      "aiter_sha": "0077ce2197d28d671554e3a22891637644946f98",
+      "scope": "integrated",
+      "starts": 2,
+      "requests_per_start": 8,
+      "performance_status": "measured",
+      "gsm8k_status": "pending",
+      "ptl_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261214/ptl.jsonl.gz",
+      "workbook_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261214/integrated.xlsx",
+      "stack": {
+        "atom": "ab924e224e88e72de45c2634551e44223db4bd47",
+        "aiter": "0077ce2197d28d671554e3a22891637644946f98",
+        "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+        "rocm": "7.2.4",
+        "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+        "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+        "flydsl": "0.5.5",
+        "server_image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+        "transformers": "5.16.1",
+        "feature_flags": {
+          "ATOM_DSV41_MHC_BACKEND": "auto",
+          "ATOM_USE_TRITON_MOE": "0",
+          "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+          "ATOM_DSV41_BALLOT_TOPK": "1",
+          "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+          "ATOM_DSV41_HIP_CSA": "1",
+          "ATOM_DSV41_DECODE_MHC_FP8": "1",
+          "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+          "ATOM_DSV41_DECODE_WOA_FP8": "1",
+          "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+          "ATOM_DSV41_PREFILL_WOB_RCCL": "1"
+        },
+        "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
+        "flydsl_repo": "https://github.com/ROCm/FlyDSL",
+        "lm_eval": "0.4.13",
+        "datasets": "5.2.0",
+        "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866",
+        "image_aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+        "expert_weights": "MXFP4 routed, FP8 shared"
+      }
+    },
     {
       "date": "2026-12-10",
       "key": "mi308x-tp4-mtp0-c1-100000-89984-1500-bf16kv-fp8idx",
@@ -81,325 +698,207 @@
       "atom_sha": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
       "aiter_sha": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
       "week_start": "2026-12-07",
-      "week_end": "2026-12-13"
+      "week_end": "2026-12-13",
+      "stack": {
+        "atom": "fdec29b7bf9d18ccd25611edac1ab40e73d20cc6",
+        "aiter": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+        "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+        "rocm": "7.2.4",
+        "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+        "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+        "flydsl": "0.5.5",
+        "server_image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+        "transformers": "5.16.1",
+        "feature_flags": {
+          "ATOM_DSV41_DECODE_WOA_FP8": "1"
+        },
+        "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
+        "flydsl_repo": "https://github.com/ROCm/FlyDSL",
+        "lm_eval": "0.4.13",
+        "datasets": "5.2.0",
+        "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866"
+      }
     }
   ],
-  "guide": "deepseek-v4.1-flash-1017-evaluation-guide.md",
-  "integration": {
-    "atom_sha": "79dbdf88c75a7ec277af88dfee9a0bd627acf178",
-    "aiter_sha": "0077ce2197d28d671554e3a22891637644946f98",
-    "image_aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
-    "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
-    "flydsl": "0.5.5",
-    "expert_weights": "MXFP4 routed, FP8 shared",
-    "feature_flags": {
-      "ATOM_DSV41_MHC_BACKEND": "auto",
-      "ATOM_USE_TRITON_MOE": "0",
-      "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
-      "ATOM_DSV41_BALLOT_TOPK": "1",
-      "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
-      "ATOM_DSV41_HIP_CSA": "1",
-      "ATOM_DSV41_DECODE_MHC_FP8": "1",
-      "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
-      "ATOM_DSV41_DECODE_WOA_FP8": "1",
-      "ATOM_DSV41_PREFILL_WOA_BMM": "1",
-      "ATOM_DSV41_PREFILL_WOB_RCCL": "1"
-    },
-    "launcher_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/server_tp4.sh",
-    "performance_status": "pending",
-    "gsm8k_status": "pending",
+  "updated": "2026-12-18",
+  "latest_operator_study": {
+    "pr_url": "https://github.com/ROCm/ATOM/pull/4386",
+    "last_measured": "2026-12-16",
     "weekly_source": false,
-    "reports_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/README.md",
-    "validation_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/README.md",
-    "operator_reports": [
-      {
-        "name": "Fuse decode `wo_a` and FP8 quantization",
-        "module": "output-projection",
-        "status": "enabled",
-        "report": "reports/output-projection/decode-woa-fp8.md",
-        "atom_commit": "0b9bc28d3e863334aa2d1822831a2a03c5eda920",
-        "aiter_commit": null,
-        "setting": "ATOM_DSV41_DECODE_WOA_FP8=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/woa-m1-tp4.md",
-        "historical_comparison": {
-          "metric": "Rank 0 µs per decode step, #4385",
-          "before": "657.56",
-          "after": "461.69",
-          "change": "−29.79%",
-          "context": "The measured #4385 kernel was already present. This commit adds the review tests and report."
+    "scope": "isolated PR on official main, TP4, online PTPC FP8 experts",
+    "atom_commits": {
+      "main": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368",
+      "three": "64a504d806248e2ec35bf8337a4f737bc2d77152",
+      "five": "4b7ec1904244a773fc7bbd53d888754bc568c4ce"
+    },
+    "aiter_sha": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+    "report_url": "https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/README.md",
+    "workbook_url": "https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/ATOM-4386-PTL34-20261216.xlsx",
+    "gsm8k_url": "https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k.json",
+    "gsm8k": {
+      "main": {
+        "exact_match,strict-match": {
+          "correct": 1230,
+          "total": 1319,
+          "accuracy": 0.9325246398786959
         },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/decode-woa-fp8.md",
-        "weekly_source": false
+        "exact_match,flexible-extract": {
+          "correct": 1229,
+          "total": 1319,
+          "accuracy": 0.9317664897649734
+        }
       },
-      {
-        "name": "Shard prefill Indexer rows across TP4",
-        "module": "indexer",
-        "status": "enabled",
-        "report": "reports/indexer/prefill-tp4.md",
-        "atom_commit": "ad2f265c36147cbe23f233f5d84252ee42e7fad9",
-        "aiter_commit": null,
-        "setting": "ATOM_DSV41_PREFILL_INDEXER_TP=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md",
-        "historical_comparison": {
-          "metric": "Rank 0 ms across two prefill chunks, #4384",
-          "before": "60.84",
-          "after": "16.70",
-          "change": "−72.55%",
-          "context": "The current second tile spans 50,048 columns. The earlier study below used 50,000."
+      "three": {
+        "exact_match,strict-match": {
+          "correct": 1227,
+          "total": 1319,
+          "accuracy": 0.9302501895375285
         },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/prefill-tp4.md",
-        "weekly_source": false
+        "exact_match,flexible-extract": {
+          "correct": 1227,
+          "total": 1319,
+          "accuracy": 0.9302501895375285
+        }
       },
-      {
-        "name": "Fuse decode `wq_b`, query RoPE and KV writes",
-        "module": "input-projection",
-        "status": "enabled",
-        "report": "reports/input-projection/decode-wqb-rope-kv.md",
-        "atom_commit": "9f52e055266279ac6d0d9de1d40ded03d6e60133",
-        "aiter_commit": null,
-        "setting": "ATOM_DSV41_DECODE_WQ_B_Q_KV=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/wqb-rope-tp4.md",
-        "historical_comparison": {
-          "metric": "Rank 0 µs per decode step, #4386",
-          "before": "410.76",
-          "after": "310.80",
-          "change": "−24.34%",
-          "context": "The primary QPS gain reversed after a restart. The selected variant writes KV in the projection kernel."
+      "five": {
+        "exact_match,strict-match": {
+          "correct": 1227,
+          "total": 1319,
+          "accuracy": 0.9302501895375285
         },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-wqb-rope-kv.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Fuse HIP compressed sparse attention and inverse RoPE",
-        "module": "sparse-attention",
-        "status": "enabled",
-        "report": "reports/sparse-attention/hip-csa.md",
-        "atom_commit": "053664037005111025ec9c2ff4aaf7fba8d4e1cd",
-        "aiter_commit": "b74467e100e2d0e77e16fcb277a23a0fef4de444",
-        "setting": "ATOM_DSV41_HIP_CSA=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
-        "historical_comparison": {
-          "metric": "Rank 0 µs per decode step, paired CSA PRs",
-          "before": "1,200.99",
-          "after": "573.74",
-          "change": "−52.23%",
-          "context": "The December 9 A/B test changed the CSA switch. Strict GSM8K fell by six answers. Count the two PRs once."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/hip-csa.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Select stable decode top-512 with Wave-Ballot",
-        "module": "indexer",
-        "status": "enabled",
-        "report": "reports/indexer/decode-ballot.md",
-        "atom_commit": "03839a488f5f9e02461e416c2e47daa2f4460c72",
-        "aiter_commit": "e9f461c012f971bb7bd4844f00cb9b49c564a601",
-        "setting": "ATOM_DSV41_BALLOT_TOPK=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md",
-        "historical_comparison": {
-          "metric": "TPOT P50 in ms/token, original 100K/150 pair",
-          "before": "7.691",
-          "after": "7.300",
-          "change": "−5.08%",
-          "context": "The current selector uses AITER JIT. The earlier shared library and a contended profiling run are documented below."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/decode-ballot.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Fuse decode mHC, RMSNorm and FP8 quantization",
-        "module": "input-projection",
-        "status": "superseded",
-        "report": "reports/input-projection/decode-mhc.md",
-        "atom_commit": "5f583d844f446b102dccc0363117e44ae56a136e",
-        "aiter_commit": null,
-        "setting": null,
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md",
-        "historical_comparison": {
-          "metric": "Isolated µs per layer through `wqkv_a`, S7",
-          "before": "29.035",
-          "after": "26.894",
-          "change": "−7.38%",
-          "context": "S7 used one wave per token."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-mhc.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Use four waves for the decode mHC reduction",
-        "module": "input-projection",
-        "status": "enabled",
-        "report": "reports/input-projection/decode-mhc-four-wave.md",
-        "atom_commit": "2526071fea9e18a10c40770bfcf57dd7a11d5896",
-        "aiter_commit": null,
-        "setting": "ATOM_DSV41_DECODE_MHC_FP8=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md",
-        "historical_comparison": {
-          "metric": "Isolated µs per layer through `wqkv_a`, S8 comparison",
-          "before": "26.910",
-          "after": "26.302",
-          "change": "−2.26%",
-          "context": "The control used the S8 single-wave reducer."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-mhc-four-wave.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Tune the BF16 grouped prefill `wo_a` projection",
-        "module": "output-projection",
-        "status": "enabled",
-        "report": "reports/output-projection/prefill-woa.md",
-        "atom_commit": "1fd077ac4cedbccf13966b44d4127eb13f432368",
-        "aiter_commit": null,
-        "setting": "ATOM_DSV41_PREFILL_WOA_BMM=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/woa-m1-tp4.md",
-        "historical_comparison": {
-          "metric": "Isolated µs per 8,192-row call including quantization",
-          "before": "1,575.694",
-          "after": "735.446",
-          "change": "−53.33%",
-          "context": "Both tuned shapes retain a strided output view. GSM8K used the short-input fallback."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/prefill-woa.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Use RCCL for the 20 MiB prefill `wo_b` reduction",
-        "module": "output-projection",
-        "status": "enabled",
-        "report": "reports/output-projection/prefill-wob-rccl.md",
-        "atom_commit": "465f945594481b3e492fbe520c67c38f9f9c2759",
-        "aiter_commit": null,
-        "setting": "ATOM_DSV41_PREFILL_WOB_RCCL=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/wo-b-tp4.md",
-        "historical_comparison": {
-          "metric": "Isolated µs per 2,048-row reduction",
-          "before": "277.797",
-          "after": "257.468",
-          "change": "−7.32%",
-          "context": "The serving arms generated different output sequences. Short GSM8K prompts missed the target shape."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/prefill-wob-rccl.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Fuse mixed A8W4 MoE and TP4 decode reduction",
-        "module": "fused-moe",
-        "status": "enabled",
-        "report": "reports/fused-moe/mixed-a8w4-tp4.md",
-        "atom_commit": "14ec8aec09c38321ddd2c5551610706ad6cb1422",
-        "aiter_commit": "0077ce2197d28d671554e3a22891637644946f98",
-        "setting": "ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/fused-a8w4-moe-tp4.md",
-        "historical_comparison": {
-          "metric": "S0 → S1 output tokens/s, eight 100K/1.5K requests",
-          "before": "126.67",
-          "after": "134.85",
-          "change": "+6.46%",
-          "context": "The mixed MoE keeps routed MXFP4 and shared FP8 weights. Prefill uses rank-local computation and ATOM reduction."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/fused-moe/mixed-a8w4-tp4.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Address contiguous sliding-window KV during prefill",
-        "module": "sparse-attention",
-        "status": "enabled",
-        "report": "reports/sparse-attention/prefill-window.md",
-        "atom_commit": "185e048558d369bd8bd6a85569fbea56b85bd7a3",
-        "aiter_commit": "b74467e100e2d0e77e16fcb277a23a0fef4de444",
-        "setting": "ATOM_DSV41_HIP_CSA=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
-        "historical_comparison": {
-          "metric": "Weighted ms for 60 calls, first address sweep",
-          "before": "84.792",
-          "after": "83.296",
-          "change": "−1.76%",
-          "context": "This path is part of the CSA provider. Irregular windows use CSR addressing."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/prefill-window.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Specialize fully populated 512-slot CSA prefixes",
-        "module": "sparse-attention",
-        "status": "enabled",
-        "report": "reports/sparse-attention/prefill-full-prefix.md",
-        "atom_commit": "47796ccefbbb07be9f4ac3dcb45dc318ddd1892b",
-        "aiter_commit": "d88e0158894f31b05a2663a2b8e6c85a3ad2dad4",
-        "setting": "ATOM_DSV41_HIP_CSA=1",
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
-        "historical_comparison": {
-          "metric": "Weighted ms for 60 prefill calls",
-          "before": "83.687",
-          "after": "80.203",
-          "change": "−4.16%",
-          "context": "The provider keeps the masked path for invalid entries. S8 supplied the historical control."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/prefill-full-prefix.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Evaluate tiled FP8 scoring with exact K512",
-        "module": "indexer",
-        "status": "study",
-        "report": "reports/indexer/tiled-scoring.md",
-        "atom_commit": "7c16d0e0495828173887349fdfcf1611ad7d5e36",
-        "aiter_commit": null,
-        "setting": null,
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md",
-        "historical_comparison": {
-          "metric": "Rank-local ms for 2,048 × 49,024",
-          "before": "3.855",
-          "after": "4.340",
-          "change": "+12.59%",
-          "context": "The fastest tile still increased latency at both target shapes. Full model validation is pending."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/tiled-scoring.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Evaluate split-KV combine layouts",
-        "module": "sparse-attention",
-        "status": "study",
-        "report": "reports/sparse-attention/decode-combine.md",
-        "atom_commit": "f8c5780efb187d26e71566ae939f00022cd697c0",
-        "aiter_commit": null,
-        "setting": null,
-        "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md",
-        "historical_comparison": {
-          "metric": "Weighted time relative to the same-round pinned control, eight heads per group",
-          "before": "100%",
-          "after": "100.24–100.72%",
-          "change": "+0.24% to +0.72%",
-          "context": "The eight-head variant was slower than the pinned baseline on both seeds. Full model validation is pending."
-        },
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/decode-combine.md",
-        "weekly_source": false
+        "exact_match,flexible-extract": {
+          "correct": 1226,
+          "total": 1319,
+          "accuracy": 0.9294920394238059
+        }
       }
-    ],
-    "serving_reports": [
+    },
+    "rounds": [
       {
-        "name": "Compare TP4 serving configurations at 100K input tokens",
-        "report": "reports/serving/tp4-100k.md",
-        "atom_commit": "ac18f54291f62e720097b54c1afa0bfd05dc9e7b",
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/tp4-100k.md",
-        "weekly_source": false
+        "round": 1,
+        "measurements_url": "https://raw.githubusercontent.com/TianHao65/ATOM/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/results.json",
+        "warm": [
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "main",
+            "date": "2026-12-14",
+            "requests": 8,
+            "ttft_ms": 582.6846479903907,
+            "tpot_ms": 7.002129389241517,
+            "e2e_ms": 11079.693633364514,
+            "output_tps": 135.318410520106,
+            "qps": 0.09021227368007066,
+            "qps_gpu": 0.022553068420017666,
+            "cv_pct": 0.06397412240398309,
+            "commit": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "three",
+            "date": "2026-12-15",
+            "requests": 8,
+            "ttft_ms": 583.240385982208,
+            "tpot_ms": 7.143918956674044,
+            "e2e_ms": 11291.813716525212,
+            "output_tps": 132.95454710345683,
+            "qps": 0.08863636473563788,
+            "qps_gpu": 0.02215909118390947,
+            "cv_pct": 0.5671413112670514,
+            "commit": "64a504d806248e2ec35bf8337a4f737bc2d77152"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "five",
+            "date": "2026-12-14",
+            "requests": 8,
+            "ttft_ms": 583.6476570693776,
+            "tpot_ms": 6.888108906954939,
+            "e2e_ms": 10909.292316995561,
+            "output_tps": 137.288413839873,
+            "qps": 0.09152560922658198,
+            "qps_gpu": 0.022881402306645496,
+            "cv_pct": 0.32059909942947723,
+            "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce"
+          }
+        ]
       },
       {
-        "name": "Compare S6 through S8 attention projections on TP4",
-        "report": "reports/serving/attention-projections-tp4-100k.md",
-        "atom_commit": "a97edfdb2fc1c39ca0785d1b3780325c3ef9dfc9",
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/attention-projections-tp4-100k.md",
-        "weekly_source": false
-      },
-      {
-        "name": "Compare S8 and AFDEAPAC across prefill and decode",
-        "report": "reports/serving/tp4-serving-operator-comparison.md",
-        "atom_commit": "7290a70112665dccbd8dc6a8d7f21111c3b00902",
-        "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/tp4-serving-operator-comparison.md",
-        "weekly_source": false
+        "round": 2,
+        "measurements_url": "https://raw.githubusercontent.com/TianHao65/ATOM/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/round2.json",
+        "warm": [
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "main",
+            "date": "2026-12-16",
+            "requests": 8,
+            "ttft_ms": 582.9023504629731,
+            "tpot_ms": 7.177159488322294,
+            "e2e_ms": 11343.784229015,
+            "output_tps": 132.2477940568733,
+            "qps": 0.08816519603791553,
+            "qps_gpu": 0.022041299009478883,
+            "cv_pct": 0.5486793596783226,
+            "commit": "10fb33f8de3674b70d7cdd7ed8a4b349f9efa368"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "three",
+            "date": "2026-12-15",
+            "requests": 8,
+            "ttft_ms": 581.8990806583315,
+            "tpot_ms": 6.988481628793037,
+            "e2e_ms": 11057.423085090704,
+            "output_tps": 135.5747315302878,
+            "qps": 0.0903831543535252,
+            "qps_gpu": 0.0225957885883813,
+            "cv_pct": 0.05796652440927368,
+            "commit": "64a504d806248e2ec35bf8337a4f737bc2d77152"
+          },
+          {
+            "protocol": "warm_prefix",
+            "input_tokens": 100000,
+            "cached_tokens": 89984,
+            "output_tokens": 1500,
+            "concurrency": 1,
+            "tp": 4,
+            "arm": "five",
+            "date": "2026-12-16",
+            "requests": 8,
+            "ttft_ms": 582.8527349513024,
+            "tpot_ms": 6.909403556695654,
+            "e2e_ms": 10940.048666438088,
+            "output_tps": 136.07028807476584,
+            "qps": 0.09071352538317723,
+            "qps_gpu": 0.022678381345794307,
+            "cv_pct": 1.1339000921221833,
+            "commit": "4b7ec1904244a773fc7bbd53d888754bc568c4ce"
+          }
+        ]
       }
     ]
   }

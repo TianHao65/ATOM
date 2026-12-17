@@ -1,0 +1,131 @@
+{
+  "method": "Each interval joins two consecutive nonempty streamed content or reasoning chunks on the client. Chunk counts can differ from token counts. The 20 ms split is descriptive and has no effect on request selection or reported metrics. Durations sum over all timed windows. No profile data included.",
+  "by_arm": {
+    "before": {
+      "runs": {
+        "before-solo1": {
+          "requests": 8,
+          "intervals": 10117,
+          "p50_interval_ms": 5.872872658073902,
+          "max_interval_ms": 69.59195993840694,
+          "over_20ms": 49,
+          "over_30ms": 23,
+          "over_40ms": 8,
+          "requests_with_gaps_over_20ms": 8,
+          "decomposition_ms": {
+            "first_content": 3190.0871843099594,
+            "intervals_at_most_20ms": 70122.55715299398,
+            "intervals_over_20ms": 1566.1663534119725,
+            "final_content_to_done": 1.6464339569211006,
+            "between_requests": 36.946529522538185,
+            "full_window": 74917.40365419537
+          }
+        },
+        "before-solo2": {
+          "requests": 8,
+          "intervals": 10117,
+          "p50_interval_ms": 5.875729024410248,
+          "max_interval_ms": 73.10699485242367,
+          "over_20ms": 92,
+          "over_30ms": 44,
+          "over_40ms": 19,
+          "requests_with_gaps_over_20ms": 8,
+          "decomposition_ms": {
+            "first_content": 3195.38486469537,
+            "intervals_at_most_20ms": 70093.96745823324,
+            "intervals_over_20ms": 2917.9040798917413,
+            "final_content_to_done": 1.758708618581295,
+            "between_requests": 37.69924025982618,
+            "full_window": 76246.71435169876
+          }
+        }
+      },
+      "combined": {
+        "requests": 16,
+        "intervals": 20234,
+        "p50_interval_ms": 5.874366033822298,
+        "max_interval_ms": 73.10699485242367,
+        "over_20ms": 141,
+        "over_30ms": 67,
+        "over_40ms": 27,
+        "requests_with_gaps_over_20ms": 16,
+        "decomposition_ms": {
+          "first_content": 6385.47204900533,
+          "intervals_at_most_20ms": 140216.5246112272,
+          "intervals_over_20ms": 4484.070433303714,
+          "final_content_to_done": 3.4051425755023956,
+          "between_requests": 74.64576978236437,
+          "full_window": 151164.11800589412
+        }
+      }
+    },
+    "after": {
+      "runs": {
+        "after-solo1": {
+          "requests": 8,
+          "intervals": 10117,
+          "p50_interval_ms": 5.784820765256882,
+          "max_interval_ms": 70.81771269440651,
+          "over_20ms": 61,
+          "over_30ms": 32,
+          "over_40ms": 16,
+          "requests_with_gaps_over_20ms": 8,
+          "decomposition_ms": {
+            "first_content": 3197.9707777500153,
+            "intervals_at_most_20ms": 68944.78098209947,
+            "intervals_over_20ms": 2043.5403930023313,
+            "final_content_to_done": 1.4448817819356918,
+            "between_requests": 36.58205643296242,
+            "full_window": 74224.31909106672
+          }
+        },
+        "after-solo2": {
+          "requests": 8,
+          "intervals": 10117,
+          "p50_interval_ms": 5.787908099591732,
+          "max_interval_ms": 17.294767312705517,
+          "over_20ms": 0,
+          "over_30ms": 0,
+          "over_40ms": 0,
+          "requests_with_gaps_over_20ms": 0,
+          "decomposition_ms": {
+            "first_content": 3185.0666804239154,
+            "intervals_at_most_20ms": 69289.85975310206,
+            "intervals_over_20ms": 0,
+            "final_content_to_done": 1.4962898567318916,
+            "between_requests": 35.1793821901083,
+            "full_window": 72511.60210557282
+          }
+        }
+      },
+      "combined": {
+        "requests": 16,
+        "intervals": 20234,
+        "p50_interval_ms": 5.786614026874304,
+        "max_interval_ms": 70.81771269440651,
+        "over_20ms": 61,
+        "over_30ms": 32,
+        "over_40ms": 16,
+        "requests_with_gaps_over_20ms": 8,
+        "decomposition_ms": {
+          "first_content": 6383.037458173931,
+          "intervals_at_most_20ms": 138234.64073520154,
+          "intervals_over_20ms": 2043.5403930023313,
+          "final_content_to_done": 2.9411716386675835,
+          "between_requests": 71.76143862307072,
+          "full_window": 146735.92119663954
+        }
+      }
+    }
+  },
+  "full_window_change_ms": {
+    "first_content": -2.434590831398964,
+    "intervals_at_most_20ms": -1981.8838760256767,
+    "intervals_over_20ms": -2440.5300403013825,
+    "final_content_to_done": -0.46397093683481216,
+    "between_requests": -2.8843311592936516,
+    "full_window": -4428.196809254587
+  },
+  "slower_pairs": 1,
+  "paired_median_change_ms": -268.70321249589324
+}

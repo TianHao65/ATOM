@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_DECODE_WOA_FP8=1`. The measured #4385 k
 |---|---:|---:|---:|
 | Rank 0 µs per decode step, #4385 | 657.56 | 461.69 | −29.79% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 ## What
 

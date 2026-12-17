@@ -1,0 +1,119 @@
+{
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "atom_commit": "ab924e224e88e72de45c2634551e44223db4bd47",
+  "aiter_commit": "0077ce2197d28d671554e3a22891637644946f98",
+  "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+  "gpu_topology": [
+    {
+      "kfd_node": 6,
+      "gpu_id": 61984,
+      "drm_render_minor": 160,
+      "numa_node": 1,
+      "physical_gpu_index": 4
+    },
+    {
+      "kfd_node": 7,
+      "gpu_id": 62919,
+      "drm_render_minor": 168,
+      "numa_node": 1,
+      "physical_gpu_index": 5
+    },
+    {
+      "kfd_node": 8,
+      "gpu_id": 61148,
+      "drm_render_minor": 176,
+      "numa_node": 1,
+      "physical_gpu_index": 6
+    },
+    {
+      "kfd_node": 9,
+      "gpu_id": 50161,
+      "drm_render_minor": 184,
+      "numa_node": 1,
+      "physical_gpu_index": 7
+    }
+  ],
+  "host": "PTL34",
+  "feature_flags": {
+    "ATOM_DSV41_MHC_BACKEND": "auto",
+    "ATOM_USE_TRITON_MOE": "0",
+    "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+    "ATOM_DSV41_BALLOT_TOPK": "1",
+    "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+    "ATOM_DSV41_HIP_CSA": "1",
+    "ATOM_DSV41_DECODE_MHC_FP8": "1",
+    "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+    "ATOM_DSV41_DECODE_WOA_FP8": "1",
+    "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+    "ATOM_DSV41_PREFILL_WOB_RCCL": "1"
+  },
+  "script_sha256": {
+    "server_tp4.sh": "1c1d28b8d3cdb0da9ea45309b066b7beaadc68316fb294649635fd7a54174b96",
+    "client_con1.py": "f880852fd8ea3c0e4b045697696003f25408ebe46e1146c3523e1d4ee8f47094",
+    "numa_exec.py": "b91e4e8e764e14ede0cc4a240fb366a64405eb6a744ebefed2f925a514a5c648"
+  },
+  "method": "TP4 C1 100000/89984/1500. P50 over individual requests. Throughput over complete timed windows excluding startup, warmup and restart.",
+  "matched_gsm8k": "pending",
+  "runs": [
+    {
+      "run": "primary",
+      "status": "pass",
+      "ttft_ms": 399.58335005212575,
+      "tpot_ms": 5.932751767774715,
+      "e2e_ms": 9291.69900144916,
+      "duration_s": 74.3780125810299,
+      "qps_total": 0.10755866851489923,
+      "qps_per_gpu": 0.026889667128724808,
+      "output_tokens_per_s": 161.33800277234883,
+      "cv_pct_ttft_ms": 1.6426667523469696,
+      "cv_pct_tpot_ms": 1.1161998474346084,
+      "cv_pct_e2e_ms": 1.0973639798528696,
+      "max_inter_content_gap_ms": 64.31452999822795,
+      "ptl_verified": true,
+      "guard_samples_in_window": 34,
+      "foreign_samples": 0,
+      "cleanup_ok": true
+    },
+    {
+      "run": "restart",
+      "status": "pass",
+      "ttft_ms": 399.41576798446476,
+      "tpot_ms": 5.873671809572968,
+      "e2e_ms": 9202.177444472909,
+      "duration_s": 74.11825403990224,
+      "qps_total": 0.1079356240055672,
+      "qps_per_gpu": 0.0269839060013918,
+      "output_tokens_per_s": 161.90343600835078,
+      "cv_pct_ttft_ms": 0.8803620174470684,
+      "cv_pct_tpot_ms": 1.2058324810832644,
+      "cv_pct_e2e_ms": 1.1566705011446745,
+      "max_inter_content_gap_ms": 42.952417861670256,
+      "ptl_verified": true,
+      "guard_samples_in_window": 33,
+      "foreign_samples": 0,
+      "cleanup_ok": true
+    }
+  ],
+  "incomplete_runs": [],
+  "independent_repetition_pct": {
+    "ttft_ms": -0.041939201830887285,
+    "tpot_ms": -0.9958272402808999,
+    "e2e_ms": -0.9634573500743926,
+    "qps_total": 0.3504650028423706,
+    "output_tokens_per_s": 0.3504650028423706
+  },
+  "first_pair_stable": true,
+  "all_windows_clean": true,
+  "combined_all_completed_windows": {
+    "ttft_ms": 399.5270385639742,
+    "tpot_ms": 5.875230103677103,
+    "e2e_ms": 9204.829313908704,
+    "qps_total": 0.10774681656370091,
+    "qps_per_gpu": 0.02693670414092523,
+    "output_tokens_per_s": 161.62022484555138,
+    "duration_s": 148.49626662093215
+  },
+  "number_of_timed_requests": 16,
+  "paired_output_hash_matches": 8
+}

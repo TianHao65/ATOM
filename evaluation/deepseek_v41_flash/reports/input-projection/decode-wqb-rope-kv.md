@@ -2,13 +2,38 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/wqb-rope-tp4.md) · [ROCm/ATOM #4386](https://github.com/ROCm/ATOM/pull/4386)
 
-The integrated launcher sets `ATOM_DSV41_DECODE_WQ_B_Q_KV=1`. The primary QPS gain reversed after a restart. The selected variant writes KV in the projection kernel.
+## December 16 · Five-operation update
+
+The [#4386](https://github.com/ROCm/ATOM/pull/4386) study compares the original projection, RoPE and KV write fusion with a kernel that also handles Q/KV RMSNorm and FP8 Q quantization. Both PR builds use the same ATOM base, AITER `e62e1a7e` and online PTPC FP8 experts. The December 18 integrated comparison used AITER `0077ce21` and MXFP4 routed experts. [Integrated three- vs five-operation results](../serving/integrated-20261218/README.md)
+
+| Warm prefix · E2E P50 | No PR | Three operations | Five operations | Five vs no PR | Five vs three |
+|---|---:|---:|---:|---:|---:|
+| Round 1 · Dec 14–15 | 11.080 s | 11.292 s | **10.909 s** | −1.54% | −3.39% |
+| Round 2 · Dec 15–16 | 11.344 s | 11.057 s | **10.940 s** | −3.56% | −1.06% |
+
+The 1K–512K input sweep at C1 and the C1–128 concurrency sweep at 1K input each generated 128 tokens per request. At 512K the E2E gain over main was below 0.1% in both rounds. Higher concurrency showed no consistent benefit. The two TP4 groups shared one host. Some timed requests coincided with server startup on the other group, including the second-round five-operation warm requests and C2–128 waves.
+
+[Report](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/README.md) · [Excel](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/ATOM-4386-PTL34-20261216.xlsx) · [Round 1 CSV](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/results.csv) · [Round 2 CSV](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/round2-results.csv) · [Timing windows](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/windows.json)
+
+| #4386 configuration | ATOM | Strict match | Flexible extract |
+|---|---|---:|---:|
+| No PR | [`10fb33f8`](https://github.com/TianHao65/ATOM/commit/10fb33f8de3674b70d7cdd7ed8a4b349f9efa368) | 1,230/1,319 | 1,229/1,319 |
+| Three operations | [`64a504d8`](https://github.com/TianHao65/ATOM/commit/64a504d806248e2ec35bf8337a4f737bc2d77152) | 1,227/1,319 | 1,227/1,319 |
+| Five operations | [`4b7ec190`](https://github.com/TianHao65/ATOM/commit/4b7ec1904244a773fc7bbd53d888754bc568c4ce) | 1,227/1,319 | 1,226/1,319 |
+
+All three runs used matching 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The five-operation version scored three fewer correct answers than main under both rules. Separate traces of the first question confirmed 40 fused calls per Decode step on all four ranks for 58 steps. Only the three-operation build also launched 40 separate normalization and quantization kernels per step.
+
+[Protocol](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k-protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k.json) · [Per question](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k-per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k-ptl.jsonl.gz) · [Three-operation trace audit](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/three-dispatch.json) · [Five-operation trace audit](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/validation/gsm8k-dispatch.json)
+
+## December 10 · Original three-operation study
+
+The integrated launcher sets `ATOM_DSV41_DECODE_WQ_B_Q_KV=1` for this earlier implementation. Its three-operation kernel fuses the projection, Q RoPE and KV write. The older measurements below used a different base revision.
 
 | Historical comparison | Before | After | Change |
 |---|---:|---:|---:|
-| Rank 0 µs per decode step, #4386 | 410.76 | 310.80 | −24.34% |
+| Rank 0 µs per Decode step, original three-operation #4386 | 410.76 | 310.80 | −24.34% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. The December 18 report gives the latest integrated serving results and the matched GSM8K evaluation on the tested pair. [December 14 integrated serving](../serving/integrated-20261214/README.md) · [December 18 integrated report](../serving/integrated-20261218/README.md)
 
 ## What
 

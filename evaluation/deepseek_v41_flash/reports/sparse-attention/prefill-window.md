@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. This path is part of the CS
 |---|---:|---:|---:|
 | Weighted ms for 60 calls, first address sweep | 84.792 | 83.296 | −1.76% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 ## What
 

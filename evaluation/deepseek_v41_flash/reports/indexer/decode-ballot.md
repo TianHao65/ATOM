@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_BALLOT_TOPK=1`. The current selector us
 |---|---:|---:|---:|
 | TPOT P50 in ms/token, original 100K/150 pair | 7.691 | 7.300 | −5.08% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3 for serving,
 GPU 4 for the Prefill scorer sweep, and GPUs 4–7 for the isolated TP4

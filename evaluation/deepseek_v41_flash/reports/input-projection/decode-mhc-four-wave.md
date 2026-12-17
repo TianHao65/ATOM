@@ -8,7 +8,7 @@ The integrated launcher sets `ATOM_DSV41_DECODE_MHC_FP8=1`. The control used the
 |---|---:|---:|---:|
 | Isolated µs per layer through `wqkv_a`, S8 comparison | 26.910 | 26.302 | −2.26% |
 
-The measurements below apply to the original experiments. Combined MI308X performance and GSM8K validation are pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
 
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted the single-token Triton reducer from AITER.
