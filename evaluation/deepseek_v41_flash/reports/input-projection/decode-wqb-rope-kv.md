@@ -7,7 +7,7 @@
 The [#4386](https://github.com/ROCm/ATOM/pull/4386) study compares the original projection, RoPE and KV write fusion with a kernel that also handles Q/KV RMSNorm and FP8 Q quantization. Both PR builds use the same ATOM base, AITER `e62e1a7e` and online PTPC FP8 experts. The measured integration still uses the three-operation query kernel, MXFP4 routed experts and other optimizations. The five-operation PR results below are a separate comparison.
 
 | Warm prefix · E2E P50 | No PR | Three operations | Five operations | Five vs no PR | Five vs three |
-|---|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|
 | Round 1 · Dec 14–15 | 11.080 s | 11.292 s | **10.909 s** | −1.54% | −3.39% |
 | Round 2 · Dec 15–16 | 11.344 s | 11.057 s | **10.940 s** | −3.56% | −1.06% |
 
