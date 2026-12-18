@@ -1,0 +1,329 @@
+{
+  "device": "AMD Instinct MI308X",
+  "gfx": "gfx942:sramecc+:xnack-",
+  "cu": 80,
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "hip": "7.2.53211",
+  "seed": 942,
+  "shape_mnk": [
+    1,
+    8192,
+    1280
+  ],
+  "cases": [
+    {
+      "case": "copilot",
+      "input_q_prefix": [
+        -5.960464477539063e-08
+      ],
+      "oracle_prefix_bytes": [
+        0
+      ],
+      "position": 127,
+      "slot": 0,
+      "reference": {
+        "prefix_bytes": [
+          0
+        ],
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "q_scale": 0.004168295301496983
+      },
+      "fused_eager": {
+        "prefix_bytes": [
+          0
+        ],
+        "matches_oracle_prefix": true,
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "latent_exact": true,
+        "scale_exact": true,
+        "projected_q_exact": true,
+        "kv_ring_exact": true
+      },
+      "fused_replay": {
+        "prefix_bytes": [
+          0
+        ],
+        "matches_oracle_prefix": true,
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "latent_exact": true,
+        "scale_exact": true,
+        "projected_q_exact": true,
+        "kv_ring_exact": true
+      }
+    },
+    {
+      "case": "neighbors",
+      "input_q_prefix": [
+        -2.9802322387695312e-08,
+        -1.9073486328125e-06,
+        -3.814697265625e-06,
+        1.9073486328125e-06,
+        3.814697265625e-06,
+        0.0
+      ],
+      "oracle_prefix_bytes": [
+        0,
+        0,
+        129,
+        0,
+        1,
+        0
+      ],
+      "position": 128,
+      "slot": 1,
+      "reference": {
+        "prefix_bytes": [
+          0,
+          0,
+          129,
+          0,
+          1,
+          0
+        ],
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "q_scale": 0.004176466725766659
+      },
+      "fused_eager": {
+        "prefix_bytes": [
+          0,
+          0,
+          129,
+          0,
+          1,
+          0
+        ],
+        "matches_oracle_prefix": true,
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "latent_exact": true,
+        "scale_exact": true,
+        "projected_q_exact": true,
+        "kv_ring_exact": true
+      },
+      "fused_replay": {
+        "prefix_bytes": [
+          0,
+          0,
+          129,
+          0,
+          1,
+          0
+        ],
+        "matches_oracle_prefix": true,
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "latent_exact": true,
+        "scale_exact": true,
+        "projected_q_exact": true,
+        "kv_ring_exact": true
+      }
+    },
+    {
+      "case": "signed_powers_of_two",
+      "input_q_prefix": [
+        -9.313225746154785e-10,
+        -1.862645149230957e-09,
+        -3.725290298461914e-09,
+        -7.450580596923828e-09,
+        -1.4901161193847656e-08,
+        -2.9802322387695312e-08,
+        -5.960464477539063e-08,
+        -1.1920928955078125e-07,
+        -2.384185791015625e-07,
+        -4.76837158203125e-07,
+        -9.5367431640625e-07,
+        -1.9073486328125e-06,
+        -3.814697265625e-06,
+        -7.62939453125e-06,
+        -1.52587890625e-05,
+        9.313225746154785e-10,
+        1.862645149230957e-09,
+        3.725290298461914e-09,
+        7.450580596923828e-09,
+        1.4901161193847656e-08,
+        2.9802322387695312e-08,
+        5.960464477539063e-08,
+        1.1920928955078125e-07,
+        2.384185791015625e-07,
+        4.76837158203125e-07,
+        9.5367431640625e-07,
+        1.9073486328125e-06,
+        3.814697265625e-06,
+        7.62939453125e-06,
+        1.52587890625e-05
+      ],
+      "oracle_prefix_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        129,
+        130,
+        132,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        4
+      ],
+      "position": 259,
+      "slot": 1,
+      "reference": {
+        "prefix_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          129,
+          130,
+          132,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4
+        ],
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "q_scale": 0.004216370172798634
+      },
+      "fused_eager": {
+        "prefix_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          129,
+          130,
+          132,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4
+        ],
+        "matches_oracle_prefix": true,
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "latent_exact": true,
+        "scale_exact": true,
+        "projected_q_exact": true,
+        "kv_ring_exact": true
+      },
+      "fused_replay": {
+        "prefix_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          129,
+          130,
+          132,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4
+        ],
+        "matches_oracle_prefix": true,
+        "latent_nan_bytes": 0,
+        "projected_q_nonfinite": 0,
+        "latent_exact": true,
+        "scale_exact": true,
+        "projected_q_exact": true,
+        "kv_ring_exact": true
+      }
+    }
+  ],
+  "atom_commit": "948bde8768227e6802b59037b3c3525bc7864b4a",
+  "aiter_commit": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+  "flydsl_version": "0.5.5",
+  "image_digest": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+  "gpu_index": 4,
+  "source_sha256": {
+    "atom/model_ops/deepseek_v41/decode_query_window.py": "603064ccb21b8a058f6c6e7399aac09c378945e9aed7682652ceee2c18a27fd5",
+    "tests/gpu/models/deepseek_v41/test_decode_query_window.py": "d936202f95d58da7daa71dab78084bb8a17fb1549f054454b109dee779741758"
+  },
+  "repro_sha256": "22f3d913f1a3af68499f456ec8be953fa4c5ec1041f70145c301f24296a040d6",
+  "probe_values": 37,
+  "repository_graph_test": {
+    "path": "tests/gpu/models/deepseek_v41/test_decode_query_window.py",
+    "summary": "1 passed in 3.72s"
+  }
+}
