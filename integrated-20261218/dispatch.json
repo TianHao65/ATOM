@@ -1,0 +1,209 @@
+{
+  "captured_separately": true,
+  "ptl_receipts": "dispatch-ptl.jsonl.gz",
+  "before": {
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 58,
+      "total_tokens": 609,
+      "ttft_s": 1.5999,
+      "tpot_s": 0.007,
+      "latency_s": 1.9997
+    },
+    "protocol": {
+      "until": [
+        "Question:",
+        "</s>",
+        "<|im_end|>"
+      ],
+      "do_sample": false,
+      "temperature": 0.0,
+      "max_gen_toks": 256
+    },
+    "finish_reason": "stop",
+    "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "started_utc": "2026-12-17T06:48:43.318892+00:00",
+    "finished_utc": "2026-12-17T06:48:45.959375+00:00",
+    "arm": "before",
+    "atom_commit": "93687554acd89688e7a642e4a041b88e83bb12da",
+    "aiter_commit": "0077ce2197d28d671554e3a22891637644946f98",
+    "source_tree": "a649e1574c2968c3e95ac76021f25a38176778f4",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "fused_kernel": "wq_b_q_kv_lane",
+    "ranks": [
+      {
+        "rank": 0,
+        "original_sha256": "92b58d870402268056ba23f57e50d919db84feed1ef5ee65d7b7c9f4b0ed4225",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 40,
+          "_rope_window_kernel": 0
+        }
+      },
+      {
+        "rank": 1,
+        "original_sha256": "75b95f6914e29d198320b401b7fa2d74a3917f5669bc7297cd79c6e39b18e88b",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 40,
+          "_rope_window_kernel": 0
+        }
+      },
+      {
+        "rank": 2,
+        "original_sha256": "31092eb2932f822127b19202c8d1a162474d2abddce8dbbe8eb4936f1855febb",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 40,
+          "_rope_window_kernel": 0
+        }
+      },
+      {
+        "rank": 3,
+        "original_sha256": "1d6e302d3c3834e110b0fa735d798ec71b0570417248363d0c52434d79826bba",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 40,
+          "_rope_window_kernel": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 58,
+      "total_tokens": 609,
+      "ttft_s": 1.5396,
+      "tpot_s": 0.0063,
+      "latency_s": 1.8978
+    },
+    "protocol": {
+      "until": [
+        "Question:",
+        "</s>",
+        "<|im_end|>"
+      ],
+      "do_sample": false,
+      "temperature": 0.0,
+      "max_gen_toks": 256
+    },
+    "finish_reason": "stop",
+    "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "started_utc": "2026-12-17T06:43:59.077661+00:00",
+    "finished_utc": "2026-12-17T06:44:01.576468+00:00",
+    "arm": "after",
+    "atom_commit": "d86f764caa4a0ba458ec0f9a162d0a0688b20f89",
+    "aiter_commit": "0077ce2197d28d671554e3a22891637644946f98",
+    "source_tree": "ba88a2736eba07e1e1e4b03a76136d2f4be18549",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "fused_kernel": "qknr_kernel",
+    "ranks": [
+      {
+        "rank": 0,
+        "original_sha256": "5ccf1e23a3ae80e5a6d24b472fc9a1c14f172a7893895c5184cdca6c309db8b8",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 0,
+          "_rope_window_kernel": 0
+        }
+      },
+      {
+        "rank": 1,
+        "original_sha256": "e34454d6a3cdc5200ccb1163f415553cbb87f69525c6282a4e3b9b2cd17ab9ab",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 0,
+          "_rope_window_kernel": 0
+        }
+      },
+      {
+        "rank": 2,
+        "original_sha256": "7f78845a900d1ec38600e931a6500ff9164bb62a8ec4eb89be910bdf6e655721",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 0,
+          "_rope_window_kernel": 0
+        }
+      },
+      {
+        "rank": 3,
+        "original_sha256": "a5fe19e5b94393b02d0b3782d779900f32c37fc19462d884da26fd9bf51f55ac",
+        "prefill": [
+          {
+            "fused": 0,
+            "dual_norm": 40,
+            "_rope_window_kernel": 41
+          }
+        ],
+        "decode_steps": 58,
+        "per_step": {
+          "fused": 40,
+          "dual_norm": 0,
+          "_rope_window_kernel": 0
+        }
+      }
+    ]
+  },
+  "same_completion": true
+}
