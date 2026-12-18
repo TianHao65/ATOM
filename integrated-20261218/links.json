@@ -1,0 +1,42 @@
+[
+  {
+    "phase": "prefill",
+    "side": "before",
+    "label": "Open prefill before in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/135227dd8473c39cd1125ad4b64367645778d664/integrated-20261218/100k/before.rank0.trace.json.gz",
+    "window_start_ns": "6699462936672843",
+    "window_end_ns": "6699462938672843",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F135227dd8473c39cd1125ad4b64367645778d664%2Fintegrated-20261218%2F100k%2Fbefore.rank0.trace.json.gz&visStart=6699462936672843&visEnd=6699462938672843&table=slice&ts=6699462937439618&dur=40959",
+    "screenshot": "prefill-before.png"
+  },
+  {
+    "phase": "decode",
+    "side": "before",
+    "label": "Open decode before in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/135227dd8473c39cd1125ad4b64367645778d664/integrated-20261218/100k/before.rank0.trace.json.gz",
+    "window_start_ns": "6699463249298481",
+    "window_end_ns": "6699463249388481",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F135227dd8473c39cd1125ad4b64367645778d664%2Fintegrated-20261218%2F100k%2Fbefore.rank0.trace.json.gz&visStart=6699463249298481&visEnd=6699463249388481&table=slice&ts=6699463249337321&dur=4400",
+    "screenshot": "decode-before.png"
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "label": "Open prefill after in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/135227dd8473c39cd1125ad4b64367645778d664/integrated-20261218/100k/after.rank0.trace.json.gz",
+    "window_start_ns": "6699745408044146",
+    "window_end_ns": "6699745410044146",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F135227dd8473c39cd1125ad4b64367645778d664%2Fintegrated-20261218%2F100k%2Fafter.rank0.trace.json.gz&visStart=6699745408044146&visEnd=6699745410044146&table=slice&ts=6699745408808185&dur=41839",
+    "screenshot": "prefill-after.png"
+  },
+  {
+    "phase": "decode",
+    "side": "after",
+    "label": "Open decode after in Perfetto",
+    "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/135227dd8473c39cd1125ad4b64367645778d664/integrated-20261218/100k/after.rank0.trace.json.gz",
+    "window_start_ns": "6699745718863088",
+    "window_end_ns": "6699745718953088",
+    "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F135227dd8473c39cd1125ad4b64367645778d664%2Fintegrated-20261218%2F100k%2Fafter.rank0.trace.json.gz&visStart=6699745718863088&visEnd=6699745718953088&table=slice&ts=6699745718903749&dur=8679",
+    "screenshot": "decode-after.png"
+  }
+]
