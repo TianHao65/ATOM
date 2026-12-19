@@ -22,6 +22,16 @@ except ImportError:
     # stays selected.
     batched_gemm_a8w8_mxscale_bpreshuffle_fused_quant = None
     batched_gemm_a8w8_mxscale_bpreshuffle_fused_quant_supported = None
+try:
+    from aiter.ops.dsv41_indexer_query import (
+        DSV41_INDEXER_QUERY_SHAPE,
+        dsv41_indexer_query,
+        dsv41_indexer_query_supported,
+    )
+except ImportError:  # an aiter without it: wq_b, RoPE, quant and fold apart
+    DSV41_INDEXER_QUERY_SHAPE = None
+    dsv41_indexer_query = None
+    dsv41_indexer_query_supported = None
 from aiter.ops.inverse_rope_group_quant import inverse_rope_group_quant
 from torch import nn
 
@@ -138,6 +148,14 @@ def _supports_prefill_wo_b_rccl(step, rows, x, wo_b):
     )
 
 
+def _log_indexer_query_path(fused: bool, why: str) -> None:
+    """Log once per process which path a decode token's indexer query takes."""
+    if getattr(_log_indexer_query_path, "logged", False):
+        return
+    _log_indexer_query_path.logged = True
+    logger.info("dsv41 indexer query: %s (%s)", "fused" if fused else "unfused", why)
+
+
 class Indexer(nn.Module):
     def __init__(self, config, spec):
         super().__init__()
@@ -157,6 +175,24 @@ class Indexer(nn.Module):
         # Read the fuse flag once: `project` runs it under `@eager_region`, so
         # an `os.getenv` there would cost ~1.5us every step.
         self.fuse_weights_proj = envs.ATOM_DSV41_FUSE_WEIGHTS_PROJ
+        # gfx942 projects one decode token's FP8 query in one AITER launch;
+        # the arch and the shape are read once, for the same reason.
+        on_gfx942 = get_gfx_runtime() == "gfx942"
+        self.fuse_query = (
+            on_gfx942
+            and dsv41_indexer_query is not None
+            and (self.heads, self.head_dim, config.q_lora_rank)
+            == DSV41_INDEXER_QUERY_SHAPE[:3]
+        )
+        if on_gfx942 and not self.fuse_query:
+            _log_indexer_query_path(
+                False,
+                (
+                    "aiter has no dsv41_indexer_query"
+                    if dsv41_indexer_query is None
+                    else "not the kernel's shape"
+                ),
+            )
         self.prefill_tp_rank = self._prefill_tp_rank()
         self.decode_topk = None
         if envs.ATOM_DSV41_BALLOT_TOPK and self.topk == 512:
@@ -241,6 +277,27 @@ class Indexer(nn.Module):
         that is neither before this nor after the plane is read.
         """
         positions = cache.rope_positions(step)
+        if (
+            not cache.geometry.index_fp4
+            and getattr(self, "fuse_query", False)
+            and step is not None
+            and step.decode
+            and not step.tentative
+            and step.scheduled_bs == step.running_tokens == step.max_q_len == 1
+            and self._takes_fused_query(qr, qr_scale, rope, positions)
+        ):
+            query, _, scaled = dsv41_indexer_query(
+                qr,
+                qr_scale,
+                self.wq_b.weight,
+                self.wq_b.weight_scale,
+                self.weights_proj(hidden)[0],
+                self.weights_scale,
+                rope.cos_cache,
+                rope.sin_cache,
+                positions,
+            )
+            return query, scaled
         query = self.wq_b(qr, x_scale=qr_scale).unflatten(
             -1, (self.heads, self.head_dim)
         )
@@ -270,6 +327,30 @@ class Indexer(nn.Module):
         weights = self.weights_proj(hidden)[0]
         return rope(query, positions)[0], weights
 
+    def _takes_fused_query(self, qr, qr_scale, rope, positions):
+        """Past `fuse_query` (gfx942, the kernel's shape): one quantized decode
+        row against the preshuffled per-channel FP8 `wq_b`. The first row the
+        kernel takes logs which path it ran."""
+        wq_b = self.wq_b
+        if not dsv41_indexer_query_supported(
+            qr, wq_b.weight, rope.cos_cache, positions
+        ):
+            return False
+        for failed, why in (
+            (qr_scale is None, "qr has no scale"),
+            (
+                wq_b.quant_type.value != QuantType.per_Token.value,
+                "wq_b is not per-token FP8",
+            ),
+            (wq_b.bias is not None, "wq_b has a bias"),
+            (not getattr(wq_b.weight, "is_shuffled", False), "wq_b is not preshuffled"),
+        ):
+            if failed:
+                _log_indexer_query_path(False, why)
+                return False
+        _log_indexer_query_path(True, "one decode token")
+        return True
+
     def score(self, query, weights, cache, step):
         """This layer's top-k rows, out of the paged plane, into `step`.
 
@@ -285,6 +366,11 @@ class Indexer(nn.Module):
             self.score_quantized(
                 query, weights, cache, step, weight_scale=self.weights_scale
             )
+            return
+        if query is not None and query.dtype == FP8_DTYPE:
+            # The one-row query has already absorbed per-head scales. Retain
+            # the integrated selector for the same ordinary decode steps.
+            self.score_quantized(query, weights, cache, step, decode_topk=self.decode_topk)
             return
         self._publish(
             *score_topk_paged(
@@ -315,7 +401,9 @@ class Indexer(nn.Module):
             step,
         )
 
-    def score_quantized(self, query, scaled, cache, step, weight_scale=1.0):
+    def score_quantized(
+        self, query, scaled, cache, step, weight_scale=1.0, *, decode_topk=None
+    ):
         """`score` from the query already quantized (`score_topk_quantized`):
         the mono decode's K1 computes it and the scaled head weights, an FP4
         `project` the query alone (the kernel applies `weight_scale`)."""
@@ -339,6 +427,7 @@ class Indexer(nn.Module):
                 workspace=cache.workspace,
                 weight_scale=weight_scale,
                 ragged=ragged,
+                decode_topk=decode_topk,
                 packed=packed,
                 **self._bounds(cache, step),
             ),
