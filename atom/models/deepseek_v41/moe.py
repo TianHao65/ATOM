@@ -37,6 +37,7 @@ from atom.model_ops.deepseek_v41.router import (
     router_logits as fixed_order_router_logits,
 )
 from atom.model_ops.deepseek_v41.router import router_supported
+from atom.model_ops.deepseek_v41.router_mi308x import pack_gate, packed_logits
 from atom.model_ops.moe import FusedMoE
 from atom.model_ops.topK import mm_topk, topk_meta_rows
 from atom.model_ops.utils import atom_parameter
@@ -88,6 +89,7 @@ class MoE(V4MoE):
             torch.empty(args.n_routed_experts, dtype=torch.float32)
         )
 
+        self.register_buffer("_mi308x_gate", None, persistent=False)
         self.experts.custom_routing_function = self._topk
         # `_topk` on a text-only step (its bias and scaling factor), in one
         # launch with the placement.
@@ -140,9 +142,16 @@ class MoE(V4MoE):
         )
         return weights, ids
 
+    def process_weights_after_loading(self):
+        self._mi308x_gate = pack_gate(self.gate.weight)
+
     def router_logits(self, x: torch.Tensor) -> torch.Tensor:
         """The gate: at decode widths the fixed-order router GEMV that the mono
         decode's MoE kernel runs too, else the gate's own GEMM."""
+        if (self._mi308x_gate is not None and x.shape == (1, 5120)
+                and x.dtype == torch.bfloat16 and x.is_contiguous()
+                and x.storage_offset() % 8 == 0):
+            return packed_logits(x, self._mi308x_gate)
         if router_supported(x, self.gate.weight):
             return fixed_order_router_logits(x, self.gate.weight)
         return self.gate(x)

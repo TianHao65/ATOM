@@ -4186,6 +4186,8 @@ class Config:
         # that only admit homogeneous batches.
         factors.append(self.enable_mixed_prefill_decode)
         factors.append(self.index_cache_dtype)
+        if os.environ.get("ATOM_DSV41_ROUTER_MI308X") == "1":
+            factors.append("dsv41_router_mi308x")
         if os.environ.get("ATOM_DSV41_DECODE_WOA_PACKED") == "1":
             factors.append("dsv41_decode_woa_packed")
         if envs.ATOM_DSV41_DECODE_WOA_FP8:
