@@ -117,6 +117,7 @@ def test_attention_output_projection(
     "case",
     [
         "decode",
+        "packed",
         "flag-off",
         "prefill",
         "tentative",
@@ -146,7 +147,9 @@ def test_single_row_bf16_projection_handoff(projection_code, monkeypatch, case):
         o_rank=1024,
         _prefill_wo_b_reduce=None,
         _prefill_woa_bmm=None,
-        _decode_woa_fp8=case != "flag-off",
+        _decode_woa_fp8=case not in ("packed", "flag-off"),
+        _packed_woa=torch.empty(2048, 4104, dtype=torch.uint8) if case == "packed" else None,
+        _packed_woa_scale=torch.ones(64, 128) if case == "packed" else None,
         wo_a=SimpleNamespace(
             runs_bf16=True, weight=torch.ones(2048, 4096, dtype=torch.bfloat16)
         ),
@@ -179,14 +182,17 @@ def test_single_row_bf16_projection_handoff(projection_code, monkeypatch, case):
     (activation,), kwargs = wo_b.call_args
     assert result is wo_b.return_value
     assert activation.shape == (1, 1, 2048)
-    if case == "decode":
+    if case in ("decode", "packed"):
         fused.assert_called_once()
-        x, weight = fused.call_args.args
+        x, weight, *scales = fused.call_args.args
         assert x.shape == (1, 2, 4096) and x.data_ptr() == rotated.data_ptr()
-        assert (
-            weight.shape == (2, 1024, 4096)
-            and weight.data_ptr() == model.wo_a.weight.data_ptr()
-        )
+        if case == "packed":
+            assert weight is model._packed_woa
+            assert len(scales) == 1 and scales[0] is model._packed_woa_scale
+        else:
+            assert not scales
+            assert weight.shape == (2, 1024, 4096)
+            assert weight.data_ptr() == model.wo_a.weight.data_ptr()
         assert activation.dtype == q.dtype and activation.data_ptr() == q.data_ptr()
         assert kwargs["x_scale"].shape == (1, 1, 1)
         assert (
