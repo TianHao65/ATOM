@@ -68,6 +68,7 @@ class BatchStep:
     # included, are filled by the layer that gets there first and dropped by
     # `begin_forward`.
     selected: dict[int, torch.Tensor] = field(default_factory=dict)
+    compact_ids: dict[int, torch.Tensor] = field(default_factory=dict)
     candidates: dict[int, torch.Tensor] = field(default_factory=dict)
     tiles: dict[int, torch.Tensor] = field(default_factory=dict)
     # candidate source layer -> its `CandidateBlocks`, bound for every layer

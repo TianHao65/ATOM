@@ -381,6 +381,28 @@ def build_window_rows(step, geometry, window, eptr):
     return rows
 
 
+@triton.jit
+def _lift_indices(
+    Selected, Candidates, Pages, Batch, PrefixPtr, Prefix,
+    Offset, PageStride, PAGE_ROWS: tl.constexpr,
+):
+    # Restricted to one BF16 decode row with a split window, ratio 1.
+    i = tl.arange(0, 512)
+    batch = tl.load(Batch)
+    begin = tl.load(PrefixPtr)
+    column = tl.load(Selected + i)
+    live = column >= 0
+    block = tl.load(Candidates + column // 8, live, other=0)
+    logical = block * 8 + column % 8
+    # Preserve the public step.selected payload, including -1 padding.
+    tl.store(Selected + i, tl.where(live, logical, -1))
+    if batch < 0:
+        return
+    page = tl.load(Pages + batch * PageStride + logical // 128, live, other=0)
+    rank = tl.cumsum(live.to(tl.int32), axis=0) - 1
+    tl.store(Prefix + begin + rank, page * PAGE_ROWS + Offset + logical % 128, live)
+
+
 def build_indices(
     selected,
     indptrs,
@@ -392,6 +414,7 @@ def build_indices(
     layers=1,
     stride=0,
     *,
+    compact_ids=None,
     split=None,
 ):
     """`layers` consecutive layers' indices, starting at `window`'s, laid out
@@ -437,7 +460,15 @@ def build_indices(
         dtype=torch.int32,
         device=step.positions.device,
     )
-    if step.running_tokens and (plane or (geometry.window_fp8 and not step.decode)):
+    if compact_ids is not None:
+        assert step.decode and split and layers == 1 and topk == 512 and ratio == 1
+        assert step.running_tokens == 1 and selected.is_contiguous()
+        _lift_indices[(1,)](
+            selected, compact_ids, step.block_tables, step.batch_ids, pptr, prefix,
+            geometry.main_offset(owner), step.block_tables.stride(0),
+            geometry.page_bytes // geometry.row_bytes, num_warps=4,
+        )
+    elif step.running_tokens and (plane or (geometry.window_fp8 and not step.decode)):
         _indices[(step.running_tokens, layers)](
             selected if topk else prefix,
             pptr,

@@ -135,6 +135,7 @@ def score_topk_quantized(
     packed=None,
     prefill_tp_rank=None,
     decode_topk=None,
+    defer_lift=False,
 ):
     """`score_topk_paged` past its query quantization, in `units`' format.
     FP8: `query` [rows, heads, dim] e4m3 and `scaled` [rows, heads] fp32, the
@@ -215,7 +216,7 @@ def score_topk_quantized(
             else None
         ),
     )
-    if candidates is not None:
+    if candidates is not None and not defer_lift:
         # Columns of the compacted width, which only this function knows how to
         # read; every caller past it wants compressed-row ids.
         lift_candidate_selection(selected, candidates.ids, rows_per_block=tile)

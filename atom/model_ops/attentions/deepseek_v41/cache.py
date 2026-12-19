@@ -1348,5 +1348,6 @@ class PagedAttentionCache:
             spec.ratio,
             layers,
             stride,
+            compact_ids=getattr(step, "compact_ids", {}).pop(spec.topk_owner, None) if spec.ratio else None,
             split=True if a8w4 else None,
         )

@@ -416,6 +416,18 @@ class Indexer(nn.Module):
         ragged = self._ragged(cache, step)
         # a ragged layer's logits pack where the step laid its rows out
         packed = score_layout(step, spec.ratio) if ragged is not None else None
+        bounds = self._bounds(cache, step)
+        picks = bounds["candidates"]
+        defer = (
+            picks is not None and decode_topk is not None and self.topk == 512
+            and spec.ratio == 1 and spec.topk_owner == spec.layer_id
+            and step.decode and step.running_tokens == 1 and picks.rows_per_block == 8
+            and cache.geometry.block_size == 128 and not cache.geometry.packed
+            and not cache.geometry.index_fp4 and cache.geometry.kv_dtype != "fp8"
+        )
+        if defer:
+            # The next CSR build consumes compact ids and restores step.selected.
+            step.compact_ids[spec.layer_id] = picks.ids
         self._publish(
             *score_topk_quantized(
                 query,
@@ -434,7 +446,8 @@ class Indexer(nn.Module):
                 ragged=ragged,
                 decode_topk=decode_topk,
                 packed=packed,
-                **self._bounds(cache, step),
+                defer_lift=defer,
+                **bounds,
             ),
             step,
         )
