@@ -4,6 +4,7 @@
 """CSA2 model projections; cache storage and sparse kernels have separate owners."""
 
 import logging
+import os
 
 import torch
 from aiter import QuantType
@@ -60,7 +61,11 @@ from atom.model_ops.deepseek_v41.paged_scoring import (
     score_topk_paged,
     score_topk_quantized,
 )
-from atom.model_ops.deepseek_v41.woa_m1 import woa_m1_fp8, woa_m1_supported_device
+from atom.model_ops.deepseek_v41.woa_m1 import (
+    pack_woa_m1,
+    woa_m1_fp8,
+    woa_m1_supported_device,
+)
 from atom.model_ops.fp4_mqa_ragged_metadata import Fp4MqaRaggedMetadata
 from atom.model_ops.indexer.layout import _MAX_FUSED_PROJECT_ROWS, NATURAL
 from atom.model_ops.indexer.query import project_query_fp4
@@ -612,6 +617,27 @@ class Attention(nn.Module):
             and tp_size == 4
             and woa_m1_supported_device()
         )
+        self._pack_decode_woa = False
+        self.register_buffer("_packed_woa", None, persistent=False)
+        self.register_buffer("_packed_woa_scale", None, persistent=False)
+        if (
+            os.environ.get("ATOM_DSV41_DECODE_WOA_PACKED") == "1"
+            and tp_size == 4
+            and self.wo_a.runs_bf16
+            and self.wo_a.native_a8_group_rows == 32
+            and self.wo_b.quant_type.value == QuantType.per_Token.value
+            and woa_m1_supported_device()
+        ):
+            # A captured graph keeps the packed addresses. Runners that can
+            # rewrite the BF16 weights in place must use the original weights.
+            runtime = get_current_atom_config()
+            self._pack_decode_woa = (
+                runtime.runner_qualname == "atom.model_engine.model_runner.ModelRunner"
+                and not runtime.weight_sync_runner
+                and not runtime.enable_rapidserve
+                and runtime.plugin_config is None
+                and runtime.weight_cache_session is None
+            )
         # Set in `process_weights_after_loading`, once wo_a's shape is known.
         # Unsupported shapes stay on the unfused bf16 GEMM + quantize_fp8 path.
         self._fuse_woa_quant = False
@@ -672,6 +698,18 @@ class Attention(nn.Module):
         not ship those symbols leaves them unset. Either case stays on the
         unfused path. The loader calls this hook; the parent block does not.
         """
+        if self._pack_decode_woa:
+            # ATOM visits the parent before LinearBase expands the original
+            # FN/E8M0 pair. Refresh both buffers on every load. A BF16-only
+            # reload has no such pair and clears them, keeping the BF16 path.
+            self._packed_woa, self._packed_woa_scale = pack_woa_m1(
+                self.wo_a.weight, self.wo_a.weight_scale
+            )
+            logger.info(
+                "dsv41 layer %d decode wo_a packed weight ready=%s",
+                self.spec.layer_id,
+                self._packed_woa is not None,
+            )
         if batched_gemm_a8w8_mxscale_bpreshuffle_fused_quant_supported is None:
             self._fuse_woa_quant = False
             _log_woa_quant_path(False, "aiter has no fused epilogue")
@@ -717,7 +755,7 @@ class Attention(nn.Module):
             w = self.wo_a.weight.view(self.groups, self.o_rank, -1)
             x = x.view(rows, self.groups, -1)
             use_decode_woa_fp8 = (
-                self._decode_woa_fp8
+                (self._decode_woa_fp8 or self._packed_woa is not None)
                 and x.shape == (1, 2, 4096)
                 and w.shape == (2, 1024, 4096)
                 and step is not None
@@ -734,7 +772,12 @@ class Attention(nn.Module):
                 and getattr(self.wo_b, "input_scale", None) is None
             )
             if use_decode_woa_fp8:
-                quantized, input_scale = woa_m1_fp8(x, w)
+                if self._packed_woa is not None:
+                    quantized, input_scale = woa_m1_fp8(
+                        x, self._packed_woa, self._packed_woa_scale
+                    )
+                else:
+                    quantized, input_scale = woa_m1_fp8(x, w)
                 return self.wo_b(
                     quantized.view(*output.shape[:-2], -1),
                     x_scale=input_scale.view(*output.shape[:-2], 1),
