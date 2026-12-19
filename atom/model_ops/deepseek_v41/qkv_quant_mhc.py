@@ -144,7 +144,7 @@ def mhc_fused_post_pre_delayed_rmsnorm(
         num_stages=config["num_stages"],
     )
 
-    _mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel[(T,)](
+    _mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel[(T * 2,)](
         partial,
         hc_scale,
         hc_base,
