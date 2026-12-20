@@ -268,6 +268,13 @@ class TokenLocations(NamedTuple):
     new_curr: np.ndarray
 
 
+# The mapping stays the same while one request decodes alone. Consumers
+# only index with these arrays. Mixed batches construct their own offsets.
+_SINGLE_ROW = np.zeros(1, dtype=np.intp)
+_SINGLE_ROW.setflags(write=False)
+_SINGLE_DEFERRED = TokenLocations(_SINGLE_ROW, _SINGLE_ROW, _SINGLE_ROW[:0])
+
+
 class tokenIDProcessor:
     def __init__(
         self,
@@ -627,6 +634,13 @@ class tokenIDProcessor:
         cur_req_ids = batch.req_ids[row_offset:] if row_offset else batch.req_ids
         num_prev = len(prev_req_ids)
         num_cur = len(cur_req_ids)
+
+        if (
+            not row_offset
+            and num_cur == num_prev == 1
+            and cur_req_ids[0] == prev_req_ids[0]
+        ):
+            return _SINGLE_DEFERRED
 
         prev_id_to_idx = dict(zip(prev_req_ids, range(num_prev)))
 

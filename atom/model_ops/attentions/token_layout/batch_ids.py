@@ -71,6 +71,13 @@ def build_query_layout(
     The rows past `scheduled_bs` repeat the last offset: they are zero long, so
     attention running at `running_bs` reads nothing for them.
     """
+    # A single unpadded decode row needs neither a prefix sum nor a repeat.
+    if running_bs == running_tokens == len(lengths) == 1 and lengths[0] == 1:
+        cu_seqlens_q[0] = 0
+        cu_seqlens_q[1] = 1
+        batch_ids[0] = 0
+        return
+
     build_cu_seqlens(lengths, running_bs, out=cu_seqlens_q)
     build_batch_ids(lengths, pad_to=running_tokens, out=batch_ids)
 
