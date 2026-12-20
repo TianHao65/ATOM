@@ -20,6 +20,30 @@ from triton.language.extra import libdevice
 from .candidate_table import kept_context, lift_candidate_selection
 
 
+@triton.jit
+def _emit_short_prefill_ids(visible, selected, chosen, PUBLISH: tl.constexpr):
+    row = tl.program_id(0)
+    count = tl.load(visible + row)
+    col = tl.arange(0, 512)
+    tl.store(selected + row * 512 + col, tl.where(col < count, col, -1))
+    if PUBLISH:
+        block = tl.arange(0, 2048)
+        tl.store(chosen + row * 2048 + block, tl.where(block * 8 < count, block, -1))
+
+
+def short_prefill_ids(visible, *, publish):
+    """Emit the stable FP8 selection when every visible row and block fits."""
+    rows = visible.numel()
+    selected = torch.empty(rows, 512, dtype=torch.int32, device=visible.device)
+    chosen = (
+        torch.empty(rows, 2048, dtype=torch.int32, device=visible.device)
+        if publish
+        else None
+    )
+    _emit_short_prefill_ids[(rows,)](visible, selected, chosen, publish, num_warps=4)
+    return selected, chosen
+
+
 def _blocks(width, block_size):
     """Candidate blocks a `width`-column row spans, checking the block is sane."""
     if block_size & (block_size - 1):

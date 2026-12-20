@@ -1055,7 +1055,7 @@ class DeepseekV41MetadataBuilder(CommonAttentionBuilder):
         # A bounded replay's `QueryRows`, while a layer runs on some rows only
         metadata.queries = None
         metadata.state_slot_out = step.slots
-        metadata.dummy = dummy
+        metadata.dummy = step.dummy = dummy
         metadata.token_mask = token_mask
         metadata.image_mask = image_mask
         if image_mask is None and not token_mask.all():

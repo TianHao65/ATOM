@@ -978,6 +978,75 @@ def prefill_indexer_modules():
 
 
 @pytest.mark.parametrize(
+    "ratio,prefix,rows,publish,dummy,direct",
+    [
+        (1, 384, 128, True, False, True),
+        (1, 0, 512, False, False, True),
+        (1, 384, 129, True, False, False),
+        (2, 512, 513, False, False, True),
+        (2, 512, 514, False, False, False),
+        (1, 0, 512, True, True, False),
+    ],
+)
+def test_short_prefill_score_dispatch(
+    prefill_indexer_modules, monkeypatch, ratio, prefix, rows, publish, dummy, direct
+):
+    from unittest.mock import Mock
+
+    _, attention = prefill_indexer_modules
+    monkeypatch.setattr(attention, "get_gfx_runtime", lambda: "gfx942")
+    emit = Mock(return_value=("ids", "blocks" if publish else None))
+    score = Mock(return_value=("normal", None))
+    monkeypatch.setattr(attention, "short_prefill_ids", emit)
+    monkeypatch.setattr(attention, "score_topk_paged", score)
+    indexer = SimpleNamespace(
+        topk=512,
+        block_size=8,
+        topk_blocks=2048,
+        prefill_tp_rank=3,
+        decode_topk=None,
+        weights_scale=1.0,
+        _publish=Mock(),
+        _bounds=lambda *_: {},
+        _plane=lambda *_: (None, None, None),
+        spec=SimpleNamespace(ratio=ratio, produces_candidates=publish),
+    )
+    step = SimpleNamespace(
+        decode=False,
+        is_prefill=True,
+        tentative=False,
+        scheduled_bs=1,
+        dummy=dummy,
+        requests=[SimpleNamespace(length=rows, end=prefix + rows)],
+        visible={ratio: "bounds"},
+    )
+    cache = SimpleNamespace(geometry=SimpleNamespace(index_fp4=False), workspace=None)
+    query = torch.empty(rows, 32, 128, dtype=torch.bfloat16)
+    attention.Indexer.score(indexer, query, None, cache, step)
+    if direct:
+        score.assert_not_called()
+        emit.assert_called_once_with("bounds", publish=publish)
+        indexer._publish.assert_called_once_with(*emit.return_value, step)
+    else:
+        emit.assert_not_called()
+        score.assert_called_once()
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="ROCm GPU required")
+def test_short_prefill_sorted_ids_and_candidate_blocks():
+    from atom.model_ops.deepseek_v41.indexer import short_prefill_ids
+
+    visible = torch.tensor([0, 1, 7, 8, 9, 511, 512], dtype=torch.int32, device="cuda")
+    ids, blocks = short_prefill_ids(visible, publish=True)
+    for result, width, size in [(ids, 512, 1), (blocks, 2048, 8)]:
+        cols = torch.arange(width, dtype=torch.int32, device="cuda")
+        expected = torch.where(cols * size < visible[:, None], cols, -1)
+        torch.testing.assert_close(result, expected, rtol=0, atol=0)
+    consumer, absent = short_prefill_ids(visible, publish=False)
+    assert absent is None and torch.equal(ids, consumer)
+
+
+@pytest.mark.parametrize(
     "rows,width,rank,split_world",
     [
         (8192, 49024, 0, 4),

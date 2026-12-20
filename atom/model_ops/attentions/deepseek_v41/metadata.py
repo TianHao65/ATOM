@@ -109,6 +109,8 @@ class BatchStep:
     tentative: bool = False
     # A one-token prefill, parent or microbatch, must not select decode kernels.
     is_prefill: bool = False
+    # Warmup can fabricate a nonempty request with private scratch pages.
+    dummy: bool = False
     # Where each request starts, on the host. Built for `prefill_positions`
     # anyway, and published so the state lifecycle compares against the same
     # array rather than walking the spans again per forward.

@@ -56,6 +56,7 @@ from atom.model_ops.attentions.deepseek_v41.packed_attention import (
 from atom.model_ops.attentions.deepseek_v41.score_planner import score_layout
 from atom.model_ops.blockscale_kernels.quantization import AMAX_FLOOR_VALUE, FP8_DTYPE
 from atom.model_ops.deepseek_v41.compressor import Compressor
+from atom.model_ops.deepseek_v41.indexer import short_prefill_ids
 from atom.model_ops.deepseek_v41.paged_scoring import (
     quantize_query_fp4,
     score_topk_paged,
@@ -376,6 +377,31 @@ class Indexer(nn.Module):
             # The one-row query has already absorbed per-head scales. Retain
             # the integrated selector for the same ordinary decode steps.
             self.score_quantized(query, weights, cache, step, decode_topk=self.decode_topk)
+            return
+        # RequestSpan.end includes the cached prefix. Check it on the host
+        # after the usual compressor join, then use the live per-row bounds.
+        # All visible eight-row blocks fit too, so consumers can emit logical
+        # IDs directly without materializing a compact candidate table.
+        if (
+            not step.decode
+            and step.is_prefill
+            and not step.tentative
+            and step.scheduled_bs == 1
+            and query is not None
+            and query.dtype == torch.bfloat16
+            and not step.dummy
+            and self.spec.ratio in (1, 2)
+            and (self.topk, self.block_size, self.topk_blocks) == (512, 8, 2048)
+            and step.requests[0].length > 0
+            and step.requests[0].end // self.spec.ratio <= self.topk
+            and get_gfx_runtime() == "gfx942"
+        ):
+            self._publish(
+                *short_prefill_ids(
+                    step.visible[self.spec.ratio], publish=self.spec.produces_candidates
+                ),
+                step,
+            )
             return
         self._publish(
             *score_topk_paged(
