@@ -1,0 +1,111 @@
+{
+  "status": "complete",
+  "scores": {
+    "before": {
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1214,
+          "total": 1319,
+          "accuracy": 0.9203942380591357
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1213,
+          "total": 1319,
+          "accuracy": 0.9196360879454132
+        }
+      },
+      "raw_sample_sha256": "86ff7f938d428ac447fccda544f0e2ff138d9a191287467fcff7d884e91c7192",
+      "raw_aggregate_sha256": "8c994d2a6a901f16cdad80d7e0603b497c49a7e131f8622ee8117fc6cbe51d85",
+      "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+      "started_utc": "2026-12-20T08:08:58.306912+00:00",
+      "finished_utc": "2026-12-20T08:24:53.120283+00:00",
+      "gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "telemetry": {
+        "window_unix": [
+          1797754138.306912,
+          1797755093.120283
+        ],
+        "number_of_samples_inside": 292,
+        "external_context_samples_inside": 0,
+        "qualified_ptl_readbacks": 375,
+        "adjacent_unix": [
+          1797754138.2079906,
+          1797755093.1390145
+        ]
+      },
+      "atom_commit": "09f0f52ccf2df4613d0f2b57f520c30ed9b04f08",
+      "arm": "baseline"
+    },
+    "after": {
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1221,
+          "total": 1319,
+          "accuracy": 0.9257012888551933
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1221,
+          "total": 1319,
+          "accuracy": 0.9257012888551933
+        }
+      },
+      "raw_sample_sha256": "7a0076ee64341699761d3d73805d72319459cd6f83c24ae3e708d1c689a4fda1",
+      "raw_aggregate_sha256": "f71c48b5abb0075ea8708a064d31c74a1d5524841f791019641e50aa0c54bb94",
+      "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+      "started_utc": "2026-12-20T08:29:31.649834+00:00",
+      "finished_utc": "2026-12-20T08:44:56.032748+00:00",
+      "gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "telemetry": {
+        "window_unix": [
+          1797755371.649834,
+          1797756296.032748
+        ],
+        "number_of_samples_inside": 284,
+        "external_context_samples_inside": 0,
+        "qualified_ptl_readbacks": 367,
+        "adjacent_unix": [
+          1797755368.8080456,
+          1797756298.064896
+        ]
+      },
+      "atom_commit": "179a164a7803c535cf74f12d9f38e1946421f7b3",
+      "arm": "candidate"
+    }
+  },
+  "comparison": {
+    "filters": {
+      "strict-match": {
+        "only_before": 19,
+        "only_after": 26,
+        "both": 1195,
+        "neither": 79
+      },
+      "flexible-extract": {
+        "only_before": 18,
+        "only_after": 26,
+        "both": 1195,
+        "neither": 80
+      }
+    },
+    "matched_outputs": 404
+  },
+  "sha256": {
+    "coverage.json": "4926f5b664b8df1b449ff92cdeeb4ea7532c6a8e0f8d05ef6fcc850c77f12ac1",
+    "gsm8k-ptl.jsonl.gz": "2cfbc2af5a54c8791a6315adf6e3a0395589577a2009cbbf0419a4f773252bb3",
+    "per-question.csv.gz": "5036b3ffa0c6af23ff105800ed1d46d170f28226968cccc2a7763301892776c5",
+    "profile-ptl.jsonl.gz": "de7db9abd9a6f9f29fba92dd24d8dadc4e707e98603569a51a8d6d5f5f9631a8",
+    "protocol.json": "10634d554301ebd46890114be8ddf3444de36ced0c78e0f27b29d4cc1e296696",
+    "serving-ptl.jsonl.gz": "61839357dad8a13c6fe22102c4c370b0095c73a48f52a832a7dcfe4d47f1a236",
+    "serving.json": "499ef9ecd8ec1128aa178ae88d5c2dd90576da8f3df5fa67e66ced5c8fac87b5"
+  }
+}

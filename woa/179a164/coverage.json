@@ -1,0 +1,304 @@
+{
+  "baseline": {
+    "arm": "baseline",
+    "atom_commit": "09f0f52ccf2df4613d0f2b57f520c30ed9b04f08",
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "matched_scored_completion": true,
+    "replay_scope": "Separate unscored replay of GSM8K doc 0 on a fresh server",
+    "scored_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profiled_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profile_receipt_sha256": "951cd2e781cba1d6ed3b63f9a61188f3ecf849d69e1463984d2bf01f9ddd9ef2",
+    "ptl_samples": 79,
+    "external_context_times": [],
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 58,
+      "total_tokens": 609,
+      "ttft_s": 1.2287,
+      "tpot_s": 0.0086,
+      "latency_s": 1.7179
+    },
+    "all_ranks_and_replays_have_woa": false,
+    "any_woa_launch": false,
+    "ranks": [
+      {
+        "rank": 0,
+        "file": "rank_0/weights_ts_20261220_085326_166.pt.trace.json.gz",
+        "sha256": "fc09880278bdc6f3634150d0cc425ce295bdb060e80c07ef86ae7214c792a6a7",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": false,
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "examples": {}
+      },
+      {
+        "rank": 1,
+        "file": "rank_1/weights_ts_20261220_085326_154.pt.trace.json.gz",
+        "sha256": "6f99580779ebc2aef16584f0aecd54b8620d450a7ffed253034bc15fcdc1cb9a",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": false,
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "examples": {}
+      },
+      {
+        "rank": 2,
+        "file": "rank_2/weights_ts_20261220_085326_171.pt.trace.json.gz",
+        "sha256": "5f5d124b182ac0d3d5f32017678fe56589a7e46327fa005a28c1489685d32bac",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": false,
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "examples": {}
+      },
+      {
+        "rank": 3,
+        "file": "rank_3/weights_ts_20261220_085326_155.pt.trace.json.gz",
+        "sha256": "3f8bf024c4ee34b12740986ba0e9223c7abba38098d861b9e83b285213690d50",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": false,
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "examples": {}
+      }
+    ]
+  },
+  "candidate": {
+    "arm": "candidate",
+    "atom_commit": "179a164a7803c535cf74f12d9f38e1946421f7b3",
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "matched_scored_completion": true,
+    "replay_scope": "Separate unscored replay of GSM8K doc 0 on a fresh server",
+    "scored_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profiled_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profile_receipt_sha256": "61abbe5685173ecbc4eace7035803ebd1d31fc8d9154f9df5437dd5d593107a8",
+    "ptl_samples": 87,
+    "external_context_times": [],
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 58,
+      "total_tokens": 609,
+      "ttft_s": 1.3015,
+      "tpot_s": 0.0073,
+      "latency_s": 1.7157
+    },
+    "all_ranks_and_replays_have_woa": true,
+    "any_woa_launch": true,
+    "ranks": [
+      {
+        "rank": 0,
+        "file": "rank_0/weights_ts_20261220_084922_542.pt.trace.json.gz",
+        "sha256": "14abb66435d6606241e1bef33727426e5594b41bcdfd0a6a79e706121a0d734b",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": true,
+        "native_pr4385_replays": 58,
+        "aiter_replays": 0,
+        "any_woa_launch": true,
+        "examples": {
+          "_woa_m1_gemv": {
+            "name": "_woa_m1_gemv",
+            "ts_ns": 6899535790750617,
+            "dur_ns": 8559,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          },
+          "_woa_m1_combine": {
+            "name": "_woa_m1_combine",
+            "ts_ns": 6899535790759177,
+            "dur_ns": 4639,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "file": "rank_1/weights_ts_20261220_084922_542.pt.trace.json.gz",
+        "sha256": "cab967b09639bcbaef4cc975ebbee74816bd03c2a5ef6b219217722a4f06666c",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": true,
+        "native_pr4385_replays": 58,
+        "aiter_replays": 0,
+        "any_woa_launch": true,
+        "examples": {
+          "_woa_m1_gemv": {
+            "name": "_woa_m1_gemv",
+            "ts_ns": 6899535790752546,
+            "dur_ns": 8999,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          },
+          "_woa_m1_combine": {
+            "name": "_woa_m1_combine",
+            "ts_ns": 6899535790761546,
+            "dur_ns": 4599,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "file": "rank_2/weights_ts_20261220_084922_541.pt.trace.json.gz",
+        "sha256": "9dbf19a5186d472a6ec881ff1be65b19fef0d73ca5d844846bdc10265b41e59b",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": true,
+        "native_pr4385_replays": 58,
+        "aiter_replays": 0,
+        "any_woa_launch": true,
+        "examples": {
+          "_woa_m1_gemv": {
+            "name": "_woa_m1_gemv",
+            "ts_ns": 6899535790752559,
+            "dur_ns": 8399,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          },
+          "_woa_m1_combine": {
+            "name": "_woa_m1_combine",
+            "ts_ns": 6899535790760959,
+            "dur_ns": 4679,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "file": "rank_3/weights_ts_20261220_084922_534.pt.trace.json.gz",
+        "sha256": "1582e55446ebb0a0dc19b8d80108a55610d08722343ecb1129a73ee626dbc3a7",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40,
+              "_grouped_gemv_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0
+            },
+            "replays": 58
+          }
+        ],
+        "all_replays_have_woa": true,
+        "native_pr4385_replays": 58,
+        "aiter_replays": 0,
+        "any_woa_launch": true,
+        "examples": {
+          "_woa_m1_gemv": {
+            "name": "_woa_m1_gemv",
+            "ts_ns": 6899535790756614,
+            "dur_ns": 8719,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          },
+          "_woa_m1_combine": {
+            "name": "_woa_m1_combine",
+            "ts_ns": 6899535790765334,
+            "dur_ns": 4519,
+            "correlation": 2535,
+            "grid": null,
+            "block": null
+          }
+        }
+      }
+    ]
+  }
+}
