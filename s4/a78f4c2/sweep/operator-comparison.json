@@ -1,0 +1,178 @@
+{
+  "pr": "4384",
+  "flag": "ATOM_DSV41_PREFILL_INDEXER_TP",
+  "revisions": {
+    "before": "a78f4c24f9e5ec49177b4a83fdbb92e049af1fe0",
+    "after": "a78f4c24f9e5ec49177b4a83fdbb92e049af1fe0"
+  },
+  "requests": {
+    "before": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "finish_reason": "length",
+      "status": "succeeded",
+      "suffix_seed": 1000,
+      "stream_done": true,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f"
+    },
+    "after": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "finish_reason": "length",
+      "status": "succeeded",
+      "suffix_seed": 1000,
+      "stream_done": true,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f"
+    }
+  },
+  "output_hashes_match": true,
+  "method": "Sum rank-local HIP kernel durations linked to ATOM forward scopes via launch correlations. Prefill sums two chunks. Decode takes the median per-step sum over 23 M1 graph replays. Layers 2, 8 and 14 by model order. Count only the contiguous paged score, K512 selection and any immediately following RCCL gather. Prefill rows per rank fell from 8,192 to 2,048 and from 2,048 to 512 in the two chunks. Decode also reports the median of the eight K512 selector durations summed per replay, separately from the three score-and-select chains. The preliminary block selector after _block_maxima_kernel is excluded. These metrics overlap.",
+  "ranks": {
+    "before": [
+      {
+        "rank": 0,
+        "sha256": "3cb0cf16a62840a6a71ee7a56adc2962cd7ee6a093f8ab6a548f3fdb28641f54",
+        "prefill_8192_ms": 48.477846,
+        "prefill_2048_ms": 12.68296,
+        "prefill_sum_ms": 61.160806,
+        "prefill_launches": 12,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 127.714,
+        "decode_k512_p50_us": 260.873
+      },
+      {
+        "rank": 1,
+        "sha256": "a7d90dba252b1c2b80445b927f0d17aee904649e336701c7bf56ec0ef122a435",
+        "prefill_8192_ms": 48.347247,
+        "prefill_2048_ms": 12.376758,
+        "prefill_sum_ms": 60.724005,
+        "prefill_launches": 12,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 127.674,
+        "decode_k512_p50_us": 259.995
+      },
+      {
+        "rank": 2,
+        "sha256": "58d43780202a3cec70544baadb62dfabb7323f91285a637bf3a1cdd0199e2c28",
+        "prefill_8192_ms": 48.743325,
+        "prefill_2048_ms": 12.544679,
+        "prefill_sum_ms": 61.288004,
+        "prefill_launches": 12,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 127.915,
+        "decode_k512_p50_us": 260.072
+      },
+      {
+        "rank": 3,
+        "sha256": "3ac478f3573e8d72c929e1cb898ee94e86e704804af9ee711ddc171f70b01bfd",
+        "prefill_8192_ms": 48.397885,
+        "prefill_2048_ms": 12.474478,
+        "prefill_sum_ms": 60.872363,
+        "prefill_launches": 12,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 127.114,
+        "decode_k512_p50_us": 260.593
+      }
+    ],
+    "after": [
+      {
+        "rank": 0,
+        "sha256": "eb44b94aa56b1f19437912bf3370f7015bde2b12e850352c1c3cf62f81563dac",
+        "prefill_8192_ms": 13.031395,
+        "prefill_2048_ms": 3.792723,
+        "prefill_sum_ms": 16.824118,
+        "prefill_launches": 18,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 126.955,
+        "decode_k512_p50_us": 259.032
+      },
+      {
+        "rank": 1,
+        "sha256": "1659cd4e37658737cf81e85e9b37f4119d39f0c22d9461f4d0d1a1365d73270b",
+        "prefill_8192_ms": 13.406837,
+        "prefill_2048_ms": 3.911364,
+        "prefill_sum_ms": 17.318201,
+        "prefill_launches": 18,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 128.155,
+        "decode_k512_p50_us": 259.833
+      },
+      {
+        "rank": 2,
+        "sha256": "eb26801fdc8c70d32d3929d90cf6eb0223d41f72feb40b6d4fac2018b6bfa92f",
+        "prefill_8192_ms": 13.148955,
+        "prefill_2048_ms": 3.811523,
+        "prefill_sum_ms": 16.960478,
+        "prefill_launches": 18,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 127.275,
+        "decode_k512_p50_us": 259.953
+      },
+      {
+        "rank": 3,
+        "sha256": "6291a9b131df207b81e8904bef4a6592ad5b2140c60bfafb38187b1136cf8697",
+        "prefill_8192_ms": 13.237876,
+        "prefill_2048_ms": 3.837564,
+        "prefill_sum_ms": 17.07544,
+        "prefill_launches": 18,
+        "decode_launches_per_step": 6,
+        "decode_median_step_us": 128.675,
+        "decode_k512_p50_us": 261.152
+      }
+    ]
+  },
+  "pictured": [
+    {
+      "side": "before",
+      "phase": "prefill",
+      "rank": 0,
+      "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+      "sample_layer": 2,
+      "sample_decode_replay": null,
+      "area_start_ns": 6904344502573639,
+      "area_end_ns": 6904344519643619,
+      "area_ns": 17069980,
+      "selected_gpu_work_ns": 17069979
+    },
+    {
+      "side": "before",
+      "phase": "decode",
+      "rank": 0,
+      "scope": "decode[bs=1 tok=1 d=1]",
+      "sample_layer": 2,
+      "sample_decode_replay": 13,
+      "area_start_ns": 6904345107714113,
+      "area_end_ns": 6904345107760072,
+      "area_ns": 45959,
+      "selected_gpu_work_ns": 45958
+    },
+    {
+      "side": "after",
+      "phase": "prefill",
+      "rank": 0,
+      "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+      "sample_layer": 2,
+      "sample_decode_replay": null,
+      "area_start_ns": 6905024125522209,
+      "area_end_ns": 6905024130085103,
+      "area_ns": 4562894,
+      "selected_gpu_work_ns": 4562892
+    },
+    {
+      "side": "after",
+      "phase": "decode",
+      "rank": 0,
+      "scope": "decode[bs=1 tok=1 d=1]",
+      "sample_layer": 2,
+      "sample_decode_replay": 13,
+      "area_start_ns": 6905024686017523,
+      "area_end_ns": 6905024686064922,
+      "area_ns": 47399,
+      "selected_gpu_work_ns": 47398
+    }
+  ]
+}

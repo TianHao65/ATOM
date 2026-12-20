@@ -1,0 +1,393 @@
+{
+  "server_log_sha256": "a800c05e5603ce2752b0ec718423a1cfb9aaa76d362c903f4ebc4641dd756b17",
+  "method": "Reconstruct single-request Prefill end positions from scheduler chunk cursors for the 17-shape matrix. Include one warmup and three measured waves. For FP8 ratio 2, width = ceil(end / 128) * 64. Multi-request Prefill and Decode are excluded by the code. This is an eligibility check, not a launch counter.",
+  "effective_block_tokens": 128,
+  "matrix_requests": 1056,
+  "other_requests_excluded": 8,
+  "target_widths": [
+    49024,
+    50048
+  ],
+  "single_request_prefills": 541,
+  "prefills_at_target_width": 0,
+  "all_single_request_width_counts": {
+    "512": 25,
+    "1024": 4,
+    "2048": 4,
+    "4096": 28,
+    "8192": 24,
+    "12288": 20,
+    "16384": 20,
+    "20480": 16,
+    "24576": 16,
+    "28672": 16,
+    "32768": 16,
+    "36864": 12,
+    "40960": 12,
+    "45056": 12,
+    "49152": 12,
+    "53248": 12,
+    "57344": 12,
+    "61440": 12,
+    "65536": 12,
+    "69632": 8,
+    "73728": 8,
+    "77824": 8,
+    "81920": 8,
+    "86016": 8,
+    "90112": 8,
+    "94208": 8,
+    "98304": 8,
+    "102400": 8,
+    "106496": 8,
+    "110592": 8,
+    "114688": 8,
+    "118784": 8,
+    "122880": 8,
+    "126976": 8,
+    "131072": 8,
+    "135168": 4,
+    "139264": 4,
+    "143360": 4,
+    "147456": 4,
+    "151552": 4,
+    "155648": 4,
+    "159744": 4,
+    "163840": 4,
+    "167936": 4,
+    "172032": 4,
+    "176128": 4,
+    "180224": 4,
+    "184320": 4,
+    "188416": 4,
+    "192512": 4,
+    "196608": 4,
+    "200704": 4,
+    "204800": 4,
+    "208896": 4,
+    "212992": 4,
+    "217088": 4,
+    "221184": 4,
+    "225280": 4,
+    "229376": 4,
+    "233472": 4,
+    "237568": 4,
+    "241664": 4,
+    "245760": 4,
+    "249856": 4,
+    "253952": 4,
+    "258048": 4,
+    "262144": 4
+  },
+  "length_sweep": [
+    {
+      "input": 1024,
+      "waves": 4,
+      "scheduled_widths": {
+        "512": 4
+      }
+    },
+    {
+      "input": 2048,
+      "waves": 4,
+      "scheduled_widths": {
+        "1024": 4
+      }
+    },
+    {
+      "input": 4096,
+      "waves": 4,
+      "scheduled_widths": {
+        "2048": 4
+      }
+    },
+    {
+      "input": 8192,
+      "waves": 4,
+      "scheduled_widths": {
+        "4096": 4
+      }
+    },
+    {
+      "input": 16384,
+      "waves": 4,
+      "scheduled_widths": {
+        "4096": 4,
+        "8192": 4
+      }
+    },
+    {
+      "input": 32768,
+      "waves": 4,
+      "scheduled_widths": {
+        "4096": 4,
+        "8192": 4,
+        "12288": 4,
+        "16384": 4
+      }
+    },
+    {
+      "input": 65536,
+      "waves": 4,
+      "scheduled_widths": {
+        "4096": 4,
+        "8192": 4,
+        "12288": 4,
+        "16384": 4,
+        "20480": 4,
+        "24576": 4,
+        "28672": 4,
+        "32768": 4
+      }
+    },
+    {
+      "input": 131072,
+      "waves": 4,
+      "scheduled_widths": {
+        "4096": 4,
+        "8192": 4,
+        "12288": 4,
+        "16384": 4,
+        "20480": 4,
+        "24576": 4,
+        "28672": 4,
+        "32768": 4,
+        "36864": 4,
+        "40960": 4,
+        "45056": 4,
+        "49152": 4,
+        "53248": 4,
+        "57344": 4,
+        "61440": 4,
+        "65536": 4
+      }
+    },
+    {
+      "input": 262144,
+      "waves": 4,
+      "scheduled_widths": {
+        "4096": 4,
+        "8192": 4,
+        "12288": 4,
+        "16384": 4,
+        "20480": 4,
+        "24576": 4,
+        "28672": 4,
+        "32768": 4,
+        "36864": 4,
+        "40960": 4,
+        "45056": 4,
+        "49152": 4,
+        "53248": 4,
+        "57344": 4,
+        "61440": 4,
+        "65536": 4,
+        "69632": 4,
+        "73728": 4,
+        "77824": 4,
+        "81920": 4,
+        "86016": 4,
+        "90112": 4,
+        "94208": 4,
+        "98304": 4,
+        "102400": 4,
+        "106496": 4,
+        "110592": 4,
+        "114688": 4,
+        "118784": 4,
+        "122880": 4,
+        "126976": 4,
+        "131072": 4
+      }
+    },
+    {
+      "input": 524288,
+      "waves": 4,
+      "scheduled_widths": {
+        "4096": 4,
+        "8192": 4,
+        "12288": 4,
+        "16384": 4,
+        "20480": 4,
+        "24576": 4,
+        "28672": 4,
+        "32768": 4,
+        "36864": 4,
+        "40960": 4,
+        "45056": 4,
+        "49152": 4,
+        "53248": 4,
+        "57344": 4,
+        "61440": 4,
+        "65536": 4,
+        "69632": 4,
+        "73728": 4,
+        "77824": 4,
+        "81920": 4,
+        "86016": 4,
+        "90112": 4,
+        "94208": 4,
+        "98304": 4,
+        "102400": 4,
+        "106496": 4,
+        "110592": 4,
+        "114688": 4,
+        "118784": 4,
+        "122880": 4,
+        "126976": 4,
+        "131072": 4,
+        "135168": 4,
+        "139264": 4,
+        "143360": 4,
+        "147456": 4,
+        "151552": 4,
+        "155648": 4,
+        "159744": 4,
+        "163840": 4,
+        "167936": 4,
+        "172032": 4,
+        "176128": 4,
+        "180224": 4,
+        "184320": 4,
+        "188416": 4,
+        "192512": 4,
+        "196608": 4,
+        "200704": 4,
+        "204800": 4,
+        "208896": 4,
+        "212992": 4,
+        "217088": 4,
+        "221184": 4,
+        "225280": 4,
+        "229376": 4,
+        "233472": 4,
+        "237568": 4,
+        "241664": 4,
+        "245760": 4,
+        "249856": 4,
+        "253952": 4,
+        "258048": 4,
+        "262144": 4
+      }
+    }
+  ],
+  "separate_cached_target": {
+    "note": "The client cache count and scheduler cursor are different fields. Only target-2 through target-4 contribute to the timed 100K/128 result. GPU traces establish dispatch on the 100K/24 profile.",
+    "requests": [
+      {
+        "label": "target_shape_warmup",
+        "timed": false,
+        "api_cached_tokens": 89984,
+        "chunks": [
+          {
+            "scheduler_cursor": 89856,
+            "new_tokens": 8192,
+            "context": 98048,
+            "fp8_ratio2_width": 49024
+          },
+          {
+            "scheduler_cursor": 98048,
+            "new_tokens": 1952,
+            "context": 100000,
+            "fp8_ratio2_width": 50048
+          }
+        ]
+      },
+      {
+        "label": "target-1",
+        "timed": false,
+        "api_cached_tokens": 89984,
+        "chunks": [
+          {
+            "scheduler_cursor": 89856,
+            "new_tokens": 8192,
+            "context": 98048,
+            "fp8_ratio2_width": 49024
+          },
+          {
+            "scheduler_cursor": 98048,
+            "new_tokens": 1952,
+            "context": 100000,
+            "fp8_ratio2_width": 50048
+          }
+        ]
+      },
+      {
+        "label": "target-2",
+        "timed": true,
+        "api_cached_tokens": 89984,
+        "chunks": [
+          {
+            "scheduler_cursor": 89856,
+            "new_tokens": 8192,
+            "context": 98048,
+            "fp8_ratio2_width": 49024
+          },
+          {
+            "scheduler_cursor": 98048,
+            "new_tokens": 1952,
+            "context": 100000,
+            "fp8_ratio2_width": 50048
+          }
+        ]
+      },
+      {
+        "label": "target-3",
+        "timed": true,
+        "api_cached_tokens": 89984,
+        "chunks": [
+          {
+            "scheduler_cursor": 89856,
+            "new_tokens": 8192,
+            "context": 98048,
+            "fp8_ratio2_width": 49024
+          },
+          {
+            "scheduler_cursor": 98048,
+            "new_tokens": 1952,
+            "context": 100000,
+            "fp8_ratio2_width": 50048
+          }
+        ]
+      },
+      {
+        "label": "target-4",
+        "timed": true,
+        "api_cached_tokens": 89984,
+        "chunks": [
+          {
+            "scheduler_cursor": 89856,
+            "new_tokens": 8192,
+            "context": 98048,
+            "fp8_ratio2_width": 49024
+          },
+          {
+            "scheduler_cursor": 98048,
+            "new_tokens": 1952,
+            "context": 100000,
+            "fp8_ratio2_width": 50048
+          }
+        ]
+      },
+      {
+        "label": "profiled_prefill_and_decode",
+        "timed": false,
+        "api_cached_tokens": 89984,
+        "chunks": [
+          {
+            "scheduler_cursor": 89856,
+            "new_tokens": 8192,
+            "context": 98048,
+            "fp8_ratio2_width": 49024
+          },
+          {
+            "scheduler_cursor": 98048,
+            "new_tokens": 1952,
+            "context": 100000,
+            "fp8_ratio2_width": 50048
+          }
+        ]
+      }
+    ]
+  }
+}

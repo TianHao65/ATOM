@@ -1,0 +1,263 @@
+{
+  "pr": "4384",
+  "head": "a78f4c24f9e5ec49177b4a83fdbb92e049af1fe0",
+  "flag": "ATOM_DSV41_PREFILL_INDEXER_TP",
+  "image": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+  "devices": [
+    {
+      "kfd_node": 2,
+      "gpu_id": 63420,
+      "drm_render_minor": 128,
+      "numa_node": 0,
+      "physical_gpu_index": 0
+    },
+    {
+      "kfd_node": 3,
+      "gpu_id": 61531,
+      "drm_render_minor": 136,
+      "numa_node": 0,
+      "physical_gpu_index": 1
+    },
+    {
+      "kfd_node": 4,
+      "gpu_id": 60224,
+      "drm_render_minor": 144,
+      "numa_node": 0,
+      "physical_gpu_index": 2
+    },
+    {
+      "kfd_node": 5,
+      "gpu_id": 50797,
+      "drm_render_minor": 152,
+      "numa_node": 0,
+      "physical_gpu_index": 3
+    }
+  ],
+  "ptl_expected": {
+    "0": {
+      "bdf": "0000:0a:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "1": {
+      "bdf": "0000:80:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "2": {
+      "bdf": "0000:a4:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "3": {
+      "bdf": "0000:c8:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "runtime": {
+    "packages": {
+      "torch": {
+        "version": "2.10.0+rocm7.2.4.lw.git3d3aa833"
+      },
+      "pytorch-triton-rocm": null,
+      "triton": {
+        "version": "3.9.0+amd.rocm7.2.0.git24d5394c"
+      },
+      "flydsl": {
+        "version": "0.6.0"
+      },
+      "aiter": null,
+      "numpy": {
+        "version": "2.3.5"
+      },
+      "aiohttp": {
+        "version": "3.14.5"
+      }
+    },
+    "module_paths": {
+      "atom": "/app/ATOM/atom/__init__.py",
+      "aiter": "/app/aiter-test/aiter/__init__.py",
+      "torch": "/opt/venv/lib/python3.12/site-packages/torch/__init__.py",
+      "triton": "/opt/venv/lib/python3.12/site-packages/triton/__init__.py",
+      "flydsl": "/opt/venv/lib/python3.12/site-packages/flydsl/__init__.py"
+    },
+    "aiter_commit": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+    "rocm": "7.2.4"
+  },
+  "script_sha256": {
+    "server.sh": "a13e10241d27835a58439a7a6bbd0d3447ddeaad29b24bba7f900a06a6b5a01b",
+    "run.sh": "87b374f271963a57be153765ece6ccec773f3f175e90fbec7b52b2417dbaaa95",
+    "shape_sweep.py": "964b355205d32b505571bc12583665e69b475015bd3bcc67ce0c2adbb74d4b10",
+    "capture_trace.py": "c4ccdb060efcf50dc09121d930037c0bae548fc569b9fbbda6f1da7b5d02a147",
+    "client_con1.py": "e3a6f599cf72844ffd247840ddbbae9c3615be088f4ce5ddbfa4980344274703",
+    "capture_one.py": "b588d22573683435d9ba5b2811a7382c2dc88937bbde5f48512e5ea3ce7b77a1",
+    "audit_trace.py": "c8c51ba25c9fe76aa12287e29be17d4f9ceee5a435f1cf50db572dc9aafc4cc0"
+  },
+  "env": {
+    "HIP_VISIBLE_DEVICES": "0,1,2,3",
+    "PYTHONPATH": "/app/ATOM",
+    "PYTHONDONTWRITEBYTECODE": 1,
+    "OMP_NUM_THREADS": 4,
+    "MAX_JOBS": 4,
+    "ATOM_DSV41_DECODE_WQ_B_Q_KV": 0,
+    "ATOM_DSV41_DECODE_WOA_FP8": 0
+  },
+  "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "metadata_sha256": {
+    "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+    "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+  },
+  "server": "#!/usr/bin/env bash\nset -euo pipefail\ncd /bench/results\nexport ATOM_TORCH_PROFILER_DIR=/bench/results/trace\nmodel=DeepSeek-V4.1-Flash-1017-FP4PTPC\nport=28927\nexport HF_HUB_OFFLINE=1\nexport TRANSFORMERS_OFFLINE=1\nexport ATOM_DSV41_MHC_BACKEND=auto\nexport AITER_REUSE_IDENTICAL_COMM_GROUPS=1\nexport ATOM_MONO_ENABLE=0\nexport ATOM_DISABLE_MMAP=false\nexport AITER_LOG_LEVEL=WARNING\nexport OMP_NUM_THREADS=4\nexport GPU_ARCHS=gfx942\nexport GLOO_SOCKET_IFNAME=lo NCCL_SOCKET_IFNAME=lo NCCL_IB_DISABLE=1\nexec python3 -Bu -m atom.entrypoints.openai_server \\\n    --model /weights \\\n    --served-model-name \"$model\" \\\n    --trust-remote-code \\\n    --host 127.0.0.1 \\\n    --server-port \"$port\" \\\n    --tensor-parallel-size 4 \\\n    --kv_cache_dtype bf16 \\\n    --index-cache-dtype fp8 \\\n    --max-model-len 524544 \\\n    --max-num-seqs 128 \\\n    --gpu-memory-utilization 0.85 \\\n    --max-num-batched-tokens 8192 \\\n    --attn-prefill-chunk-size 8192 \\\n    --enable-prefix-caching \\\n    --block-size 16 \\\n    --state-checkpoint-interval-tokens 90000 \\\n    --state-checkpoint-demand \\\n    --level 0 \\\n    --cudagraph-capture-sizes '[1,2,4,8,16,32,64,128]' \\\n    --torch-profiler-dir \"$ATOM_TORCH_PROFILER_DIR\" \\\n    --online_quant_config '{\"layer_quant_config\":{\"*.ffn.experts*\":\"ptpc_fp8\"}}'\n",
+  "tp": 4,
+  "dspark": false,
+  "temperature": 0,
+  "top_p": 1,
+  "ignore_eos": true,
+  "arms": [
+    {
+      "arm": "off",
+      "max_gap_during_requests_s": 2.4799346923828125,
+      "entry": {
+        "0": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "1": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "2": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "3": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        }
+      },
+      "PTL_samples": 285,
+      "max_gap_s": 15.412876844406128,
+      "external_context_samples": 0,
+      "trace": [
+        {
+          "rank": 0,
+          "file": "rank_0/weights_ts_20261220_100931_546.pt.trace.json.gz",
+          "bytes": 1257059,
+          "sha256": "3cb0cf16a62840a6a71ee7a56adc2962cd7ee6a093f8ab6a548f3fdb28641f54"
+        },
+        {
+          "rank": 1,
+          "file": "rank_1/weights_ts_20261220_100931_543.pt.trace.json.gz",
+          "bytes": 1255278,
+          "sha256": "a7d90dba252b1c2b80445b927f0d17aee904649e336701c7bf56ec0ef122a435"
+        },
+        {
+          "rank": 2,
+          "file": "rank_2/weights_ts_20261220_100931_545.pt.trace.json.gz",
+          "bytes": 1255520,
+          "sha256": "58d43780202a3cec70544baadb62dfabb7323f91285a637bf3a1cdd0199e2c28"
+        },
+        {
+          "rank": 3,
+          "file": "rank_3/weights_ts_20261220_100931_538.pt.trace.json.gz",
+          "bytes": 1256818,
+          "sha256": "3ac478f3573e8d72c929e1cb898ee94e86e704804af9ee711ddc171f70b01bfd"
+        }
+      ],
+      "release": {
+        "removed": true,
+        "remaining": 0,
+        "port_free": true
+      }
+    },
+    {
+      "arm": "on",
+      "max_gap_during_requests_s": 2.4135935306549072,
+      "entry": {
+        "0": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "1": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "2": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "3": {
+          "utilization_percent": 0,
+          "vram_bytes": 297623552,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        }
+      },
+      "PTL_samples": 294,
+      "max_gap_s": 2.500485420227051,
+      "external_context_samples": 0,
+      "trace": [
+        {
+          "rank": 0,
+          "file": "rank_0/weights_ts_20261220_102051_048.pt.trace.json.gz",
+          "bytes": 1266766,
+          "sha256": "eb44b94aa56b1f19437912bf3370f7015bde2b12e850352c1c3cf62f81563dac"
+        },
+        {
+          "rank": 1,
+          "file": "rank_1/weights_ts_20261220_102051_038.pt.trace.json.gz",
+          "bytes": 1263248,
+          "sha256": "1659cd4e37658737cf81e85e9b37f4119d39f0c22d9461f4d0d1a1365d73270b"
+        },
+        {
+          "rank": 2,
+          "file": "rank_2/weights_ts_20261220_102051_040.pt.trace.json.gz",
+          "bytes": 1267521,
+          "sha256": "eb26801fdc8c70d32d3929d90cf6eb0223d41f72feb40b6d4fac2018b6bfa92f"
+        },
+        {
+          "rank": 3,
+          "file": "rank_3/weights_ts_20261220_102051_055.pt.trace.json.gz",
+          "bytes": 1262924,
+          "sha256": "6291a9b131df207b81e8904bef4a6592ad5b2140c60bfafb38187b1136cf8697"
+        }
+      ],
+      "release": {
+        "removed": true,
+        "remaining": 0,
+        "port_free": true
+      }
+    }
+  ],
+  "reference_sha256": "dfeea5c58cb67f65efe78b9422c326a6984233392f59d5d84a02df983a51246e",
+  "reference": "https://github.com/TianHao65/ATOM/blob/71efcd72cad034c69422b26cde993eba97d5670d/sweep/parent-requests.jsonl.gz",
+  "matrix": {
+    "same_input_hashes_as_4386": 1056,
+    "warmup_requests_per_arm": 264,
+    "measured_requests_per_arm": 792,
+    "matching_measured_output_hashes": 83,
+    "seed": "6215000 + 10000 * shape_index + 256 * wave + request_index (all zero-based)",
+    "inputs": "numpy.random.default_rng(seed).integers(16,120000,input_tokens), int32 for SHA256",
+    "waves": "0 warmup, 1 through 3 timed. Throughput divides all timed output tokens by summed wave spans. Each span runs from first request start to last stream end. CV uses the population standard deviation of three wave rates. Request medians pool all measured requests.",
+    "latencies": "Milliseconds. TTFT ends at the first content or reasoning delta. TPOT equals (E2E - TTFT) / 127.",
+    "order": "C1 powers of two 1K through 512K, then C2 through C128 at 1K, K=1024."
+  },
+  "separate_target": "After the sweep, prime 90,000 IDs. Use 100,000-token prompts with 89,984 reported hits. Warm up with 1,500 tokens and target-1 with 128 tokens. Time target-2 through target-4 (128 tokens each) before starting the profiler for a separate 24-token output. All runs are sequential within each arm."
+}

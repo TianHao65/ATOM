@@ -1,0 +1,679 @@
+[
+  {
+    "side": "before",
+    "phase": "prefill",
+    "rank": 0,
+    "sample_layer": 2,
+    "sample_decode_replay": null,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "source": "before.rank0.trace.json.gz",
+    "source_sha256": "3cb0cf16a62840a6a71ee7a56adc2962cd7ee6a093f8ab6a548f3fdb28641f54",
+    "area_start_ns": 6904344502573639,
+    "area_end_ns": 6904344519643619,
+    "area_ns": 17069980,
+    "anchor": {
+      "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+      "ts_ns": 6904344502573639,
+      "dur_ns": 12159442,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 345,
+      "grid": [
+        16384,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    "selected": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6904344502573639,
+        "dur_ns": 12159442,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 345,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 6904344514733082,
+        "dur_ns": 4910537,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 346,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6904344502573639,
+        "dur_ns": 12159442,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 345,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 6904344514733082,
+        "dur_ns": 4910537,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 346,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_gpu_slices": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6904344502573639,
+        "dur_ns": 12159442,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 345,
+        "grid": [
+          16384,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 6904344514733082,
+        "dur_ns": 4910537,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 346,
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected_gpu_work_ns": 17069979,
+    "window_start_ns": 6904344500608629,
+    "window_end_ns": 6904344521608629,
+    "rows": [
+      {
+        "id": 3470,
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts": "6904344502573639",
+        "dur": "12159442",
+        "track_id": 3
+      },
+      {
+        "id": 4582,
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts": "6904344514733082",
+        "dur": "4910537",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 69
+      }
+    ],
+    "slice_count": 48855,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6904344500608629",
+      "end": "6904344521608629"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "c6772a9821934baa57af0330f640654e823667b150c34254fffddf74bc46dba9"
+  },
+  {
+    "side": "before",
+    "phase": "decode",
+    "rank": 0,
+    "sample_layer": 2,
+    "sample_decode_replay": 13,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "source": "before.rank0.trace.json.gz",
+    "source_sha256": "3cb0cf16a62840a6a71ee7a56adc2962cd7ee6a093f8ab6a548f3fdb28641f54",
+    "area_start_ns": 6904345107714113,
+    "area_end_ns": 6904345107760072,
+    "area_ns": 45959,
+    "anchor": {
+      "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+      "ts_ns": 6904345107714113,
+      "dur_ns": 6279,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 4798,
+      "grid": null,
+      "block": null
+    },
+    "selected": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6904345107714113,
+        "dur_ns": 6279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4798,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts_ns": 6904345107720393,
+        "dur_ns": 39679,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4798,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6904345107714113,
+        "dur_ns": 6279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4798,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts_ns": 6904345107720393,
+        "dur_ns": 39679,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4798,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_gpu_slices": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6904345107714113,
+        "dur_ns": 6279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4798,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts_ns": 6904345107720393,
+        "dur_ns": 39679,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4798,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected_gpu_work_ns": 45958,
+    "window_start_ns": 6904345107707093,
+    "window_end_ns": 6904345107767093,
+    "rows": [
+      {
+        "id": 35122,
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts": "6904345107714113",
+        "dur": "6279",
+        "track_id": 3
+      },
+      {
+        "id": 35123,
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts": "6904345107720393",
+        "dur": "39679",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 69
+      }
+    ],
+    "slice_count": 48855,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6904345107707093",
+      "end": "6904345107767093"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "dbc85763ee5327328505ed1fd8badbf5511a061a9297cb9f9db77bc426873465"
+  },
+  {
+    "side": "after",
+    "phase": "prefill",
+    "rank": 0,
+    "sample_layer": 2,
+    "sample_decode_replay": null,
+    "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+    "source": "after.rank0.trace.json.gz",
+    "source_sha256": "eb44b94aa56b1f19437912bf3370f7015bde2b12e850352c1c3cf62f81563dac",
+    "area_start_ns": 6905024125522209,
+    "area_end_ns": 6905024130085103,
+    "area_ns": 4562894,
+    "anchor": {
+      "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+      "ts_ns": 6905024125522209,
+      "dur_ns": 3016969,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 345,
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ]
+    },
+    "selected": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6905024125522209,
+        "dur_ns": 3016969,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 345,
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 6905024128539179,
+        "dur_ns": 1226123,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 346,
+        "grid": [
+          2048,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 6905024129765303,
+        "dur_ns": 319800,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 349,
+        "grid": [
+          24,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6905024125522209,
+        "dur_ns": 3016969,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 345,
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 6905024128539179,
+        "dur_ns": 1226123,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 346,
+        "grid": [
+          2048,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 6905024129765303,
+        "dur_ns": 319800,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 349,
+        "grid": [
+          24,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "area_gpu_slices": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6905024125522209,
+        "dur_ns": 3016969,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 345,
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts_ns": 6905024128539179,
+        "dur_ns": 1226123,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 346,
+        "grid": [
+          2048,
+          1,
+          1
+        ],
+        "block": [
+          1024,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts_ns": 6905024129765303,
+        "dur_ns": 319800,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 349,
+        "grid": [
+          24,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "selected_gpu_work_ns": 4562892,
+    "window_start_ns": 6905024117303656,
+    "window_end_ns": 6905024138303656,
+    "rows": [
+      {
+        "id": 3429,
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts": "6905024125522209",
+        "dur": "3016969",
+        "track_id": 3
+      },
+      {
+        "id": 3712,
+        "name": "void aiter::ob::radix_topk_one_block_kernel<float, int, 11, 1024, false, false, (aiter::ob::Phase)1, true, false, false>(float const*, int const*, long, int const*, int const*, int, float*, int*, bool, char*, int)",
+        "ts": "6905024128539179",
+        "dur": "1226123",
+        "track_id": 3
+      },
+      {
+        "id": 3818,
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<4096ul>)",
+        "ts": "6905024129765303",
+        "dur": "319800",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 68
+      }
+    ],
+    "slice_count": 48985,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6905024117303656",
+      "end": "6905024138303656"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "8b6ec922e9e7f99766096ba4abe665f65d8f256f4d2e828a9ce574537a1b9105"
+  },
+  {
+    "side": "after",
+    "phase": "decode",
+    "rank": 0,
+    "sample_layer": 2,
+    "sample_decode_replay": 13,
+    "scope": "decode[bs=1 tok=1 d=1]",
+    "source": "after.rank0.trace.json.gz",
+    "source_sha256": "eb44b94aa56b1f19437912bf3370f7015bde2b12e850352c1c3cf62f81563dac",
+    "area_start_ns": 6905024686017523,
+    "area_end_ns": 6905024686064922,
+    "area_ns": 47399,
+    "anchor": {
+      "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+      "ts_ns": 6905024686017523,
+      "dur_ns": 5919,
+      "pid": 2,
+      "tid": 3,
+      "correlation": 4874,
+      "grid": null,
+      "block": null
+    },
+    "selected": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6905024686017523,
+        "dur_ns": 5919,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4874,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts_ns": 6905024686023443,
+        "dur_ns": 41479,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4874,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_events": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6905024686017523,
+        "dur_ns": 5919,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4874,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts_ns": 6905024686023443,
+        "dur_ns": 41479,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4874,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "area_gpu_slices": [
+      {
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts_ns": 6905024686017523,
+        "dur_ns": 5919,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4874,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts_ns": 6905024686023443,
+        "dur_ns": 41479,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4874,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "selected_gpu_work_ns": 47398,
+    "window_start_ns": 6905024686011223,
+    "window_end_ns": 6905024686071223,
+    "rows": [
+      {
+        "id": 35252,
+        "name": "_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle",
+        "ts": "6905024686017523",
+        "dur": "5919",
+        "track_id": 3
+      },
+      {
+        "id": 35253,
+        "name": "topk_per_row_decode_k512_w64_v0_s1",
+        "ts": "6905024686023443",
+        "dur": "41479",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 68
+      }
+    ],
+    "slice_count": 48985,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "6905024686011223",
+      "end": "6905024686071223"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "service_worker_modal_closed": true,
+    "screenshot_sha256": "ad31e12d5f6ba34dd5be4a227543eaf9908c0dfb56d42e7a534d45279dbfc31b"
+  }
+]
