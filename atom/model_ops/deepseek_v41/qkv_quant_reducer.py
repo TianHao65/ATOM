@@ -6,6 +6,31 @@ from triton.language.extra.hip import libdevice
 
 
 @triton.jit
+def _dpp_sum(x, pattern: tl.constexpr):
+    # Match the gfx942 AITER lane exchange and its VALU dependency delay.
+    return tl.inline_asm_elementwise(
+        "s_nop 1\nv_add_f32_dpp $0, $1, $1 " + pattern + " row_mask:0xf bank_mask:0xf",
+        "=v,v",
+        [x],
+        dtype=tl.float32,
+        is_pure=True,
+        pack=1,
+    )
+
+
+@triton.jit
+def _normalize_columns(x, eps):
+    total = _dpp_sum(_dpp_sum(x, "row_ror:8"), "row_ror:4")
+    return libdevice.fast_dividef(x, total + eps)
+
+
+@triton.jit
+def _normalize_rows(x, eps):
+    total = _dpp_sum(_dpp_sum(x, "quad_perm:[2,3,0,1]"), "quad_perm:[1,0,3,2]")
+    return libdevice.fast_dividef(x, total + eps)
+
+
+@triton.jit
 def _mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel(
     partial_ptr,  # (T, NUM_KSPLIT, 32) fp32
     scale_ptr,  # (3,) fp32
@@ -28,6 +53,7 @@ def _mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel(
     BLOCK_C: tl.constexpr,
     FP8_MAX: tl.constexpr,
     VECTOR: tl.constexpr,
+    USE_DPP: tl.constexpr,
 ):
     """Two independent four-wave programs per token, one for gates and one for normalization and FP8."""
     tl.static_assert(H % BLOCK_C == 0, "the norm loop has no column mask")
@@ -79,11 +105,26 @@ def _mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel(
         A = tl.reshape(comb_p * rstd * s2 + tl.load(base_ptr + 8 + r16), (4, 4))
         P = tl.exp(A - tl.max(A, axis=1)[:, None])
         P = libdevice.fast_dividef(P, tl.sum(P, axis=1)[:, None]) + hc_sinkhorn_eps
-        P = libdevice.fast_dividef(P, tl.sum(P, axis=0)[None, :] + hc_sinkhorn_eps)
-        for _ in range(NUM_SINKHORN_ITERS - 1):
-            P = libdevice.fast_dividef(P, tl.sum(P, axis=1)[:, None] + hc_sinkhorn_eps)
+        if USE_DPP:
+            # Replicate the 4x4 matrix in every 16-lane row. In each dimension
+            # add opposite pairs first, matching the four-wave Triton reduction.
+            lane = tl.arange(0, 256)
+            mix = tl.gather(tl.reshape(P, (16,)), lane % 16, axis=0)
+            mix = _normalize_columns(mix, hc_sinkhorn_eps)
+            for _ in tl.static_range(NUM_SINKHORN_ITERS - 1):
+                mix = _normalize_rows(mix, hc_sinkhorn_eps)
+                mix = _normalize_columns(mix, hc_sinkhorn_eps)
+            tl.store(comb_out_ptr + t * 16 + lane, mix, mask=lane < 16)
+        else:
             P = libdevice.fast_dividef(P, tl.sum(P, axis=0)[None, :] + hc_sinkhorn_eps)
-        tl.store(comb_out_ptr + t * 16 + r16, tl.reshape(P, (16,)))
+            for _ in range(NUM_SINKHORN_ITERS - 1):
+                P = libdevice.fast_dividef(
+                    P, tl.sum(P, axis=1)[:, None] + hc_sinkhorn_eps
+                )
+                P = libdevice.fast_dividef(
+                    P, tl.sum(P, axis=0)[None, :] + hc_sinkhorn_eps
+                )
+            tl.store(comb_out_ptr + t * 16 + r16, tl.reshape(P, (16,)))
 
     else:
         sq_x = tl.sum(tl.load(partial_ptr + row + 25, mask=ks_mask, other=0.0), 0)

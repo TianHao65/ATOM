@@ -118,6 +118,13 @@ def mhc_fused_post_pre_delayed_rmsnorm(
 
     if config is None:
         config = get_mhc_fused_post_pre_delayed_rmsnorm_config(T)
+    props = torch.cuda.get_device_properties(device)
+    use_dpp = (
+        reduce_warps == 4
+        and sinkhorn_repeat == 20
+        and props.gcnArchName.split(":")[0] == "gfx942"
+        and props.multi_processor_count == 80
+    )
     partial = torch.empty(
         T, config["NUM_KSPLIT"], 32, dtype=torch.float32, device=device
     )
@@ -166,6 +173,7 @@ def mhc_fused_post_pre_delayed_rmsnorm(
         BLOCK_C=config["BLOCK_C"],
         FP8_MAX=torch.finfo(dtypes.fp8).max,
         VECTOR=vector,
+        USE_DPP=use_dpp,
         num_warps=reduce_warps,
     )
     return residual_out, post_out, comb_out, (layer_input, quant, quant_scale), next_pre
