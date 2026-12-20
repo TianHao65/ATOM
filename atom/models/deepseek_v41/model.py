@@ -39,6 +39,32 @@ from .layers import converted_linear_config, converted_linear_spec
 from .moe import MoE
 
 
+class V41ParallelHead(ParallelHead):
+    """Keep the existing TP gather and sampling rules after the local projection."""
+
+    _decode_weight = None
+
+    def process_weights_after_loading(self):
+        from atom.model_ops.deepseek_v41.lm_head_mi308x import pack_head
+
+        self._decode_weight = pack_head(self.weight) if self.tp_size == 4 else None
+
+    def local_logits(self, x, out=None):
+        if (
+            self._decode_weight is not None
+            and out is None
+            and self.bias is None
+            and x.shape == (1, 5120)
+            and x.dtype == torch.bfloat16
+            and x.is_contiguous()
+            and x.data_ptr() % 16 == 0
+        ):
+            from atom.model_ops.deepseek_v41.lm_head_mi308x import project
+
+            return project(x, self._decode_weight)
+        return super().local_logits(x, out=out)
+
+
 class Block(nn.Module):
     attention_cls = Attention
 
@@ -361,7 +387,7 @@ class DeepseekV41ForCausalLM(nn.Module):
             for spec in self.topology
         )
         self.norm = RMSNorm(config.hidden_size, config.rms_norm_eps)
-        self.head = ParallelHead(config.vocab_size, config.hidden_size)
+        self.head = V41ParallelHead(config.vocab_size, config.hidden_size)
         self.window_rope = RotaryEmbedding(
             config.qk_rope_head_dim, max_length, base=config.rope_theta
         )
