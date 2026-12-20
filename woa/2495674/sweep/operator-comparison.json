@@ -1,0 +1,170 @@
+{
+  "pr": "4385",
+  "flag": "ATOM_DSV41_DECODE_WOA_FP8",
+  "revisions": {
+    "before": "249567402b933f8ac55a162fbe5d02930da8d997",
+    "after": "249567402b933f8ac55a162fbe5d02930da8d997"
+  },
+  "requests": {
+    "before": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "finish_reason": "length",
+      "status": "succeeded",
+      "suffix_seed": 1000,
+      "stream_done": true,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "3573308cfaab7505eea1f8e8aea7dd5d7324ec5ecdd980c8027ba45952628c0a"
+    },
+    "after": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "finish_reason": "length",
+      "status": "succeeded",
+      "suffix_seed": 1000,
+      "stream_done": true,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f"
+    }
+  },
+  "output_hashes_match": false,
+  "method": "Sum rank-local HIP kernel durations linked to ATOM forward scopes via launch correlations. Prefill sums two chunks. Decode takes the median per-step sum over 23 M1 graph replays. Count only wo_a projection and activation quantization before wo_b. Both Prefill chunks kept the original pair across 20 and 40 layers. Each Decode replay covered all 40 layers, each using grouped BF16 projection and quantization before, GEMV and FP8 combine after.",
+  "ranks": {
+    "before": [
+      {
+        "rank": 0,
+        "sha256": "f949dc9c00f591592a7a4bb365c9fe416f4357446c3b349f09aed53d9486d1a8",
+        "prefill_8192_ms": 31.002546,
+        "prefill_2048_ms": 8.709231,
+        "prefill_sum_ms": 39.711777,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 652.321
+      },
+      {
+        "rank": 1,
+        "sha256": "eb9c78bd3455479fa452070e95b515629b381cc8cfe0249f99e8f99c24877414",
+        "prefill_8192_ms": 31.19927,
+        "prefill_2048_ms": 8.708912,
+        "prefill_sum_ms": 39.908182,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 654.602
+      },
+      {
+        "rank": 2,
+        "sha256": "748a61bab5c0c91d35568871cef31ec579eb43eea3747f53cffa89240fb915b6",
+        "prefill_8192_ms": 31.003706,
+        "prefill_2048_ms": 8.656307,
+        "prefill_sum_ms": 39.660013,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 654.485
+      },
+      {
+        "rank": 3,
+        "sha256": "3b718860dd89e3bf058ee873827dbb01d9bffc71dccadb6579475bd352be18af",
+        "prefill_8192_ms": 31.13443,
+        "prefill_2048_ms": 8.700191,
+        "prefill_sum_ms": 39.834621,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 650.642
+      }
+    ],
+    "after": [
+      {
+        "rank": 0,
+        "sha256": "7b9d0a78ffa7e77534af28463eeac1570b31c5e10e03354ffd2aaae23715ab34",
+        "prefill_8192_ms": 31.006064,
+        "prefill_2048_ms": 8.686591,
+        "prefill_sum_ms": 39.692655,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 464.043
+      },
+      {
+        "rank": 1,
+        "sha256": "16cc95fda6ef2401a9bf742636c4c116145ffca6e1f95c8826c5a901858e0a58",
+        "prefill_8192_ms": 31.157306,
+        "prefill_2048_ms": 8.69627,
+        "prefill_sum_ms": 39.853576,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 463.881
+      },
+      {
+        "rank": 2,
+        "sha256": "71e89c2d6afb3ae5b770cfa9813ac8f31f11c6f414af8e1ed7d0525c155f949a",
+        "prefill_8192_ms": 30.946662,
+        "prefill_2048_ms": 8.640352,
+        "prefill_sum_ms": 39.587014,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 460.362
+      },
+      {
+        "rank": 3,
+        "sha256": "e3318881326def86e8b0d69323235da4f7331ddb0e7ea9c95897bc6ddd06f962",
+        "prefill_8192_ms": 31.110143,
+        "prefill_2048_ms": 8.683795,
+        "prefill_sum_ms": 39.793938,
+        "prefill_launches": 120,
+        "decode_launches_per_step": 80,
+        "decode_median_step_us": 463.241
+      }
+    ]
+  },
+  "pictured": [
+    {
+      "side": "before",
+      "phase": "prefill",
+      "rank": 0,
+      "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+      "sample_layer": 0,
+      "sample_decode_replay": null,
+      "area_start_ns": 6904345602405455,
+      "area_end_ns": 6904345603957579,
+      "area_ns": 1552124,
+      "selected_gpu_work_ns": 1552123
+    },
+    {
+      "side": "before",
+      "phase": "decode",
+      "rank": 0,
+      "scope": "decode[bs=1 tok=1 d=1]",
+      "sample_layer": 0,
+      "sample_decode_replay": 13,
+      "area_start_ns": 6904346236474716,
+      "area_end_ns": 6904346236491275,
+      "area_ns": 16559,
+      "selected_gpu_work_ns": 16558
+    },
+    {
+      "side": "after",
+      "phase": "prefill",
+      "rank": 0,
+      "scope": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+      "sample_layer": 0,
+      "sample_decode_replay": null,
+      "area_start_ns": 6905010297382698,
+      "area_end_ns": 6905010298931303,
+      "area_ns": 1548605,
+      "selected_gpu_work_ns": 1548604
+    },
+    {
+      "side": "after",
+      "phase": "decode",
+      "rank": 0,
+      "scope": "decode[bs=1 tok=1 d=1]",
+      "sample_layer": 0,
+      "sample_decode_replay": 13,
+      "area_start_ns": 6905010927046468,
+      "area_end_ns": 6905010927058267,
+      "area_ns": 11799,
+      "selected_gpu_work_ns": 11798
+    }
+  ]
+}

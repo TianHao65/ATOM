@@ -1,0 +1,80 @@
+{
+  "before": {
+    "head": "249567402b933f8ac55a162fbe5d02930da8d997",
+    "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "switch": "ATOM_DSV41_DECODE_WOA_FP8",
+    "setting": 0,
+    "ranks": [
+      {
+        "rank": 0,
+        "file": "rank_0/weights_ts_20261220_100932_584.pt.trace.json.gz",
+        "bytes": 1256102,
+        "sha256": "f949dc9c00f591592a7a4bb365c9fe416f4357446c3b349f09aed53d9486d1a8"
+      },
+      {
+        "rank": 1,
+        "file": "rank_1/weights_ts_20261220_100932_581.pt.trace.json.gz",
+        "bytes": 1254767,
+        "sha256": "eb9c78bd3455479fa452070e95b515629b381cc8cfe0249f99e8f99c24877414"
+      },
+      {
+        "rank": 2,
+        "file": "rank_2/weights_ts_20261220_100932_591.pt.trace.json.gz",
+        "bytes": 1257732,
+        "sha256": "748a61bab5c0c91d35568871cef31ec579eb43eea3747f53cffa89240fb915b6"
+      },
+      {
+        "rank": 3,
+        "file": "rank_3/weights_ts_20261220_100932_594.pt.trace.json.gz",
+        "bytes": 1257880,
+        "sha256": "3b718860dd89e3bf058ee873827dbb01d9bffc71dccadb6579475bd352be18af"
+      }
+    ],
+    "request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "3573308cfaab7505eea1f8e8aea7dd5d7324ec5ecdd980c8027ba45952628c0a"
+    }
+  },
+  "after": {
+    "head": "249567402b933f8ac55a162fbe5d02930da8d997",
+    "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "switch": "ATOM_DSV41_DECODE_WOA_FP8",
+    "setting": 1,
+    "ranks": [
+      {
+        "rank": 0,
+        "file": "rank_0/weights_ts_20261220_102037_265.pt.trace.json.gz",
+        "bytes": 1248351,
+        "sha256": "7b9d0a78ffa7e77534af28463eeac1570b31c5e10e03354ffd2aaae23715ab34"
+      },
+      {
+        "rank": 1,
+        "file": "rank_1/weights_ts_20261220_102037_274.pt.trace.json.gz",
+        "bytes": 1243208,
+        "sha256": "16cc95fda6ef2401a9bf742636c4c116145ffca6e1f95c8826c5a901858e0a58"
+      },
+      {
+        "rank": 2,
+        "file": "rank_2/weights_ts_20261220_102037_264.pt.trace.json.gz",
+        "bytes": 1245472,
+        "sha256": "71e89c2d6afb3ae5b770cfa9813ac8f31f11c6f414af8e1ed7d0525c155f949a"
+      },
+      {
+        "rank": 3,
+        "file": "rank_3/weights_ts_20261220_102037_281.pt.trace.json.gz",
+        "bytes": 1251097,
+        "sha256": "e3318881326def86e8b0d69323235da4f7331ddb0e7ea9c95897bc6ddd06f962"
+      }
+    ],
+    "request": {
+      "input_tokens": 100000,
+      "cached_tokens": 89984,
+      "output_tokens": 24,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "output_sha256": "034097f226f704205685470c34a51225ac151f23175bc43509d45400bc067a4f"
+    }
+  }
+}
