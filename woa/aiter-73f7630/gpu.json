@@ -1,0 +1,559 @@
+{
+  "repository": "ROCm/aiter",
+  "pr": 9995,
+  "revision": "73f76306339fcb098a061c863b067bd76c60c723",
+  "container": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+  "scope": "Single MI308X, gfx942, 80 CUs, PTL Enabled / VECTOR,F8. The test runner copied and byte-compared the four changed runtime files into the image's existing AITER installation. The op_tests directory was mounted from the same PR revision. The image supplied other modules and compiled extensions.",
+  "sha256": {
+    "aiter/ops/triton/_triton_kernels/common/splitk_reduce.py": "ddc26df35d03c96077b5fde72c14cd0851b9a858b6d4fd4dfcf17a9a9b2a363d",
+    "aiter/ops/triton/_triton_kernels/gemm/fused/fused_grouped_gemv_fp8.py": "d41557d244d72872d478271bd0606a6d00bd1627965fd8362095b3470257fe5e",
+    "aiter/ops/triton/configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/DEFAULT.json": "5a1fa40b73263b2eb6b43e79e777e7acdefde48f1d1d71722472017ab8f94b65",
+    "aiter/ops/triton/gemm/fused/fused_grouped_gemv_fp8.py": "912e127f8b1f793fef05ccfffca0e396177d90090ba4263140926fbff88d0313",
+    "op_tests/op_benchmarks/triton/bench_fused_grouped_gemv_fp8.py": "435254f85dc7fdd6e77cd4e56c2568d908730f42f4d15f0234d14efcb89339c2",
+    "op_tests/triton_tests/gemm/fused/test_fused_grouped_gemv_fp8.py": "fffe967bc592dc47299275f7f1d14adb99f43115a1cbee431c4eb5cc8af07ccb",
+    "op_tests/triton_tests/gemm/basic/test_gemm_a8w8_blockscale.py": "4e9c6948e3e37192403435111c9143fbc9b634c432bf89e200cd0f4f54b11c74"
+  },
+  "pytest": {
+    "tests": [
+      "op_tests/triton_tests/gemm/fused/test_fused_grouped_gemv_fp8.py",
+      "op_tests/triton_tests/gemm/basic/test_gemm_a8w8_blockscale.py::test_gemm[True-triton-bf16-16-4096-11008-TN-True]"
+    ],
+    "result": "6 passed in 14.32s"
+  },
+  "baseline": "BF16 BMM directly into a strided output view, then AITER dynamic_per_token_scaled_quant",
+  "candidate": "fused_grouped_gemv_fp8",
+  "shape": {
+    "B": 2,
+    "M": 1,
+    "N": 1024,
+    "K": 4096
+  },
+  "timing_unit": "microseconds per call",
+  "monitor": {
+    "exit": 0,
+    "samples": 35,
+    "ptl_ok": true,
+    "overlap": 0
+  },
+  "benchmark": {
+    "started_unix": 1797757115.0393815,
+    "finished_unix": 1797757115.7536106,
+    "seed": 4385,
+    "calls_per_graph": 40,
+    "timed_replays_per_sample": 32,
+    "warmup_iters": 3,
+    "warmup_replays": 3,
+    "order": [
+      "bmm_dynamic_quant",
+      "fused",
+      "fused",
+      "bmm_dynamic_quant",
+      "bmm_dynamic_quant",
+      "fused",
+      "fused",
+      "bmm_dynamic_quant",
+      "bmm_dynamic_quant",
+      "fused",
+      "fused",
+      "bmm_dynamic_quant",
+      "bmm_dynamic_quant",
+      "fused",
+      "fused",
+      "bmm_dynamic_quant",
+      "bmm_dynamic_quant",
+      "fused",
+      "fused",
+      "bmm_dynamic_quant"
+    ],
+    "samples_us": {
+      "bmm_dynamic_quant": [
+        14.74166251718998,
+        14.316067099571228,
+        14.32350380346179,
+        14.333037519827485,
+        14.35019369237125,
+        14.324507117271423,
+        14.338255487382412,
+        14.32410073466599,
+        14.329289132729173,
+        14.317756937816739
+      ],
+      "fused": [
+        9.59126721136272,
+        9.667462483048439,
+        9.648368670605123,
+        9.732994646765292,
+        9.6693069441244,
+        9.68974381685257,
+        9.590213256888092,
+        9.702244587242603,
+        9.777838247828186,
+        9.718369552865624
+      ]
+    },
+    "median_us": {
+      "bmm_dynamic_quant": 14.326898125000298,
+      "fused": 9.679525380488485
+    },
+    "speedup": 1.4801240310686885,
+    "latency_reduction_percent": 32.4380944428033
+  },
+  "git": "73f76306339fcb098a061c863b067bd76c60c723",
+  "samples": [
+    {
+      "time_unix": 1797757063.1911979,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "begin",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757063.4292932,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757065.172478,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757066.9193757,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757068.6685054,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757070.4216077,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757072.1683862,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757073.9144874,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757075.708778,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757077.460075,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757079.2465374,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757081.07438,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757082.8176985,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757084.560639,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757086.3127935,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757088.0816853,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757089.8507562,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757091.5958154,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757093.337151,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757095.1058676,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757096.870159,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757098.631969,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757100.3813581,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757102.1323433,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757103.8761377,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757105.6243439,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757107.364313,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757109.111737,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757110.8610787,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757112.6026912,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757114.351926,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757116.0974493,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757117.8947036,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757119.6421568,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "tests",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    },
+    {
+      "time_unix": 1797757121.3933613,
+      "selected_ptl": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "phase": "end",
+      "previously_owned_now_queueless": 0,
+      "inside_timing": false
+    }
+  ]
+}
