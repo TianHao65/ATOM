@@ -1,0 +1,329 @@
+{
+  "protocol": {
+    "dataset": "openai/gsm8k",
+    "dataset_name": "main",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "dataset_files": {
+      "train": {
+        "rows": 7473,
+        "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+      },
+      "test": {
+        "rows": 1319,
+        "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      }
+    },
+    "dataset_access": "offline verified Parquet",
+    "stock_task_sha256": "82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833",
+    "task_sha256": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+    "lm_eval_version": "0.4.13",
+    "datasets_version": "5.2.0",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tokenizer": "/models/DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "fewshot": 3,
+    "num_concurrent": 1,
+    "max_generated_tokens": 256,
+    "temperature": 0.0,
+    "do_sample": false,
+    "stop": [
+      "Question:",
+      "</s>",
+      "<|im_end|>"
+    ],
+    "expected_prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+    "seeds": [
+      0,
+      1234,
+      1234,
+      1234
+    ]
+  },
+  "settings": {
+    "before": {
+      "arm": "baseline",
+      "atom_commit": "09f0f52ccf2df4613d0f2b57f520c30ed9b04f08",
+      "source_tree": "f1b4447f0ba9528860fc7d5c8359144f4575dda5",
+      "image_ref": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+      "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+      "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+      "dataset_sha256": {
+        "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+        "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      },
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "metadata": {
+        "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+        "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+      },
+      "shard_sizes": {
+        "model-00001-of-00048.safetensors": 970533624,
+        "model-00002-of-00048.safetensors": 1323858272,
+        "model-00003-of-00048.safetensors": 7389831256,
+        "model-00004-of-00048.safetensors": 7389831256,
+        "model-00005-of-00048.safetensors": 7406037256,
+        "model-00006-of-00048.safetensors": 7389831256,
+        "model-00007-of-00048.safetensors": 7389831256,
+        "model-00008-of-00048.safetensors": 7389831256,
+        "model-00009-of-00048.safetensors": 7389831256,
+        "model-00010-of-00048.safetensors": 7389831256,
+        "model-00011-of-00048.safetensors": 7406037256,
+        "model-00012-of-00048.safetensors": 7389831256,
+        "model-00013-of-00048.safetensors": 7389833584,
+        "model-00014-of-00048.safetensors": 7389833584,
+        "model-00015-of-00048.safetensors": 7389833584,
+        "model-00016-of-00048.safetensors": 7389833584,
+        "model-00017-of-00048.safetensors": 7406039600,
+        "model-00018-of-00048.safetensors": 7389833584,
+        "model-00019-of-00048.safetensors": 7389833584,
+        "model-00020-of-00048.safetensors": 7389833584,
+        "model-00021-of-00048.safetensors": 7389833584,
+        "model-00022-of-00048.safetensors": 7389833584,
+        "model-00023-of-00048.safetensors": 7400796568,
+        "model-00024-of-00048.safetensors": 7389833584,
+        "model-00025-of-00048.safetensors": 7389833584,
+        "model-00026-of-00048.safetensors": 7389833584,
+        "model-00027-of-00048.safetensors": 7395420872,
+        "model-00028-of-00048.safetensors": 7389833584,
+        "model-00029-of-00048.safetensors": 7389833584,
+        "model-00030-of-00048.safetensors": 7389833584,
+        "model-00031-of-00048.safetensors": 7395420872,
+        "model-00032-of-00048.safetensors": 7389833584,
+        "model-00033-of-00048.safetensors": 7389833584,
+        "model-00034-of-00048.safetensors": 7389833584,
+        "model-00035-of-00048.safetensors": 7395420872,
+        "model-00036-of-00048.safetensors": 7389833584,
+        "model-00037-of-00048.safetensors": 7389833584,
+        "model-00038-of-00048.safetensors": 7389833584,
+        "model-00039-of-00048.safetensors": 7395420872,
+        "model-00040-of-00048.safetensors": 7389833584,
+        "model-00041-of-00048.safetensors": 7389833584,
+        "model-00042-of-00048.safetensors": 7389833584,
+        "model-00043-of-00048.safetensors": 1323837624,
+        "model-00044-of-00048.safetensors": 2652728736,
+        "model-00045-of-00048.safetensors": 2573998176,
+        "model-00046-of-00048.safetensors": 2706402896,
+        "model-00047-of-00048.safetensors": 101535099728,
+        "model-00048-of-00048.safetensors": 101537875432
+      },
+      "tokenizer_hashes": {
+        "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+        "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      },
+      "evaluator_sha256": "04f1b45e7e33a18f308744cb80605e8ae0d16eae0187c43e4b98c7fbcd7a2e76",
+      "server_script_sha256": "a9f9b89aec18d4f1c348663fd53f6d5f95628c3b5d0a31b224d8f5bc37e4e6a5",
+      "overlay_sha256": {},
+      "feature_flags": {
+        "ATOM_DSV41_DECODE_WQ_B_Q_KV": "0",
+        "ATOM_DSV41_PREFILL_INDEXER_TP": "0",
+        "ATOM_DSV41_DECODE_WOA_FP8": "0"
+      },
+      "port": 28996,
+      "tp": 4,
+      "concurrency": 1,
+      "dspark": false,
+      "part": "gsm",
+      "started_unix": 1797753892.1017156,
+      "gpu_topology": [
+        {
+          "kfd_node": 6,
+          "gpu_id": 61984,
+          "drm_render_minor": 160,
+          "numa_node": 1,
+          "physical_gpu_index": 4
+        },
+        {
+          "kfd_node": 7,
+          "gpu_id": 62919,
+          "drm_render_minor": 168,
+          "numa_node": 1,
+          "physical_gpu_index": 5
+        },
+        {
+          "kfd_node": 8,
+          "gpu_id": 61148,
+          "drm_render_minor": 176,
+          "numa_node": 1,
+          "physical_gpu_index": 6
+        },
+        {
+          "kfd_node": 9,
+          "gpu_id": 50161,
+          "drm_render_minor": 184,
+          "numa_node": 1,
+          "physical_gpu_index": 7
+        }
+      ],
+      "ptl_expected": {
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "actual_script_sha256": "a9f9b89aec18d4f1c348663fd53f6d5f95628c3b5d0a31b224d8f5bc37e4e6a5"
+    },
+    "after": {
+      "arm": "candidate",
+      "atom_commit": "a78f4c24f9e5ec49177b4a83fdbb92e049af1fe0",
+      "source_tree": "c04d5f7a9c6d10cb6170d61cffc575d9a9160861",
+      "image_ref": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+      "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+      "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+      "dataset_sha256": {
+        "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+        "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      },
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "metadata": {
+        "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+        "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+      },
+      "shard_sizes": {
+        "model-00001-of-00048.safetensors": 970533624,
+        "model-00002-of-00048.safetensors": 1323858272,
+        "model-00003-of-00048.safetensors": 7389831256,
+        "model-00004-of-00048.safetensors": 7389831256,
+        "model-00005-of-00048.safetensors": 7406037256,
+        "model-00006-of-00048.safetensors": 7389831256,
+        "model-00007-of-00048.safetensors": 7389831256,
+        "model-00008-of-00048.safetensors": 7389831256,
+        "model-00009-of-00048.safetensors": 7389831256,
+        "model-00010-of-00048.safetensors": 7389831256,
+        "model-00011-of-00048.safetensors": 7406037256,
+        "model-00012-of-00048.safetensors": 7389831256,
+        "model-00013-of-00048.safetensors": 7389833584,
+        "model-00014-of-00048.safetensors": 7389833584,
+        "model-00015-of-00048.safetensors": 7389833584,
+        "model-00016-of-00048.safetensors": 7389833584,
+        "model-00017-of-00048.safetensors": 7406039600,
+        "model-00018-of-00048.safetensors": 7389833584,
+        "model-00019-of-00048.safetensors": 7389833584,
+        "model-00020-of-00048.safetensors": 7389833584,
+        "model-00021-of-00048.safetensors": 7389833584,
+        "model-00022-of-00048.safetensors": 7389833584,
+        "model-00023-of-00048.safetensors": 7400796568,
+        "model-00024-of-00048.safetensors": 7389833584,
+        "model-00025-of-00048.safetensors": 7389833584,
+        "model-00026-of-00048.safetensors": 7389833584,
+        "model-00027-of-00048.safetensors": 7395420872,
+        "model-00028-of-00048.safetensors": 7389833584,
+        "model-00029-of-00048.safetensors": 7389833584,
+        "model-00030-of-00048.safetensors": 7389833584,
+        "model-00031-of-00048.safetensors": 7395420872,
+        "model-00032-of-00048.safetensors": 7389833584,
+        "model-00033-of-00048.safetensors": 7389833584,
+        "model-00034-of-00048.safetensors": 7389833584,
+        "model-00035-of-00048.safetensors": 7395420872,
+        "model-00036-of-00048.safetensors": 7389833584,
+        "model-00037-of-00048.safetensors": 7389833584,
+        "model-00038-of-00048.safetensors": 7389833584,
+        "model-00039-of-00048.safetensors": 7395420872,
+        "model-00040-of-00048.safetensors": 7389833584,
+        "model-00041-of-00048.safetensors": 7389833584,
+        "model-00042-of-00048.safetensors": 7389833584,
+        "model-00043-of-00048.safetensors": 1323837624,
+        "model-00044-of-00048.safetensors": 2652728736,
+        "model-00045-of-00048.safetensors": 2573998176,
+        "model-00046-of-00048.safetensors": 2706402896,
+        "model-00047-of-00048.safetensors": 101535099728,
+        "model-00048-of-00048.safetensors": 101537875432
+      },
+      "tokenizer_hashes": {
+        "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+        "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      },
+      "evaluator_sha256": "04f1b45e7e33a18f308744cb80605e8ae0d16eae0187c43e4b98c7fbcd7a2e76",
+      "server_script_sha256": "a9f9b89aec18d4f1c348663fd53f6d5f95628c3b5d0a31b224d8f5bc37e4e6a5",
+      "overlay_sha256": {},
+      "feature_flags": {
+        "ATOM_DSV41_DECODE_WQ_B_Q_KV": "0",
+        "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+        "ATOM_DSV41_DECODE_WOA_FP8": "0"
+      },
+      "port": 28996,
+      "tp": 4,
+      "concurrency": 1,
+      "dspark": false,
+      "part": "gsm",
+      "started_unix": 1797756831.325381,
+      "gpu_topology": [
+        {
+          "kfd_node": 6,
+          "gpu_id": 61984,
+          "drm_render_minor": 160,
+          "numa_node": 1,
+          "physical_gpu_index": 4
+        },
+        {
+          "kfd_node": 7,
+          "gpu_id": 62919,
+          "drm_render_minor": 168,
+          "numa_node": 1,
+          "physical_gpu_index": 5
+        },
+        {
+          "kfd_node": 8,
+          "gpu_id": 61148,
+          "drm_render_minor": 176,
+          "numa_node": 1,
+          "physical_gpu_index": 6
+        },
+        {
+          "kfd_node": 9,
+          "gpu_id": 50161,
+          "drm_render_minor": 184,
+          "numa_node": 1,
+          "physical_gpu_index": 7
+        }
+      ],
+      "ptl_expected": {
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "actual_script_sha256": "2ff867d92af1fcdd69be774981f74c26df666b54c2330daa427cdbefdd17a7ef"
+    }
+  },
+  "server_scripts": {
+    "before": "#!/usr/bin/env bash\nset -euo pipefail\ncd /bench/results\nunset ATOM_TORCH_PROFILER_DIR\nmodel=DeepSeek-V4.1-Flash-1017-FP4PTPC\nport=28996\nexport HF_HUB_OFFLINE=1\nexport TRANSFORMERS_OFFLINE=1\nexport ATOM_DSV41_MHC_BACKEND=auto\nexport AITER_REUSE_IDENTICAL_COMM_GROUPS=1\nexport ATOM_MONO_ENABLE=0\nexport ATOM_DISABLE_MMAP=false\nexport AITER_LOG_LEVEL=WARNING\nexport OMP_NUM_THREADS=4\nexport GPU_ARCHS=gfx942\nexport GLOO_SOCKET_IFNAME=lo NCCL_SOCKET_IFNAME=lo NCCL_IB_DISABLE=1\nexport ATOM_DSV41_PREFILL_INDEXER_TP=0\nexport ATOM_DSV41_DECODE_WQ_B_Q_KV=0\nexport PYTHONPATH=/app/ATOM\nexec python3 -Bu -m atom.entrypoints.openai_server \\\n    --model /weights \\\n    --served-model-name \"$model\" \\\n    --trust-remote-code \\\n    --host 127.0.0.1 \\\n    --server-port \"$port\" \\\n    --tensor-parallel-size 4 \\\n    --kv_cache_dtype bf16 \\\n    --index-cache-dtype fp8 \\\n    --max-model-len 102400 \\\n    --max-num-seqs 64 \\\n    --gpu-memory-utilization 0.85 \\\n    --max-num-batched-tokens 8192 \\\n    --attn-prefill-chunk-size 8192 \\\n    --enable-prefix-caching \\\n    --block-size 16 \\\n    --state-checkpoint-interval-tokens 90000 \\\n    --state-checkpoint-demand \\\n    --level 0 \\\n    --cudagraph-capture-sizes '[1]' \\\n    --online_quant_config '{\"layer_quant_config\":{\"*.ffn.experts*\":\"ptpc_fp8\"}}'\n",
+    "after": "#!/usr/bin/env bash\nset -euo pipefail\ncd /bench/results\nunset ATOM_TORCH_PROFILER_DIR\nmodel=DeepSeek-V4.1-Flash-1017-FP4PTPC\nport=28996\nexport HF_HUB_OFFLINE=1\nexport TRANSFORMERS_OFFLINE=1\nexport ATOM_DSV41_MHC_BACKEND=auto\nexport AITER_REUSE_IDENTICAL_COMM_GROUPS=1\nexport ATOM_MONO_ENABLE=0\nexport ATOM_DISABLE_MMAP=false\nexport AITER_LOG_LEVEL=WARNING\nexport OMP_NUM_THREADS=4\nexport GPU_ARCHS=gfx942\nexport GLOO_SOCKET_IFNAME=lo NCCL_SOCKET_IFNAME=lo NCCL_IB_DISABLE=1\nexport ATOM_DSV41_PREFILL_INDEXER_TP=1\nexport ATOM_DSV41_DECODE_WQ_B_Q_KV=0\nexport PYTHONPATH=/app/ATOM\nexec python3 -Bu -m atom.entrypoints.openai_server \\\n    --model /weights \\\n    --served-model-name \"$model\" \\\n    --trust-remote-code \\\n    --host 127.0.0.1 \\\n    --server-port \"$port\" \\\n    --tensor-parallel-size 4 \\\n    --kv_cache_dtype bf16 \\\n    --index-cache-dtype fp8 \\\n    --max-model-len 102400 \\\n    --max-num-seqs 64 \\\n    --gpu-memory-utilization 0.85 \\\n    --max-num-batched-tokens 8192 \\\n    --attn-prefill-chunk-size 8192 \\\n    --enable-prefix-caching \\\n    --block-size 16 \\\n    --state-checkpoint-interval-tokens 90000 \\\n    --state-checkpoint-demand \\\n    --level 0 \\\n    --cudagraph-capture-sizes '[1]' \\\n    --online_quant_config '{\"layer_quant_config\":{\"*.ffn.experts*\":\"ptpc_fp8\"}}'\n"
+  },
+  "arm_mapping": {
+    "before": "baseline",
+    "after": "candidate"
+  }
+}

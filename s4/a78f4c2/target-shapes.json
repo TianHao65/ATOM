@@ -1,0 +1,6308 @@
+{
+  "commit": "a78f4c24f9e5ec49177b4a83fdbb92e049af1fe0",
+  "flag": "ATOM_DSV41_PREFILL_INDEXER_TP",
+  "enabled": true,
+  "method": "With TP splitting enabled, clone the selected IDs. Run the replicated scorer on the same live tensors in the same forward pass with prefill_tp_rank=None. Compare IDs in order, including padding. The extra comparisons ran in a separate server from the timed requests.",
+  "ranks": [
+    {
+      "rank": 0,
+      "ids": 141557760,
+      "mismatches": 0,
+      "comparisons": [
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 0,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 0,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        }
+      ],
+      "memory": [
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29444014080,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29444014080,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748823962188478
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29441916928,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824200364180
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29441916928,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824319216061
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29441916928,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824436803636
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29441916928,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824470419439
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29441916928,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824505062320
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748824843298147
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748824955691286
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825074634874
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825192220171
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825225935429
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825260370033
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825464002831
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825582738110
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825701547922
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825821181233
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825865678594
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825905494647
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826135618129
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826248726755
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826367815859
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826485783644
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826519545836
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826554543139
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826756991223
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826869407384
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826988182451
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827112979269
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827147060816
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827181425313
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827447789955
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827566726040
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827685596391
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827803444976
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827837198408
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827871529152
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828071852767
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828184277536
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828303183522
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828421042153
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828455409449
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828489521474
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828692186432
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828822923747
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828941826901
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829059850114
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829093497951
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829127900965
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829333824027
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829446749874
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829565319136
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829683090183
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829716770513
+        },
+        {
+          "rank": 0,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829751256265
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "ids": 141557760,
+      "mismatches": 0,
+      "comparisons": [
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 1,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 1,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        }
+      ],
+      "memory": [
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29393682432,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29393682432,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748823962177617
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29391585280,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29391585280,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824200368654
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29391585280,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29391585280,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824319195449
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29391585280,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29391585280,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824436810114
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29391585280,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29391585280,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824470405581
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29391585280,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29391585280,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824505062469
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748824843289964
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748824955689448
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825074607982
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825192209812
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825225934281
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825260332701
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825464007147
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825582731943
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825701543250
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825821141977
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825865595810
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825905583533
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826135610642
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826248735642
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826367835313
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826485808061
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826519546791
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826554512046
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826756993889
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826869408620
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826988182764
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827112980790
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827147072094
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827181421288
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827447780990
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827566738897
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827685591065
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827803439159
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827837222491
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827871521553
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828071838360
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828184274594
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828303170017
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828421046192
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828455388291
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828489538354
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828692177516
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828822923784
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828941826837
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829059876730
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829093528300
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829127897815
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829333817175
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829446717427
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829565317118
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829683077372
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829716786665
+        },
+        {
+          "rank": 1,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29387390976,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829751267941
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "ids": 141557760,
+      "mismatches": 0,
+      "comparisons": [
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 2,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 2,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        }
+      ],
+      "memory": [
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29444014080,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29444014080,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748823962187998
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29441916928,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824200368459
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29441916928,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824319198044
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29441916928,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824436810650
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29441916928,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824470406057
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29441916928,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29441916928,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824505067838
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748824843300253
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748824955696931
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825074618854
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825192211091
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825225933040
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825260335036
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825464009438
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825582738381
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825701555912
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825821377666
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825865438716
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748825905479171
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826135606883
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826248738204
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826367816127
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826485787421
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826519529843
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826554503560
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826756996394
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826869407350
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748826988181570
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827113062578
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827147091203
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827181431258
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827447785313
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827566726993
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827685598962
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827803438089
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827837205846
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748827871525046
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828071840762
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828184271842
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828303180878
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828421044429
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828455384886
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828489514773
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828692173365
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828822924740
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748828941830595
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829059861705
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829093513690
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829127895848
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 161961907200,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829333817684
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162108707840,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829446723309
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 162255508480,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829565313916
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160889377280,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829683072851
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160926077440,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829716773411
+        },
+        {
+          "rank": 2,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "after": {
+            "free": 29437722624,
+            "allocated": 160962777600,
+            "reserved": 170095804416
+          },
+          "time_ns": 1797748829751251256
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "ids": 141557760,
+      "mismatches": 0,
+      "comparisons": [
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            8192,
+            49024
+          ],
+          "rank": 3,
+          "ids": 4194304,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 8192,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        },
+        {
+          "shape": [
+            2048,
+            50048
+          ],
+          "rank": 3,
+          "ids": 1048576,
+          "different": 0,
+          "mismatch_rows": 0,
+          "valid": 1952,
+          "same_set": true
+        }
+      ],
+      "memory": [
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29595009024,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29595009024,
+            "allocated": 161961907200,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748823962173062
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29592911872,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29592911872,
+            "allocated": 162108707840,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824200373463
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29592911872,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29592911872,
+            "allocated": 162255508480,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824319215818
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29592911872,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29592911872,
+            "allocated": 160889377280,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824436802749
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29592911872,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29592911872,
+            "allocated": 160926077440,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824470406183
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29592911872,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "after": {
+            "free": 29592911872,
+            "allocated": 160962777600,
+            "reserved": 170093707264
+          },
+          "time_ns": 1797748824505065496
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748824843303995
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748824955705817
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825074624778
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825192240795
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825225939402
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825260340380
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825464005900
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825582730783
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825701545119
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825821182447
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825865678259
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748825905479699
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826135614955
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826248733136
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826367817362
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826485789476
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826519536469
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826554522060
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826757006501
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826869400092
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748826988180213
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827112969552
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827147064634
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827181424977
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827447790075
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827566729429
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827685600334
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827803441553
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827837203114
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748827871530700
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828071847712
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828184280510
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828303184230
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828421036272
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828455385079
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828489509703
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828692179918
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828822924969
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748828941839401
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829059859700
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829093500494
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829127888733
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 161961907200,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829333826922
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162108707840,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829446743047
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 2048,
+          "rows": 8192,
+          "before": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 162255508480,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829565320240
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160889377280,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829683070036
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160926077440,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829716758001
+        },
+        {
+          "rank": 3,
+          "world": 4,
+          "stride": 512,
+          "rows": 2048,
+          "before": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "after": {
+            "free": 29586620416,
+            "allocated": 160962777600,
+            "reserved": 170097901568
+          },
+          "time_ns": 1797748829751253626
+        }
+      ]
+    }
+  ]
+}
