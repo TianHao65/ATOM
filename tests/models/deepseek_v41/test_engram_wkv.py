@@ -23,7 +23,7 @@ def test_decode_wkv_rows(linear_modules, per_channel_config, monkeypatch):
         )
     keys = set(op.state_dict())
     x = SimpleNamespace(
-        shape=(1, 6144), dtype=torch.bfloat16, is_cuda=True, device="cuda"
+        shape=(1, 6144), ndim=2, dtype=torch.bfloat16, is_cuda=True, device="cuda"
     )
     # Return the actual linear module at the boundary where the GEMM would run.
     monkeypatch.setattr(linear.ReplicatedLinear, "forward", lambda module, _: module)
@@ -63,3 +63,25 @@ def test_decode_wkv_rows(linear_modules, per_channel_config, monkeypatch):
     props.multi_processor_count = 304
     assert op._project_wkv(x) is op.wkv
     assert len(calls) == 9
+
+    # The production staging wrapper prepends one batch axis.
+    class Staged:
+        ndim = 3
+        shape = (1, 1, 6144)
+        dtype = torch.bfloat16
+        is_cuda = True
+        device = "cuda"
+
+        def __getitem__(self, index):
+            assert index == 0
+            return x
+
+    def return_full_row(local, *, use_custom, dim):
+        assert local.output_size == 6400 and use_custom and dim == -1
+        return torch.empty((1, 25600), device="meta")
+
+    group.ranks = list(range(4))
+    group.world_size = 4
+    props.multi_processor_count = 80
+    group.all_gather = return_full_row
+    assert op._project_wkv(Staged()).shape == (1, 1, 25600)

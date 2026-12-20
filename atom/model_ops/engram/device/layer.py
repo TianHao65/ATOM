@@ -5,6 +5,8 @@ Checkpoint I/O, table lookups and request staging are owned by separate
 modules.
 """
 
+import logging
+
 import torch
 from aiter import QuantType
 from aiter.dist.parallel_state import get_tp_group
@@ -64,7 +66,7 @@ class EngramOp(nn.Module):
         """At TP4 each MI308X reads 37.5 MiB of WKV and gathers 12.5 KiB."""
         wkv = self.wkv
         if (
-            embeddings.shape != (1, 6144)
+            embeddings.shape not in ((1, 6144), (1, 1, 6144))
             or embeddings.dtype != torch.bfloat16
             or not embeddings.is_cuda
             or wkv.tp_size != 4
@@ -92,8 +94,17 @@ class EngramOp(nn.Module):
             # Slice after loading and preshuffling, including per-channel scales.
             rows = wkv.output_size // group.world_size
             self._decode_rows = rank, wkv.make_row_view(rank * rows, rows)
-        local = self._decode_rows[1](embeddings)
-        return group.all_gather(local, use_custom=True, dim=-1)
+            logging.getLogger("atom").info(
+                "Engram layer %d: TP4 WKV projection using %d local rows",
+                self.layer_id,
+                rows,
+            )
+        # EngramStagedRows prepends a batch axis. Gather a two-dimensional
+        # row for both callers and restore the exact shape expected by the gate.
+        staged = embeddings.ndim == 3
+        local = self._decode_rows[1](embeddings[0] if staged else embeddings)
+        full = group.all_gather(local, use_custom=True, dim=-1)
+        return full.unsqueeze(0) if staged else full
 
     def forward(
         self,
