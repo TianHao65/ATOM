@@ -6,11 +6,13 @@ modules.
 """
 
 import torch
+from aiter import QuantType
+from aiter.dist.parallel_state import get_tp_group
 from torch import nn
 
 from atom.config import QuantizationConfig
 from atom.model_ops.engram.device.gate import engram_post_wkv
-from atom.model_ops.linear import ReplicatedLinear
+from atom.model_ops.linear import ReplicatedLinear, use_triton_gemm
 from atom.model_ops.utils import atom_parameter
 
 
@@ -48,6 +50,8 @@ class EngramOp(nn.Module):
             bias=False,
             quant_config=quant_config,
         )
+        # Keep the transient row view out of named_modules and state_dict.
+        self._decode_rows: tuple[int, ReplicatedLinear] | None = None
         self.register_buffer("gate_weight", None, persistent=False)
         self.k_weight = atom_parameter(torch.ones(hc_mult, hidden_size))
         self.q_weight = atom_parameter(torch.ones(hc_mult, hidden_size))
@@ -55,6 +59,41 @@ class EngramOp(nn.Module):
     @property
     def key_rows(self) -> int:
         return self.hc_mult * self.hidden_size
+
+    def _project_wkv(self, embeddings: torch.Tensor) -> torch.Tensor:
+        """At TP4 each MI308X reads 37.5 MiB of WKV and gathers 12.5 KiB."""
+        wkv = self.wkv
+        if (
+            embeddings.shape != (1, 6144)
+            or embeddings.dtype != torch.bfloat16
+            or not embeddings.is_cuda
+            or wkv.tp_size != 4
+            or wkv.weight.shape != (25600, 6144)
+            or wkv.weight.dtype != torch.float8_e4m3fnuz
+            or wkv.quant_type != QuantType.per_Token
+            or use_triton_gemm()
+            or torch.compiler.is_compiling()
+        ):
+            return wkv(embeddings)
+
+        # Query the active group, including temporary TP overrides. Simulated
+        # TP can report four logical ranks with fewer physical participants.
+        group = get_tp_group()
+        if group.world_size != 4 or len(group.ranks) != 4:
+            return wkv(embeddings)
+        rank = group.rank_in_group
+        if self._decode_rows is None or self._decode_rows[0] != rank:
+            props = torch.cuda.get_device_properties(embeddings.device)
+            if (
+                getattr(props, "gcnArchName", "").partition(":")[0] != "gfx942"
+                or props.multi_processor_count != 80
+            ):
+                return wkv(embeddings)
+            # Slice after loading and preshuffling, including per-channel scales.
+            rows = wkv.output_size // group.world_size
+            self._decode_rows = rank, wkv.make_row_view(rank * rows, rows)
+        local = self._decode_rows[1](embeddings)
+        return group.all_gather(local, use_custom=True, dim=-1)
 
     def forward(
         self,
@@ -87,13 +126,14 @@ class EngramOp(nn.Module):
                 f"hidden states cover {tuple(hidden_states.shape[:-2])} tokens "
                 f"but embeddings cover {tuple(embeddings.shape[:-1])}"
             )
-        kv = self.wkv(embeddings)
+        kv = self._project_wkv(embeddings)
         return engram_post_wkv(
             hidden_states, kv, self.gate_weight, token_mask, self.norm_eps
         )
 
     @torch.no_grad()
     def process_weights_after_loading(self):
+        self._decode_rows = None
         self.gate_weight = self.q_weight.float() * self.k_weight.float()
 
     @torch.no_grad()
