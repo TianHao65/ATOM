@@ -1,0 +1,128 @@
+{
+  "protocol": {
+    "dataset": "openai/gsm8k",
+    "dataset_name": "main",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "dataset_files": {
+      "train": {
+        "rows": 7473,
+        "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+      },
+      "test": {
+        "rows": 1319,
+        "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      }
+    },
+    "dataset_access": "offline verified Parquet",
+    "stock_task_sha256": "82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833",
+    "task_sha256": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+    "lm_eval_version": "0.4.13",
+    "datasets_version": "5.2.0",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tokenizer": "/models/DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "fewshot": 3,
+    "num_concurrent": 1,
+    "max_generated_tokens": 256,
+    "temperature": 0.0,
+    "do_sample": false,
+    "stop": [
+      "Question:",
+      "</s>",
+      "<|im_end|>"
+    ],
+    "expected_prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+    "seeds": [
+      0,
+      1234,
+      1234,
+      1234
+    ]
+  },
+  "settings": {
+    "before": {
+      "arm": "baseline",
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "tokenizer_hashes": {
+        "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+        "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      },
+      "atom_commit": "249567402b933f8ac55a162fbe5d02930da8d997",
+      "source_tree": "091636ab3d691608c6b23898ed414fd0d3b4ec91",
+      "adapter_patch_sha256": "a6ac17ff7102bffff1cc29a62610ee352efc69f88dafea17af327d3a665e240b",
+      "attention_sha256": "97b0bdeae518e744ff9caec25ccd0a184fd1249db66678644a8f3fb846cba0e3",
+      "aiter_commit": "f04a7c46cb30eee2c7642903665059ebf9fb9804",
+      "overlay_sha256": {
+        "gemm/fused/fused_grouped_gemv_fp8.py": "58ad21e17272d904938e93a1335a718641938713ee84591ffdf14d3fbf57d124",
+        "_triton_kernels/gemm/batched/batched_gemm_bf16.py": "70604c25afc5cea76e12e755fa503b7b74b3b3889d74148d93787ed99ee33dca",
+        "gemm/batched/batched_gemm_bf16.py": "a15c4ba034beadfe2bccbba2926c0c7a26794e6b130f349dc6573a1e7a849d7d",
+        "_triton_kernels/common/splitk_reduce.py": "bfa0104cb6dbe73f4e5a552af37b661809e773766ae82e149c40819b11c53618",
+        "configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/DEFAULT.json": "19924bc829ed97cbde5bbd739c2de8f2dcb4c6baec9376e60a9037f1ca33f4cf",
+        "configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/FUSED-GROUPED-GEMV-FP8-B=2-N=1024-K=4096.json": "0bf4db1054fa29cec9fbef4f247c15b0a4d46372e3ad8fca0a659e7fc894f0b2"
+      },
+      "feature_flags": {
+        "ATOM_DSV41_DECODE_WQ_B_Q_KV": "0",
+        "ATOM_DSV41_PREFILL_INDEXER_TP": "0",
+        "ATOM_DSV41_DECODE_WOA_FP8": "0"
+      },
+      "image_ref": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+      "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+      "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+      "evaluator_sha256": "04f1b45e7e33a18f308744cb80605e8ae0d16eae0187c43e4b98c7fbcd7a2e76",
+      "dataset_sha256": {
+        "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+        "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      },
+      "server_script_sha256": "7d39415879023f254c70b8eb0851ae6328633296dc92631135b02fd548ff8016",
+      "tp": 4,
+      "concurrency": 1,
+      "dspark": false
+    },
+    "after": {
+      "arm": "candidate",
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "tokenizer_hashes": {
+        "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+        "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      },
+      "atom_commit": "249567402b933f8ac55a162fbe5d02930da8d997",
+      "source_tree": "091636ab3d691608c6b23898ed414fd0d3b4ec91",
+      "adapter_patch_sha256": "a6ac17ff7102bffff1cc29a62610ee352efc69f88dafea17af327d3a665e240b",
+      "attention_sha256": "97b0bdeae518e744ff9caec25ccd0a184fd1249db66678644a8f3fb846cba0e3",
+      "aiter_commit": "f04a7c46cb30eee2c7642903665059ebf9fb9804",
+      "overlay_sha256": {
+        "gemm/fused/fused_grouped_gemv_fp8.py": "58ad21e17272d904938e93a1335a718641938713ee84591ffdf14d3fbf57d124",
+        "_triton_kernels/gemm/batched/batched_gemm_bf16.py": "70604c25afc5cea76e12e755fa503b7b74b3b3889d74148d93787ed99ee33dca",
+        "gemm/batched/batched_gemm_bf16.py": "a15c4ba034beadfe2bccbba2926c0c7a26794e6b130f349dc6573a1e7a849d7d",
+        "_triton_kernels/common/splitk_reduce.py": "bfa0104cb6dbe73f4e5a552af37b661809e773766ae82e149c40819b11c53618",
+        "configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/DEFAULT.json": "19924bc829ed97cbde5bbd739c2de8f2dcb4c6baec9376e60a9037f1ca33f4cf",
+        "configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/FUSED-GROUPED-GEMV-FP8-B=2-N=1024-K=4096.json": "0bf4db1054fa29cec9fbef4f247c15b0a4d46372e3ad8fca0a659e7fc894f0b2"
+      },
+      "feature_flags": {
+        "ATOM_DSV41_DECODE_WQ_B_Q_KV": "0",
+        "ATOM_DSV41_PREFILL_INDEXER_TP": "0",
+        "ATOM_DSV41_DECODE_WOA_FP8": "1"
+      },
+      "image_ref": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+      "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+      "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+      "evaluator_sha256": "04f1b45e7e33a18f308744cb80605e8ae0d16eae0187c43e4b98c7fbcd7a2e76",
+      "dataset_sha256": {
+        "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+        "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      },
+      "server_script_sha256": "7d39415879023f254c70b8eb0851ae6328633296dc92631135b02fd548ff8016",
+      "tp": 4,
+      "concurrency": 1,
+      "dspark": false
+    }
+  },
+  "server_script": "#!/usr/bin/env bash\nset -euo pipefail\ncd /bench/results\nunset ATOM_TORCH_PROFILER_DIR\nmodel=DeepSeek-V4.1-Flash-1017-FP4PTPC\nport=28996\nexport HF_HUB_OFFLINE=1\nexport TRANSFORMERS_OFFLINE=1\nexport ATOM_DSV41_MHC_BACKEND=auto\nexport AITER_REUSE_IDENTICAL_COMM_GROUPS=1\nexport ATOM_MONO_ENABLE=0\nexport ATOM_DISABLE_MMAP=false\nexport AITER_LOG_LEVEL=WARNING\nexport OMP_NUM_THREADS=4\nexport GPU_ARCHS=gfx942\nexport GLOO_SOCKET_IFNAME=lo NCCL_SOCKET_IFNAME=lo NCCL_IB_DISABLE=1\nexport ATOM_DSV41_PREFILL_INDEXER_TP=0\nexport ATOM_DSV41_DECODE_WQ_B_Q_KV=0\nexport PYTHONPATH=/app/ATOM:/app/aiter-test\nsha256sum --check /bench/results/files.sha256 > /bench/results/runtime-check.log\nexec python3 -Bu -m atom.entrypoints.openai_server \\\n    --model /weights \\\n    --served-model-name \"$model\" \\\n    --trust-remote-code \\\n    --host 127.0.0.1 \\\n    --server-port \"$port\" \\\n    --tensor-parallel-size 4 \\\n    --kv_cache_dtype bf16 \\\n    --index-cache-dtype fp8 \\\n    --max-model-len 102400 \\\n    --max-num-seqs 64 \\\n    --gpu-memory-utilization 0.85 \\\n    --max-num-batched-tokens 8192 \\\n    --attn-prefill-chunk-size 8192 \\\n    --enable-prefix-caching \\\n    --block-size 16 \\\n    --state-checkpoint-interval-tokens 90000 \\\n    --state-checkpoint-demand \\\n    --level 0 \\\n    --cudagraph-capture-sizes '[1]' \\\n    --online_quant_config '{\"layer_quant_config\":{\"*.ffn.experts*\":\"ptpc_fp8\"}}'\n",
+  "arm_mapping": {
+    "before": "baseline",
+    "after": "candidate"
+  },
+  "runtime": "Both arms used the same local ATOM adapter and the same six AITER files mounted over the image. The adapter changes only the call for eligible Decode rows. The only control that differs is ATOM_DSV41_DECODE_WOA_FP8. The off path uses the original BF16 BMM and row quantization. The on path calls fused_grouped_gemv_fp8.",
+  "hardware": "The runs used two disjoint groups of four MI308X GPUs (gfx942) on the same host. The baseline used GPUs 0 to 3. The candidate used GPUs 4 to 7. Each separate profile used the same GPUs as its scored run. PTL was Enabled with VECTOR,F8 on all ranks."
+}

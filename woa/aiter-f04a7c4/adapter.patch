@@ -1,0 +1,30 @@
+diff --git a/atom/models/deepseek_v41/attention.py b/atom/models/deepseek_v41/attention.py
+index 5627728..838cb22 100644
+--- a/atom/models/deepseek_v41/attention.py
++++ b/atom/models/deepseek_v41/attention.py
+@@ -22,6 +22,7 @@ except ImportError:
+     batched_gemm_a8w8_mxscale_bpreshuffle_fused_quant = None
+     batched_gemm_a8w8_mxscale_bpreshuffle_fused_quant_supported = None
+ from aiter.ops.inverse_rope_group_quant import inverse_rope_group_quant
++from aiter.ops.triton.gemm.fused.fused_grouped_gemv_fp8 import fused_grouped_gemv_fp8
+ from torch import nn
+ 
+ from atom.model_ops.attentions.deepseek_v41.a8w4_attention import (
+@@ -47,7 +48,7 @@ from atom.model_ops.deepseek_v41.paged_scoring import (
+     score_topk_paged,
+     score_topk_quantized,
+ )
+-from atom.model_ops.deepseek_v41.woa_m1 import woa_m1_fp8, woa_m1_supported_device
++from atom.model_ops.deepseek_v41.woa_m1 import woa_m1_supported_device
+ from atom.model_ops.fp4_mqa_ragged_metadata import Fp4MqaRaggedMetadata
+ from atom.model_ops.indexer.layout import _MAX_FUSED_PROJECT_ROWS, NATURAL
+ from atom.model_ops.indexer.query import project_query_fp4
+@@ -511,7 +512,7 @@ class Attention(nn.Module):
+                 and self.wo_b.params_dtype == torch.float8_e4m3fnuz
+                 and getattr(self.wo_b, "input_scale", None) is None
+             ):
+-                y, scale = woa_m1_fp8(x, w)
++                y, scale = fused_grouped_gemv_fp8(x, w)
+                 return self.wo_b(
+                     y.view(*output.shape[:-2], -1),
+                     x_scale=scale.view(*output.shape[:-2], 1),

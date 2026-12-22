@@ -1,0 +1,1832 @@
+{
+  "pr": "https://github.com/ROCm/aiter/pull/9995",
+  "revision": "f04a7c46cb30eee2c7642903665059ebf9fb9804",
+  "base": "04fea636d4b324b90309d156760992f7c2435a42",
+  "device": "MI308X, gfx942, 80 CUs",
+  "ptl_columns": [
+    "unix_seconds",
+    "state",
+    "formats",
+    "foreign_contexts"
+  ],
+  "tested_shape": {
+    "groups": 2,
+    "m": 1,
+    "n": 1024,
+    "k": 4096
+  },
+  "unit": "microseconds per call",
+  "scope": "The test container used the listed Triton files from each revision. All other dependencies and compiled extensions came from the image. The tests and benchmark were mounted from the matching checkout.",
+  "tests_sha256": {
+    "op_tests/op_benchmarks/triton/bench_fused_grouped_gemv_fp8.py": "435254f85dc7fdd6e77cd4e56c2568d908730f42f4d15f0234d14efcb89339c2",
+    "op_tests/triton_tests/gemm/fused/test_fused_grouped_gemv_fp8.py": "69e50255a2bde3dc25982c5ed072668b8f7964c3749eab65200addc6566d1a1a"
+  },
+  "existing_batched_gemm_configs": {
+    "files": 26,
+    "buckets": 154,
+    "min_block_m": 8
+  },
+  "initial_reuse": {
+    "aiter": "daec763440094d385c417c905eada95a7566df9e",
+    "image": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+    "runtime_file_sha256": {
+      "aiter/ops/triton/_triton_kernels/common/splitk_reduce.py": "bfa0104cb6dbe73f4e5a552af37b661809e773766ae82e149c40819b11c53618",
+      "aiter/ops/triton/_triton_kernels/gemm/batched/batched_gemm_bf16.py": "70604c25afc5cea76e12e755fa503b7b74b3b3889d74148d93787ed99ee33dca",
+      "aiter/ops/triton/gemm/batched/batched_gemm_bf16.py": "a15c4ba034beadfe2bccbba2926c0c7a26794e6b130f349dc6573a1e7a849d7d",
+      "aiter/ops/triton/configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/DEFAULT.json": "19924bc829ed97cbde5bbd739c2de8f2dcb4c6baec9376e60a9037f1ca33f4cf",
+      "aiter/ops/triton/gemm/fused/fused_grouped_gemv_fp8.py": "7a556fc613b063580d116931ff2978009188364cb7158acaaf68fac7a13010f9"
+    },
+    "monitor": {
+      "exit": 0,
+      "samples": 36,
+      "ptl_ok": true,
+      "overlap": 0
+    },
+    "ptl_samples": [
+      [
+        1797903685.7743711,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903686.010949,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903686.249835,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903687.2980182,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903688.368518,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903689.417446,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903690.4651425,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903691.5290182,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903692.6346812,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903693.6751986,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903694.7232337,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903695.7722437,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903696.8371773,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903697.876625,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903698.9233456,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903699.9701326,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903701.0158713,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903702.098331,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903703.141422,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903704.2545393,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903705.29745,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903706.339834,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903707.4284117,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903708.5330174,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903709.575886,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903710.6196187,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903711.6820416,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903712.7488468,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903713.7938797,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903714.8366904,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903715.9691763,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903717.0108297,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903718.1181228,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903719.2232375,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903720.268884,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903721.3158422,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903722.4560041,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903724.5120761,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ]
+    ],
+    "benchmark": {
+      "started_unix": 1797903716.681476,
+      "finished_unix": 1797903717.1934705,
+      "seed": 4385,
+      "calls_per_graph": 40,
+      "timed_replays_per_sample": 32,
+      "warmup_iters": 3,
+      "warmup_replays": 3,
+      "order": [
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant"
+      ],
+      "samples_us": {
+        "bmm_dynamic_quant": [
+          23.227930907160044,
+          14.192901505157351,
+          14.239620324224234,
+          14.20421483926475,
+          14.225244615226984,
+          14.199430495500565,
+          14.222370274364948,
+          14.226589165627956,
+          14.164900779724121,
+          14.221464004367592
+        ],
+        "fused": [
+          10.232822643592954,
+          10.378261771984398,
+          10.293760942295194,
+          10.346230491995811,
+          10.292667150497437,
+          10.340885957702994,
+          10.283729690127075,
+          10.41938595008105,
+          10.37576177623123,
+          10.306853917427361
+        ]
+      },
+      "median_us": {
+        "bmm_dynamic_quant": 14.221917139366269,
+        "fused": 10.323869937565178
+      },
+      "speedup": 1.3775761633355508
+    },
+    "pytest": "7 passed in 11.82s"
+  },
+  "tuning": {
+    "aiter": "daec763440094d385c417c905eada95a7566df9e",
+    "image": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+    "runtime_file_sha256": {
+      "aiter/ops/triton/_triton_kernels/common/splitk_reduce.py": "bfa0104cb6dbe73f4e5a552af37b661809e773766ae82e149c40819b11c53618",
+      "aiter/ops/triton/_triton_kernels/gemm/batched/batched_gemm_bf16.py": "70604c25afc5cea76e12e755fa503b7b74b3b3889d74148d93787ed99ee33dca",
+      "aiter/ops/triton/gemm/batched/batched_gemm_bf16.py": "a15c4ba034beadfe2bccbba2926c0c7a26794e6b130f349dc6573a1e7a849d7d",
+      "aiter/ops/triton/configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/DEFAULT.json": "19924bc829ed97cbde5bbd739c2de8f2dcb4c6baec9376e60a9037f1ca33f4cf",
+      "aiter/ops/triton/gemm/fused/fused_grouped_gemv_fp8.py": "7a556fc613b063580d116931ff2978009188364cb7158acaaf68fac7a13010f9"
+    },
+    "monitor": {
+      "exit": 0,
+      "samples": 17,
+      "ptl_ok": true,
+      "overlap": 0
+    },
+    "ptl_samples": [
+      [
+        1797903751.1831055,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903751.4310899,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903751.6793864,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903752.7303982,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903753.7930367,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903754.8668191,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903755.9226484,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903757.0434387,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903758.107239,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903759.1578438,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903760.2097151,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903761.2594135,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903762.3459046,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903763.401526,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903764.517991,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903765.619665,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903766.6765094,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903767.742371,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903768.4308705,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ]
+    ],
+    "trials_us": [
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 1,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          9.466727380640805,
+          9.488352271728218,
+          9.479353157803416
+        ],
+        "median": 9.479353157803416
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 1,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          9.581571887247264,
+          10.474700760096312,
+          9.471351583488286
+        ],
+        "median": 9.581571887247264
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 1,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          9.754133597016335,
+          9.700884390622377,
+          9.69182108528912
+        ],
+        "median": 9.700884390622377
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 1,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          9.74188360851258,
+          9.730103146284819,
+          9.753665584139526
+        ],
+        "median": 9.74188360851258
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 2,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          10.137510998174548,
+          10.133791412226856,
+          10.137292183935642
+        ],
+        "median": 10.137292183935642
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 2,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          10.166918020695448,
+          10.171698476187885,
+          10.12401096522808
+        ],
+        "median": 10.166918020695448
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 2,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          10.274793766438961,
+          10.248574963770807,
+          10.258605517446995
+        ],
+        "median": 10.258605517446995
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 1,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          10.38560550659895,
+          10.267199180088937,
+          10.259041422978044
+        ],
+        "median": 10.267199180088937
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 1,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          10.34970001783222,
+          10.320757795125246,
+          10.328886657953262
+        ],
+        "median": 10.328886657953262
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 4,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          10.352106345817447,
+          10.403918870724738,
+          10.333075793460011
+        ],
+        "median": 10.352106345817447
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 2,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          10.374292987398803,
+          10.333792166784406,
+          10.362168704159558
+        ],
+        "median": 10.362168704159558
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 2,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          10.386324999853969,
+          10.3483562823385,
+          10.376324993558228
+        ],
+        "median": 10.376324993558228
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 4,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          10.443887510336936,
+          10.412667971104383,
+          10.399418813176453
+        ],
+        "median": 10.412667971104383
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 1,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          10.656513296999037,
+          10.657327366061509,
+          10.638137510977685
+        ],
+        "median": 10.656513296999037
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 1,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          10.638106265105307,
+          10.705793765373528,
+          10.66582570783794
+        ],
+        "median": 10.66582570783794
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 2,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          11.133953020907938,
+          11.060078185983002,
+          11.057639820501208
+        ],
+        "median": 11.060078185983002
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 2,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          12.284051650203764,
+          11.115296836942434,
+          11.118171084672213
+        ],
+        "median": 11.118171084672213
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 2,
+          "num_warps": 2,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          10.196168022230268,
+          11.357860104180872,
+          19.344345806166533
+        ],
+        "median": 11.357860104180872
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 2,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          12.343707005493343,
+          12.395521905273199,
+          12.411270383745432
+        ],
+        "median": 12.395521905273199
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 2,
+          "NUM_KSPLIT": 2,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          12.396614905446768,
+          12.343394593335688,
+          12.417521025054157
+        ],
+        "median": 12.396614905446768
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 4,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          12.54236411768943,
+          12.546771951019762,
+          12.473864085040987
+        ],
+        "median": 12.54236411768943
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 4,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          17.79405160341412,
+          12.547583458945155,
+          12.496989010833204
+        ],
+        "median": 12.547583458945155
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 2,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          14.182715490460396,
+          14.171059429645538,
+          14.13511955179274
+        ],
+        "median": 14.171059429645538
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 2,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          14.172120299190283,
+          14.171403227373958,
+          14.125808654353023
+        ],
+        "median": 14.171403227373958
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 4,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          14.223747607320547,
+          14.268247643485665,
+          14.159964816644788
+        ],
+        "median": 14.223747607320547
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 4,
+          "num_warps": 4,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          14.272934384644032,
+          14.226059336215258,
+          14.23084051348269
+        ],
+        "median": 14.23084051348269
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 2,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          15.447781328111887,
+          15.504001593217254,
+          15.465782769024372
+        ],
+        "median": 15.465782769024372
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 4,
+          "NUM_KSPLIT": 2,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          15.498877363279462,
+          15.554191404953599,
+          15.49303438514471
+        ],
+        "median": 15.498877363279462
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 4,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 4
+        },
+        "samples": [
+          19.97289448045194,
+          19.922645390033722,
+          19.932302413508296
+        ],
+        "median": 19.932302413508296
+      },
+      {
+        "config": {
+          "BLOCK_SIZE_N": 8,
+          "NUM_KSPLIT": 4,
+          "num_warps": 8,
+          "num_stages": 1,
+          "waves_per_eu": 0,
+          "reduce_num_warps": 8
+        },
+        "samples": [
+          19.943739799782634,
+          19.9481756426394,
+          19.967115530744195
+        ],
+        "median": 19.9481756426394
+      }
+    ]
+  },
+  "two_way": {
+    "aiter": "f04a7c46cb30eee2c7642903665059ebf9fb9804",
+    "image": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+    "runtime_file_sha256": {
+      "aiter/ops/triton/_triton_kernels/common/splitk_reduce.py": "bfa0104cb6dbe73f4e5a552af37b661809e773766ae82e149c40819b11c53618",
+      "aiter/ops/triton/_triton_kernels/gemm/batched/batched_gemm_bf16.py": "70604c25afc5cea76e12e755fa503b7b74b3b3889d74148d93787ed99ee33dca",
+      "aiter/ops/triton/gemm/batched/batched_gemm_bf16.py": "a15c4ba034beadfe2bccbba2926c0c7a26794e6b130f349dc6573a1e7a849d7d",
+      "aiter/ops/triton/configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/DEFAULT.json": "19924bc829ed97cbde5bbd739c2de8f2dcb4c6baec9376e60a9037f1ca33f4cf",
+      "aiter/ops/triton/configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/FUSED-GROUPED-GEMV-FP8-B=2-N=1024-K=4096.json": "0bf4db1054fa29cec9fbef4f247c15b0a4d46372e3ad8fca0a659e7fc894f0b2",
+      "aiter/ops/triton/gemm/fused/fused_grouped_gemv_fp8.py": "58ad21e17272d904938e93a1335a718641938713ee84591ffdf14d3fbf57d124"
+    },
+    "monitor": {
+      "exit": 0,
+      "samples": 42,
+      "ptl_ok": true,
+      "overlap": 0
+    },
+    "ptl_samples": [
+      [
+        1797903799.8806946,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903800.1848483,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903800.467162,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903801.5588467,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903802.6526766,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903803.7708678,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903804.8808324,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903805.9672945,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903807.069251,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903808.1835692,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903809.311341,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903810.3920715,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903811.5372233,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903812.6529608,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903813.7588623,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903814.8635597,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903815.9399502,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903817.032583,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903818.1408358,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903819.227746,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903820.3298712,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903821.407347,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903822.503608,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903823.6033611,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903824.7042055,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903825.8065982,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903826.8983555,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903828.0887685,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903829.2268353,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903830.3168533,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903831.4478385,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903832.5620232,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903833.6401105,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903834.763353,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903835.8533354,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903836.982782,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903838.1085713,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903839.2285511,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903840.3164651,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903841.398068,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903842.4846587,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903843.5834155,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903844.6773725,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903845.478766,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ]
+    ],
+    "benchmark": {
+      "started_unix": 1797903838.3909867,
+      "finished_unix": 1797903839.057075,
+      "seed": 4385,
+      "calls_per_graph": 40,
+      "timed_replays_per_sample": 32,
+      "warmup_iters": 3,
+      "warmup_replays": 3,
+      "order": [
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "fused",
+        "fused",
+        "bmm_dynamic_quant"
+      ],
+      "samples_us": {
+        "bmm_dynamic_quant": [
+          14.614842925220728,
+          14.235279057174921,
+          14.281153958290815,
+          14.273310173302889,
+          14.288342045620084,
+          14.261467289179564,
+          14.29806100204587,
+          14.266089210286736,
+          14.257841370999813,
+          14.268967183306813
+        ],
+        "fused": [
+          9.392101573757827,
+          9.49522654991597,
+          9.383444534614682,
+          9.428163291886449,
+          9.448571014218032,
+          9.447165695019066,
+          9.4775406178087,
+          9.420821093954146,
+          9.44022738840431,
+          9.465446858666837
+        ]
+      },
+      "median_us": {
+        "bmm_dynamic_quant": 14.271138678304851,
+        "fused": 9.443696541711688
+      },
+      "speedup": 1.511181412413129
+    },
+    "pytest": "11 passed in 14.52s"
+  },
+  "three_way": {
+    "aiter": "f04a7c46cb30eee2c7642903665059ebf9fb9804",
+    "image": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+    "runtime_file_sha256": {
+      "aiter/ops/triton/_triton_kernels/common/splitk_reduce.py": "bfa0104cb6dbe73f4e5a552af37b661809e773766ae82e149c40819b11c53618",
+      "aiter/ops/triton/_triton_kernels/gemm/batched/batched_gemm_bf16.py": "70604c25afc5cea76e12e755fa503b7b74b3b3889d74148d93787ed99ee33dca",
+      "aiter/ops/triton/gemm/batched/batched_gemm_bf16.py": "a15c4ba034beadfe2bccbba2926c0c7a26794e6b130f349dc6573a1e7a849d7d",
+      "aiter/ops/triton/configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/DEFAULT.json": "19924bc829ed97cbde5bbd739c2de8f2dcb4c6baec9376e60a9037f1ca33f4cf",
+      "aiter/ops/triton/configs/gfx942/triton/gemm/fused_grouped_gemv_fp8/FUSED-GROUPED-GEMV-FP8-B=2-N=1024-K=4096.json": "0bf4db1054fa29cec9fbef4f247c15b0a4d46372e3ad8fca0a659e7fc894f0b2",
+      "aiter/ops/triton/gemm/fused/fused_grouped_gemv_fp8.py": "58ad21e17272d904938e93a1335a718641938713ee84591ffdf14d3fbf57d124"
+    },
+    "monitor": {
+      "exit": 0,
+      "samples": 23,
+      "ptl_ok": true,
+      "overlap": 0
+    },
+    "ptl_samples": [
+      [
+        1797903865.1314428,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903865.444275,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903865.7655675,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903866.84015,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903867.9428449,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903869.0408595,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903870.1270604,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903871.227413,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903872.329812,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903873.425729,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903874.5112767,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903875.6075304,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903876.6868205,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903877.7715008,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903878.860125,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903879.946202,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903881.0308826,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903882.116583,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903883.2018485,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903884.2875915,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903885.3744748,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903886.4533226,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903887.5703752,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903888.6714504,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ],
+      [
+        1797903889.4222183,
+        "Enabled",
+        "VECTOR,F8",
+        0
+      ]
+    ],
+    "benchmark": {
+      "started_unix": 1797903883.2871647,
+      "finished_unix": 1797903884.653117,
+      "seed": 4385,
+      "calls_per_graph": 40,
+      "timed_replays_per_sample": 32,
+      "order": [
+        "bmm_dynamic_quant",
+        "previous",
+        "batched",
+        "batched",
+        "previous",
+        "bmm_dynamic_quant",
+        "previous",
+        "batched",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "batched",
+        "previous",
+        "batched",
+        "bmm_dynamic_quant",
+        "previous",
+        "previous",
+        "bmm_dynamic_quant",
+        "batched",
+        "bmm_dynamic_quant",
+        "previous",
+        "batched",
+        "batched",
+        "previous",
+        "bmm_dynamic_quant",
+        "previous",
+        "batched",
+        "bmm_dynamic_quant",
+        "bmm_dynamic_quant",
+        "batched",
+        "previous",
+        "batched",
+        "bmm_dynamic_quant",
+        "previous",
+        "previous",
+        "bmm_dynamic_quant",
+        "batched"
+      ],
+      "samples_us": {
+        "bmm_dynamic_quant": [
+          14.294060273095965,
+          14.265499962493777,
+          14.300685143098235,
+          14.284967258572578,
+          14.270748430863023,
+          14.302529813721776,
+          14.260560879483819,
+          14.297279622405767,
+          14.24049916677177,
+          14.286592230200768,
+          14.2985915299505,
+          14.266779785975814
+        ],
+        "previous": [
+          9.559447690844536,
+          9.496572683565319,
+          9.507320262491703,
+          10.704109375365078,
+          9.533726517111063,
+          9.570447658188641,
+          9.580039838328958,
+          9.591417177580297,
+          9.562885155901313,
+          9.595010173507035,
+          9.597509354352951,
+          9.516979707404971
+        ],
+        "batched": [
+          9.484571893699467,
+          9.467571880668402,
+          9.537915629334748,
+          9.576290589757264,
+          10.427794489078224,
+          9.539135172963142,
+          9.585291519761086,
+          9.599665622226894,
+          9.532189066521823,
+          9.526570257730782,
+          9.47535156738013,
+          9.51178907416761
+        ]
+      },
+      "median_us": {
+        "bmm_dynamic_quant": 14.285779744386673,
+        "previous": 9.566666407044977,
+        "batched": 9.535052347928286
+      }
+    },
+    "previous_revision": "73f76306339fcb098a061c863b067bd76c60c723",
+    "batched_bf16_regressions": [
+      {
+        "shape": [
+          2,
+          1,
+          1024,
+          4096
+        ],
+        "bias": false,
+        "config": {
+          "BLOCK_SIZE_M": 8,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        }
+      },
+      {
+        "shape": [
+          2,
+          1,
+          1024,
+          4096
+        ],
+        "bias": false,
+        "config": {
+          "BLOCK_SIZE_M": 8,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 2,
+          "SPLITK_BLOCK_SIZE": 2048
+        }
+      },
+      {
+        "shape": [
+          2,
+          1,
+          1024,
+          4096
+        ],
+        "bias": true,
+        "config": {
+          "BLOCK_SIZE_M": 8,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 1,
+          "SPLITK_BLOCK_SIZE": 4096
+        }
+      },
+      {
+        "shape": [
+          2,
+          1,
+          1024,
+          4096
+        ],
+        "bias": true,
+        "config": {
+          "BLOCK_SIZE_M": 8,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 128,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 4,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "cache_modifier": null,
+          "NUM_KSPLIT": 2,
+          "SPLITK_BLOCK_SIZE": 2048
+        }
+      },
+      {
+        "shape": [
+          3,
+          17,
+          128,
+          512
+        ],
+        "bias": false,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 1,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 512
+        }
+      },
+      {
+        "shape": [
+          3,
+          17,
+          128,
+          512
+        ],
+        "bias": false,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 2,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 256
+        }
+      },
+      {
+        "shape": [
+          3,
+          17,
+          128,
+          512
+        ],
+        "bias": true,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 1,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 512
+        }
+      },
+      {
+        "shape": [
+          3,
+          17,
+          128,
+          512
+        ],
+        "bias": true,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 2,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 256
+        }
+      },
+      {
+        "shape": [
+          4,
+          128,
+          512,
+          256
+        ],
+        "bias": false,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 1,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 256
+        }
+      },
+      {
+        "shape": [
+          4,
+          128,
+          512,
+          256
+        ],
+        "bias": false,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 2,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 128
+        }
+      },
+      {
+        "shape": [
+          4,
+          128,
+          512,
+          256
+        ],
+        "bias": true,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 1,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 256
+        }
+      },
+      {
+        "shape": [
+          4,
+          128,
+          512,
+          256
+        ],
+        "bias": true,
+        "config": {
+          "BLOCK_SIZE_M": 128,
+          "BLOCK_SIZE_N": 128,
+          "BLOCK_SIZE_K": 32,
+          "GROUP_SIZE_M": 1,
+          "num_warps": 8,
+          "num_stages": 2,
+          "waves_per_eu": 2,
+          "matrix_instr_nonkdim": 16,
+          "NUM_KSPLIT": 2,
+          "cache_modifier": null,
+          "SPLITK_BLOCK_SIZE": 128
+        }
+      }
+    ]
+  }
+}

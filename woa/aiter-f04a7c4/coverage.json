@@ -1,0 +1,285 @@
+{
+  "status": "verified",
+  "scope": "Independent unscored replay of the first GSM8K prompt after each full test. The scored runs used no profiler.",
+  "rule": "For each rank and single-row decode replay, expect 40 pairs of _batched_gemm_bf16_kernel with BLOCK_SIZE_M=1 and _grouped_gemv_fp8_reduce_kernel. Expect none on the baseline.",
+  "baseline": {
+    "arm": "baseline",
+    "atom_commit": "249567402b933f8ac55a162fbe5d02930da8d997",
+    "aiter_commit": "f04a7c46cb30eee2c7642903665059ebf9fb9804",
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "matched_scored_completion": true,
+    "replay_scope": "Separate unscored replay of GSM8K doc 0 on a fresh server",
+    "scored_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profiled_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profile_receipt_sha256": "5a25c02d310fe7739c691d29cbcc7a7d89c273f8077eac07431ce72fced38f47",
+    "ptl_samples": 68,
+    "external_context_times": [],
+    "all_ranks_and_replays_have_woa": false,
+    "any_woa_launch": false,
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 58
+    },
+    "ranks": [
+      {
+        "rank": 0,
+        "sha256": "3527092b14cb69dbb77a70df3e3419a1457832e69331c1a8eb01d20aba4464dd",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "all_replays_have_woa": false,
+        "kernel_examples": {}
+      },
+      {
+        "rank": 1,
+        "sha256": "8c724169ac2bd9b1121602b4de2e54fcac6a755e399ef43dc1236d43e3e0ccc4",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "all_replays_have_woa": false,
+        "kernel_examples": {}
+      },
+      {
+        "rank": 2,
+        "sha256": "3167477b1c8dc78c7ed077029c317ee1f139c2e804cb546064c8030782346762",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "all_replays_have_woa": false,
+        "kernel_examples": {}
+      },
+      {
+        "rank": 3,
+        "sha256": "906cf39d26939ee9f8ad0b2fec98b1fe52ee81cee74c42948aa0cbf3389e7c77",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 0,
+              "_grouped_gemv_fp8_reduce_kernel": 0,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 0,
+        "any_woa_launch": false,
+        "all_replays_have_woa": false,
+        "kernel_examples": {}
+      }
+    ]
+  },
+  "candidate": {
+    "arm": "candidate",
+    "atom_commit": "249567402b933f8ac55a162fbe5d02930da8d997",
+    "aiter_commit": "f04a7c46cb30eee2c7642903665059ebf9fb9804",
+    "doc_id": 0,
+    "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+    "matched_scored_completion": true,
+    "replay_scope": "Separate unscored replay of GSM8K doc 0 on a fresh server",
+    "scored_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profiled_completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+    "profile_receipt_sha256": "c4748f5bd2afcacac0e030a1da3a93b526d7ba10e7094e37bfa45c364bd98de2",
+    "ptl_samples": 62,
+    "external_context_times": [],
+    "all_ranks_and_replays_have_woa": true,
+    "any_woa_launch": true,
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 58
+    },
+    "ranks": [
+      {
+        "rank": 0,
+        "sha256": "a34f515b91272a936db7fe21719cffce54fc884a179f90014890fdfb1c65f56b",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 40,
+              "_grouped_gemv_fp8_reduce_kernel": 40,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 58,
+        "any_woa_launch": true,
+        "all_replays_have_woa": true,
+        "kernel_examples": {
+          "_batched_gemm_bf16_kernel": {
+            "name": "_batched_gemm_bf16_kernel_HAS_BIAS_0_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2_BLOCK_SIZE_K_4096_GROUP_SIZE_M_1_NUM_KSPLIT_1_SPLITK_BLOCK_SIZE_4096_EVEN_K_1_cache_modifier_NONE_num_warps_2_num_stages_1_waves_per_eu_0",
+            "dur_ns": 7639,
+            "grid": null,
+            "block": null
+          },
+          "_grouped_gemv_fp8_reduce_kernel": {
+            "name": "_grouped_gemv_fp8_reduce_kernel_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2048_ACTUAL_KSPLIT_1_MAX_KSPLIT_1_ADD_BIAS_0_activation_NONE_use_activation_0_FP8_MAX_240",
+            "dur_ns": 4519,
+            "grid": null,
+            "block": null
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "sha256": "349bb83bd58c024e43bc46785672035c10f0f580da9142e9c0daf4b74398a5ba",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 40,
+              "_grouped_gemv_fp8_reduce_kernel": 40,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 58,
+        "any_woa_launch": true,
+        "all_replays_have_woa": true,
+        "kernel_examples": {
+          "_batched_gemm_bf16_kernel": {
+            "name": "_batched_gemm_bf16_kernel_HAS_BIAS_0_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2_BLOCK_SIZE_K_4096_GROUP_SIZE_M_1_NUM_KSPLIT_1_SPLITK_BLOCK_SIZE_4096_EVEN_K_1_cache_modifier_NONE_num_warps_2_num_stages_1_waves_per_eu_0",
+            "dur_ns": 8839,
+            "grid": null,
+            "block": null
+          },
+          "_grouped_gemv_fp8_reduce_kernel": {
+            "name": "_grouped_gemv_fp8_reduce_kernel_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2048_ACTUAL_KSPLIT_1_MAX_KSPLIT_1_ADD_BIAS_0_activation_NONE_use_activation_0_FP8_MAX_240",
+            "dur_ns": 4719,
+            "grid": null,
+            "block": null
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "sha256": "37897334331541a87cfae819903313c1f506532d8cd2662568327c85bd3b738f",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 40,
+              "_grouped_gemv_fp8_reduce_kernel": 40,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 58,
+        "any_woa_launch": true,
+        "all_replays_have_woa": true,
+        "kernel_examples": {
+          "_batched_gemm_bf16_kernel": {
+            "name": "_batched_gemm_bf16_kernel_HAS_BIAS_0_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2_BLOCK_SIZE_K_4096_GROUP_SIZE_M_1_NUM_KSPLIT_1_SPLITK_BLOCK_SIZE_4096_EVEN_K_1_cache_modifier_NONE_num_warps_2_num_stages_1_waves_per_eu_0",
+            "dur_ns": 8839,
+            "grid": null,
+            "block": null
+          },
+          "_grouped_gemv_fp8_reduce_kernel": {
+            "name": "_grouped_gemv_fp8_reduce_kernel_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2048_ACTUAL_KSPLIT_1_MAX_KSPLIT_1_ADD_BIAS_0_activation_NONE_use_activation_0_FP8_MAX_240",
+            "dur_ns": 4519,
+            "grid": null,
+            "block": null
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "sha256": "eb22b7333c7999a7f95b808e2ac08b4d73f1e076dffb5abd6791e66bb0a276ba",
+        "decode_replays": 58,
+        "launches_per_decode": [
+          {
+            "launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0,
+              "_batched_gemm_bf16_kernel": 40,
+              "_grouped_gemv_fp8_reduce_kernel": 40,
+              "_woa_m1_packed_gemv": 0,
+              "_grouped_gemv_kernel": 0
+            },
+            "replays": 58
+          }
+        ],
+        "native_pr4385_replays": 0,
+        "aiter_replays": 58,
+        "any_woa_launch": true,
+        "all_replays_have_woa": true,
+        "kernel_examples": {
+          "_batched_gemm_bf16_kernel": {
+            "name": "_batched_gemm_bf16_kernel_HAS_BIAS_0_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2_BLOCK_SIZE_K_4096_GROUP_SIZE_M_1_NUM_KSPLIT_1_SPLITK_BLOCK_SIZE_4096_EVEN_K_1_cache_modifier_NONE_num_warps_2_num_stages_1_waves_per_eu_0",
+            "dur_ns": 8799,
+            "grid": null,
+            "block": null
+          },
+          "_grouped_gemv_fp8_reduce_kernel": {
+            "name": "_grouped_gemv_fp8_reduce_kernel_BLOCK_SIZE_M_1_BLOCK_SIZE_N_2048_ACTUAL_KSPLIT_1_MAX_KSPLIT_1_ADD_BIAS_0_activation_NONE_use_activation_0_FP8_MAX_240",
+            "dur_ns": 4519,
+            "grid": null,
+            "block": null
+          }
+        }
+      }
+    ]
+  }
+}
