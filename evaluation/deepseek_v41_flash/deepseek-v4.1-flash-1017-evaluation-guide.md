@@ -28,6 +28,8 @@ The [December 18 build](reports/serving/integrated-20261218/README.md) delivered
 
 ### Operator results
 
+[Report home](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md) · [Decode structure](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Module timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#module-timings) · [Implementation by module](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#implementation-by-module)
+
 | Change | Rank 0 per decode step, 40 layers | Latency change |
 |---|---:|---:|
 | [Ordered FP8 `wqkv_a`](reports/serving/integrated-20261223/README.md#input-projection) | 314.603 → 250.123 µs | −20.50% |
@@ -330,6 +332,10 @@ Run four independent starts in reference, candidate, candidate, reference order.
 </details>
 
 ## 4. Profiling and analysis
+
+[Prefill control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill) · [Input Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md#perfetto) · [All layers](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261223/layers.csv)
+
+[Layer 10](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#layer-10) shows the repeated 16 → 15 launch sequence. The ordered input projection replaces a GEMM one for one. The output path retains the packed `wo_a` GEMV, then combines the partial reduction and FP8 quantization with `wo_b`. The TP4 sum follows. Layers with additional Indexer or Engram work also save one launch.
 
 [December 23 kernel measurements](reports/serving/integrated-20261223/kernels.json) cover separate profiling runs. The 100K request generated 24 tokens for profiling. Every rank recorded 23 decode steps, with 40 calls per step to each new kernel. The forward span fell from 4,990–4,996 µs to 4,760–4,765 µs across rank medians. The weekly serving measurements used the full 1,500-token output with profiling disabled.
 

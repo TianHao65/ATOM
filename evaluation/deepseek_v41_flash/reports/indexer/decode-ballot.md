@@ -1,5 +1,7 @@
 # Select stable decode top-512 with Wave-Ballot
 
+[December 23 serving results](../serving/integrated-20261223/README.md) · [Indexer dispatch by layer](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#indexer-and-sparse-attention)
+
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md) · [AITER `e9f461c0`](https://github.com/TianHao65/aiter/commit/e9f461c012f971bb7bd4844f00cb9b49c564a601) · [S1 → S2 validation](../validation/README.md)
 
 The integrated launcher sets `ATOM_DSV41_BALLOT_TOPK=1`. The current selector uses AITER JIT. The earlier shared library and a contended profiling run are documented below.

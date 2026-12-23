@@ -1,5 +1,7 @@
 # Integrated serving · DeepSeek-V4.1 Flash 1017
 
+[December 23 serving results](../../serving/integrated-20261223/README.md) · [Decode structure](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
+
 December 14, 2026 · [Evaluation guide](../../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Workbook](integrated.xlsx) · [Performance JSON](performance.json) · [Per-start CSV](timings.csv) · [Requests](requests.csv) · [PTL samples](ptl.jsonl.gz)
 
 | Metric | Unit | **Weekly · 16 requests** | Primary · 8 | Restart · 8 |

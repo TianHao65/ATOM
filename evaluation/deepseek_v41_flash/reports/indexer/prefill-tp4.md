@@ -1,5 +1,7 @@
 # Shard prefill Indexer rows across TP4
 
+[December 23 serving results](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md) · [ROCm/ATOM #4384](https://github.com/ROCm/ATOM/pull/4384) · [S3 → S4 validation](../validation/README.md)
 
 The integrated launcher sets `ATOM_DSV41_PREFILL_INDEXER_TP=1`. The current second tile spans 50,048 columns. The earlier study below used 50,000.

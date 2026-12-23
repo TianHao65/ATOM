@@ -1,5 +1,7 @@
 # Address contiguous sliding-window KV during prefill
 
+[December 23 serving results](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md) · [AITER `b74467e1`](https://github.com/TianHao65/aiter/commit/b74467e100e2d0e77e16fcb277a23a0fef4de444) · [S5 → S6 validation](../validation/README.md)
 
 The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. This path is part of the CSA provider. Irregular windows use CSR addressing.

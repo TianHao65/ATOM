@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash-1017 · Historical GSM8K validation
 
+[December 23 serving results](../serving/integrated-20261223/README.md) · [Matched validation and PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#validation)
+
 On December 4, 2026, the [S0–S8 study][history] evaluated nine cumulative configurations on four MI308X GPUs. S8 answered **1,218/1,319** questions correctly under strict-match and **1,217/1,319** under flexible-extract. These scores apply only to the historical builds below.
 
 [Protocol, aggregate scores and coverage][audit] · [Per-question scores](gsm8k-per-question.csv.gz) · [PTL readings](gsm8k-ptl.csv.gz)

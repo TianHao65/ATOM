@@ -1,5 +1,7 @@
 # Fuse HIP compressed sparse attention and inverse RoPE
 
+[December 23 serving results](../serving/integrated-20261223/README.md) · [Split counts and layer coverage](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#indexer-and-sparse-attention)
+
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md) · [AFDEAPAC/ATOM #1](https://github.com/AFDEAPAC/ATOM/pull/1) · [AFDEAPAC/aiter #2](https://github.com/AFDEAPAC/aiter/pull/2) · [AITER `b74467e1`](https://github.com/TianHao65/aiter/commit/b74467e100e2d0e77e16fcb277a23a0fef4de444) · [S2 → S3 validation](../validation/README.md)
 
 The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. The December 9 A/B test changed the CSA switch. Strict GSM8K fell by six answers. Count the two PRs once.

@@ -15,6 +15,12 @@ The measured candidate is ATOM [`274a5ee`](https://github.com/TianHao65/ATOM/com
 | Input projection | [Ordered FP8 `wqkv_a`](serving/integrated-20261223/README.md#input-projection) | 314.603 µs | 250.123 µs | −20.50% |
 | Output projection | [Fuse `wo_a` reduction, quantization and `wo_b`](serving/integrated-20261223/README.md#output-projection) | 641.048 µs | 481.120 µs | −24.95% |
 
+[Report home](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md) · [Decode structure](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Module timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#module-timings) · [Implementation by module](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#implementation-by-module)
+
+[Prefill control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill) · [Input Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md#perfetto) · [All layers](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261223/layers.csv)
+
+The [input report](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md) and [output report](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md) separate individual calls, isolated numerical checks and 40-layer GPU time. The 5.19% serving gain covers the pair.
+
 ## Earlier measurements
 
 **December 18 · Integrated five-operation retest on PTL52.** The five-operation build served **163.56 tokens/s** at **9.153 s E2E P50** over 16 requests. The report includes the separate matched PTL34 GSM8K evaluation. [Report](serving/integrated-20261218/README.md) · [Excel](serving/integrated-20261218/integrated.xlsx)
@@ -61,4 +67,4 @@ The four-wave reducer replaces single-wave mHC. Tiled scoring and the alternativ
 | [Compare S8 and AFDEAPAC across prefill and decode](serving/tp4-serving-operator-comparison.md) | [`d4a278a1`](https://github.com/TianHao65/ATOM/commit/d4a278a1d3d97712b07a77766cbdb4c200b27756) |
 | [GSM8K scores, per-question evidence and PTL readings for S0–S8](validation/README.md) | [`a6fa35eb`](https://github.com/TianHao65/ATOM/commit/a6fa35ebf88e7306b08ec9fccb15cf7e4001c5d2) |
 
-[Original S0–S8 reports](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md) · [MI325X porting assessment, untested](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-mi325x-304cu.md)
+[Live report home](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md) · [S0–S8 snapshot](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md) · [MI325X porting assessment, untested](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-mi325x-304cu.md)

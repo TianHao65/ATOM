@@ -35,9 +35,13 @@ export ATOM_DSV41_WOB_MI308X=1
 
 ### Input projection
 
+[Operator report and numerical checks](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md) · [Before and after in Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md#perfetto)
+
 The [single-row path](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.py) ([`ef373a5`](https://github.com/TianHao65/ATOM/commit/ef373a55c4467c179142ba15ae84aea7830a8d2e) and [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74)) projects a single FP8 row with 5,120 inputs and 1,792 outputs. The [HIP kernel](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.hip) follows the original accumulation order. The serving path preserves the leading batch dimension. Rank 0 spent **314.603 → 250.123 µs** per decode step across 40 layers, a **20.50% reduction**. [Graph replay test](../../../../../tests/models/deepseek_v41/test_qkv_mi308x.py)
 
 ### Output projection
+
+[Operator report and numerical checks](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md) · [Before and after in Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md#perfetto)
 
 The [output projection](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.py) ([`fad1d2f`](https://github.com/TianHao65/ATOM/commit/fad1d2f932c655096d60f08144982a841e913e4f)) feeds the two `wo_a` partials directly to the [`wo_b` kernel](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.hip). It reduces the partials, rounds to BF16 and computes one FP8 scale per token. The TP4 sum stays unchanged. Rank 0 spent **641.048 → 481.120 µs** per step on both projections, a **24.95% reduction**. This removes one launch per layer. [Graph replay test](../../../../../tests/models/deepseek_v41/test_wo_b_mi308x.py)
 
@@ -57,6 +61,12 @@ An earlier reference start included a 12.89 s request and failed the 5% latency 
 [Per-start data](timings.csv) · [All 32 timed requests](requests.csv) · [Performance PTL receipts](ptl.jsonl.gz) · [Aggregation and runtime settings](performance.json)
 
 ## Kernel coverage
+
+[Report home](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md) · [Decode structure](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Module timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#module-timings) · [Implementation by module](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#implementation-by-module)
+
+[Prefill control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill) · [Input Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md#perfetto) · [All layers](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261223/layers.csv)
+
+The input projection keeps one kernel per layer. The output chain drops from three to two. Thirty layers follow the [16 → 15 sequence](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#layer-10). The other ten add 82 kernels in total for window metadata, compression, Indexer work and Engram transitions. Including seven leading and two trailing kernels, the optimized forward has 40 × 15 + 82 + 9 = 691 launches. The LM head and sampling run outside this forward.
 
 The separate profiling run used a 100K prompt and a 24-token generation cap. Each rank captured 23 decode steps. Both new kernels ran in all 40 layers per step. The five-operation query/window kernel remained active in all 40. The ranges show the smallest and largest of the four rank medians. Times are sums across layers, except for the forward span.
 

@@ -1,5 +1,7 @@
 # Fuse decode mHC, RMSNorm and FP8 quantization
 
+[December 23 serving results](../serving/integrated-20261223/README.md) · [Ordered input projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md)
+
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md) · [S6 → S7 validation](../validation/README.md)
 
 The integrated launcher uses the subsequent four-wave version. S7 used one wave per token.

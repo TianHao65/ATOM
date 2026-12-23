@@ -1,5 +1,7 @@
 # Use four waves for the decode mHC reduction
 
+[December 23 serving results](../serving/integrated-20261223/README.md) · [Ordered input projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md)
+
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md)
 
 The integrated launcher sets `ATOM_DSV41_DECODE_MHC_FP8=1`. The control used the S8 single-wave reducer.

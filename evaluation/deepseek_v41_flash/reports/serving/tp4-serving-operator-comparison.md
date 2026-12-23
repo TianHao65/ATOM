@@ -2,7 +2,9 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/tp4-serving-operator-comparison.md) · [Stage validation](../validation/README.md)
 
-This historical comparison uses the versions listed below. The current integrated build awaits its own evaluation.
+**[December 23 integrated results](integrated-20261223/README.md)** · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
+
+This historical comparison retains the versions and measurements below.
 
 **MI308X · PTL `Enabled / VECTOR,F8` · TP4 C1 · 100K input / 1.5K output**
 
