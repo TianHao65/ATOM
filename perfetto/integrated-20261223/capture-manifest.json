@@ -1,0 +1,375 @@
+[
+  {
+    "phase": "decode-input",
+    "side": "before",
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "cb2402b6d33381b9be24a37214c3038f83f46b8ca89d309fa7ea58b38773649c",
+    "sample": "Rank 0, decode replay 12 of 23, layer 10 (zero-based, inferred from model order), M1",
+    "window_start_ns": 7148326438547552,
+    "window_end_ns": 7148326438579552,
+    "area_start_ns": 7148326438559693,
+    "area_end_ns": 7148326438567412,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 7148326438559693,
+        "dur_ns": 7719,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4711,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 29660,
+        "name": "kernel_gemm_0",
+        "ts": "7148326438559693",
+        "dur": "7719",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 26
+      }
+    ],
+    "slice_count": 40438,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "7148326438547552",
+      "end": "7148326438579552"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-input-before.png",
+    "screenshot_sha256": "e0ec58ada60ed9d75fb7d875bd7a0a43133932a89d7172a8c3aabbf3729fb2bd",
+    "service_worker_modal_closed": true,
+    "original_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261223_055552_715.pt.trace.json.gz"
+  },
+  {
+    "phase": "decode-input",
+    "side": "after",
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "541d9fec439eb516521acc9215f64e61be424f824057e8a6b4e940534a7b0548",
+    "sample": "Rank 0, decode replay 12 of 23, layer 10 (zero-based, inferred from model order), M1",
+    "window_start_ns": 7149355609010569,
+    "window_end_ns": 7149355609042569,
+    "area_start_ns": 7149355609023490,
+    "area_end_ns": 7149355609029649,
+    "area_events": [
+      {
+        "name": "void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",
+        "ts_ns": 7149355609023490,
+        "dur_ns": 6159,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4709,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 29210,
+        "name": "void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",
+        "ts": "7149355609023490",
+        "dur": "6159",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 39482,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "7149355609010569",
+      "end": "7149355609042569"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-input-after.png",
+    "screenshot_sha256": "171e29fc9ce994de945891e12c9a0a0f5f81577a768b0b1ee1e4acc885765783",
+    "service_worker_modal_closed": true,
+    "original_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261223_061301_875.pt.trace.json.gz"
+  },
+  {
+    "phase": "decode-output",
+    "side": "before",
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "cb2402b6d33381b9be24a37214c3038f83f46b8ca89d309fa7ea58b38773649c",
+    "sample": "Rank 0, decode replay 12 of 23, layer 10 (zero-based, inferred from model order), M1",
+    "window_start_ns": 7148326438575612,
+    "window_end_ns": 7148326438617612,
+    "area_start_ns": 7148326438588653,
+    "area_end_ns": 7148326438604572,
+    "area_events": [
+      {
+        "name": "_woa_m1_packed_gemv",
+        "ts_ns": 7148326438588653,
+        "dur_ns": 6599,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4711,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "_woa_m1_combine",
+        "ts_ns": 7148326438595253,
+        "dur_ns": 4279,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4711,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 7148326438599533,
+        "dur_ns": 5039,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4711,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 29664,
+        "name": "_woa_m1_packed_gemv",
+        "ts": "7148326438588653",
+        "dur": "6599",
+        "track_id": 4
+      },
+      {
+        "id": 29665,
+        "name": "_woa_m1_combine",
+        "ts": "7148326438595253",
+        "dur": "4279",
+        "track_id": 4
+      },
+      {
+        "id": 29666,
+        "name": "kernel_gemm_0",
+        "ts": "7148326438599533",
+        "dur": "5039",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 26
+      }
+    ],
+    "slice_count": 40438,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "7148326438575612",
+      "end": "7148326438617612"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-output-before.png",
+    "screenshot_sha256": "e3155ef1fb3ed70185bd86aa14f432d3ace64cb5c350250e7f47052de9cf8e71",
+    "service_worker_modal_closed": true,
+    "original_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261223_055552_715.pt.trace.json.gz"
+  },
+  {
+    "phase": "decode-output",
+    "side": "after",
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "541d9fec439eb516521acc9215f64e61be424f824057e8a6b4e940534a7b0548",
+    "sample": "Rank 0, decode replay 12 of 23, layer 10 (zero-based, inferred from model order), M1",
+    "window_start_ns": 7149355609036029,
+    "window_end_ns": 7149355609078029,
+    "area_start_ns": 7149355609051170,
+    "area_end_ns": 7149355609062889,
+    "area_events": [
+      {
+        "name": "_woa_m1_packed_gemv",
+        "ts_ns": 7149355609051170,
+        "dur_ns": 6559,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4709,
+        "grid": null,
+        "block": null
+      },
+      {
+        "name": "(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",
+        "ts_ns": 7149355609057730,
+        "dur_ns": 5159,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 4709,
+        "grid": null,
+        "block": null
+      }
+    ],
+    "rows": [
+      {
+        "id": 29220,
+        "name": "_woa_m1_packed_gemv",
+        "ts": "7149355609051170",
+        "dur": "6559",
+        "track_id": 3
+      },
+      {
+        "id": 29221,
+        "name": "(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",
+        "ts": "7149355609057730",
+        "dur": "5159",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 39482,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "7149355609036029",
+      "end": "7149355609078029"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-output-after.png",
+    "screenshot_sha256": "8a25d4a076c378b08f6befa88ac73738f67f34d48e839330ccd4316bd9c00905",
+    "service_worker_modal_closed": true,
+    "original_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261223_061301_875.pt.trace.json.gz"
+  },
+  {
+    "phase": "prefill",
+    "side": "before",
+    "source": "rank0-before.trace.json.gz",
+    "source_sha256": "cb2402b6d33381b9be24a37214c3038f83f46b8ca89d309fa7ea58b38773649c",
+    "sample": "Rank 0, first prefill chunk (8192 rows), input projection before the 11th captured fused Q/KV RMSNorm",
+    "window_start_ns": 7148326155155259,
+    "window_end_ns": 7148326156955259,
+    "area_start_ns": 7148326155890199,
+    "area_end_ns": 7148326156220320,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 7148326155890199,
+        "dur_ns": 330121,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 877,
+        "grid": [
+          128,
+          10,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 12704,
+        "name": "kernel_gemm_0",
+        "ts": "7148326155890199",
+        "dur": "330121",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 26
+      }
+    ],
+    "slice_count": 40438,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "7148326155155259",
+      "end": "7148326156955259"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "screenshot_sha256": "82d0b96de5d0ad4be84142dd4fab3ca64df255b50dde4e01908c58de0c34880c",
+    "service_worker_modal_closed": true,
+    "original_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261223_055552_715.pt.trace.json.gz"
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "source": "rank0-after.trace.json.gz",
+    "source_sha256": "541d9fec439eb516521acc9215f64e61be424f824057e8a6b4e940534a7b0548",
+    "sample": "Rank 0, first prefill chunk (8192 rows), input projection before the 11th captured fused Q/KV RMSNorm",
+    "window_start_ns": 7149355328814710,
+    "window_end_ns": 7149355330614710,
+    "area_start_ns": 7149355329549010,
+    "area_end_ns": 7149355329880411,
+    "area_events": [
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 7149355329549010,
+        "dur_ns": 331401,
+        "pid": 2,
+        "tid": 3,
+        "correlation": 869,
+        "grid": [
+          128,
+          10,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": 13000,
+        "name": "kernel_gemm_0",
+        "ts": "7149355329549010",
+        "dur": "331401",
+        "track_id": 3
+      }
+    ],
+    "track_uri": "/slice_3",
+    "import_errors": [
+      {
+        "name": "slice_spill_overlapping_complete_event",
+        "value": 27
+      }
+    ],
+    "slice_count": 39482,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "7149355328814710",
+      "end": "7149355330614710"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "screenshot_sha256": "5cbc361fc20ae8f2f2da0fbe1f3b0188ec77c516ab35146ebadb2f1168c0b1ef",
+    "service_worker_modal_closed": true,
+    "original_filename": "DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261223_061301_875.pt.trace.json.gz"
+  }
+]
