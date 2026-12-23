@@ -8,7 +8,7 @@
 
 [Latest report](serving/integrated-20261223/README.md) · [Excel](serving/integrated-20261223/integrated.xlsx) · [Per-start metrics](serving/integrated-20261223/timings.csv) · [Requests](serving/integrated-20261223/requests.csv) · [Validation](serving/integrated-20261223/README.md#validation) · [TP4 launcher](../server_tp4.sh)
 
-The measured candidate is ATOM `274a5ee` with AITER `49a234a`. The paired reference uses ATOM `9a33bc0` with the same provider. The table below gives rank 0 GPU time summed across 40 layers per decode step.
+The measured candidate is ATOM [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) with AITER [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c). The paired reference uses ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) with the same provider. The table below gives rank 0 GPU time summed across 40 layers per decode step.
 
 | Module | Change | Reference | Candidate | Latency change |
 |---|---|---:|---:|---:|

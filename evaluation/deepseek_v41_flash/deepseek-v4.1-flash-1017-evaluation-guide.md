@@ -63,14 +63,14 @@ The 1K–512K input sweep at C1 and the C1–128 concurrency sweep at 1K input e
 
 ### Tracked repositories
 
-The two tracking branches share the name `dsv41-flash-mi308x-opt`. The tested runtime commits below are local. The branch links identify the repositories for future publication. Check the pinned objects before launching.
+Both repositories track `dsv41-flash-mi308x-opt`. The branch heads can advance as new reports and optimizations land. Use these pinned revisions to reproduce the December 23 result.
 
 | Repository | Tracking branch | Measured runtime commit |
 |---|---|---|
-| [TianHao65/ATOM](https://github.com/TianHao65/ATOM) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | `274a5eeda8852b99bf8d7a258a99e1ae4461cc74` |
-| [TianHao65/aiter](https://github.com/TianHao65/aiter) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | `49a234a9e08ca58f2ec0362d59ada9224bc13f5c` |
+| [TianHao65/ATOM](https://github.com/TianHao65/ATOM) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | [`274a5eeda8852b99bf8d7a258a99e1ae4461cc74`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) |
+| [TianHao65/aiter](https://github.com/TianHao65/aiter) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | [`49a234a9e08ca58f2ec0362d59ada9224bc13f5c`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) |
 
-The control uses ATOM `9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d` with the same AITER provider, image and checkpoint. The local integration includes the five-operation query path, mixed A8W4 experts, packed projection weights, the MI308X router, TP4 Engram projection and a single-row LM head.
+The control uses ATOM [`9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) with the same AITER provider, image and checkpoint. The integration includes the five-operation query path, mixed A8W4 experts, packed projection weights, the MI308X router, TP4 Engram projection and a single-row LM head.
 
 | Module | Optimizations enabled by [server_tp4.sh](server_tp4.sh) on eligible shapes |
 |---|---|
@@ -85,7 +85,7 @@ The control uses ATOM `9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d` with the same A
 ### Pull the ROCm 7.2.4 image
 
 Pull `rocm/atom-dev:nightly_202612071510` by digest. The image includes AITER, Triton and FlyDSL.
-Run the host commands from the directory containing the local `ATOM` and `aiter` repositories.
+Start in a working directory with space for the two repositories and their worktrees.
 
 ```bash
 IMAGE=rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
@@ -94,9 +94,21 @@ docker pull "$IMAGE"
 
 ### Check out the integrated branches
 
-Use the repositories containing the measured commits. Keep the guide and launcher in the updated ATOM checkout. Use detached worktrees for the exact runtime sources. Both worktrees use the same mounted AITER checkout.
+Clone both tracking branches. Run these commands from their parent directory. The ATOM branch provides the current guide and launcher, while the two detached worktrees pin the measured runtime code. Both runs use the same mounted AITER checkout.
 
 ```bash
+BRANCH=dsv41-flash-mi308x-opt
+
+git clone \
+  --single-branch \
+  --branch "$BRANCH" \
+  https://github.com/TianHao65/ATOM.git
+
+git clone \
+  --single-branch \
+  --branch "$BRANCH" \
+  https://github.com/TianHao65/aiter.git
+
 git -C aiter cat-file -e 49a234a9e08ca58f2ec0362d59ada9224bc13f5c^{commit}
 
 git -C ATOM worktree add \
@@ -446,7 +458,7 @@ The original PRs used different revisions. The #4386 row covers the earlier thre
 
 Read `weekly_results[0]` from [dashboard.json](dashboard.json) and match it to the only `weekly_source=1` row in [pr-comparisons.csv](pr-comparisons.csv). The week starts on December 21. The measured code is in `stack` and `trackedRepos`. The [integrated report](reports/serving/integrated-20261223/README.md) and `integration.comparison` use the same two fresh starts per arm.
 
-Use the relative files in this checkout until the update is published. The CSV contains separate rows for both pairs. Earlier weeks and the alternative Split8 reduction are outside the weekly selection.
+For automated updates, use the [raw dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) and [raw comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv). The CSV also contains one row per pair. Earlier measurements and the Split8 trial are outside the weekly selection.
 
 <details>
 <summary>Historical comparisons · December 9–10, 2026</summary>

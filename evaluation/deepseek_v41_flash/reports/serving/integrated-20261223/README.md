@@ -17,10 +17,12 @@ The ordered input projection and fused output projection raised mean output thro
 
 | Repository | Tracking branch | Reference | Weekly candidate |
 |---|---|---|---|
-| [TianHao65/ATOM](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | `dsv41-flash-mi308x-opt` | `9a33bc0` | `274a5ee` |
-| [TianHao65/aiter](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | `dsv41-flash-mi308x-opt` | `49a234a` | `49a234a` |
+| [TianHao65/ATOM](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | `dsv41-flash-mi308x-opt` | [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) | [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) |
+| [TianHao65/aiter](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | `dsv41-flash-mi308x-opt` | [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) | [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) |
 
-The tracking branches are the publication targets. The tested commits are local. See the [full pinned revisions](../../../deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories). Both builds include the five-operation query and KV-window kernel. They share ROCm 7.2.4, FlyDSL 0.5.5, BF16 KV, FP8 index cache, 199,067 pool blocks and graph size 1.
+[Compare the two ATOM revisions](https://github.com/TianHao65/ATOM/compare/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d...274a5eeda8852b99bf8d7a258a99e1ae4461cc74) · [Pinned revisions and checkout commands](../../../deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
+
+Both builds include the five-operation query and KV-window kernel. They share ROCm 7.2.4, FlyDSL 0.5.5, BF16 KV, FP8 index cache, 199,067 pool blocks and graph size 1.
 
 The [client](../../../client_con1.py) uses seeded synthetic token IDs, greedy decoding and one request at a time. Each timed request has 100,000 input tokens, 89,984 reported cache hits and 1,500 generated tokens. The checkpoint is [DeepSeek-V4.1-Flash-1017-FP4PTPC](https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36).
 
@@ -33,11 +35,11 @@ export ATOM_DSV41_WOB_MI308X=1
 
 ### Input projection
 
-[`ef373a5` and `274a5ee`](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.py) project a single FP8 row with 5,120 inputs and 1,792 outputs. The [HIP kernel](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.hip) follows the original accumulation order. The serving path preserves the leading batch dimension. Rank 0 spent **314.603 → 250.123 µs** per decode step across 40 layers, a **20.50% reduction**. [Graph replay test](../../../../../tests/models/deepseek_v41/test_qkv_mi308x.py)
+The [single-row path](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.py) ([`ef373a5`](https://github.com/TianHao65/ATOM/commit/ef373a55c4467c179142ba15ae84aea7830a8d2e) and [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74)) projects a single FP8 row with 5,120 inputs and 1,792 outputs. The [HIP kernel](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.hip) follows the original accumulation order. The serving path preserves the leading batch dimension. Rank 0 spent **314.603 → 250.123 µs** per decode step across 40 layers, a **20.50% reduction**. [Graph replay test](../../../../../tests/models/deepseek_v41/test_qkv_mi308x.py)
 
 ### Output projection
 
-[`fad1d2f`](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.py) feeds the two `wo_a` partials directly to the [`wo_b` kernel](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.hip). It reduces the partials, rounds to BF16 and computes one FP8 scale per token. The TP4 sum stays unchanged. Rank 0 spent **641.048 → 481.120 µs** per step on both projections, a **24.95% reduction**. This removes one launch per layer. [Graph replay test](../../../../../tests/models/deepseek_v41/test_wo_b_mi308x.py)
+The [output projection](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.py) ([`fad1d2f`](https://github.com/TianHao65/ATOM/commit/fad1d2f932c655096d60f08144982a841e913e4f)) feeds the two `wo_a` partials directly to the [`wo_b` kernel](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.hip). It reduces the partials, rounds to BF16 and computes one FP8 scale per token. The TP4 sum stays unchanged. Rank 0 spent **641.048 → 481.120 µs** per step on both projections, a **24.95% reduction**. This removes one launch per layer. [Graph replay test](../../../../../tests/models/deepseek_v41/test_wo_b_mi308x.py)
 
 ## Serving results
 

@@ -617,7 +617,15 @@
       },
       "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md",
       "streaming_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/requests.csv",
-      "profile_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json"
+      "profile_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json",
+      "code_url": "https://github.com/TianHao65/ATOM/compare/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d...274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
+      "input_projection_commits": [
+        "ef373a55c4467c179142ba15ae84aea7830a8d2e",
+        "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
+      ],
+      "output_projection_commits": [
+        "fad1d2f932c655096d60f08144982a841e913e4f"
+      ]
     },
     "gsm8k": {
       "measured_on": "2026-12-23",
@@ -1048,7 +1056,7 @@
       }
     ]
   },
-  "publication_status": "local",
+  "publication_status": "published",
   "local_sources": {
     "guide": "deepseek-v4.1-flash-1017-evaluation-guide.md",
     "weekly_report": "reports/serving/integrated-20261223/README.md",
@@ -1056,5 +1064,6 @@
     "performance": "reports/serving/integrated-20261223/performance.json",
     "workbook": "reports/serving/integrated-20261223/integrated.xlsx",
     "validation": "reports/serving/integrated-20261223/gsm8k.json"
-  }
+  },
+  "dashboard_url": "https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json"
 }
