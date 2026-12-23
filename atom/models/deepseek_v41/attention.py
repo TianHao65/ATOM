@@ -687,6 +687,11 @@ class Attention(nn.Module):
                 and runtime.plugin_config is None
                 and runtime.weight_cache_session is None
             )
+        self._decode_wo_b = None
+        if self._pack_decode_woa and os.getenv("ATOM_DSV41_WOB_MI308X") == "1":
+            from atom.model_ops.deepseek_v41.wo_b_mi308x import prepare
+
+            self._decode_wo_b = prepare(self.wo_b)
         # Set in `process_weights_after_loading`, once wo_a's shape is known.
         # Unsupported shapes stay on the unfused bf16 GEMM + quantize_fp8 path.
         self._fuse_woa_quant = False
@@ -822,6 +827,12 @@ class Attention(nn.Module):
             )
             if use_decode_woa_fp8:
                 if self._packed_woa is not None:
+                    if self._decode_wo_b is not None:
+                        projected = self._decode_wo_b(
+                            x, self._packed_woa, self._packed_woa_scale, self.wo_b
+                        )
+                        if projected is not None:
+                            return projected.view(*output.shape[:-2], -1)
                     quantized, input_scale = woa_m1_fp8(
                         x, self._packed_woa, self._packed_woa_scale
                     )
