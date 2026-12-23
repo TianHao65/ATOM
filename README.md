@@ -1,12 +1,53 @@
 # DeepSeek-V4.1-Flash serving and operator performance
 
+[Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [December 23 report](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) · [Excel](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
+
+## December 23, 2026 · DeepSeek-V4.1-Flash-1017
+
+**197.66 output tokens/s (+5.19%)** on four MI308X GPUs. The ordered input projection and fused output projection saved **391 ms per request** on the matched December 23 comparison.
+
+[FP4PTPC checkpoint](https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36) · TP4 · C1 · 100,000 input tokens · 89,984 cache hits · 1,500 generated tokens · Speculative decoding off · PTL `Enabled / VECTOR,F8`
+
+| Metric | Reference | Optimized | Change |
+|---|---:|---:|---:|
+| Output tokens/s | 187.91 | **197.66** | +5.19% |
+| TTFT P50 (ms) | 394.97 | **395.67** | +0.18% |
+| TPOT P50 (ms/token) | 5.051 | **4.788** | −5.19% |
+| E2E P50 (s) | 7.966 | **7.575** | −4.91% |
+
+ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) → [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) with AITER [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) on both sides. Both builds include the five-operation query and KV-window kernel. The table averages two independent starts per build, with eight timed requests per start. All 16 paired outputs matched.
+
+[Per-start measurements](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/timings.csv) · [Requests](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/requests.csv) · [PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/ptl.jsonl.gz) · [All integrated reports](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/README.md)
+
+### Decode optimizations
+
+| Projection | Rank 0 GPU time per step across 40 layers | Change |
+|---|---:|---:|
+| [Ordered FP8 `wqkv_a`](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md#input-projection) | 314.603 → 250.123 µs | −20.50% |
+| [Fuse `wo_a` reduction, FP8 quantization and `wo_b`](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md#output-projection) | 641.048 → 481.120 µs | −24.95% |
+
+The separate 100K profile recorded **731 → 691 kernels per forward step** on each rank. [Four-rank kernel measurements](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json)
+
+### Validation
+
+| GSM8K | Strict match | Flexible extract |
+|---|---:|---:|
+| Reference | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
+| Optimized | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
+
+All 1,319 generations matched with 3-shot prompts, C1, greedy decoding at temperature 0 and a 256-token cap. Both optimized projections ran in all 40 layers on all four ranks during a separate replay of the first GSM8K question.
+
+[Protocol](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k.json) · [Per-question results](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-per-question.csv.gz) · [GSM8K PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-ptl.jsonl.gz)
+
+## Historical results and operator reports
+
 **MI308X measurements on this page used PTL `Enabled / VECTOR,F8`.**
 
 [S0–S8 serving results](#attention-follow-up-100k-serving) · [Operator reports](#operator-reports) · [AFDEAPAC vs S8 operator comparison](serving/tp4-serving-operator-comparison.md) · [TP4 serving report](serving/tp4-100k.md) · [MI325X 304 CU porting assessment (untested)](serving/attention-mi325x-304cu.md) · [Report standard](REPORT_STANDARD.md)
 
 ## Attention follow-up 100K serving
 
-**S8, the latest cumulative stage,** reached **435.54 ms P50 TTFT**, **6.223 ms/token P50 TPOT**, **9.763 s P50 ETE** and **153.56 output tok/s**. Against S6 in the December 4 comparison, the two projection changes reduced TTFT by 5.11%, TPOT by 5.04% and ETE by 5.06%. Throughput covers all eight requests. The S6 run had a 2.24 s streaming gap. [S6–S8 serving results and Perfetto](serving/attention-projections-tp4-100k.md)
+**S8, the final stage in the December 1–4 series,** reached **435.54 ms P50 TTFT**, **6.223 ms/token P50 TPOT**, **9.763 s P50 ETE** and **153.56 output tok/s**. Against S6 in the December 4 comparison, the two projection changes reduced TTFT by 5.11%, TPOT by 5.04% and ETE by 5.06%. Throughput covers all eight requests. The S6 run had a 2.24 s streaming gap. [S6–S8 serving results and Perfetto](serving/attention-projections-tp4-100k.md)
 
 **Workload.** DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`, TP4 C1, DSpark off, BF16 KV and FP8 index cache. Each configuration timed eight profiler-off requests with 100,000 input tokens, 89,984 cached input tokens and 1,500 generated tokens per request.
 
