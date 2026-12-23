@@ -2,7 +2,20 @@
 
 [Evaluation guide](../deepseek-v4.1-flash-1017-evaluation-guide.md) · [S0–S8 GSM8K evidence](validation/README.md) · [Dashboard JSON](../dashboard.json) · [PR comparisons](../pr-comparisons.csv)
 
-The TP4 launcher pairs the ATOM revision selected in the guide with AITER `0077ce21`. The AITER column identifies the provider revision for each feature. The Wave-Ballot row links the symbol export fix. [TP4 launcher](../server_tp4.sh) · [AITER revision](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) · [Initial Wave-Ballot implementation](https://github.com/TianHao65/aiter/commit/7617a970c4d1d46695a469cdd92237dfe2e952bf)
+## December 23 · Integrated serving on MI308X
+
+**197.66 tokens/s** at TP4 and C1, up **5.19%** from 187.91 tokens/s on the matched reference. Both arms used 100,000 input tokens, 89,984 cache hits and 1,500 output tokens. The five-operation query kernel remained active. Both scored 1,220/1,319 for strict and flexible GSM8K, with identical generated text for every question.
+
+[Latest report](serving/integrated-20261223/README.md) · [Excel](serving/integrated-20261223/integrated.xlsx) · [Per-start metrics](serving/integrated-20261223/timings.csv) · [Requests](serving/integrated-20261223/requests.csv) · [Validation](serving/integrated-20261223/README.md#validation) · [TP4 launcher](../server_tp4.sh)
+
+The measured candidate is ATOM `274a5ee` with AITER `49a234a`. The paired reference uses ATOM `9a33bc0` with the same provider. The table below gives rank 0 GPU time summed across 40 layers per decode step.
+
+| Module | Change | Reference | Candidate | Latency change |
+|---|---|---:|---:|---:|
+| Input projection | [Ordered FP8 `wqkv_a`](serving/integrated-20261223/README.md#input-projection) | 314.603 µs | 250.123 µs | −20.50% |
+| Output projection | [Fuse `wo_a` reduction, quantization and `wo_b`](serving/integrated-20261223/README.md#output-projection) | 641.048 µs | 481.120 µs | −24.95% |
+
+## Earlier measurements
 
 **December 18 · Integrated five-operation retest on PTL52.** The five-operation build served **163.56 tokens/s** at **9.153 s E2E P50** over 16 requests. The report includes the separate matched PTL34 GSM8K evaluation. [Report](serving/integrated-20261218/README.md) · [Excel](serving/integrated-20261218/integrated.xlsx)
 
@@ -12,7 +25,7 @@ The TP4 launcher pairs the ATOM revision selected in the guide with AITER `0077c
 
 The feature tables below preserve the historical comparison used for each implementation. Only the integrated serving measurement feeds the current week.
 
-## Enabled in the integrated launcher
+## Feature history for the integrated launcher
 
 | Module | Feature report | ATOM | AITER | Historical metric | Before → after | Change |
 |---|---|---|---|---|---:|---:|

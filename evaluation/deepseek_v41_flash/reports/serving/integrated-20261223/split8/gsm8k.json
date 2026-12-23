@@ -1,0 +1,188 @@
+{
+  "commits": {
+    "before": "9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d",
+    "after": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
+  },
+  "by_arm": {
+    "before": {
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1220,
+          "total": 1319,
+          "accuracy": 0.9249431387414708
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1220,
+          "total": 1319,
+          "accuracy": 0.9249431387414708
+        }
+      },
+      "raw_sample_sha256": "d63dce9d800961140a36e1fa2d0be1bfe5d02aa59d7d88242f2713f9d398130f",
+      "raw_aggregate_sha256": "b50ab543bf3fbe1af359694eda6ab50bc7ac50853649a957a649b6e532681d89",
+      "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+      "started_utc": "2026-12-23T05:43:26.381299+00:00",
+      "finished_utc": "2026-12-23T05:55:38.390314+00:00",
+      "gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "telemetry": {
+        "window_unix": [
+          1798004606.381299,
+          1798005338.390314
+        ],
+        "number_of_samples_inside": 222,
+        "external_context_samples_inside": 0,
+        "qualified_ptl_readbacks": 354,
+        "adjacent_unix": [
+          1798004605.4557602,
+          1798005339.8868716
+        ]
+      },
+      "source_tree": "58f87a10024b81efb3ad27703e11e8f277e09a6d",
+      "server_script_sha256": "798244c706fcc75bd2dace69fe66e5088a6285ee1bf2db22d605b5460cc98ae7",
+      "feature_flags": {
+        "ATOM_DSV41_MHC_BACKEND": "auto",
+        "ATOM_USE_TRITON_MOE": "0",
+        "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+        "ATOM_DSV41_BALLOT_TOPK": "1",
+        "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+        "ATOM_DSV41_HIP_CSA": "1",
+        "ATOM_DSV41_DECODE_MHC_FP8": "1",
+        "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+        "ATOM_DSV41_DECODE_WOA_FP8": "1",
+        "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+        "ATOM_DSV41_PREFILL_WOB_RCCL": "1",
+        "ATOM_DSV41_ROUTER_MI308X": "1",
+        "ATOM_DSV41_DECODE_WOA_PACKED": "1",
+        "ATOM_DSV41_LM_HEAD_MI308X": "1"
+      },
+      "http_completions_200": 1319
+    },
+    "after": {
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1226,
+          "total": 1319,
+          "accuracy": 0.9294920394238059
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1225,
+          "total": 1319,
+          "accuracy": 0.9287338893100834
+        }
+      },
+      "raw_sample_sha256": "cbc32aa5619413e396354dbac994ce9f9b42882f590c4f5af8a5dcba8f8a2938",
+      "raw_aggregate_sha256": "52dbda67e28f2bfdadab6782ecaf7cb72c7b8aecbb172a743081e04b5958a7b7",
+      "prompts_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+      "started_utc": "2026-12-23T06:18:21.135159+00:00",
+      "finished_utc": "2026-12-23T06:30:06.670896+00:00",
+      "gpu_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "telemetry": {
+        "window_unix": [
+          1798006701.135159,
+          1798007406.670896
+        ],
+        "number_of_samples_inside": 215,
+        "external_context_samples_inside": 0,
+        "qualified_ptl_readbacks": 313,
+        "adjacent_unix": [
+          1798006698.6463466,
+          1798007406.7166204
+        ]
+      },
+      "source_tree": "4f21065bea31ae33c7a162fc26618dd3d592b2ca",
+      "server_script_sha256": "f214f134184212d9f255a86c68400f405c509753be35080a5ca7e24640b2071d",
+      "feature_flags": {
+        "ATOM_DSV41_MHC_BACKEND": "auto",
+        "ATOM_USE_TRITON_MOE": "0",
+        "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+        "ATOM_DSV41_BALLOT_TOPK": "1",
+        "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+        "ATOM_DSV41_HIP_CSA": "1",
+        "ATOM_DSV41_DECODE_MHC_FP8": "1",
+        "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+        "ATOM_DSV41_DECODE_WOA_FP8": "1",
+        "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+        "ATOM_DSV41_PREFILL_WOB_RCCL": "1",
+        "ATOM_DSV41_ROUTER_MI308X": "1",
+        "ATOM_DSV41_DECODE_WOA_PACKED": "1",
+        "ATOM_DSV41_LM_HEAD_MI308X": "1",
+        "ATOM_DSV41_WOB_MI308X": "1",
+        "ATOM_DSV41_WQKV_MI308X": "split8"
+      },
+      "http_completions_200": 1319
+    }
+  },
+  "pairs": {
+    "before_vs_after": {
+      "filters": {
+        "strict-match": {
+          "only_before": 18,
+          "only_after": 24,
+          "both": 1202,
+          "neither": 75
+        },
+        "flexible-extract": {
+          "only_before": 18,
+          "only_after": 23,
+          "both": 1202,
+          "neither": 76
+        }
+      },
+      "matched_outputs": 401
+    }
+  },
+  "serving": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+    "tp": 4,
+    "evaluator_image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "evaluator_sha256": "04f1b45e7e33a18f308744cb80605e8ae0d16eae0187c43e4b98c7fbcd7a2e76",
+    "dataset_sha256": {
+      "train.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "test.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    "tokenizer_hashes": {
+      "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+      "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    },
+    "script_sha256": {
+      "server_tp4.sh": "1c1d28b8d3cdb0da9ea45309b066b7beaadc68316fb294649635fd7a54174b96",
+      "client_con1.py": "f880852fd8ea3c0e4b045697696003f25408ebe46e1146c3523e1d4ee8f47094",
+      "numa_exec.py": "b91e4e8e764e14ede0cc4a240fb366a64405eb6a744ebefed2f925a514a5c648"
+    },
+    "concurrency": 1,
+    "aiter_commit": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+    "kv_cache_dtype": "bf16",
+    "index_cache_dtype": "fp8",
+    "provider_sha256": "b1b93fcddf0c70365e6b584caecfd44de9351afe53a9b6627cc3848f57ab26e7",
+    "provider_files": 33,
+    "pool_blocks": 199067,
+    "moe_topk_sha256": "005a7d4cc10817f865b6e3472167425282c773ca2e303912a716e660e31f0de9",
+    "feature_flags": {
+      "ATOM_DSV41_MHC_BACKEND": "auto",
+      "ATOM_USE_TRITON_MOE": "0",
+      "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+      "ATOM_DSV41_BALLOT_TOPK": "1",
+      "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+      "ATOM_DSV41_HIP_CSA": "1",
+      "ATOM_DSV41_DECODE_MHC_FP8": "1",
+      "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+      "ATOM_DSV41_DECODE_WOA_FP8": "1",
+      "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+      "ATOM_DSV41_PREFILL_WOB_RCCL": "1",
+      "ATOM_DSV41_ROUTER_MI308X": "1",
+      "ATOM_DSV41_DECODE_WOA_PACKED": "1",
+      "ATOM_DSV41_LM_HEAD_MI308X": "1"
+    }
+  }
+}

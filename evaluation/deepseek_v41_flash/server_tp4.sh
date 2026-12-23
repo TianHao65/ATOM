@@ -14,10 +14,20 @@ fi
 
 # Keep the image's native extensions and CK dependencies. Extract the pinned
 # provider files into this disposable container only, before Python imports AITER.
-provider=0077ce2197d28d671554e3a22891637644946f98
+provider=49a234a9e08ca58f2ec0362d59ada9224bc13f5c
 git -c safe.directory=/integration/aiter \
   -C /integration/aiter \
   archive "$provider" \
+  aiter/__init__.py \
+  aiter/ops/dsv41_indexer_query.py \
+  aiter/ops/mega_mhc.py \
+  aiter/ops/mhc.py \
+  aiter/ops/triton/fusions/mhc_gates_norm_gfx942.py \
+  csrc/include/dsv41_indexer_query.h \
+  csrc/include/topk_gating_kernels.cuh \
+  csrc/kernels/dsv41_indexer_query.cu \
+  csrc/pybind/dsv41_indexer_query_pybind.cu \
+  aiter/configs/model_configs/a8w8_bpreshuffle_tuned_gemm_dsv41_flash.csv \
   aiter/jit/optCompilerConfig.json \
   aiter/ops/sparse_attn_v4_gfx942.py \
   aiter/ops/topk_ballot_gfx942.py \
@@ -29,6 +39,28 @@ git -c safe.directory=/integration/aiter \
   'aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/*_a8w4.py' |
   tar -xf - -C /app/aiter-test
 
+# The image's prebuilt Top-6 module predates the gfx942 routing change.
+# Rebuild it inside this disposable container, then check the measured digest.
+jit=/app/aiter-test/aiter/jit
+backup=$(mktemp -d)
+mv "$jit/module_moe_topk.so" "$backup/"
+if [[ -d "$jit/build/module_moe_topk" ]]; then
+  mv "$jit/build/module_moe_topk" "$backup/"
+fi
+GPU_ARCHS=gfx942 MAX_JOBS=4 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 \
+  python3 -B - <<'PYTHON'
+from aiter.jit.core import build_ctypes_module
+
+build_ctypes_module("module_moe_topk")
+PYTHON
+topk_sha=005a7d4cc10817f865b6e3472167425282c773ca2e303912a716e660e31f0de9
+echo "$topk_sha  $jit/module_moe_topk.so" | sha256sum -c -
+
+export ATOM_DSV41_WOB_MI308X=1
+export ATOM_DSV41_WQKV_MI308X=1
+export ATOM_DSV41_ROUTER_MI308X=1
+export ATOM_DSV41_DECODE_WOA_PACKED=1
+export ATOM_DSV41_LM_HEAD_MI308X=1
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export CUDA_VISIBLE_DEVICES=0,1,2,3
 export PYTHONPATH=/app/ATOM

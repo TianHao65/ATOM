@@ -7,24 +7,36 @@ Each request has 100,000 input tokens, 89,984 cached tokens and 1,500 output tok
 
 ### Weekly performance
 
-**Weekly measurement · December 14–20, 2026**
+**December 21–27, 2026 · Measured December 23 on PTL52**
 
-On December 18, four MI308X GPUs on PTL52 ran the integrated three- and five-operation builds. Each build served 16 timed requests across two fresh starts.
+The integrated build delivered **197.66 output tokens/s** and **7.575 s E2E**. An ordered FP8 `wqkv_a` projection and a fused `wo_a` reduction with `wo_b` saved 391 ms per request. Both builds include the five-operation query and KV-window kernel.
 
-| Metric | Unit | **Weekly · five operations** | Three operations | Change |
-|---|---|---:|---:|---:|
-| TTFT P50 | ms | **398.04** | 398.25 | −0.05% |
-| TPOT P50 | ms/token | **5.841** | 6.014 | −2.89% |
-| E2E P50 | s | **9.153** | 9.412 | −2.75% |
-| Total QPS | req/s | **0.109039** | 0.105845 | +3.02% |
-| QPS per GPU | req/s | **0.027260** | 0.026461 | +3.02% |
-| Output | tokens/s | **163.56** | 158.77 | +3.02% |
+| Metric | Weekly · `274a5ee` | Reference · `9a33bc0` | Change |
+|---|---:|---:|---:|
+| Output tokens/s | **197.66** | 187.91 | **+5.19%** |
+| TTFT P50, ms | 395.67 | 394.97 | +0.18% |
+| TPOT P50, ms/token | **4.788** | 5.051 | **−5.19%** |
+| E2E P50, s | **7.575** | 7.966 | **−4.91%** |
+| Total QPS, req/s | 0.131771 | 0.125273 | +5.19% |
+| QPS per GPU, req/s | 0.032943 | 0.031318 | +5.19% |
 
-The **Weekly** column is the five-operation result. Latencies use the median across individual requests. Throughput uses 24,000 output tokens over 146.736 timed seconds. All four starts passed the PTL and stability checks, and all 16 paired outputs matched.
+Each build ran twice with eight timed requests per fresh start. The table averages the two start medians for latency and the two full-window rates for throughput. All 16 paired outputs matched. Both builds scored **1,220/1,319 (92.49%)** on strict and flexible GSM8K, with identical generations for every question.
 
-[Integrated report](reports/serving/integrated-20261218/README.md) · [Excel](reports/serving/integrated-20261218/integrated.xlsx) · [Requests](reports/serving/integrated-20261218/requests.csv) · [PTL](reports/serving/integrated-20261218/ptl.jsonl.gz) · [Dashboard JSON](dashboard.json) · [CSV](pr-comparisons.csv)
+[Integrated report](reports/serving/integrated-20261223/README.md) · [Excel](reports/serving/integrated-20261223/integrated.xlsx) · [Per-start results](reports/serving/integrated-20261223/timings.csv) · [Requests](reports/serving/integrated-20261223/requests.csv) · [PTL](reports/serving/integrated-20261223/ptl.jsonl.gz) · [Dashboard JSON](dashboard.json) · [CSV](pr-comparisons.csv)
 
-The [December 14 run](reports/serving/integrated-20261214/README.md) recorded 161.62 tokens/s and 9.205 s E2E P50 on the earlier three-operation build. The December 17 PTL34 comparison appears separately in the report. [Dated comparisons](reports/serving/integrated-20261218/README.md#ptl34-comparison-and-profiling)
+The [December 18 build](reports/serving/integrated-20261218/README.md) delivered 163.56 tokens/s. The [December 14 build](reports/serving/integrated-20261214/README.md) delivered 161.62 tokens/s. The gain above uses the matched December 23 reference.
+
+### Operator results
+
+| Change | Rank 0 per decode step, 40 layers | Latency change |
+|---|---:|---:|
+| [Ordered FP8 `wqkv_a`](reports/serving/integrated-20261223/README.md#input-projection) | 314.603 → 250.123 µs | −20.50% |
+| [Fused `wo_a` reduction and `wo_b`](reports/serving/integrated-20261223/README.md#output-projection) | 641.048 → 481.120 µs | −24.95% |
+
+The separate 100K profile captured 731 → 691 forward kernels per step on each rank. [Four-rank evidence](reports/serving/integrated-20261223/kernels.json) · [Validation](#validation) · [All module reports](reports/README.md) · [Reproduction](#tracked-repositories)
+
+<details>
+<summary>Earlier upstream PR measurements</summary>
 
 ### Operator PRs
 
@@ -43,35 +55,37 @@ The 1K–512K input sweep at C1 and the C1–128 concurrency sweep at 1K input e
 
 [Matched GSM8K scores](#validation) · [All reports by module](reports/README.md) · [Dashboard fields](#dashboard) · [Setup](#tracked-repositories)
 
+</details>
+
 <a name="reproduce"></a>
 
 ## 1. Prepare the DeepSeek-V4.1-Flash-1017 image for MI308X (gfx942)
 
 ### Tracked repositories
 
-Use the same long-lived branch in both repositories for new operator PRs. The pinned commits below identify the December 18 weekly measurement.
+The two tracking branches share the name `dsv41-flash-mi308x-opt`. The tested runtime commits below are local. The branch links identify the repositories for future publication. Check the pinned objects before launching.
 
-| Repository | Integrated branch | Runtime commit |
+| Repository | Tracking branch | Measured runtime commit |
 |---|---|---|
-| [TianHao65/ATOM](https://github.com/TianHao65/ATOM) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | [`d86f764c`](https://github.com/TianHao65/ATOM/commit/d86f764caa4a0ba458ec0f9a162d0a0688b20f89) |
-| [TianHao65/aiter](https://github.com/TianHao65/aiter) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | [`0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) |
+| [TianHao65/ATOM](https://github.com/TianHao65/ATOM) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | `274a5eeda8852b99bf8d7a258a99e1ae4461cc74` |
+| [TianHao65/aiter](https://github.com/TianHao65/aiter) | [dsv41-flash-mi308x-opt](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | `49a234a9e08ca58f2ec0362d59ada9224bc13f5c` |
 
-The measured five-operation build is archived at its exact runtime revision. The [paired three-operation baseline](https://github.com/TianHao65/ATOM/commit/93687554acd89688e7a642e4a041b88e83bb12da) used the same provider and launch configuration. [Integrated comparison](reports/serving/integrated-20261218/README.md)
+The control uses ATOM `9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d` with the same AITER provider, image and checkpoint. The local integration includes the five-operation query path, mixed A8W4 experts, packed projection weights, the MI308X router, TP4 Engram projection and a single-row LM head.
 
 | Module | Optimizations enabled by [server_tp4.sh](server_tp4.sh) on eligible shapes |
 |---|---|
 | MoE | [Mixed A8W4 and TP4 reduction](reports/fused-moe/mixed-a8w4-tp4.md) |
 | Indexer | [Prefill row sharding](reports/indexer/prefill-tp4.md) · [Decode Wave-Ballot top-512](reports/indexer/decode-ballot.md) |
 | Sparse attention | [HIP CSA and inverse RoPE](reports/sparse-attention/hip-csa.md) · [Contiguous KV window](reports/sparse-attention/prefill-window.md) · [Full 512-slot prefix](reports/sparse-attention/prefill-full-prefix.md) |
-| Input projection | [Four-wave mHC and FP8](reports/input-projection/decode-mhc-four-wave.md) · [Five-operation Decode query fusion](reports/serving/integrated-20261218/README.md) |
-| Output projection | [Decode `wo_a` and FP8](reports/output-projection/decode-woa-fp8.md) · [Prefill BF16 `wo_a`](reports/output-projection/prefill-woa.md) · [Prefill `wo_b` RCCL](reports/output-projection/prefill-wob-rccl.md) |
+| Input projection | [Ordered single-row `wqkv_a`](reports/serving/integrated-20261223/README.md#input-projection) · [Four-wave mHC and FP8](reports/input-projection/decode-mhc-four-wave.md) · [Five-operation Decode query fusion](reports/serving/integrated-20261218/README.md) |
+| Output projection | [Fused `wo_a` reduction and `wo_b`](reports/serving/integrated-20261223/README.md#output-projection) · [Decode `wo_a` and FP8](reports/output-projection/decode-woa-fp8.md) · [Prefill BF16 `wo_a`](reports/output-projection/prefill-woa.md) · [Prefill `wo_b` RCCL](reports/output-projection/prefill-wob-rccl.md) |
 
 [Feature commits and historical comparisons](reports/README.md) · [S0–S8 validation](reports/validation/README.md) · [Integration tests](https://github.com/TianHao65/ATOM/commit/86f519d932a2a63048d8b3f52d8a2be5c4cc1b98)
 
 ### Pull the ROCm 7.2.4 image
 
 Pull `rocm/atom-dev:nightly_202612071510` by digest. The image includes AITER, Triton and FlyDSL.
-Run the host commands in this section from an empty working directory.
+Run the host commands from the directory containing the local `ATOM` and `aiter` repositories.
 
 ```bash
 IMAGE=rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb
@@ -80,39 +94,25 @@ docker pull "$IMAGE"
 
 ### Check out the integrated branches
 
-Clone both tracking branches, then fetch the commits used for the December 18 measurement. The ATOM branch checkout provides the guide and scripts. The detached ATOM worktree provides the tested five-operation runtime.
+Use the repositories containing the measured commits. Keep the guide and launcher in the updated ATOM checkout. Use detached worktrees for the exact runtime sources. Both worktrees use the same mounted AITER checkout.
 
 ```bash
-ATOM_BRANCH=dsv41-flash-mi308x-opt
-git clone \
-  --single-branch \
-  --branch "$ATOM_BRANCH" \
-  https://github.com/TianHao65/ATOM.git
-
-git clone \
-  --single-branch \
-  --branch dsv41-flash-mi308x-opt \
-  https://github.com/TianHao65/aiter.git
-
-git -C ATOM fetch --no-tags --depth=1 origin \
-  d86f764caa4a0ba458ec0f9a162d0a0688b20f89
-git -C aiter fetch --no-tags --depth=1 origin \
-  0077ce2197d28d671554e3a22891637644946f98
+git -C aiter cat-file -e 49a234a9e08ca58f2ec0362d59ada9224bc13f5c^{commit}
 
 git -C ATOM worktree add \
   --detach \
   ../integrated \
-  d86f764caa4a0ba458ec0f9a162d0a0688b20f89
+  274a5eeda8852b99bf8d7a258a99e1ae4461cc74
+
+git -C ATOM worktree add \
+  --detach \
+  ../reference \
+  9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d
 
 ATOM_DIR="$PWD/integrated"
 ```
 
-To run the paired three-operation baseline, fetch `93687554acd89688e7a642e4a041b88e83bb12da` into another detached worktree and select it as `ATOM_DIR`. To evaluate the current source on `ATOM_BRANCH`, select the branch checkout with the same pinned AITER provider in section 2.
-
-```bash
-ATOM_DIR="$PWD/ATOM"
-git -C "$ATOM_DIR" rev-parse HEAD
-```
+For the reference run, set `ATOM_DIR="$PWD/reference"` before creating its container and use the reference command in [section 3.1](#launch-reference).
 
 <details>
 <summary>Reproduce the December 10 comparison for #4385 only</summary>
@@ -164,8 +164,9 @@ Use `timing-before` and `timing-after` as separate client output directories, an
 
 ### Runtime
 
-The [integrated launcher](server_tp4.sh) verifies the image’s AITER base at [`e62e1a7e`][aiter-sha]. It extracts 23 pinned provider files from the read-only AITER clone into the disposable container. This preserves prebuilt native extensions.
-The integrated measurements record the image ID and enabled features. The request log records each suffix seed. [Performance JSON](reports/serving/integrated-20261218/performance.json) · [Request log](reports/serving/integrated-20261218/requests.csv)
+The [launcher](server_tp4.sh) checks the image's AITER base at [`e62e1a7e`][aiter-sha], then overlays 33 provider files from `49a234a` in the disposable container. It rebuilds the Top-6 routing module and checks its SHA-256 against the binary used for the measurement. The source rebuild produced the same binary in the pinned image. The timed runs used a prebuilt copy.
+
+[Performance JSON](reports/serving/integrated-20261223/performance.json) · [Request log](reports/serving/integrated-20261223/requests.csv)
 
 | Component | Version or setting |
 |---|---|
@@ -175,8 +176,8 @@ The integrated measurements record the image ID and enabled features. The reques
 | [PyTorch](https://github.com/pytorch/pytorch) | `2.10.0+rocm7.2.4.lw.git3d3aa833` |
 | [Transformers](https://github.com/huggingface/transformers) | `5.16.1` |
 | [Triton](https://github.com/triton-lang/triton) | `3.9.0+amd.rocm7.2.0.git24d5394c` for the [grouped GEMV in #4385][woa-src] |
-| [FlyDSL](https://github.com/ROCm/FlyDSL/tree/v0.5.5) | `0.5.5` in the image, used by mixed MoE and the original three-operation query projection |
-| PyHIP and MoRI | No separate repository or revision was specified for either component. |
+| [FlyDSL](https://github.com/ROCm/FlyDSL/tree/v0.5.5) | `0.5.5` in the image, used by mixed MoE and the reference projections |
+| PyHIP and MoRI | Neither component required a separate checkout for this run. |
 
 ### Check the GPUs on the host
 
@@ -212,10 +213,10 @@ docker run \
   --cap-add SYS_NICE \
   --ulimit memlock=-1 \
   --device /dev/kfd \
-  --device /dev/dri/renderD160 \
-  --device /dev/dri/renderD168 \
-  --device /dev/dri/renderD176 \
-  --device /dev/dri/renderD184 \
+  --device /dev/dri/renderD128 \
+  --device /dev/dri/renderD136 \
+  --device /dev/dri/renderD144 \
+  --device /dev/dri/renderD152 \
   --volume "$ATOM_DIR:/app/ATOM:ro" \
   --volume "$PWD/aiter:/integration/aiter:ro" \
   --volume "$PWD/ATOM/evaluation/deepseek_v41_flash:/evaluation:ro" \
@@ -230,11 +231,23 @@ docker run \
 
 ### 3.1. Launch the ATOM server
 
-For the integrated build, run [server_tp4.sh](server_tp4.sh) inside the container. One server handles both prefill and decode.
-DSpark and MTP are off. The launcher sets the model, port and TP4 options.
+For the weekly build, run the [fixed TP4 launcher](server_tp4.sh) in the container. One server handles prefill and decode, with speculative decoding off. The launcher sets `ATOM_DSV41_WQKV_MI308X=1` and `ATOM_DSV41_WOB_MI308X=1`. Keep ordered accumulation for this measurement.
 
 ```bash
 bash /evaluation/server_tp4.sh
+```
+
+<a name="launch-reference"></a>
+
+For the reference build, start the container with the reference worktree and remove the two new exports from a temporary launcher inside that container.
+
+```bash
+sed \
+  -e '/^export ATOM_DSV41_WOB_MI308X=/d' \
+  -e '/^export ATOM_DSV41_WQKV_MI308X=/d' \
+  /evaluation/server_tp4.sh > /tmp/reference.sh
+
+bash /tmp/reference.sh
 ```
 
 <details>
@@ -300,11 +313,16 @@ The eight timed requests use suffix seeds 1000–1007, temperature 0, streaming 
 - **E2E** measures the time from request start through the SSE `[DONE]` event.
 - **P50** applies to the three latencies. Divide 8 requests and 12,000 output tokens by the full timed window in seconds to get total QPS and output tokens/s. Divide total QPS by 4 for QPS per GPU.
 
-Repeat the launch and client steps with a new output directory after restarting the server. Keep both windows. Compute the weekly P50 over all 16 timed requests, and divide their total output tokens by the sum of the two measured durations.
+Run four independent starts in reference, candidate, candidate, reference order. Use a fresh output directory for each. For each arm, average the two per-start P50 values and average the two full-window rates. Retain all requests and flag a start if any latency CV exceeds 5% or the largest gap between content chunks exceeds 100 ms. The [excluded starts](reports/serving/integrated-20261223/excluded.json) include the early baseline with a 12.89 s request and the trial that missed the three-dimensional serving input.
 
 </details>
 
 ## 4. Profiling and analysis
+
+[December 23 kernel measurements](reports/serving/integrated-20261223/kernels.json) cover separate profiling runs. The 100K request generated 24 tokens for profiling. Every rank recorded 23 decode steps, with 40 calls per step to each new kernel. The forward span fell from 4,990–4,996 µs to 4,760–4,765 µs across rank medians. The weekly serving measurements used the full 1,500-token output with profiling disabled.
+
+<details>
+<summary>Earlier operator traces for #4385 and #4386</summary>
 
 For [#4386][wqb] on the official base, rank 0 spent **588.245 → 344.963 µs per Decode step (−41.36%)** across 40 layers on normalization, quantization, projection, Q RoPE and the KV window write. The chain used 120 → 40 launches. [Per-rank measurements](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/perfetto/operator-comparison.json) · [Trace views](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/README.md#benchmarking-and-profiling)
 
@@ -316,6 +334,8 @@ PROFILE=https://raw.githubusercontent.com/TianHao65/ATOM/bd6ef09f999ce0f48abb3aa
 curl -fsSL "$PROFILE" |
   jq '.operator.decode_median_step_us | {before, after}'
 ```
+
+</details>
 
 <details>
 <summary>Capture a separate 100K/24 profile</summary>
@@ -347,10 +367,13 @@ gsm8k/train.parquet
 gsm8k/test.parquet
 ```
 
-For the integrated build, run the full evaluation on a fresh server.
+Use a fresh server for each arm. Set the checkpoint directory in the evaluator shell to the same local snapshot mounted by the server. The guide client uses port 28657 by default.
 
 ```bash
-python3 eval_gsm8k.py accuracy-integrated
+MODEL_DIR=/data/models/DeepSeek-V4.1-Flash-1017-FP4PTPC
+python3 eval_gsm8k.py \
+  accuracy-integrated \
+  --tokenizer "$MODEL_DIR"
 ```
 
 The evaluator runs all 1,319 test questions with 3-shot prompts, greedy decoding, temperature 0, C1 and a 256-token generation cap.
@@ -359,14 +382,21 @@ Check `EVAL_STATUS.json` for `complete`. The evaluator verifies the task, data a
 
 ### Validation
 
-**Integrated build · December 17, PTL34.** The same ATOM and AITER versions used for the December 18 serving comparison completed the matched full evaluation.
+**December 23 · MI308X TP4, PTL52**
 
-| Integrated configuration | ATOM | Strict match | Flexible extract |
+| Configuration | ATOM | Strict match | Flexible extract |
 |---|---|---:|---:|
-| Three operations | [`93687554`](https://github.com/TianHao65/ATOM/commit/93687554acd89688e7a642e4a041b88e83bb12da) | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
-| Five operations | [`d86f764c`](https://github.com/TianHao65/ATOM/commit/d86f764caa4a0ba458ec0f9a162d0a0688b20f89) | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
+| Reference | `9a33bc0` | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
+| Ordered projections | `274a5ee` | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
 
-All 1,319 paired completions matched. The scored windows had PTL `Enabled / VECTOR,F8`. A separate replay of GSM8K question 0 exercised five-operation fusion in all 40 layers on all four ranks during one-row Decode. [Protocol](reports/serving/integrated-20261218/gsm8k-protocol.json) · [Scores](reports/serving/integrated-20261218/gsm8k.json) · [Per question](reports/serving/integrated-20261218/gsm8k-per-question.csv.gz) · [PTL](reports/serving/integrated-20261218/gsm8k-ptl.jsonl.gz) · [Dispatch](https://github.com/TianHao65/ATOM/blob/fd95ce7faae4f44c621072c907a8c16ccd63c0c4/integrated-20261218/dispatch.json)
+All 1,319 generated responses matched. Both arms used PTL `Enabled / VECTOR,F8` throughout scoring. A separate replay of question 0 recorded 58 single-token decode steps per rank. Both optimized projections ran on all 40 layers in every candidate step.
+
+[Protocol](reports/serving/integrated-20261223/gsm8k-protocol.json) · [Scores](reports/serving/integrated-20261223/gsm8k.json) · [Per-question evidence](reports/serving/integrated-20261223/gsm8k-per-question.csv.gz) · [PTL receipts](reports/serving/integrated-20261223/gsm8k-ptl.jsonl.gz) · [Dispatch](reports/serving/integrated-20261223/kernels.json)
+
+<details>
+<summary>Earlier validation studies</summary>
+
+[December 17 · Three versus five operations](reports/serving/integrated-20261218/README.md#validation)
 
 **Official-base #4386 study**
 
@@ -397,6 +427,8 @@ The original PRs used different revisions. The #4386 row covers the earlier thre
 
 </details>
 
+</details>
+
 ## 6. Report weekly performance and operator changes
 
 ### Dashboard
@@ -410,11 +442,11 @@ The original PRs used different revisions. The #4386 row covers the earlier thre
 | Speculative | Off (DSpark disabled, MTP 0) |
 | PD disaggregation | No (prefill and decode share one server) |
 | Serving framework | ATOM |
-| Deployment guide | [DeepSeek-V4.1-Flash-1017 ATOM Evaluation Guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) |
+| Deployment guide | [Evaluation guide](#deepseek-v41-flash-1017-atom-evaluation-guide) |
 
-Read the current week from [dashboard.json](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) → `weekly_results[0]`. Match the row with `weekly_source=1` in [pr-comparisons.csv](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv) and use the `*_after` fields. The JSON and CSV store E2E in milliseconds. The tables display it in seconds.
+Read `weekly_results[0]` from [dashboard.json](dashboard.json) and match it to the only `weekly_source=1` row in [pr-comparisons.csv](pr-comparisons.csv). The week starts on December 21. The measured code is in `stack` and `trackedRepos`. The [integrated report](reports/serving/integrated-20261223/README.md) and `integration.comparison` use the same two fresh starts per arm.
 
-The current row combines two starts of the five-operation build. The paired CSV rows and `integration.comparison` give the three-operation baseline and changes. `stack` and `trackedRepos` identify the tested code. `integration.gsm8k` records the matching December 17 scores and proof links. `latest_operator_study` holds the separate official-base #4386 results. `weekly_history` preserves earlier measurements. Customer and KPI targets come from the project tracker.
+Use the relative files in this checkout until the update is published. The CSV contains separate rows for both pairs. Earlier weeks and the alternative Split8 reduction are outside the weekly selection.
 
 <details>
 <summary>Historical comparisons · December 9–10, 2026</summary>
