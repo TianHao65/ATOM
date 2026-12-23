@@ -82,11 +82,18 @@ def try_project(linear, x, sx, step, *, split):
         or not step.decode
         or step.tentative
         or step.running_tokens != 1
-        or not _supported(x, linear.weight, sx, linear.weight_scale)
+        or x.shape not in ((1, HIDDEN), (1, 1, HIDDEN))
+        or not x.is_contiguous()
     ):
         return None
+    # Native V4.1 stages a single request as [batch, tokens, hidden].
+    # Project one contiguous row and retain the leading axes for both readers.
+    row = x.view(1, HIDDEN)
+    if not _supported(row, linear.weight, sx, linear.weight_scale):
+        return None
     _log_dispatch(split)
-    return project_wqkv_mi308x(x, linear.weight, sx, linear.weight_scale, split)
+    out = project_wqkv_mi308x(row, linear.weight, sx, linear.weight_scale, split)
+    return out.view(*x.shape[:-1], ROWS)
 
 
 def _supported(x, w, sx, sw):

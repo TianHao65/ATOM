@@ -77,16 +77,20 @@ def test_qkv_mi308x(monkeypatch):
         project = qkv.prepare(linear, mode)
         assert project is not None
         assert project(linear, x.float(), sx, step) is None
+        assert project(linear, x[None, None], sx, step) is None
         project(linear, x, sx, step)
         graph = torch.cuda.CUDAGraph()
         with torch.cuda.graph(graph):
             out = project(linear, x, sx, step)
+            staged = project(linear, x[None], sx[None], step)
+        assert staged.shape == (1, 1, qkv.ROWS)
         for _ in range(12):
             x_new, sx_new = quantized(1)
             x.copy_(x_new)
             sx.copy_(sx_new)
             graph.replay()
             expected = gemm_a8w8_bpreshuffle(x, packed, sx, sw, dtype=dtypes.bf16)
+            assert torch.equal(staged[0], out)
             if mode == "1":
                 assert torch.equal(out.view(torch.int16), expected.view(torch.int16))
             else:
