@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash serving and operator performance
 
-[Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [December 23 report](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) · [Excel](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
+[Serving report](serving/README.md) · [Decode structure](operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Run details](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) · [Excel](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
 
 ## December 23, 2026 · DeepSeek-V4.1-Flash-1017
 
@@ -21,12 +21,16 @@ ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3
 
 ### Decode optimizations
 
+[Execution diagram](operators/README.md) · [Module timings](operators/README.md#module-timings) · [Layer 10](operators/README.md#layer-10) · [Implementation by module](operators/README.md#implementation-by-module) · [Prefill control](serving/README.md#prefill)
+
 | Projection | Rank 0 GPU time per step across 40 layers | Change |
 |---|---:|---:|
-| [Ordered FP8 `wqkv_a`](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md#input-projection) | 314.603 → 250.123 µs | −20.50% |
-| [Fuse `wo_a` reduction, FP8 quantization and `wo_b`](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md#output-projection) | 641.048 → 481.120 µs | −24.95% |
+| [Ordered FP8 `wqkv_a`](operators/input-projection/wqkv-a-mi308x.md) | 314.603 → 250.123 µs | −20.50% |
+| [Fuse `wo_a` reduction, FP8 quantization and `wo_b`](operators/output-projection/wo-ab-mi308x.md) | 641.048 → 481.120 µs | −24.95% |
 
-The separate 100K profile recorded **731 → 691 kernels per forward step** on each rank. [Four-rank kernel measurements](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json)
+The separate 100K profile recorded **731 → 691 kernels per forward step** on each rank. Each layer retains the packed `wo_a` GEMV and drops one launch after it. [Input Perfetto](operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](operators/output-projection/wo-ab-mi308x.md#perfetto) · [Four-rank kernel measurements](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json)
+
+![December 23 decode structure on MI308X with one fewer output launch per layer](serving/decode-20261223.png)
 
 ### Validation
 
@@ -38,6 +42,17 @@ The separate 100K profile recorded **731 → 691 kernels per forward step** on e
 All 1,319 generations matched with 3-shot prompts, C1, greedy decoding at temperature 0 and a 256-token cap. Both optimized projections ran in all 40 layers on all four ranks during a separate replay of the first GSM8K question.
 
 [Protocol](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k.json) · [Per-question results](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-per-question.csv.gz) · [GSM8K PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-ptl.jsonl.gz)
+
+## Serving history
+
+| Measurement | Output tokens/s | TPOT P50 (ms/token) | E2E P50 (s) |
+|---|---:|---:|---:|
+| [Dec 23 · Ordered input and fused output](serving/README.md) | **197.66** | **4.788** | **7.575** |
+| [Dec 18 · Five-operation query and window](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md) | 163.56 | 5.841 | 9.153 |
+| [Dec 14 · Three-operation query and window](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261214/README.md) | 161.62 | 5.875 | 9.205 |
+| [Dec 4 · S8](serving/attention-projections-tp4-100k.md) | 153.56 | 6.223 | 9.763 |
+
+The builds and aggregation methods changed between dates. The December 23 improvement uses the 187.91 tokens/s reference measured that day.
 
 ## Historical results and operator reports
 
@@ -68,6 +83,10 @@ All 1,319 generations matched with 3-shot prompts, C1, greedy decoding at temper
 **GSM8K.** Each stage used all 1,319 test questions, 3-shot prompts, C1, temperature 0 and a 256-token generation cap. S8 scored 1,218/1,319 strict and 1,217/1,319 flexible. The short prompts used the original Prefill Indexer and `wo_a` paths. The operator reports include numerical checks on the long shapes. S1 and S6 use single-server repeats. The audit identifies earlier short-output runs and the initial S3 run excluded for PTL. [Stage scores, coverage and PTL receipts](evidence/gsm8k/stage-accuracy.json)
 
 ## Operator reports
+
+[December 23 module breakdown](operators/README.md) · [Ordered input projection](operators/input-projection/wqkv-a-mi308x.md) · [Fused output projection](operators/output-projection/wo-ab-mi308x.md)
+
+The studies below retain their original baselines, measurements and traces.
 
 ### Attention
 

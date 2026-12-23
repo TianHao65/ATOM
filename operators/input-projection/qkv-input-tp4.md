@@ -1,5 +1,7 @@
 # Decode Q/KV Input Projection and FP8 Quantization
 
+> **December 23 · MI308X.** Input mHC still produces the FP8 row. The following ordered `wqkv_a` took 250.123 µs across 40 layers on rank 0. [Current projection](wqkv-a-mi308x.md) · [Serving results](../../serving/README.md)
+
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 1.** [Device and ownership audit](evidence/isolated-benchmark-audit.json)
 
 The original mHC reducer and per-token quantizer come from ROCm/AITER. The

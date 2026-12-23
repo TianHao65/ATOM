@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash Attention S2–S8 · MI325X 304 CU 适配评估
 
+> **December 23 · MI308X.** The December 23 measurements cover MI308X only. The MI325X assessment below remains untested. [MI308X structure](../operators/README.md) · [Report home](../README.md)
+
 **PTL 与测量状态**　MI308X（80 CU）的实测均为 `Enabled / VECTOR,F8`。MI325X（304 CU）的 PTL、算子性能、端到端性能和 GSM8K 均待实测。下文的 304 CU 分片数、工作组数和临时显存来自源码推算。[报告首页](../README.md)
 
 Tianxing Wu 实现了 Decode Wave-Ballot Top-k 和双源 HIP CSA。TianHao65/ATOM 接入这两个 kernel，并实现了下文的 TP4 行分片、连续滑窗寻址和投影优化。[Top-k 原始实现](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L893-L958) · [CSA 原始实现](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237-L325) · [S4 官方 PR #4384](https://github.com/ROCm/ATOM/pull/4384) · [S5 官方 PR #4385](https://github.com/ROCm/ATOM/pull/4385)

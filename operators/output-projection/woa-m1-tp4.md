@@ -1,5 +1,7 @@
 # Attention Output Projection and FP8 Quantization
 
+> **December 23 · MI308X.** Decode keeps the packed `wo_a` GEMV and passes its two partials to `wo_b`. GPU time across 40 layers fell from 641.048 to 481.120 µs on rank 0. [Current projection](wo-ab-mi308x.md) · [Serving results](../../serving/README.md)
+
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 5 for the isolated
 operator and GPUs 0–3 for serving.** All 169 operator guard samples had
 qualifying PTL and an empty foreign-process list. [Operator device audit](evidence/woa-m1-audit.json) · [Serving device audit](../../evidence/attention-followup/paired-serving.json)

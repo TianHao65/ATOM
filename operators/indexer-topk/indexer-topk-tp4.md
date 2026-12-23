@@ -1,5 +1,7 @@
 # FP8 Indexer Scoring and Top-k Selection
 
+> **December 23 · MI308X.** Eight layers run the fused FP8 query and Wave-Ballot selector per decode step in both builds. [Layer IDs and Indexer path](../README.md#indexer-and-sparse-attention) · [Serving results](../../serving/README.md)
+
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3 for serving,
 GPU 4 for the Prefill scorer sweep, and GPUs 4–7 for the isolated TP4
 Prefill run.** [Serving device audit](evidence/ptl-enabled/audit.json) · [Prefill operator device audit](evidence/prefill-row-partition/results.json)

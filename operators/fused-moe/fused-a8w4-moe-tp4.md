@@ -1,5 +1,7 @@
 # Fused MoE with A8W4 Routed Experts
 
+> **December 23 · MI308X.** Both builds run 40 mixed GateUp kernels and 40 Down kernels with TP reduction per decode step. [Routing and experts](../README.md#routing-and-experts) · [Serving results](../../serving/README.md)
+
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3** for the
 checkpoint-layer probe and paired serving test. The initial full-fusion
 serving trials used PTL-enabled GPUs 4–7.

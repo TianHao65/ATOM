@@ -1,5 +1,7 @@
 # Compressed Sparse Attention (CSA)
 
+> **December 23 · MI308X.** The current profile shows 40 split stages and 40 combines per step. The first two layers use eight splits and the remaining layers use twenty. [Attention profile](../README.md#indexer-and-sparse-attention) · [Serving results](../../serving/README.md)
+
 **PTL was `Enabled / VECTOR,F8` on MI308X.** The original HIP comparison
 used node 52, GPUs 0–3 for serving, GPU 4 for isolated timing and the
 split sweep, and GPU 1 for adapter validation.

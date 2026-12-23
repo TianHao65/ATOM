@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash TP4 serving and operator comparison
 
+> **December 23 · MI308X.** The matched December 23 reference is ATOM `9a33bc0`. The AFDEAPAC vs S8 comparison below uses separate builds. [Current module comparison](../operators/README.md#module-timings) · [Report home](../README.md)
+
 **MI308X · PTL `Enabled / VECTOR,F8` · TP4 C1 · 100K input / 1.5K output**
 
 This comparison uses Bobo's AFDEAPAC ATOM branch at `9abc75ea` and TianHao65/ATOM's cumulative S8 configuration. Tianxing Wu contributed the AITER Wave-Ballot Top-k and HIP sparse attention kernels. Luo Cheng contributed the mixed FP4/FP8 MoE kernels. The S8 integration adds TP4 Indexer query-row partitioning, contiguous sliding-window KV addressing and projection specializations. [AFDEAPAC branch at the tested revision](https://github.com/AFDEAPAC/ATOM/tree/9abc75ea907781493783e756a1513373bac7ed64) · [Ballot Top-k source](https://github.com/ROCm/aiter/blob/7f36447ac7a235d15d8de7b4598c2c167d85da67/csrc/kernels/topk_ballot_kernels.cu#L893) · [HIP sparse attention source](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237) · [Tested MoE design](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/README.md) · [Original two-stage MoE report](https://github.com/luocheng25/aiter/blob/moe-a8w4-roofline-M29/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/README.md) · [Report overview](../README.md)

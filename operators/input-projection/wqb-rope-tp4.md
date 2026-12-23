@@ -1,5 +1,7 @@
 # Decode FP8 Query Projection with Q RoPE and KV Window Write
 
+> **December 23 · MI308X.** Both builds run the five-operation query and KV-window kernel 40 times per step. The scan and window-row kernels still run once each in layer 0. [Query and KV window](../README.md#query-and-kv-window) · [Serving results](../../serving/README.md)
+
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted AITER's preshuffled GEMM and ATOM's sliding-window
 writer for the gfx942 single-token TP4 path.

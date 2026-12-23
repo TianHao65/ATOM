@@ -1,5 +1,7 @@
 # Decode Q/KV and Prefill Output Projections on TP4
 
+> **December 23 · MI308X.** The newer comparison covers ordered `wqkv_a` and fused `wo_b`. The S6–S8 study below retains its original measurements. [Projection breakdown](README.md#decode) · [Report home](../README.md)
+
 **PTL was `Enabled / VECTOR,F8` on MI308X node 34, GPUs 0–3.**
 Measured on 2026-12-04. TianHao65/ATOM adapted the ROCm/AITER mHC
 reducer and grouped BMM for these projection shapes.
