@@ -542,6 +542,16 @@ class Attention(nn.Module):
             bias=False,
             quant_config=converted_linear_config(config),
         )
+        self._decode_qkv = None
+        qkv_mode = os.getenv("ATOM_DSV41_WQKV_MI308X")
+        if (
+            qkv_mode in ("1", "split8")
+            and tp_size == 4
+            and woa_m1_supported_device()
+        ):
+            from atom.model_ops.deepseek_v41.qkv_mi308x import prepare
+
+            self._decode_qkv = prepare(self.wqkv_a, qkv_mode)
         # Fused: the norm emits `(qr, qr_scale)` in the one launch, and both
         # readers of `qr` -- this layer's `wq_b` and the indexer's -- take that
         # pair instead of quantizing the same tensor once each.
@@ -1078,9 +1088,15 @@ class Attention(nn.Module):
         """``queries``: bounded replay's `QueryRows`, the rows of ``step`` this
         layer is asked outputs for; KV is still every row's."""
         compressed = self._fork_compress(hidden, cache, step, rope)
-        q_lora, kv_pre = self.project_qkv(
-            hidden if hidden_fp8 is None else hidden_fp8, hidden_scale
-        )
+        projected = None
+        if self._decode_qkv is not None and queries is None:
+            projected = self._decode_qkv(self.wqkv_a, hidden_fp8, hidden_scale, step)
+        if projected is None:
+            q_lora, kv_pre = self.project_qkv(
+                hidden if hidden_fp8 is None else hidden_fp8, hidden_scale
+            )
+        else:
+            q_lora, kv_pre = projected.split(self.wqkv_a.output_sizes, dim=-1)
         fused = self._use_fused_attention(hidden, cache, rope)
         # The single-row query/window kernel produces the Indexer's FP8
         # latent and scale before the scorer starts. The ring write can also
