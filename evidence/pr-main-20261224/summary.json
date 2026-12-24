@@ -1,0 +1,323 @@
+{
+  "date": "2026-12-24",
+  "repository": "ROCm/ATOM",
+  "scope": "Each original PR head was measured separately with its opt-in flag.",
+  "main": {
+    "atom_sha": "918343dc8d8b42e779a1684bd43fe82fce3d6522",
+    "runs": {
+      "updated-one": {
+        "output_tokens_per_s": 138.44225027,
+        "ttft_ms": 581.61128266,
+        "tpot_ms": 6.82677922,
+        "e2e_ms": 10817.27741379
+      },
+      "updated-two": {
+        "output_tokens_per_s": 138.96759627,
+        "ttft_ms": 581.4234498,
+        "tpot_ms": 6.80700671,
+        "e2e_ms": 10786.00505786
+      }
+    },
+    "mean": {
+      "output_tokens_per_s": 138.70492327,
+      "ttft_ms": 581.51736623,
+      "tpot_ms": 6.81689297,
+      "e2e_ms": 10801.64123583
+    },
+    "second_vs_first_pct": {
+      "output_tokens_per_s": 0.37947,
+      "ttft_ms": -0.0323,
+      "tpot_ms": -0.28963,
+      "e2e_ms": -0.2891
+    },
+    "matching_outputs_of_8": 3
+  },
+  "pull_requests": {
+    "4384": {
+      "run": "pr4384-two",
+      "atom_sha": "3b48a999102788e833e2e8e28fcb46e4690ed554",
+      "flag": "ATOM_DSV41_PREFILL_INDEXER_TP=1",
+      "metrics": {
+        "output_tokens_per_s": 139.50500529,
+        "ttft_ms": 536.53234616,
+        "tpot_ms": 6.81139582,
+        "e2e_ms": 10745.56677369
+      },
+      "change_vs_main_mean_pct": {
+        "output_tokens_per_s": 0.57682,
+        "ttft_ms": -7.7358,
+        "tpot_ms": -0.08064,
+        "e2e_ms": -0.51913
+      },
+      "change_vs_each_main_pct": {
+        "updated-one": {
+          "output_tokens_per_s": 0.76765,
+          "ttft_ms": -7.7507,
+          "tpot_ms": -0.22534,
+          "e2e_ms": -0.66293
+        },
+        "updated-two": {
+          "output_tokens_per_s": 0.38672,
+          "ttft_ms": -7.7209,
+          "tpot_ms": 0.06448,
+          "e2e_ms": -0.37491
+        }
+      },
+      "range_vs_each_main_pct": {
+        "output_tokens_per_s": [
+          0.38672,
+          0.76765
+        ],
+        "ttft_ms": [
+          -7.7507,
+          -7.7209
+        ],
+        "tpot_ms": [
+          -0.22534,
+          0.06448
+        ],
+        "e2e_ms": [
+          -0.66293,
+          -0.37491
+        ]
+      },
+      "matching_outputs_of_8": {
+        "updated-one": 1,
+        "updated-two": 2
+      }
+    },
+    "4385": {
+      "run": "pr4385-two",
+      "atom_sha": "2f8f2280896c20d3b7dac6dde328ac0ecc00eab2",
+      "flag": "ATOM_DSV41_DECODE_WOA_FP8=1",
+      "metrics": {
+        "output_tokens_per_s": 142.911418,
+        "ttft_ms": 581.39044372,
+        "tpot_ms": 6.60805452,
+        "e2e_ms": 10488.89837461
+      },
+      "change_vs_main_mean_pct": {
+        "output_tokens_per_s": 3.03269,
+        "ttft_ms": -0.02183,
+        "tpot_ms": -3.06354,
+        "e2e_ms": -2.89533
+      },
+      "change_vs_each_main_pct": {
+        "updated-one": {
+          "output_tokens_per_s": 3.22818,
+          "ttft_ms": -0.03797,
+          "tpot_ms": -3.20392,
+          "e2e_ms": -3.03569
+        },
+        "updated-two": {
+          "output_tokens_per_s": 2.83794,
+          "ttft_ms": -0.00568,
+          "tpot_ms": -2.92276,
+          "e2e_ms": -2.75456
+        }
+      },
+      "range_vs_each_main_pct": {
+        "output_tokens_per_s": [
+          2.83794,
+          3.22818
+        ],
+        "ttft_ms": [
+          -0.03797,
+          -0.00568
+        ],
+        "tpot_ms": [
+          -3.20392,
+          -2.92276
+        ],
+        "e2e_ms": [
+          -3.03569,
+          -2.75456
+        ]
+      },
+      "matching_outputs_of_8": {
+        "updated-one": 2,
+        "updated-two": 3
+      }
+    },
+    "4386": {
+      "run": "pr4386-three",
+      "atom_sha": "8976ab954196d64463109ceda2878f614bf7fcc3",
+      "flag": "ATOM_DSV41_DECODE_WQ_B_Q_KV=1",
+      "metrics": {
+        "output_tokens_per_s": 139.41937275,
+        "ttft_ms": 582.13324845,
+        "tpot_ms": 6.77471294,
+        "e2e_ms": 10739.3735419
+      },
+      "change_vs_main_mean_pct": {
+        "output_tokens_per_s": 0.51509,
+        "ttft_ms": 0.10591,
+        "tpot_ms": -0.61876,
+        "e2e_ms": -0.57647
+      },
+      "change_vs_each_main_pct": {
+        "updated-one": {
+          "output_tokens_per_s": 0.7058,
+          "ttft_ms": 0.08974,
+          "tpot_ms": -0.76268,
+          "e2e_ms": -0.72018
+        },
+        "updated-two": {
+          "output_tokens_per_s": 0.32509,
+          "ttft_ms": 0.12208,
+          "tpot_ms": -0.47442,
+          "e2e_ms": -0.43233
+        }
+      },
+      "range_vs_each_main_pct": {
+        "output_tokens_per_s": [
+          0.32509,
+          0.7058
+        ],
+        "ttft_ms": [
+          0.08974,
+          0.12208
+        ],
+        "tpot_ms": [
+          -0.76268,
+          -0.47442
+        ],
+        "e2e_ms": [
+          -0.72018,
+          -0.43233
+        ]
+      },
+      "matching_outputs_of_8": {
+        "updated-one": 3,
+        "updated-two": 5
+      }
+    }
+  },
+  "workload": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tensor_parallel_size": 4,
+    "concurrency": 1,
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "prefix_tokens": 90000,
+    "prefix_seed": 42,
+    "suffix_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "token_id_range": [
+      16,
+      120000
+    ],
+    "warmup": {
+      "smoke_max_tokens": 512,
+      "reasoning_effort": 1,
+      "prefix_output_tokens": 1,
+      "target_shape_suffix_seed": 999,
+      "target_shape_output_tokens": 1500
+    },
+    "request_options": {
+      "ignore_eos": true,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "checkpoint_sha": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "aiter_sha": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+    "client_sha256": "f880852fd8ea3c0e4b045697696003f25408ebe46e1146c3523e1d4ee8f47094",
+    "hardware": "4 x AMD Instinct MI308X (gfx942)",
+    "ptl": "Enabled / VECTOR,F8",
+    "cached_tokens": 89984,
+    "kv_cache": "BF16",
+    "index_cache": "FP8",
+    "routed_experts": "Online per-channel FP8 (ptpc_fp8)",
+    "speculative_decoding": false,
+    "max_model_len": 102400,
+    "max_num_seqs": 64,
+    "block_size": 16,
+    "max_num_batched_tokens": 8192,
+    "prefill_chunk_tokens": 8192,
+    "state_checkpoint_interval_tokens": 90000,
+    "state_checkpoint_demand": true,
+    "capture_sizes": [
+      1
+    ],
+    "gpu_memory_utilization": 0.85,
+    "server_image": "rocm/atom-dev@sha256:49a13c57087eaf7c544376048b357214989cd6205faa4591e741297e22f70f64",
+    "server_image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+    "flydsl": "0.6.0",
+    "rocm": "7.2.4",
+    "torch": "2.10.0",
+    "triton": "3.9"
+  },
+  "measurement": {
+    "ttft": "request start to first nonempty content or reasoning delta",
+    "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+    "e2e": "request start through SSE [DONE]",
+    "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings",
+    "aggregation": "P50 latency per start. Throughput is 12000 output tokens divided by elapsed seconds from the first request start to the last response end, including TTFT.",
+    "selection": "All eight requests count. Exclude an entire start if any latency population CV exceeds 5% or any adjacent streamed content gap exceeds 100 ms.",
+    "comparison": "Use the arithmetic mean of both main starts for each metric. Signed changes are 100 * (candidate / mean - 1). Each range shows the two observed comparisons.",
+    "clocks": "Seconds relative to the first timed request in each run. Request offsets use the monotonic clock. PTL samples use wall time.",
+    "main_order": [
+      "updated-one",
+      "updated-two"
+    ],
+    "pooled_rate": "Sum of output tokens divided by the sum of timed window lengths over every completed start for that build, including those that failed stability checks."
+  },
+  "checks": {
+    "total_runs": 9,
+    "stable_runs": 5,
+    "timed_requests": 72,
+    "ptl_snapshots": 1164,
+    "timed_snapshots": 352,
+    "coverage": "Each snapshot covers the same four selected GPUs. Slots 0 through 3 are anonymized. No foreign process was observed on those GPUs. Other GPUs on the host may have been in use.",
+    "cleanup": "All nine starts released their service ports, test processes and GPU allocations.",
+    "gsm8k": "Pending for these revisions. Synthetic output hash matches measure exact agreement only.",
+    "kernel_coverage": "No new profiler traces were recorded for these timed comparisons."
+  },
+  "weekly_source": false,
+  "all_completed_windows": {
+    "main": {
+      "starts": 2,
+      "qualifying_starts": 2,
+      "requests": 16,
+      "output_tokens": 24000,
+      "duration_s": 173.029806773,
+      "output_tokens_per_s": 138.70442583
+    },
+    "4384": {
+      "starts": 2,
+      "qualifying_starts": 1,
+      "requests": 16,
+      "output_tokens": 24000,
+      "duration_s": 175.700634085,
+      "output_tokens_per_s": 136.5959783
+    },
+    "4385": {
+      "starts": 2,
+      "qualifying_starts": 1,
+      "requests": 16,
+      "output_tokens": 24000,
+      "duration_s": 178.610538262,
+      "output_tokens_per_s": 134.37057093
+    },
+    "4386": {
+      "starts": 3,
+      "qualifying_starts": 1,
+      "requests": 24,
+      "output_tokens": 36000,
+      "duration_s": 271.299739137,
+      "output_tokens_per_s": 132.6945618
+    }
+  }
+}
