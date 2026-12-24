@@ -1,0 +1,6502 @@
+{
+  "scope": "One separately profiled GSM8K prompt on native ATOM, C1, TP4.",
+  "atom_commit": "8976ab954196d64463109ceda2878f614bf7fcc3",
+  "aiter_commit": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+  "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "profile_receipt_sha256": "be004a023b4ddaf5c168b529a10dac650562b7b89fba761898bf82dd5f8d7e4a",
+  "settings_sha256": "6367e206bdb4b7e6e7ff09bae0f27f55debf16f24a3d9fbc87035dca7443f3e3",
+  "doc_id": 0,
+  "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+  "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+  "protocol": {
+    "until": [
+      "Question:",
+      "</s>",
+      "<|im_end|>"
+    ],
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_gen_toks": 256
+  },
+  "usage": {
+    "prompt_tokens": 551,
+    "completion_tokens": 58,
+    "total_tokens": 609,
+    "ttft_s": 1.2078,
+    "tpot_s": 0.0076,
+    "latency_s": 1.6441
+  },
+  "fusion_kernel": "qknr_kernel",
+  "fused_all_40_layers_on_all_decode_steps": true,
+  "prefill_fusion_free": true,
+  "ranks": [
+    {
+      "rank": 0,
+      "trace_file": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_165614_281.pt.trace.json.gz",
+      "trace_sha256": "71b29c67fdf4a43abf3b9cbee9df3cf6674b0c505a68ec2b7395555666648813",
+      "prefill": {
+        "steps": 1,
+        "fusion_calls": 0,
+        "min_calls_per_step": 0,
+        "max_calls_per_step": 0
+      },
+      "decode": {
+        "steps": 58,
+        "fusion_calls": 2320,
+        "min_calls_per_step": 40,
+        "max_calls_per_step": 40
+      },
+      "outside_forward_fusion_calls": 0,
+      "forwards": [
+        {
+          "phase": "prefill",
+          "annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "scope_start_us": 7274346343747.527,
+          "scope_duration_us": 922760.393,
+          "launch_correlations": [
+            25,
+            28,
+            45,
+            56,
+            60,
+            61,
+            65,
+            68,
+            81,
+            96,
+            106,
+            113,
+            115,
+            118,
+            119,
+            124,
+            127,
+            130,
+            141,
+            148,
+            150,
+            152,
+            172,
+            180,
+            181,
+            182,
+            183,
+            189,
+            191,
+            193,
+            194,
+            195,
+            203,
+            204,
+            208,
+            216,
+            217,
+            219,
+            233,
+            243,
+            250,
+            252,
+            255,
+            266,
+            273,
+            275,
+            278,
+            289,
+            296,
+            298,
+            301,
+            312,
+            319,
+            321,
+            324,
+            335,
+            342,
+            344,
+            347,
+            358,
+            365,
+            367,
+            369,
+            387,
+            395,
+            396,
+            397,
+            398,
+            404,
+            406,
+            408,
+            409,
+            410,
+            411,
+            415,
+            423,
+            424,
+            426,
+            440,
+            450,
+            457,
+            459,
+            462,
+            473,
+            480,
+            482,
+            485,
+            496,
+            503,
+            505,
+            508,
+            519,
+            526,
+            528,
+            531,
+            542,
+            549,
+            551,
+            554,
+            565,
+            572,
+            574,
+            577,
+            578,
+            583,
+            586,
+            588,
+            604,
+            612,
+            613,
+            614,
+            615,
+            621,
+            623,
+            625,
+            626,
+            627,
+            628,
+            632,
+            640,
+            641,
+            643,
+            657,
+            667,
+            674,
+            676,
+            679,
+            690,
+            697,
+            699,
+            702,
+            713,
+            720,
+            722,
+            725,
+            736,
+            743,
+            745,
+            748,
+            759,
+            766,
+            768,
+            771,
+            782,
+            789,
+            791,
+            795,
+            798,
+            799,
+            800,
+            801,
+            823,
+            831,
+            836,
+            837,
+            838,
+            844,
+            845,
+            857,
+            858,
+            859,
+            861,
+            862,
+            864,
+            866,
+            867,
+            875,
+            876,
+            880,
+            890,
+            895,
+            896,
+            897,
+            899,
+            906,
+            922,
+            935,
+            945,
+            952,
+            957,
+            961,
+            962,
+            964,
+            966,
+            969,
+            972,
+            973,
+            978,
+            985,
+            986,
+            988,
+            990,
+            991,
+            992,
+            994,
+            997,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1012,
+            1022,
+            1029,
+            1034,
+            1038,
+            1039,
+            1040,
+            1042,
+            1045,
+            1048,
+            1049,
+            1053,
+            1054,
+            1056,
+            1058,
+            1059,
+            1060,
+            1062,
+            1065,
+            1068,
+            1069,
+            1070,
+            1071,
+            1072,
+            1073,
+            1080,
+            1090,
+            1097,
+            1102,
+            1106,
+            1107,
+            1108,
+            1110,
+            1113,
+            1116,
+            1117,
+            1121,
+            1122,
+            1124,
+            1126,
+            1127,
+            1128,
+            1130,
+            1133,
+            1136,
+            1137,
+            1138,
+            1139,
+            1140,
+            1141,
+            1148,
+            1158,
+            1165,
+            1170,
+            1174,
+            1175,
+            1176,
+            1178,
+            1181,
+            1184,
+            1185,
+            1189,
+            1190,
+            1192,
+            1194,
+            1195,
+            1196,
+            1198,
+            1201,
+            1204,
+            1205,
+            1206,
+            1207,
+            1208,
+            1209,
+            1211,
+            1212,
+            1219,
+            1220,
+            1224,
+            1232,
+            1233,
+            1236,
+            1237,
+            1244,
+            1257,
+            1267,
+            1274,
+            1279,
+            1283,
+            1284,
+            1285,
+            1287,
+            1290,
+            1293,
+            1294,
+            1298,
+            1299,
+            1301,
+            1303,
+            1304,
+            1305,
+            1307,
+            1310,
+            1313,
+            1314,
+            1315,
+            1316,
+            1317,
+            1318,
+            1325,
+            1335,
+            1342,
+            1347,
+            1351,
+            1352,
+            1353,
+            1355,
+            1358,
+            1361,
+            1362,
+            1366,
+            1367,
+            1369,
+            1371,
+            1372,
+            1373,
+            1375,
+            1378,
+            1381,
+            1382,
+            1383,
+            1384,
+            1385,
+            1386,
+            1393,
+            1403,
+            1410,
+            1415,
+            1419,
+            1420,
+            1421,
+            1423,
+            1426,
+            1429,
+            1430,
+            1434,
+            1435,
+            1437,
+            1439,
+            1440,
+            1441,
+            1443,
+            1446,
+            1449,
+            1450,
+            1451,
+            1452,
+            1453,
+            1454,
+            1461,
+            1471,
+            1478,
+            1483,
+            1487,
+            1488,
+            1489,
+            1491,
+            1494,
+            1497,
+            1498,
+            1502,
+            1503,
+            1505,
+            1507,
+            1508,
+            1509,
+            1511,
+            1514,
+            1517,
+            1518,
+            1519,
+            1520,
+            1521,
+            1522,
+            1524,
+            1525,
+            1526,
+            1530,
+            1540,
+            1541,
+            1544,
+            1545,
+            1552,
+            1565,
+            1575,
+            1582,
+            1587,
+            1591,
+            1592,
+            1593,
+            1595,
+            1598,
+            1601,
+            1602,
+            1606,
+            1607,
+            1609,
+            1611,
+            1612,
+            1613,
+            1615,
+            1618,
+            1621,
+            1622,
+            1623,
+            1624,
+            1625,
+            1626,
+            1633,
+            1643,
+            1650,
+            1655,
+            1659,
+            1660,
+            1661,
+            1663,
+            1666,
+            1669,
+            1670,
+            1674,
+            1675,
+            1677,
+            1679,
+            1680,
+            1681,
+            1683,
+            1686,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693,
+            1694,
+            1701,
+            1711,
+            1718,
+            1723,
+            1727,
+            1728,
+            1729,
+            1731,
+            1734,
+            1737,
+            1738,
+            1742,
+            1743,
+            1745,
+            1747,
+            1748,
+            1749,
+            1751,
+            1754,
+            1757,
+            1758,
+            1759,
+            1760,
+            1761,
+            1762,
+            1769,
+            1779,
+            1786,
+            1791,
+            1795,
+            1796,
+            1797,
+            1799,
+            1802,
+            1805,
+            1806,
+            1810,
+            1811,
+            1813,
+            1815,
+            1816,
+            1817,
+            1819,
+            1822,
+            1825,
+            1826,
+            1827,
+            1828,
+            1829,
+            1830,
+            1832,
+            1833,
+            1834,
+            1838,
+            1846,
+            1847,
+            1850,
+            1851,
+            1858,
+            1871,
+            1881,
+            1888,
+            1893,
+            1897,
+            1898,
+            1899,
+            1901,
+            1904,
+            1907,
+            1908,
+            1912,
+            1913,
+            1915,
+            1917,
+            1918,
+            1919,
+            1921,
+            1924,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1932,
+            1939,
+            1949,
+            1956,
+            1961,
+            1965,
+            1966,
+            1967,
+            1969,
+            1972,
+            1975,
+            1976,
+            1980,
+            1981,
+            1983,
+            1985,
+            1986,
+            1987,
+            1989,
+            1992,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2007,
+            2017,
+            2024,
+            2029,
+            2033,
+            2034,
+            2035,
+            2037,
+            2040,
+            2043,
+            2044,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2055,
+            2057,
+            2060,
+            2063,
+            2064,
+            2065,
+            2066,
+            2067,
+            2068,
+            2075,
+            2085,
+            2092,
+            2097,
+            2101,
+            2102,
+            2103,
+            2105,
+            2108,
+            2111,
+            2112,
+            2116,
+            2117,
+            2119,
+            2121,
+            2122,
+            2123,
+            2125,
+            2128,
+            2131,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2138,
+            2139,
+            2140,
+            2144,
+            2152,
+            2153,
+            2156,
+            2157,
+            2164,
+            2177,
+            2187,
+            2194,
+            2199,
+            2203,
+            2204,
+            2205,
+            2207,
+            2210,
+            2213,
+            2214,
+            2218,
+            2219,
+            2221,
+            2223,
+            2224,
+            2225,
+            2227,
+            2230,
+            2233,
+            2234,
+            2235,
+            2236,
+            2237,
+            2238,
+            2245,
+            2255,
+            2262,
+            2267,
+            2271,
+            2272,
+            2273,
+            2275,
+            2278,
+            2281,
+            2282,
+            2286,
+            2287,
+            2289,
+            2291,
+            2292,
+            2293,
+            2295,
+            2298,
+            2301,
+            2302,
+            2303,
+            2304,
+            2305,
+            2306,
+            2313,
+            2323,
+            2330,
+            2335,
+            2339,
+            2340,
+            2341,
+            2343,
+            2346,
+            2349,
+            2350,
+            2354,
+            2355,
+            2357,
+            2359,
+            2360,
+            2361,
+            2363,
+            2366,
+            2369,
+            2370,
+            2371,
+            2372,
+            2373,
+            2379,
+            2381,
+            2387,
+            2397,
+            2409,
+            2422,
+            2428,
+            2438,
+            2443,
+            2450,
+            2455,
+            2459,
+            2460,
+            2461,
+            2462,
+            2472,
+            2475,
+            2478,
+            2479,
+            2481,
+            2482,
+            2483,
+            2484,
+            2485,
+            2487,
+            2488,
+            2489
+          ],
+          "gpu_kernels": 1210,
+          "fusion_calls": 0,
+          "fusion_kernel_names": [],
+          "rope_window_calls": 41
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347540720.492,
+          "scope_duration_us": 789.696,
+          "launch_correlations": [
+            2536
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347545183.79,
+          "scope_duration_us": 720.729,
+          "launch_correlations": [
+            2575
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347575330.443,
+          "scope_duration_us": 454.646,
+          "launch_correlations": [
+            2613
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347582427.32,
+          "scope_duration_us": 432.41,
+          "launch_correlations": [
+            2651
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347589712.841,
+          "scope_duration_us": 426.21,
+          "launch_correlations": [
+            2689
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347596931.629,
+          "scope_duration_us": 409.926,
+          "launch_correlations": [
+            2727
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347604129.774,
+          "scope_duration_us": 414.902,
+          "launch_correlations": [
+            2765
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347611449.423,
+          "scope_duration_us": 415.003,
+          "launch_correlations": [
+            2803
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347618700.165,
+          "scope_duration_us": 414.619,
+          "launch_correlations": [
+            2841
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347625989.759,
+          "scope_duration_us": 413.468,
+          "launch_correlations": [
+            2879
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347633261.921,
+          "scope_duration_us": 422.767,
+          "launch_correlations": [
+            2917
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347640551.93,
+          "scope_duration_us": 427.062,
+          "launch_correlations": [
+            2955
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347647774.679,
+          "scope_duration_us": 415.165,
+          "launch_correlations": [
+            2993
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347655046.953,
+          "scope_duration_us": 408.005,
+          "launch_correlations": [
+            3031
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347662295.435,
+          "scope_duration_us": 423.276,
+          "launch_correlations": [
+            3069
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347669549.525,
+          "scope_duration_us": 419.295,
+          "launch_correlations": [
+            3107
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347676822.081,
+          "scope_duration_us": 415.437,
+          "launch_correlations": [
+            3145
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347684099.081,
+          "scope_duration_us": 409.939,
+          "launch_correlations": [
+            3183
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347691404.717,
+          "scope_duration_us": 421.744,
+          "launch_correlations": [
+            3221
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347698539.352,
+          "scope_duration_us": 419.586,
+          "launch_correlations": [
+            3259
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347705784.777,
+          "scope_duration_us": 405.922,
+          "launch_correlations": [
+            3297
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347712985.286,
+          "scope_duration_us": 411.061,
+          "launch_correlations": [
+            3335
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347720244.354,
+          "scope_duration_us": 412.428,
+          "launch_correlations": [
+            3373
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347727393.011,
+          "scope_duration_us": 421.252,
+          "launch_correlations": [
+            3411
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347734596.253,
+          "scope_duration_us": 426.927,
+          "launch_correlations": [
+            3449
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347741824.741,
+          "scope_duration_us": 412.634,
+          "launch_correlations": [
+            3487
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347748974.555,
+          "scope_duration_us": 418.092,
+          "launch_correlations": [
+            3525
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347756188.326,
+          "scope_duration_us": 417.222,
+          "launch_correlations": [
+            3563
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347763366.274,
+          "scope_duration_us": 421.963,
+          "launch_correlations": [
+            3601
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347770584.772,
+          "scope_duration_us": 424.322,
+          "launch_correlations": [
+            3639
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347777796.149,
+          "scope_duration_us": 414.598,
+          "launch_correlations": [
+            3677
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347785019.702,
+          "scope_duration_us": 412.801,
+          "launch_correlations": [
+            3715
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347792292.766,
+          "scope_duration_us": 426.292,
+          "launch_correlations": [
+            3753
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347799470.46,
+          "scope_duration_us": 430.031,
+          "launch_correlations": [
+            3791
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347806697.117,
+          "scope_duration_us": 411.622,
+          "launch_correlations": [
+            3829
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347813939.305,
+          "scope_duration_us": 431.925,
+          "launch_correlations": [
+            3867
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347821221.386,
+          "scope_duration_us": 418.752,
+          "launch_correlations": [
+            3905
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347828420.544,
+          "scope_duration_us": 479.757,
+          "launch_correlations": [
+            3943
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347835629.775,
+          "scope_duration_us": 431.875,
+          "launch_correlations": [
+            3981
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347842892.772,
+          "scope_duration_us": 437.52,
+          "launch_correlations": [
+            4019
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347850089.057,
+          "scope_duration_us": 421.608,
+          "launch_correlations": [
+            4057
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347857314.09,
+          "scope_duration_us": 452.678,
+          "launch_correlations": [
+            4095
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347864551.288,
+          "scope_duration_us": 430.708,
+          "launch_correlations": [
+            4133
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347871846.437,
+          "scope_duration_us": 408.111,
+          "launch_correlations": [
+            4171
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347879081.081,
+          "scope_duration_us": 419.345,
+          "launch_correlations": [
+            4209
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347886331.09,
+          "scope_duration_us": 432.439,
+          "launch_correlations": [
+            4247
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347893648.048,
+          "scope_duration_us": 458.003,
+          "launch_correlations": [
+            4285
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347900905.191,
+          "scope_duration_us": 422.712,
+          "launch_correlations": [
+            4323
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347908156.876,
+          "scope_duration_us": 476.666,
+          "launch_correlations": [
+            4361
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347915417.999,
+          "scope_duration_us": 431.62,
+          "launch_correlations": [
+            4399
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347922694.323,
+          "scope_duration_us": 424.205,
+          "launch_correlations": [
+            4437
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347929961.434,
+          "scope_duration_us": 422.448,
+          "launch_correlations": [
+            4475
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347937257.68,
+          "scope_duration_us": 424.911,
+          "launch_correlations": [
+            4513
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347944552.729,
+          "scope_duration_us": 433.805,
+          "launch_correlations": [
+            4551
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347951753.285,
+          "scope_duration_us": 419.662,
+          "launch_correlations": [
+            4589
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347958993.347,
+          "scope_duration_us": 417.459,
+          "launch_correlations": [
+            4627
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347966251.65,
+          "scope_duration_us": 425.223,
+          "launch_correlations": [
+            4665
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347973520.374,
+          "scope_duration_us": 421.22,
+          "launch_correlations": [
+            4703
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "trace_file": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_165614_284.pt.trace.json.gz",
+      "trace_sha256": "d8fc70c9f4f7f0e69512e79d8bde4a00d66a9817f179428b38702827bd80023f",
+      "prefill": {
+        "steps": 1,
+        "fusion_calls": 0,
+        "min_calls_per_step": 0,
+        "max_calls_per_step": 0
+      },
+      "decode": {
+        "steps": 58,
+        "fusion_calls": 2320,
+        "min_calls_per_step": 40,
+        "max_calls_per_step": 40
+      },
+      "outside_forward_fusion_calls": 0,
+      "forwards": [
+        {
+          "phase": "prefill",
+          "annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "scope_start_us": 7274346343748.935,
+          "scope_duration_us": 929223.362,
+          "launch_correlations": [
+            25,
+            28,
+            45,
+            56,
+            60,
+            61,
+            65,
+            68,
+            81,
+            96,
+            106,
+            113,
+            115,
+            118,
+            119,
+            124,
+            127,
+            130,
+            141,
+            148,
+            150,
+            152,
+            172,
+            180,
+            181,
+            182,
+            183,
+            189,
+            191,
+            193,
+            194,
+            195,
+            203,
+            204,
+            208,
+            216,
+            217,
+            219,
+            233,
+            243,
+            250,
+            252,
+            255,
+            266,
+            273,
+            275,
+            278,
+            289,
+            296,
+            298,
+            301,
+            312,
+            319,
+            321,
+            324,
+            335,
+            342,
+            344,
+            347,
+            358,
+            365,
+            367,
+            369,
+            387,
+            395,
+            396,
+            397,
+            398,
+            404,
+            406,
+            408,
+            409,
+            410,
+            411,
+            415,
+            423,
+            424,
+            426,
+            440,
+            450,
+            457,
+            459,
+            462,
+            473,
+            480,
+            482,
+            485,
+            496,
+            503,
+            505,
+            508,
+            519,
+            526,
+            528,
+            531,
+            542,
+            549,
+            551,
+            554,
+            565,
+            572,
+            574,
+            577,
+            578,
+            583,
+            586,
+            588,
+            604,
+            612,
+            613,
+            614,
+            615,
+            621,
+            623,
+            625,
+            626,
+            627,
+            628,
+            632,
+            640,
+            641,
+            643,
+            657,
+            667,
+            674,
+            676,
+            679,
+            690,
+            697,
+            699,
+            702,
+            713,
+            720,
+            722,
+            725,
+            736,
+            743,
+            745,
+            748,
+            759,
+            766,
+            768,
+            771,
+            782,
+            789,
+            791,
+            795,
+            798,
+            799,
+            800,
+            801,
+            823,
+            831,
+            836,
+            837,
+            838,
+            844,
+            845,
+            857,
+            858,
+            859,
+            861,
+            862,
+            864,
+            866,
+            867,
+            875,
+            876,
+            880,
+            890,
+            895,
+            896,
+            897,
+            899,
+            906,
+            922,
+            935,
+            945,
+            952,
+            957,
+            961,
+            962,
+            964,
+            966,
+            969,
+            972,
+            973,
+            978,
+            985,
+            986,
+            988,
+            990,
+            991,
+            992,
+            994,
+            997,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1012,
+            1022,
+            1029,
+            1034,
+            1038,
+            1039,
+            1040,
+            1042,
+            1045,
+            1048,
+            1049,
+            1053,
+            1054,
+            1056,
+            1058,
+            1059,
+            1060,
+            1062,
+            1065,
+            1068,
+            1069,
+            1070,
+            1071,
+            1072,
+            1073,
+            1080,
+            1090,
+            1097,
+            1102,
+            1106,
+            1107,
+            1108,
+            1110,
+            1113,
+            1116,
+            1117,
+            1121,
+            1122,
+            1124,
+            1126,
+            1127,
+            1128,
+            1130,
+            1133,
+            1136,
+            1137,
+            1138,
+            1139,
+            1140,
+            1141,
+            1148,
+            1158,
+            1165,
+            1170,
+            1174,
+            1175,
+            1176,
+            1178,
+            1181,
+            1184,
+            1185,
+            1189,
+            1190,
+            1192,
+            1194,
+            1195,
+            1196,
+            1198,
+            1201,
+            1204,
+            1205,
+            1206,
+            1207,
+            1208,
+            1209,
+            1211,
+            1212,
+            1219,
+            1220,
+            1224,
+            1232,
+            1233,
+            1236,
+            1237,
+            1244,
+            1257,
+            1267,
+            1274,
+            1279,
+            1283,
+            1284,
+            1285,
+            1287,
+            1290,
+            1293,
+            1294,
+            1298,
+            1299,
+            1301,
+            1303,
+            1304,
+            1305,
+            1307,
+            1310,
+            1313,
+            1314,
+            1315,
+            1316,
+            1317,
+            1318,
+            1325,
+            1335,
+            1342,
+            1347,
+            1351,
+            1352,
+            1353,
+            1355,
+            1358,
+            1361,
+            1362,
+            1366,
+            1367,
+            1369,
+            1371,
+            1372,
+            1373,
+            1375,
+            1378,
+            1381,
+            1382,
+            1383,
+            1384,
+            1385,
+            1386,
+            1393,
+            1403,
+            1410,
+            1415,
+            1419,
+            1420,
+            1421,
+            1423,
+            1426,
+            1429,
+            1430,
+            1434,
+            1435,
+            1437,
+            1439,
+            1440,
+            1441,
+            1443,
+            1446,
+            1449,
+            1450,
+            1451,
+            1452,
+            1453,
+            1454,
+            1461,
+            1471,
+            1478,
+            1483,
+            1487,
+            1488,
+            1489,
+            1491,
+            1494,
+            1497,
+            1498,
+            1502,
+            1503,
+            1505,
+            1507,
+            1508,
+            1509,
+            1511,
+            1514,
+            1517,
+            1518,
+            1519,
+            1520,
+            1521,
+            1522,
+            1524,
+            1525,
+            1526,
+            1530,
+            1540,
+            1541,
+            1544,
+            1545,
+            1552,
+            1565,
+            1575,
+            1582,
+            1587,
+            1591,
+            1592,
+            1593,
+            1595,
+            1598,
+            1601,
+            1602,
+            1606,
+            1607,
+            1609,
+            1611,
+            1612,
+            1613,
+            1615,
+            1618,
+            1621,
+            1622,
+            1623,
+            1624,
+            1625,
+            1626,
+            1633,
+            1643,
+            1650,
+            1655,
+            1659,
+            1660,
+            1661,
+            1663,
+            1666,
+            1669,
+            1670,
+            1674,
+            1675,
+            1677,
+            1679,
+            1680,
+            1681,
+            1683,
+            1686,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693,
+            1694,
+            1701,
+            1711,
+            1718,
+            1723,
+            1727,
+            1728,
+            1729,
+            1731,
+            1734,
+            1737,
+            1738,
+            1742,
+            1743,
+            1745,
+            1747,
+            1748,
+            1749,
+            1751,
+            1754,
+            1757,
+            1758,
+            1759,
+            1760,
+            1761,
+            1762,
+            1769,
+            1779,
+            1786,
+            1791,
+            1795,
+            1796,
+            1797,
+            1799,
+            1802,
+            1805,
+            1806,
+            1810,
+            1811,
+            1813,
+            1815,
+            1816,
+            1817,
+            1819,
+            1822,
+            1825,
+            1826,
+            1827,
+            1828,
+            1829,
+            1830,
+            1832,
+            1833,
+            1834,
+            1838,
+            1846,
+            1847,
+            1850,
+            1851,
+            1858,
+            1871,
+            1881,
+            1888,
+            1893,
+            1897,
+            1898,
+            1899,
+            1901,
+            1904,
+            1907,
+            1908,
+            1912,
+            1913,
+            1915,
+            1917,
+            1918,
+            1919,
+            1921,
+            1924,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1932,
+            1939,
+            1949,
+            1956,
+            1961,
+            1965,
+            1966,
+            1967,
+            1969,
+            1972,
+            1975,
+            1976,
+            1980,
+            1981,
+            1983,
+            1985,
+            1986,
+            1987,
+            1989,
+            1992,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2007,
+            2017,
+            2024,
+            2029,
+            2033,
+            2034,
+            2035,
+            2037,
+            2040,
+            2043,
+            2044,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2055,
+            2057,
+            2060,
+            2063,
+            2064,
+            2065,
+            2066,
+            2067,
+            2068,
+            2075,
+            2085,
+            2092,
+            2097,
+            2101,
+            2102,
+            2103,
+            2105,
+            2108,
+            2111,
+            2112,
+            2116,
+            2117,
+            2119,
+            2121,
+            2122,
+            2123,
+            2125,
+            2128,
+            2131,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2138,
+            2139,
+            2140,
+            2144,
+            2152,
+            2153,
+            2156,
+            2157,
+            2164,
+            2177,
+            2187,
+            2194,
+            2199,
+            2203,
+            2204,
+            2205,
+            2207,
+            2210,
+            2213,
+            2214,
+            2218,
+            2219,
+            2221,
+            2223,
+            2224,
+            2225,
+            2227,
+            2230,
+            2233,
+            2234,
+            2235,
+            2236,
+            2237,
+            2238,
+            2245,
+            2255,
+            2262,
+            2267,
+            2271,
+            2272,
+            2273,
+            2275,
+            2278,
+            2281,
+            2282,
+            2286,
+            2287,
+            2289,
+            2291,
+            2292,
+            2293,
+            2295,
+            2298,
+            2301,
+            2302,
+            2303,
+            2304,
+            2305,
+            2306,
+            2313,
+            2323,
+            2330,
+            2335,
+            2339,
+            2340,
+            2341,
+            2343,
+            2346,
+            2349,
+            2350,
+            2354,
+            2355,
+            2357,
+            2359,
+            2360,
+            2361,
+            2363,
+            2366,
+            2369,
+            2370,
+            2371,
+            2372,
+            2373,
+            2379,
+            2381,
+            2387,
+            2397,
+            2409,
+            2422,
+            2428,
+            2438,
+            2443,
+            2450,
+            2455,
+            2459,
+            2460,
+            2461,
+            2462,
+            2472,
+            2475,
+            2478,
+            2479,
+            2481,
+            2482,
+            2483,
+            2484,
+            2485,
+            2487,
+            2488,
+            2489
+          ],
+          "gpu_kernels": 1210,
+          "fusion_calls": 0,
+          "fusion_kernel_names": [],
+          "rope_window_calls": 41
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347545246.668,
+          "scope_duration_us": 782.337,
+          "launch_correlations": [
+            2536
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347548979.561,
+          "scope_duration_us": 730.377,
+          "launch_correlations": [
+            2575
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347575374.602,
+          "scope_duration_us": 459.102,
+          "launch_correlations": [
+            2613
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347582439.786,
+          "scope_duration_us": 439.156,
+          "launch_correlations": [
+            2651
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347589719.659,
+          "scope_duration_us": 434.887,
+          "launch_correlations": [
+            2689
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347596907.855,
+          "scope_duration_us": 417.829,
+          "launch_correlations": [
+            2727
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347604142.074,
+          "scope_duration_us": 428.114,
+          "launch_correlations": [
+            2765
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347611467.613,
+          "scope_duration_us": 426.874,
+          "launch_correlations": [
+            2803
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347618710.969,
+          "scope_duration_us": 428.294,
+          "launch_correlations": [
+            2841
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347625994.141,
+          "scope_duration_us": 417.083,
+          "launch_correlations": [
+            2879
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347633253.723,
+          "scope_duration_us": 431.376,
+          "launch_correlations": [
+            2917
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347640552.102,
+          "scope_duration_us": 425.837,
+          "launch_correlations": [
+            2955
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347647801.57,
+          "scope_duration_us": 426.447,
+          "launch_correlations": [
+            2993
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347655072.254,
+          "scope_duration_us": 422.681,
+          "launch_correlations": [
+            3031
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347662309.435,
+          "scope_duration_us": 432.571,
+          "launch_correlations": [
+            3069
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347669568.739,
+          "scope_duration_us": 425.376,
+          "launch_correlations": [
+            3107
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347676837.214,
+          "scope_duration_us": 425.562,
+          "launch_correlations": [
+            3145
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347684104.848,
+          "scope_duration_us": 418.463,
+          "launch_correlations": [
+            3183
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347691416.215,
+          "scope_duration_us": 433.916,
+          "launch_correlations": [
+            3221
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347698566.764,
+          "scope_duration_us": 432.149,
+          "launch_correlations": [
+            3259
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347705774.882,
+          "scope_duration_us": 427.561,
+          "launch_correlations": [
+            3297
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347712975.118,
+          "scope_duration_us": 419.964,
+          "launch_correlations": [
+            3335
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347720238.978,
+          "scope_duration_us": 428.236,
+          "launch_correlations": [
+            3373
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347727397.298,
+          "scope_duration_us": 433.608,
+          "launch_correlations": [
+            3411
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347734597.41,
+          "scope_duration_us": 441.082,
+          "launch_correlations": [
+            3449
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347741836.094,
+          "scope_duration_us": 423.074,
+          "launch_correlations": [
+            3487
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347748992.158,
+          "scope_duration_us": 434.629,
+          "launch_correlations": [
+            3525
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347756169.095,
+          "scope_duration_us": 429.072,
+          "launch_correlations": [
+            3563
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347763378.767,
+          "scope_duration_us": 437.263,
+          "launch_correlations": [
+            3601
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347770582.363,
+          "scope_duration_us": 421.36,
+          "launch_correlations": [
+            3639
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347777806.13,
+          "scope_duration_us": 432.058,
+          "launch_correlations": [
+            3677
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347785025.8,
+          "scope_duration_us": 427.416,
+          "launch_correlations": [
+            3715
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347792314.634,
+          "scope_duration_us": 444.255,
+          "launch_correlations": [
+            3753
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347799478.864,
+          "scope_duration_us": 433.831,
+          "launch_correlations": [
+            3791
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347806703.783,
+          "scope_duration_us": 431.411,
+          "launch_correlations": [
+            3829
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347813956.815,
+          "scope_duration_us": 438.115,
+          "launch_correlations": [
+            3867
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347821231.38,
+          "scope_duration_us": 428.343,
+          "launch_correlations": [
+            3905
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347828423.585,
+          "scope_duration_us": 454.792,
+          "launch_correlations": [
+            3943
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347835651.612,
+          "scope_duration_us": 436.255,
+          "launch_correlations": [
+            3981
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347842928.651,
+          "scope_duration_us": 426.831,
+          "launch_correlations": [
+            4019
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347850121.587,
+          "scope_duration_us": 433.276,
+          "launch_correlations": [
+            4057
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347857329.217,
+          "scope_duration_us": 436.132,
+          "launch_correlations": [
+            4095
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347864558.36,
+          "scope_duration_us": 443.51,
+          "launch_correlations": [
+            4133
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347871870.306,
+          "scope_duration_us": 424.284,
+          "launch_correlations": [
+            4171
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347879125.024,
+          "scope_duration_us": 437.818,
+          "launch_correlations": [
+            4209
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347886341.533,
+          "scope_duration_us": 439.139,
+          "launch_correlations": [
+            4247
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347893662.868,
+          "scope_duration_us": 461.984,
+          "launch_correlations": [
+            4285
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347900898.405,
+          "scope_duration_us": 426.284,
+          "launch_correlations": [
+            4323
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347908165.771,
+          "scope_duration_us": 462.061,
+          "launch_correlations": [
+            4361
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347915447.901,
+          "scope_duration_us": 435.303,
+          "launch_correlations": [
+            4399
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347922710.667,
+          "scope_duration_us": 435.569,
+          "launch_correlations": [
+            4437
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347929982.213,
+          "scope_duration_us": 428.328,
+          "launch_correlations": [
+            4475
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347937276.115,
+          "scope_duration_us": 449.667,
+          "launch_correlations": [
+            4513
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347944557.089,
+          "scope_duration_us": 442.051,
+          "launch_correlations": [
+            4551
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347951757.201,
+          "scope_duration_us": 439.806,
+          "launch_correlations": [
+            4589
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347959010.782,
+          "scope_duration_us": 433.128,
+          "launch_correlations": [
+            4627
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347966260.061,
+          "scope_duration_us": 447.693,
+          "launch_correlations": [
+            4665
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347973533.406,
+          "scope_duration_us": 440.461,
+          "launch_correlations": [
+            4703
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "trace_file": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_165614_291.pt.trace.json.gz",
+      "trace_sha256": "ce4ff4deb0ed00d2602e56f7955bc2c8439fe40abe39973cd7db7c29dedab18c",
+      "prefill": {
+        "steps": 1,
+        "fusion_calls": 0,
+        "min_calls_per_step": 0,
+        "max_calls_per_step": 0
+      },
+      "decode": {
+        "steps": 58,
+        "fusion_calls": 2320,
+        "min_calls_per_step": 40,
+        "max_calls_per_step": 40
+      },
+      "outside_forward_fusion_calls": 0,
+      "forwards": [
+        {
+          "phase": "prefill",
+          "annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "scope_start_us": 7274346343778.262,
+          "scope_duration_us": 947299.521,
+          "launch_correlations": [
+            25,
+            28,
+            45,
+            56,
+            60,
+            61,
+            65,
+            68,
+            81,
+            96,
+            106,
+            113,
+            115,
+            118,
+            119,
+            124,
+            127,
+            130,
+            141,
+            148,
+            150,
+            152,
+            172,
+            180,
+            181,
+            182,
+            183,
+            189,
+            191,
+            193,
+            194,
+            195,
+            203,
+            204,
+            208,
+            216,
+            217,
+            219,
+            233,
+            243,
+            250,
+            252,
+            255,
+            266,
+            273,
+            275,
+            278,
+            289,
+            296,
+            298,
+            301,
+            312,
+            319,
+            321,
+            324,
+            335,
+            342,
+            344,
+            347,
+            358,
+            365,
+            367,
+            369,
+            387,
+            395,
+            396,
+            397,
+            398,
+            404,
+            406,
+            408,
+            409,
+            410,
+            411,
+            415,
+            423,
+            424,
+            426,
+            440,
+            450,
+            457,
+            459,
+            462,
+            473,
+            480,
+            482,
+            485,
+            496,
+            503,
+            505,
+            508,
+            519,
+            526,
+            528,
+            531,
+            542,
+            549,
+            551,
+            554,
+            565,
+            572,
+            574,
+            577,
+            578,
+            583,
+            586,
+            588,
+            604,
+            612,
+            613,
+            614,
+            615,
+            621,
+            623,
+            625,
+            626,
+            627,
+            628,
+            632,
+            640,
+            641,
+            643,
+            657,
+            667,
+            674,
+            676,
+            679,
+            690,
+            697,
+            699,
+            702,
+            713,
+            720,
+            722,
+            725,
+            736,
+            743,
+            745,
+            748,
+            759,
+            766,
+            768,
+            771,
+            782,
+            789,
+            791,
+            795,
+            798,
+            799,
+            800,
+            801,
+            823,
+            831,
+            836,
+            837,
+            838,
+            844,
+            845,
+            857,
+            858,
+            859,
+            861,
+            862,
+            864,
+            866,
+            867,
+            875,
+            876,
+            880,
+            890,
+            895,
+            896,
+            897,
+            899,
+            906,
+            922,
+            935,
+            945,
+            952,
+            957,
+            961,
+            962,
+            964,
+            966,
+            969,
+            972,
+            973,
+            978,
+            985,
+            986,
+            988,
+            990,
+            991,
+            992,
+            994,
+            997,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1012,
+            1022,
+            1029,
+            1034,
+            1038,
+            1039,
+            1040,
+            1042,
+            1045,
+            1048,
+            1049,
+            1053,
+            1054,
+            1056,
+            1058,
+            1059,
+            1060,
+            1062,
+            1065,
+            1068,
+            1069,
+            1070,
+            1071,
+            1072,
+            1073,
+            1080,
+            1090,
+            1097,
+            1102,
+            1106,
+            1107,
+            1108,
+            1110,
+            1113,
+            1116,
+            1117,
+            1121,
+            1122,
+            1124,
+            1126,
+            1127,
+            1128,
+            1130,
+            1133,
+            1136,
+            1137,
+            1138,
+            1139,
+            1140,
+            1141,
+            1148,
+            1158,
+            1165,
+            1170,
+            1174,
+            1175,
+            1176,
+            1178,
+            1181,
+            1184,
+            1185,
+            1189,
+            1190,
+            1192,
+            1194,
+            1195,
+            1196,
+            1198,
+            1201,
+            1204,
+            1205,
+            1206,
+            1207,
+            1208,
+            1209,
+            1211,
+            1212,
+            1219,
+            1220,
+            1224,
+            1232,
+            1233,
+            1236,
+            1237,
+            1244,
+            1257,
+            1267,
+            1274,
+            1279,
+            1283,
+            1284,
+            1285,
+            1287,
+            1290,
+            1293,
+            1294,
+            1298,
+            1299,
+            1301,
+            1303,
+            1304,
+            1305,
+            1307,
+            1310,
+            1313,
+            1314,
+            1315,
+            1316,
+            1317,
+            1318,
+            1325,
+            1335,
+            1342,
+            1347,
+            1351,
+            1352,
+            1353,
+            1355,
+            1358,
+            1361,
+            1362,
+            1366,
+            1367,
+            1369,
+            1371,
+            1372,
+            1373,
+            1375,
+            1378,
+            1381,
+            1382,
+            1383,
+            1384,
+            1385,
+            1386,
+            1393,
+            1403,
+            1410,
+            1415,
+            1419,
+            1420,
+            1421,
+            1423,
+            1426,
+            1429,
+            1430,
+            1434,
+            1435,
+            1437,
+            1439,
+            1440,
+            1441,
+            1443,
+            1446,
+            1449,
+            1450,
+            1451,
+            1452,
+            1453,
+            1454,
+            1461,
+            1471,
+            1478,
+            1483,
+            1487,
+            1488,
+            1489,
+            1491,
+            1494,
+            1497,
+            1498,
+            1502,
+            1503,
+            1505,
+            1507,
+            1508,
+            1509,
+            1511,
+            1514,
+            1517,
+            1518,
+            1519,
+            1520,
+            1521,
+            1522,
+            1524,
+            1525,
+            1526,
+            1530,
+            1540,
+            1541,
+            1544,
+            1545,
+            1552,
+            1565,
+            1575,
+            1582,
+            1587,
+            1591,
+            1592,
+            1593,
+            1595,
+            1598,
+            1601,
+            1602,
+            1606,
+            1607,
+            1609,
+            1611,
+            1612,
+            1613,
+            1615,
+            1618,
+            1621,
+            1622,
+            1623,
+            1624,
+            1625,
+            1626,
+            1633,
+            1643,
+            1650,
+            1655,
+            1659,
+            1660,
+            1661,
+            1663,
+            1666,
+            1669,
+            1670,
+            1674,
+            1675,
+            1677,
+            1679,
+            1680,
+            1681,
+            1683,
+            1686,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693,
+            1694,
+            1701,
+            1711,
+            1718,
+            1723,
+            1727,
+            1728,
+            1729,
+            1731,
+            1734,
+            1737,
+            1738,
+            1742,
+            1743,
+            1745,
+            1747,
+            1748,
+            1749,
+            1751,
+            1754,
+            1757,
+            1758,
+            1759,
+            1760,
+            1761,
+            1762,
+            1769,
+            1779,
+            1786,
+            1791,
+            1795,
+            1796,
+            1797,
+            1799,
+            1802,
+            1805,
+            1806,
+            1810,
+            1811,
+            1813,
+            1815,
+            1816,
+            1817,
+            1819,
+            1822,
+            1825,
+            1826,
+            1827,
+            1828,
+            1829,
+            1830,
+            1832,
+            1833,
+            1834,
+            1838,
+            1846,
+            1847,
+            1850,
+            1851,
+            1858,
+            1871,
+            1881,
+            1888,
+            1893,
+            1897,
+            1898,
+            1899,
+            1901,
+            1904,
+            1907,
+            1908,
+            1912,
+            1913,
+            1915,
+            1917,
+            1918,
+            1919,
+            1921,
+            1924,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1932,
+            1939,
+            1949,
+            1956,
+            1961,
+            1965,
+            1966,
+            1967,
+            1969,
+            1972,
+            1975,
+            1976,
+            1980,
+            1981,
+            1983,
+            1985,
+            1986,
+            1987,
+            1989,
+            1992,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2007,
+            2017,
+            2024,
+            2029,
+            2033,
+            2034,
+            2035,
+            2037,
+            2040,
+            2043,
+            2044,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2055,
+            2057,
+            2060,
+            2063,
+            2064,
+            2065,
+            2066,
+            2067,
+            2068,
+            2075,
+            2085,
+            2092,
+            2097,
+            2101,
+            2102,
+            2103,
+            2105,
+            2108,
+            2111,
+            2112,
+            2116,
+            2117,
+            2119,
+            2121,
+            2122,
+            2123,
+            2125,
+            2128,
+            2131,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2138,
+            2139,
+            2140,
+            2144,
+            2152,
+            2153,
+            2156,
+            2157,
+            2164,
+            2177,
+            2187,
+            2194,
+            2199,
+            2203,
+            2204,
+            2205,
+            2207,
+            2210,
+            2213,
+            2214,
+            2218,
+            2219,
+            2221,
+            2223,
+            2224,
+            2225,
+            2227,
+            2230,
+            2233,
+            2234,
+            2235,
+            2236,
+            2237,
+            2238,
+            2245,
+            2255,
+            2262,
+            2267,
+            2271,
+            2272,
+            2273,
+            2275,
+            2278,
+            2281,
+            2282,
+            2286,
+            2287,
+            2289,
+            2291,
+            2292,
+            2293,
+            2295,
+            2298,
+            2301,
+            2302,
+            2303,
+            2304,
+            2305,
+            2306,
+            2313,
+            2323,
+            2330,
+            2335,
+            2339,
+            2340,
+            2341,
+            2343,
+            2346,
+            2349,
+            2350,
+            2354,
+            2355,
+            2357,
+            2359,
+            2360,
+            2361,
+            2363,
+            2366,
+            2369,
+            2370,
+            2371,
+            2372,
+            2373,
+            2379,
+            2381,
+            2387,
+            2397,
+            2409,
+            2422,
+            2428,
+            2438,
+            2443,
+            2450,
+            2455,
+            2459,
+            2460,
+            2461,
+            2462,
+            2472,
+            2475,
+            2478,
+            2479,
+            2481,
+            2482,
+            2483,
+            2484,
+            2485,
+            2487,
+            2488,
+            2489
+          ],
+          "gpu_kernels": 1210,
+          "fusion_calls": 0,
+          "fusion_kernel_names": [],
+          "rope_window_calls": 41
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347564816.322,
+          "scope_duration_us": 951.783,
+          "launch_correlations": [
+            2536
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347568812.601,
+          "scope_duration_us": 651.051,
+          "launch_correlations": [
+            2575
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347575369.125,
+          "scope_duration_us": 587.544,
+          "launch_correlations": [
+            2613
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347582434.804,
+          "scope_duration_us": 494.557,
+          "launch_correlations": [
+            2651
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347589706.414,
+          "scope_duration_us": 465.215,
+          "launch_correlations": [
+            2689
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347596901.922,
+          "scope_duration_us": 473.763,
+          "launch_correlations": [
+            2727
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347604126.209,
+          "scope_duration_us": 464.113,
+          "launch_correlations": [
+            2765
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347611446.421,
+          "scope_duration_us": 473.992,
+          "launch_correlations": [
+            2803
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347618720.941,
+          "scope_duration_us": 464.085,
+          "launch_correlations": [
+            2841
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347625987.52,
+          "scope_duration_us": 451.307,
+          "launch_correlations": [
+            2879
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347633252.503,
+          "scope_duration_us": 480.817,
+          "launch_correlations": [
+            2917
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347640539.788,
+          "scope_duration_us": 457.182,
+          "launch_correlations": [
+            2955
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347647774.525,
+          "scope_duration_us": 470.757,
+          "launch_correlations": [
+            2993
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347655062.812,
+          "scope_duration_us": 459.752,
+          "launch_correlations": [
+            3031
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347662323.071,
+          "scope_duration_us": 459.079,
+          "launch_correlations": [
+            3069
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347669570.747,
+          "scope_duration_us": 484.482,
+          "launch_correlations": [
+            3107
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347676843.819,
+          "scope_duration_us": 448.638,
+          "launch_correlations": [
+            3145
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347684118.04,
+          "scope_duration_us": 471.558,
+          "launch_correlations": [
+            3183
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347691405.214,
+          "scope_duration_us": 487.827,
+          "launch_correlations": [
+            3221
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347698554.244,
+          "scope_duration_us": 450.775,
+          "launch_correlations": [
+            3259
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347705781.13,
+          "scope_duration_us": 471.45,
+          "launch_correlations": [
+            3297
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347713000.528,
+          "scope_duration_us": 446.671,
+          "launch_correlations": [
+            3335
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347720246.538,
+          "scope_duration_us": 482.705,
+          "launch_correlations": [
+            3373
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347727398.153,
+          "scope_duration_us": 470.048,
+          "launch_correlations": [
+            3411
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347734590.817,
+          "scope_duration_us": 453.065,
+          "launch_correlations": [
+            3449
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347741815.945,
+          "scope_duration_us": 470.816,
+          "launch_correlations": [
+            3487
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347748969.012,
+          "scope_duration_us": 458.182,
+          "launch_correlations": [
+            3525
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347756156.915,
+          "scope_duration_us": 476.268,
+          "launch_correlations": [
+            3563
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347763353.777,
+          "scope_duration_us": 471.028,
+          "launch_correlations": [
+            3601
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347770574.207,
+          "scope_duration_us": 456.71,
+          "launch_correlations": [
+            3639
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347777806.266,
+          "scope_duration_us": 472.074,
+          "launch_correlations": [
+            3677
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347785018.421,
+          "scope_duration_us": 451.045,
+          "launch_correlations": [
+            3715
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347792286.067,
+          "scope_duration_us": 496.96,
+          "launch_correlations": [
+            3753
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347799473.221,
+          "scope_duration_us": 494.242,
+          "launch_correlations": [
+            3791
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347806705.055,
+          "scope_duration_us": 456.842,
+          "launch_correlations": [
+            3829
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347813951.128,
+          "scope_duration_us": 467.459,
+          "launch_correlations": [
+            3867
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347821215.092,
+          "scope_duration_us": 450.833,
+          "launch_correlations": [
+            3905
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347828411.634,
+          "scope_duration_us": 505.287,
+          "launch_correlations": [
+            3943
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347835637.671,
+          "scope_duration_us": 465.007,
+          "launch_correlations": [
+            3981
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347842877.839,
+          "scope_duration_us": 460.436,
+          "launch_correlations": [
+            4019
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347850089.529,
+          "scope_duration_us": 475.861,
+          "launch_correlations": [
+            4057
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347857332.388,
+          "scope_duration_us": 489.9,
+          "launch_correlations": [
+            4095
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347864573.786,
+          "scope_duration_us": 495.204,
+          "launch_correlations": [
+            4133
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347871839.791,
+          "scope_duration_us": 467.809,
+          "launch_correlations": [
+            4171
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347879112.337,
+          "scope_duration_us": 473.691,
+          "launch_correlations": [
+            4209
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347886334.952,
+          "scope_duration_us": 476.231,
+          "launch_correlations": [
+            4247
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347893658.44,
+          "scope_duration_us": 470.173,
+          "launch_correlations": [
+            4285
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347900943.283,
+          "scope_duration_us": 510.117,
+          "launch_correlations": [
+            4323
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347908174.211,
+          "scope_duration_us": 469.838,
+          "launch_correlations": [
+            4361
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347915448.353,
+          "scope_duration_us": 508.308,
+          "launch_correlations": [
+            4399
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347922717.218,
+          "scope_duration_us": 477.14,
+          "launch_correlations": [
+            4437
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347929978.5,
+          "scope_duration_us": 456.33,
+          "launch_correlations": [
+            4475
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347937281.715,
+          "scope_duration_us": 478.05,
+          "launch_correlations": [
+            4513
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347944544.711,
+          "scope_duration_us": 464.601,
+          "launch_correlations": [
+            4551
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347951768.578,
+          "scope_duration_us": 467.287,
+          "launch_correlations": [
+            4589
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347959017.786,
+          "scope_duration_us": 464.997,
+          "launch_correlations": [
+            4627
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347966299.472,
+          "scope_duration_us": 493.166,
+          "launch_correlations": [
+            4665
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347973540.763,
+          "scope_duration_us": 480.987,
+          "launch_correlations": [
+            4703
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "trace_file": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_165614_293.pt.trace.json.gz",
+      "trace_sha256": "a86d2645e5135635e8477148ca6b5139055893a6209146a4806a68af84f8d834",
+      "prefill": {
+        "steps": 1,
+        "fusion_calls": 0,
+        "min_calls_per_step": 0,
+        "max_calls_per_step": 0
+      },
+      "decode": {
+        "steps": 58,
+        "fusion_calls": 2320,
+        "min_calls_per_step": 40,
+        "max_calls_per_step": 40
+      },
+      "outside_forward_fusion_calls": 0,
+      "forwards": [
+        {
+          "phase": "prefill",
+          "annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+          "scope_start_us": 7274346343778.375,
+          "scope_duration_us": 949640.437,
+          "launch_correlations": [
+            25,
+            28,
+            45,
+            56,
+            60,
+            61,
+            65,
+            68,
+            81,
+            96,
+            106,
+            113,
+            115,
+            118,
+            119,
+            124,
+            127,
+            130,
+            141,
+            148,
+            150,
+            152,
+            172,
+            180,
+            181,
+            182,
+            183,
+            189,
+            191,
+            193,
+            194,
+            195,
+            203,
+            204,
+            208,
+            216,
+            217,
+            219,
+            233,
+            243,
+            250,
+            252,
+            255,
+            266,
+            273,
+            275,
+            278,
+            289,
+            296,
+            298,
+            301,
+            312,
+            319,
+            321,
+            324,
+            335,
+            342,
+            344,
+            347,
+            358,
+            365,
+            367,
+            369,
+            387,
+            395,
+            396,
+            397,
+            398,
+            404,
+            406,
+            408,
+            409,
+            410,
+            411,
+            415,
+            423,
+            424,
+            426,
+            440,
+            450,
+            457,
+            459,
+            462,
+            473,
+            480,
+            482,
+            485,
+            496,
+            503,
+            505,
+            508,
+            519,
+            526,
+            528,
+            531,
+            542,
+            549,
+            551,
+            554,
+            565,
+            572,
+            574,
+            577,
+            578,
+            583,
+            586,
+            588,
+            604,
+            612,
+            613,
+            614,
+            615,
+            621,
+            623,
+            625,
+            626,
+            627,
+            628,
+            632,
+            640,
+            641,
+            643,
+            657,
+            667,
+            674,
+            676,
+            679,
+            690,
+            697,
+            699,
+            702,
+            713,
+            720,
+            722,
+            725,
+            736,
+            743,
+            745,
+            748,
+            759,
+            766,
+            768,
+            771,
+            782,
+            789,
+            791,
+            795,
+            798,
+            799,
+            800,
+            801,
+            823,
+            831,
+            836,
+            837,
+            838,
+            844,
+            845,
+            857,
+            858,
+            859,
+            861,
+            862,
+            864,
+            866,
+            867,
+            875,
+            876,
+            880,
+            890,
+            895,
+            896,
+            897,
+            899,
+            906,
+            922,
+            935,
+            945,
+            952,
+            957,
+            961,
+            962,
+            964,
+            966,
+            969,
+            972,
+            973,
+            978,
+            985,
+            986,
+            988,
+            990,
+            991,
+            992,
+            994,
+            997,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1012,
+            1022,
+            1029,
+            1034,
+            1038,
+            1039,
+            1040,
+            1042,
+            1045,
+            1048,
+            1049,
+            1053,
+            1054,
+            1056,
+            1058,
+            1059,
+            1060,
+            1062,
+            1065,
+            1068,
+            1069,
+            1070,
+            1071,
+            1072,
+            1073,
+            1080,
+            1090,
+            1097,
+            1102,
+            1106,
+            1107,
+            1108,
+            1110,
+            1113,
+            1116,
+            1117,
+            1121,
+            1122,
+            1124,
+            1126,
+            1127,
+            1128,
+            1130,
+            1133,
+            1136,
+            1137,
+            1138,
+            1139,
+            1140,
+            1141,
+            1148,
+            1158,
+            1165,
+            1170,
+            1174,
+            1175,
+            1176,
+            1178,
+            1181,
+            1184,
+            1185,
+            1189,
+            1190,
+            1192,
+            1194,
+            1195,
+            1196,
+            1198,
+            1201,
+            1204,
+            1205,
+            1206,
+            1207,
+            1208,
+            1209,
+            1211,
+            1212,
+            1219,
+            1220,
+            1224,
+            1232,
+            1233,
+            1236,
+            1237,
+            1244,
+            1257,
+            1267,
+            1274,
+            1279,
+            1283,
+            1284,
+            1285,
+            1287,
+            1290,
+            1293,
+            1294,
+            1298,
+            1299,
+            1301,
+            1303,
+            1304,
+            1305,
+            1307,
+            1310,
+            1313,
+            1314,
+            1315,
+            1316,
+            1317,
+            1318,
+            1325,
+            1335,
+            1342,
+            1347,
+            1351,
+            1352,
+            1353,
+            1355,
+            1358,
+            1361,
+            1362,
+            1366,
+            1367,
+            1369,
+            1371,
+            1372,
+            1373,
+            1375,
+            1378,
+            1381,
+            1382,
+            1383,
+            1384,
+            1385,
+            1386,
+            1393,
+            1403,
+            1410,
+            1415,
+            1419,
+            1420,
+            1421,
+            1423,
+            1426,
+            1429,
+            1430,
+            1434,
+            1435,
+            1437,
+            1439,
+            1440,
+            1441,
+            1443,
+            1446,
+            1449,
+            1450,
+            1451,
+            1452,
+            1453,
+            1454,
+            1461,
+            1471,
+            1478,
+            1483,
+            1487,
+            1488,
+            1489,
+            1491,
+            1494,
+            1497,
+            1498,
+            1502,
+            1503,
+            1505,
+            1507,
+            1508,
+            1509,
+            1511,
+            1514,
+            1517,
+            1518,
+            1519,
+            1520,
+            1521,
+            1522,
+            1524,
+            1525,
+            1526,
+            1530,
+            1540,
+            1541,
+            1544,
+            1545,
+            1552,
+            1565,
+            1575,
+            1582,
+            1587,
+            1591,
+            1592,
+            1593,
+            1595,
+            1598,
+            1601,
+            1602,
+            1606,
+            1607,
+            1609,
+            1611,
+            1612,
+            1613,
+            1615,
+            1618,
+            1621,
+            1622,
+            1623,
+            1624,
+            1625,
+            1626,
+            1633,
+            1643,
+            1650,
+            1655,
+            1659,
+            1660,
+            1661,
+            1663,
+            1666,
+            1669,
+            1670,
+            1674,
+            1675,
+            1677,
+            1679,
+            1680,
+            1681,
+            1683,
+            1686,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693,
+            1694,
+            1701,
+            1711,
+            1718,
+            1723,
+            1727,
+            1728,
+            1729,
+            1731,
+            1734,
+            1737,
+            1738,
+            1742,
+            1743,
+            1745,
+            1747,
+            1748,
+            1749,
+            1751,
+            1754,
+            1757,
+            1758,
+            1759,
+            1760,
+            1761,
+            1762,
+            1769,
+            1779,
+            1786,
+            1791,
+            1795,
+            1796,
+            1797,
+            1799,
+            1802,
+            1805,
+            1806,
+            1810,
+            1811,
+            1813,
+            1815,
+            1816,
+            1817,
+            1819,
+            1822,
+            1825,
+            1826,
+            1827,
+            1828,
+            1829,
+            1830,
+            1832,
+            1833,
+            1834,
+            1838,
+            1846,
+            1847,
+            1850,
+            1851,
+            1858,
+            1871,
+            1881,
+            1888,
+            1893,
+            1897,
+            1898,
+            1899,
+            1901,
+            1904,
+            1907,
+            1908,
+            1912,
+            1913,
+            1915,
+            1917,
+            1918,
+            1919,
+            1921,
+            1924,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1932,
+            1939,
+            1949,
+            1956,
+            1961,
+            1965,
+            1966,
+            1967,
+            1969,
+            1972,
+            1975,
+            1976,
+            1980,
+            1981,
+            1983,
+            1985,
+            1986,
+            1987,
+            1989,
+            1992,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2007,
+            2017,
+            2024,
+            2029,
+            2033,
+            2034,
+            2035,
+            2037,
+            2040,
+            2043,
+            2044,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2055,
+            2057,
+            2060,
+            2063,
+            2064,
+            2065,
+            2066,
+            2067,
+            2068,
+            2075,
+            2085,
+            2092,
+            2097,
+            2101,
+            2102,
+            2103,
+            2105,
+            2108,
+            2111,
+            2112,
+            2116,
+            2117,
+            2119,
+            2121,
+            2122,
+            2123,
+            2125,
+            2128,
+            2131,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2138,
+            2139,
+            2140,
+            2144,
+            2152,
+            2153,
+            2156,
+            2157,
+            2164,
+            2177,
+            2187,
+            2194,
+            2199,
+            2203,
+            2204,
+            2205,
+            2207,
+            2210,
+            2213,
+            2214,
+            2218,
+            2219,
+            2221,
+            2223,
+            2224,
+            2225,
+            2227,
+            2230,
+            2233,
+            2234,
+            2235,
+            2236,
+            2237,
+            2238,
+            2245,
+            2255,
+            2262,
+            2267,
+            2271,
+            2272,
+            2273,
+            2275,
+            2278,
+            2281,
+            2282,
+            2286,
+            2287,
+            2289,
+            2291,
+            2292,
+            2293,
+            2295,
+            2298,
+            2301,
+            2302,
+            2303,
+            2304,
+            2305,
+            2306,
+            2313,
+            2323,
+            2330,
+            2335,
+            2339,
+            2340,
+            2341,
+            2343,
+            2346,
+            2349,
+            2350,
+            2354,
+            2355,
+            2357,
+            2359,
+            2360,
+            2361,
+            2363,
+            2366,
+            2369,
+            2370,
+            2371,
+            2372,
+            2373,
+            2379,
+            2381,
+            2387,
+            2397,
+            2409,
+            2422,
+            2428,
+            2438,
+            2443,
+            2450,
+            2455,
+            2459,
+            2460,
+            2461,
+            2462,
+            2472,
+            2475,
+            2478,
+            2479,
+            2481,
+            2482,
+            2483,
+            2484,
+            2485,
+            2487,
+            2488,
+            2489
+          ],
+          "gpu_kernels": 1210,
+          "fusion_calls": 0,
+          "fusion_kernel_names": [],
+          "rope_window_calls": 41
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347564819.38,
+          "scope_duration_us": 2106.537,
+          "launch_correlations": [
+            2536
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347570059.328,
+          "scope_duration_us": 624.879,
+          "launch_correlations": [
+            2575
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347575401.974,
+          "scope_duration_us": 601.982,
+          "launch_correlations": [
+            2613
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347582428.738,
+          "scope_duration_us": 526.386,
+          "launch_correlations": [
+            2651
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347589698.829,
+          "scope_duration_us": 481.166,
+          "launch_correlations": [
+            2689
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347596902.826,
+          "scope_duration_us": 506.619,
+          "launch_correlations": [
+            2727
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347604122.549,
+          "scope_duration_us": 477.935,
+          "launch_correlations": [
+            2765
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347611438.734,
+          "scope_duration_us": 529.448,
+          "launch_correlations": [
+            2803
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347618722.072,
+          "scope_duration_us": 478.765,
+          "launch_correlations": [
+            2841
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347625983.676,
+          "scope_duration_us": 489.648,
+          "launch_correlations": [
+            2879
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347633238.353,
+          "scope_duration_us": 497.806,
+          "launch_correlations": [
+            2917
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347640534.835,
+          "scope_duration_us": 486.91,
+          "launch_correlations": [
+            2955
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347648026.306,
+          "scope_duration_us": 633.132,
+          "launch_correlations": [
+            2993
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347655240.975,
+          "scope_duration_us": 558.631,
+          "launch_correlations": [
+            3031
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347662377.003,
+          "scope_duration_us": 492.791,
+          "launch_correlations": [
+            3069
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347669572.355,
+          "scope_duration_us": 521.481,
+          "launch_correlations": [
+            3107
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347676872.153,
+          "scope_duration_us": 476.848,
+          "launch_correlations": [
+            3145
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347684112.729,
+          "scope_duration_us": 512.329,
+          "launch_correlations": [
+            3183
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347691433.189,
+          "scope_duration_us": 492.321,
+          "launch_correlations": [
+            3221
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347698566.938,
+          "scope_duration_us": 487.764,
+          "launch_correlations": [
+            3259
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347705787.277,
+          "scope_duration_us": 491.205,
+          "launch_correlations": [
+            3297
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347712991.51,
+          "scope_duration_us": 494.521,
+          "launch_correlations": [
+            3335
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347720272.776,
+          "scope_duration_us": 507.398,
+          "launch_correlations": [
+            3373
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347727415.309,
+          "scope_duration_us": 490.756,
+          "launch_correlations": [
+            3411
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347734609.692,
+          "scope_duration_us": 493.568,
+          "launch_correlations": [
+            3449
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347741835.119,
+          "scope_duration_us": 495.234,
+          "launch_correlations": [
+            3487
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347748976.063,
+          "scope_duration_us": 489.969,
+          "launch_correlations": [
+            3525
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347756183.925,
+          "scope_duration_us": 520.287,
+          "launch_correlations": [
+            3563
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347763399.354,
+          "scope_duration_us": 495.813,
+          "launch_correlations": [
+            3601
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347770601.813,
+          "scope_duration_us": 497.439,
+          "launch_correlations": [
+            3639
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347777797.495,
+          "scope_duration_us": 509.14,
+          "launch_correlations": [
+            3677
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347785027.466,
+          "scope_duration_us": 476.285,
+          "launch_correlations": [
+            3715
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347792500.117,
+          "scope_duration_us": 638.229,
+          "launch_correlations": [
+            3753
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347799693.754,
+          "scope_duration_us": 643.905,
+          "launch_correlations": [
+            3791
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347806897.989,
+          "scope_duration_us": 618.607,
+          "launch_correlations": [
+            3829
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347814139.313,
+          "scope_duration_us": 629.031,
+          "launch_correlations": [
+            3867
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347821441.778,
+          "scope_duration_us": 654.809,
+          "launch_correlations": [
+            3905
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347828634.887,
+          "scope_duration_us": 644.178,
+          "launch_correlations": [
+            3943
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347835865.853,
+          "scope_duration_us": 617.965,
+          "launch_correlations": [
+            3981
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347842935.13,
+          "scope_duration_us": 494.369,
+          "launch_correlations": [
+            4019
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347850183.305,
+          "scope_duration_us": 549.717,
+          "launch_correlations": [
+            4057
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347857387.598,
+          "scope_duration_us": 531.863,
+          "launch_correlations": [
+            4095
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347864664.113,
+          "scope_duration_us": 542.803,
+          "launch_correlations": [
+            4133
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347871896.894,
+          "scope_duration_us": 512.378,
+          "launch_correlations": [
+            4171
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347879189.099,
+          "scope_duration_us": 521.653,
+          "launch_correlations": [
+            4209
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347886417.378,
+          "scope_duration_us": 545.461,
+          "launch_correlations": [
+            4247
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347893753.11,
+          "scope_duration_us": 517.664,
+          "launch_correlations": [
+            4285
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347901009.342,
+          "scope_duration_us": 531.386,
+          "launch_correlations": [
+            4323
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347908269.784,
+          "scope_duration_us": 510.088,
+          "launch_correlations": [
+            4361
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347915528.286,
+          "scope_duration_us": 556.495,
+          "launch_correlations": [
+            4399
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347923490.782,
+          "scope_duration_us": 497.066,
+          "launch_correlations": [
+            4437
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347930026.732,
+          "scope_duration_us": 491.205,
+          "launch_correlations": [
+            4475
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347937351.705,
+          "scope_duration_us": 536.79,
+          "launch_correlations": [
+            4513
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347944605.599,
+          "scope_duration_us": 498.397,
+          "launch_correlations": [
+            4551
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347951781.369,
+          "scope_duration_us": 481.896,
+          "launch_correlations": [
+            4589
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347959025.771,
+          "scope_duration_us": 490.802,
+          "launch_correlations": [
+            4627
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347966523.806,
+          "scope_duration_us": 636.742,
+          "launch_correlations": [
+            4665
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        },
+        {
+          "phase": "decode",
+          "annotation": "decode[bs=1 tok=1 d=1]",
+          "scope_start_us": 7274347973757.716,
+          "scope_duration_us": 643.722,
+          "launch_correlations": [
+            4703
+          ],
+          "gpu_kernels": 992,
+          "fusion_calls": 40,
+          "fusion_kernel_names": [
+            "qknr_kernel_0"
+          ],
+          "rope_window_calls": 0
+        }
+      ]
+    }
+  ]
+}
