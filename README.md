@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash serving and operator performance
 
-[Serving report](serving/README.md) · [Decode structure](operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Run details](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) · [Excel](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
+[December 24 PR comparison](serving/pr-main-20261224.md) · [Weekly serving report](serving/README.md) · [Decode structure](operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Run details](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) · [Excel](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
 
 ## December 23, 2026 · DeepSeek-V4.1-Flash-1017
 
@@ -42,6 +42,21 @@ The separate 100K profile recorded **731 → 691 kernels per forward step** on e
 All 1,319 generations matched with 3-shot prompts, C1, greedy decoding at temperature 0 and a 256-token cap. Both optimized projections ran in all 40 layers on all four ranks during a separate replay of the first GSM8K question.
 
 [Protocol](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k.json) · [Per-question results](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-per-question.csv.gz) · [GSM8K PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-ptl.jsonl.gz)
+
+## December 24 · Individual ATOM PRs against main
+
+Each PR ran separately on four MI308X GPUs with TP4, C1 and online PTPC FP8 experts. The December 23 weekly build uses mixed A8W4 experts. Each request used 100,000 input tokens, 89,984 cache hits and 1,500 output tokens.
+
+| ATOM build | Output tok/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
+|---|---:|---:|---:|---:|
+| Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
+| [#4384](https://github.com/ROCm/ATOM/pull/4384) · Prefill Indexer TP4 · [`3b48a999`](https://github.com/ROCm/ATOM/commit/3b48a999102788e833e2e8e28fcb46e4690ed554) | 139.51 (+0.58%) | **536.53 (−7.74%)** | 6.811 (−0.08%) | 10.746 (−0.52%) |
+| [#4385](https://github.com/ROCm/ATOM/pull/4385) · Decode `wo_a` + FP8 · [`2f8f2280`](https://github.com/ROCm/ATOM/commit/2f8f2280896c20d3b7dac6dde328ac0ecc00eab2) | **142.91 (+3.03%)** | 581.39 (−0.02%) | 6.608 (−3.06%) | 10.489 (−2.90%) |
+| [#4386](https://github.com/ROCm/ATOM/pull/4386) · Decode Q/KV fusion · [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
+
+The table compares one stable start per PR with the mean of two main starts. Four additional PR starts missed the stability limits. Including those starts lowered the pooled throughput of each PR below main. GSM8K is pending for these revisions.
+
+[All nine starts and selection criteria](serving/pr-main-20261224.md#all-starts) · [Excel](evidence/pr-main-20261224/pr-comparison.xlsx) · [Per-request data](evidence/pr-main-20261224/requests.csv)
 
 ## Serving history
 

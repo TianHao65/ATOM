@@ -2,6 +2,8 @@
 
 [Report home](../README.md) · [Decode structure](../operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Excel](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Earlier measurements](#earlier-measurements)
 
+**[December 24 · Individual ATOM PRs against main](../serving/pr-main-20261224.md).** The stable runs show 7.74% lower TTFT for #4384, 3.06% lower TPOT for #4385 and 0.52% higher throughput for #4386. See all nine starts, including four that missed the stability limits. The December 23 report below covers the weekly integration.
+
 ## What
 
 On December 23, 2026 the integrated build served **197.66 output tokens/s** at 100K input and 1.5K output. The [ordered input projection](../operators/input-projection/wqkv-a-mi308x.md) and [fused output projection](../operators/output-projection/wo-ab-mi308x.md) together saved **391 ms per request**. Both builds already used the five-operation query and KV-window kernel.

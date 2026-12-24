@@ -1,5 +1,7 @@
 # FP8 Indexer Scoring and Top-k Selection
 
+> **[December 24 · #4384 vs ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TTFT fell by 44.99 ms (7.74%). All eight prompts reached the first token sooner than on either main start. [All starts](../../serving/pr-main-20261224.md#all-starts)
+
 > **December 23 · MI308X.** Eight layers run the fused FP8 query and Wave-Ballot selector per decode step in both builds. [Layer IDs and Indexer path](../README.md#indexer-and-sparse-attention) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3 for serving,

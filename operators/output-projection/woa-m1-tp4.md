@@ -1,5 +1,7 @@
 # Attention Output Projection and FP8 Quantization
 
+> **[December 24 · #4385 vs ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TPOT fell by 3.06%. All eight requests finished sooner than on either main start. [All starts](../../serving/pr-main-20261224.md#all-starts)
+
 > **December 23 · MI308X.** Decode keeps the packed `wo_a` GEMV and passes its two partials to `wo_b`. GPU time across 40 layers fell from 641.048 to 481.120 µs on rank 0. [Current projection](wo-ab-mi308x.md) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 5 for the isolated
