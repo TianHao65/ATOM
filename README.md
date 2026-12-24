@@ -10,6 +10,14 @@ The ATOM CPU suites below were rerun on the three PR heads. The linked MI308X op
 
 ## Full-model validation
 
-Matched full GSM8K on these revisions is **pending**. The first #4385 attempt passed TP4 admission on four idle MI308X GPUs with verified PTL `Enabled / VECTOR,F8`. Another workload appeared on the same GPUs during loading. The server hit HIP OOM before serving or scoring, and the test containers and port were released. The #4385 serving repeat on `6d38a453` is also pending. [Startup and cleanup receipt](4385/startup-attempt.json) See the [existing 100K serving results](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md) for the measured revisions and all completed starts.
+| PR and head | Strict match, off → on | Flexible extract, off → on | Scope |
+|---|---:|---:|---|
+| #4385 `6d38a453` | 1,215/1,319 → 1,222/1,319 | 1,214/1,319 → 1,221/1,319 | 361 exact completions. [Protocol](4385/gsm8k/protocol.json) · [Scores](4385/gsm8k/scores.json) · [Per-question results](4385/gsm8k/per-question.csv.gz) · [PTL](4385/gsm8k/ptl.jsonl.gz) · [Dispatch](4385/gsm8k/dispatch.json) · [Profile PTL](4385/gsm8k/profile-ptl.jsonl.gz) |
+| #4384 `3b48a999` | Pending | Pending | Native ATOM on the stated head |
+| #4386 `8976ab95` | Pending | Pending | Native ATOM on the stated head |
+
+The #4385 100K serving comparison used four starts on the same commit in off/on/on/off order. Zero of two disabled starts and one of two enabled starts qualified. The eligible enabled start measured 141.50 output tok/s, TTFT 581.17 ms, TPOT 6.670 ms and E2E 10.579 s. Both modes showed multi-second streaming gaps in other starts. [All four starts](4385/serving/summary.json) · [Per-request results](4385/serving/requests.csv) · [Serving PTL](4385/serving/ptl.jsonl.gz)
+
+The first #4385 model load failed with HIP OOM after another workload appeared. Its containers and port were released before the matched runs. [Startup and cleanup receipt](4385/startup-attempt.json)
 
 The matched evaluation protocol uses all 1,319 GSM8K test questions, 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The baseline and candidate use the same checkpoint, evaluator, dataset, prompts, stopping rules, serving configuration and PTL format, with the relevant operator switch as the comparison variable. Historical scores and coverage are linked in each PR. The target-shape Indexer comparison above covers the split scoring route, which historical GSM8K prompts leave on the replicated path.

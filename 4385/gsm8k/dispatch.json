@@ -1,0 +1,3395 @@
+{
+  "atom_commit": "6d38a453eb26e7447a8c91da333d253299e6495c",
+  "source_tree": "1ce68b7f65eebd2b247aaa0dd414d45b6112745b",
+  "source_files_sha256": {
+    "atom/model_ops/deepseek_v41/woa_m1.py": "b1cc3febf4f6cdebeb68c1e06e313059c262fe9fa89d53a3a17d10f10b93c89b",
+    "atom/models/deepseek_v41/attention.py": "080d13befb63762ae895ecdb6d4e66b8d245d9a3666f4683ed453755e11af3d2",
+    "atom/models/deepseek_v41/config.py": "01e792099741c190b3ab7c0bf3733786f50ae1e8d133394cb2ed920520eb8f88"
+  },
+  "aiter_commit": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+  "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "settings_sha256": "3d8641733902399a712424157b0599ee45e0dcd0bf6004a48fc2459e8a259ded",
+  "profile_receipt_sha256": "d1d5bc55291fb2cb0355227f45793a936ff7981810f5ac41791825fad8969443",
+  "capture_scope": "Separate unscored replay of GSM8K question 0 on a fresh server",
+  "feature_flag": {
+    "ATOM_DSV41_DECODE_WOA_FP8": "1"
+  },
+  "expected_calls_each_kernel_per_decode_forward": 40,
+  "prompt_sha256": "956074d0186069ffba43e1fd7465c12223f002abfeb31880c09394648d64f37b",
+  "completion_sha256": "6b35d9af26fd0480ba6af67ac51ac1a55c2887c32424742702eb1218c120097d",
+  "usage": {
+    "prompt_tokens": 551,
+    "completion_tokens": 58,
+    "total_tokens": 609,
+    "ttft_s": 1.2246,
+    "tpot_s": 0.0087,
+    "latency_s": 1.7233
+  },
+  "verified": true,
+  "ranks": [
+    {
+      "rank": 0,
+      "trace_file": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_153016_383.pt.trace.json.gz",
+      "trace_sha256": "746171627fb98cedf69cf0edcf635fceca564c8b9ba295405a75f211e84b9e63",
+      "prefill_forwards": 1,
+      "decode_forwards": 58,
+      "phase_kernel_totals": {
+        "prefill": {
+          "_woa_m1_gemv": 0,
+          "_woa_m1_combine": 0
+        },
+        "decode": {
+          "_woa_m1_gemv": 2320,
+          "_woa_m1_combine": 2320
+        }
+      },
+      "unattributed_kernel_events": {
+        "_woa_m1_gemv": 0,
+        "_woa_m1_combine": 0
+      },
+      "verified": true,
+      "per_phase_forwards": {
+        "prefill": [
+          {
+            "forward": 1,
+            "phase_annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+            "host_start_ns": 7269188349070634,
+            "host_duration_ns": 937222410,
+            "hip_graph_launches": [
+              28,
+              65,
+              68,
+              115,
+              127,
+              130,
+              150,
+              191,
+              219,
+              252,
+              255,
+              275,
+              278,
+              298,
+              301,
+              321,
+              324,
+              344,
+              347,
+              367,
+              406,
+              426,
+              459,
+              462,
+              482,
+              485,
+              505,
+              508,
+              528,
+              531,
+              551,
+              554,
+              574,
+              586,
+              623,
+              643,
+              676,
+              679,
+              699,
+              702,
+              722,
+              725,
+              745,
+              748,
+              768,
+              771,
+              791
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0
+            }
+          }
+        ],
+        "decode": [
+          {
+            "forward": 1,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189562609189,
+            "host_duration_ns": 834775,
+            "hip_graph_launches": [
+              2535
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 2,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189567138454,
+            "host_duration_ns": 814826,
+            "hip_graph_launches": [
+              2574
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 3,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189586163844,
+            "host_duration_ns": 488613,
+            "hip_graph_launches": [
+              2612
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 4,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189593253084,
+            "host_duration_ns": 373435,
+            "hip_graph_launches": [
+              2650
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 5,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189600586257,
+            "host_duration_ns": 468899,
+            "hip_graph_launches": [
+              2688
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 6,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189607924027,
+            "host_duration_ns": 362071,
+            "hip_graph_launches": [
+              2726
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 7,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189615283569,
+            "host_duration_ns": 464074,
+            "hip_graph_launches": [
+              2764
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 8,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189622538284,
+            "host_duration_ns": 368183,
+            "hip_graph_launches": [
+              2802
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 9,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189629874528,
+            "host_duration_ns": 451565,
+            "hip_graph_launches": [
+              2840
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 10,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189637218737,
+            "host_duration_ns": 364466,
+            "hip_graph_launches": [
+              2878
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 11,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189644578256,
+            "host_duration_ns": 461621,
+            "hip_graph_launches": [
+              2916
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 12,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189651940648,
+            "host_duration_ns": 340119,
+            "hip_graph_launches": [
+              2954
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 13,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189659978451,
+            "host_duration_ns": 1758176,
+            "hip_graph_launches": [
+              2992
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 14,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189688135740,
+            "host_duration_ns": 1207109,
+            "hip_graph_launches": [
+              3030
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 15,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189726971648,
+            "host_duration_ns": 7408944,
+            "hip_graph_launches": [
+              3068
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 16,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189749679974,
+            "host_duration_ns": 358767,
+            "hip_graph_launches": [
+              3106
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 17,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189752766350,
+            "host_duration_ns": 477954,
+            "hip_graph_launches": [
+              3144
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 18,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189759096212,
+            "host_duration_ns": 373661,
+            "hip_graph_launches": [
+              3182
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 19,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189766493926,
+            "host_duration_ns": 493535,
+            "hip_graph_launches": [
+              3220
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 20,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189775634541,
+            "host_duration_ns": 379097,
+            "hip_graph_launches": [
+              3258
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 21,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189784726657,
+            "host_duration_ns": 465664,
+            "hip_graph_launches": [
+              3296
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 22,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189792064863,
+            "host_duration_ns": 374068,
+            "hip_graph_launches": [
+              3334
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 23,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189799410006,
+            "host_duration_ns": 462403,
+            "hip_graph_launches": [
+              3372
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 24,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189806780895,
+            "host_duration_ns": 375459,
+            "hip_graph_launches": [
+              3410
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 25,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189814052027,
+            "host_duration_ns": 455223,
+            "hip_graph_launches": [
+              3448
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 26,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189821366219,
+            "host_duration_ns": 383231,
+            "hip_graph_launches": [
+              3486
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 27,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189828651126,
+            "host_duration_ns": 470248,
+            "hip_graph_launches": [
+              3524
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 28,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189835950026,
+            "host_duration_ns": 376102,
+            "hip_graph_launches": [
+              3562
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 29,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189843259407,
+            "host_duration_ns": 465316,
+            "hip_graph_launches": [
+              3600
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 30,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189850582669,
+            "host_duration_ns": 385040,
+            "hip_graph_launches": [
+              3638
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 31,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189857974588,
+            "host_duration_ns": 423201,
+            "hip_graph_launches": [
+              3676
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 32,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189865258800,
+            "host_duration_ns": 379325,
+            "hip_graph_launches": [
+              3714
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 33,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189872521415,
+            "host_duration_ns": 466083,
+            "hip_graph_launches": [
+              3752
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 34,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189879770361,
+            "host_duration_ns": 378209,
+            "hip_graph_launches": [
+              3790
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 35,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189887041369,
+            "host_duration_ns": 460113,
+            "hip_graph_launches": [
+              3828
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 36,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189894425776,
+            "host_duration_ns": 379504,
+            "hip_graph_launches": [
+              3866
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 37,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189901634736,
+            "host_duration_ns": 462167,
+            "hip_graph_launches": [
+              3904
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 38,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189908945765,
+            "host_duration_ns": 380055,
+            "hip_graph_launches": [
+              3942
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 39,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189916158820,
+            "host_duration_ns": 461724,
+            "hip_graph_launches": [
+              3980
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 40,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189923472688,
+            "host_duration_ns": 388850,
+            "hip_graph_launches": [
+              4018
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 41,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189930728875,
+            "host_duration_ns": 459640,
+            "hip_graph_launches": [
+              4056
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 42,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189938020576,
+            "host_duration_ns": 382462,
+            "hip_graph_launches": [
+              4094
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 43,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189945283586,
+            "host_duration_ns": 469515,
+            "hip_graph_launches": [
+              4132
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 44,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189952569896,
+            "host_duration_ns": 392352,
+            "hip_graph_launches": [
+              4170
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 45,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189959905060,
+            "host_duration_ns": 459154,
+            "hip_graph_launches": [
+              4208
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 46,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189967119830,
+            "host_duration_ns": 385269,
+            "hip_graph_launches": [
+              4246
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 47,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189976118037,
+            "host_duration_ns": 462998,
+            "hip_graph_launches": [
+              4284
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 48,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189985132984,
+            "host_duration_ns": 384773,
+            "hip_graph_launches": [
+              4322
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 49,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189992413055,
+            "host_duration_ns": 449989,
+            "hip_graph_launches": [
+              4360
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 50,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189999703989,
+            "host_duration_ns": 387426,
+            "hip_graph_launches": [
+              4398
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 51,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190006997403,
+            "host_duration_ns": 457664,
+            "hip_graph_launches": [
+              4436
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 52,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190014336494,
+            "host_duration_ns": 383137,
+            "hip_graph_launches": [
+              4474
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 53,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190021559616,
+            "host_duration_ns": 463969,
+            "hip_graph_launches": [
+              4512
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 54,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190028831046,
+            "host_duration_ns": 388166,
+            "hip_graph_launches": [
+              4550
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 55,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190036076311,
+            "host_duration_ns": 456273,
+            "hip_graph_launches": [
+              4588
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 56,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190043357760,
+            "host_duration_ns": 392666,
+            "hip_graph_launches": [
+              4626
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 57,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190050584998,
+            "host_duration_ns": 459738,
+            "hip_graph_launches": [
+              4664
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 58,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190057868814,
+            "host_duration_ns": 389877,
+            "hip_graph_launches": [
+              4702
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "trace_file": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_153016_383.pt.trace.json.gz",
+      "trace_sha256": "bdbe9f796c3b4255c4e051a1a7843b62565ab72291e2124616e03db641a04857",
+      "prefill_forwards": 1,
+      "decode_forwards": 58,
+      "phase_kernel_totals": {
+        "prefill": {
+          "_woa_m1_gemv": 0,
+          "_woa_m1_combine": 0
+        },
+        "decode": {
+          "_woa_m1_gemv": 2320,
+          "_woa_m1_combine": 2320
+        }
+      },
+      "unattributed_kernel_events": {
+        "_woa_m1_gemv": 0,
+        "_woa_m1_combine": 0
+      },
+      "verified": true,
+      "per_phase_forwards": {
+        "prefill": [
+          {
+            "forward": 1,
+            "phase_annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+            "host_start_ns": 7269188349071764,
+            "host_duration_ns": 936015898,
+            "hip_graph_launches": [
+              28,
+              65,
+              68,
+              115,
+              127,
+              130,
+              150,
+              191,
+              219,
+              252,
+              255,
+              275,
+              278,
+              298,
+              301,
+              321,
+              324,
+              344,
+              347,
+              367,
+              406,
+              426,
+              459,
+              462,
+              482,
+              485,
+              505,
+              508,
+              528,
+              531,
+              551,
+              554,
+              574,
+              586,
+              623,
+              643,
+              676,
+              679,
+              699,
+              702,
+              722,
+              725,
+              745,
+              748,
+              768,
+              771,
+              791
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0
+            }
+          }
+        ],
+        "decode": [
+          {
+            "forward": 1,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189562466303,
+            "host_duration_ns": 815679,
+            "hip_graph_launches": [
+              2535
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 2,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189567179357,
+            "host_duration_ns": 823064,
+            "hip_graph_launches": [
+              2574
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 3,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189586178466,
+            "host_duration_ns": 476962,
+            "hip_graph_launches": [
+              2612
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 4,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189593233805,
+            "host_duration_ns": 388622,
+            "hip_graph_launches": [
+              2650
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 5,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189600701438,
+            "host_duration_ns": 456683,
+            "hip_graph_launches": [
+              2688
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 6,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189607903577,
+            "host_duration_ns": 399175,
+            "hip_graph_launches": [
+              2726
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 7,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189615307894,
+            "host_duration_ns": 466947,
+            "hip_graph_launches": [
+              2764
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 8,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189622545977,
+            "host_duration_ns": 368830,
+            "hip_graph_launches": [
+              2802
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 9,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189629876915,
+            "host_duration_ns": 457475,
+            "hip_graph_launches": [
+              2840
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 10,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189637206934,
+            "host_duration_ns": 362741,
+            "hip_graph_launches": [
+              2878
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 11,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189644568487,
+            "host_duration_ns": 478900,
+            "hip_graph_launches": [
+              2916
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 12,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189651947398,
+            "host_duration_ns": 364222,
+            "hip_graph_launches": [
+              2954
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 13,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189660243046,
+            "host_duration_ns": 1868470,
+            "hip_graph_launches": [
+              2992
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 14,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189685680061,
+            "host_duration_ns": 2539476,
+            "hip_graph_launches": [
+              3030
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 15,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189729214259,
+            "host_duration_ns": 7570303,
+            "hip_graph_launches": [
+              3068
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 16,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189749689350,
+            "host_duration_ns": 361252,
+            "hip_graph_launches": [
+              3106
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 17,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189752795306,
+            "host_duration_ns": 408439,
+            "hip_graph_launches": [
+              3144
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 18,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189759096764,
+            "host_duration_ns": 372917,
+            "hip_graph_launches": [
+              3182
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 19,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189766501827,
+            "host_duration_ns": 463480,
+            "hip_graph_launches": [
+              3220
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 20,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189775629243,
+            "host_duration_ns": 376123,
+            "hip_graph_launches": [
+              3258
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 21,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189784727985,
+            "host_duration_ns": 452795,
+            "hip_graph_launches": [
+              3296
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 22,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189792062392,
+            "host_duration_ns": 370520,
+            "hip_graph_launches": [
+              3334
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 23,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189799413228,
+            "host_duration_ns": 466159,
+            "hip_graph_launches": [
+              3372
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 24,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189806772577,
+            "host_duration_ns": 367619,
+            "hip_graph_launches": [
+              3410
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 25,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189814051402,
+            "host_duration_ns": 436928,
+            "hip_graph_launches": [
+              3448
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 26,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189821379287,
+            "host_duration_ns": 379245,
+            "hip_graph_launches": [
+              3486
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 27,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189828649708,
+            "host_duration_ns": 454628,
+            "hip_graph_launches": [
+              3524
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 28,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189835944875,
+            "host_duration_ns": 381983,
+            "hip_graph_launches": [
+              3562
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 29,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189843266855,
+            "host_duration_ns": 457339,
+            "hip_graph_launches": [
+              3600
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 30,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189850570001,
+            "host_duration_ns": 402520,
+            "hip_graph_launches": [
+              3638
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 31,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189857964960,
+            "host_duration_ns": 448712,
+            "hip_graph_launches": [
+              3676
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 32,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189865272923,
+            "host_duration_ns": 373645,
+            "hip_graph_launches": [
+              3714
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 33,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189872522733,
+            "host_duration_ns": 465663,
+            "hip_graph_launches": [
+              3752
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 34,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189879766362,
+            "host_duration_ns": 375818,
+            "hip_graph_launches": [
+              3790
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 35,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189887044578,
+            "host_duration_ns": 455918,
+            "hip_graph_launches": [
+              3828
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 36,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189894420910,
+            "host_duration_ns": 382914,
+            "hip_graph_launches": [
+              3866
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 37,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189901634949,
+            "host_duration_ns": 465057,
+            "hip_graph_launches": [
+              3904
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 38,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189908967272,
+            "host_duration_ns": 376102,
+            "hip_graph_launches": [
+              3942
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 39,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189916167314,
+            "host_duration_ns": 470712,
+            "hip_graph_launches": [
+              3980
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 40,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189923480400,
+            "host_duration_ns": 386020,
+            "hip_graph_launches": [
+              4018
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 41,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189930714526,
+            "host_duration_ns": 481397,
+            "hip_graph_launches": [
+              4056
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 42,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189938000888,
+            "host_duration_ns": 376446,
+            "hip_graph_launches": [
+              4094
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 43,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189945306794,
+            "host_duration_ns": 470069,
+            "hip_graph_launches": [
+              4132
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 44,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189952595268,
+            "host_duration_ns": 390077,
+            "hip_graph_launches": [
+              4170
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 45,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189959917382,
+            "host_duration_ns": 456010,
+            "hip_graph_launches": [
+              4208
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 46,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189967116628,
+            "host_duration_ns": 378850,
+            "hip_graph_launches": [
+              4246
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 47,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189976094564,
+            "host_duration_ns": 453208,
+            "hip_graph_launches": [
+              4284
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 48,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189985121856,
+            "host_duration_ns": 382544,
+            "hip_graph_launches": [
+              4322
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 49,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189992424008,
+            "host_duration_ns": 463777,
+            "hip_graph_launches": [
+              4360
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 50,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189999715995,
+            "host_duration_ns": 381391,
+            "hip_graph_launches": [
+              4398
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 51,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190006980578,
+            "host_duration_ns": 453480,
+            "hip_graph_launches": [
+              4436
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 52,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190014346385,
+            "host_duration_ns": 388968,
+            "hip_graph_launches": [
+              4474
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 53,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190021564139,
+            "host_duration_ns": 460788,
+            "hip_graph_launches": [
+              4512
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 54,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190028860704,
+            "host_duration_ns": 384611,
+            "hip_graph_launches": [
+              4550
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 55,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190036073154,
+            "host_duration_ns": 452518,
+            "hip_graph_launches": [
+              4588
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 56,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190043343376,
+            "host_duration_ns": 386140,
+            "hip_graph_launches": [
+              4626
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 57,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190050587579,
+            "host_duration_ns": 466346,
+            "hip_graph_launches": [
+              4664
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 58,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190057868124,
+            "host_duration_ns": 381847,
+            "hip_graph_launches": [
+              4702
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "trace_file": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_153016_392.pt.trace.json.gz",
+      "trace_sha256": "88d8c2d0da145e08f8886bd53f4fea9cacadd4da9e5d901152dd40098a9c0c2f",
+      "prefill_forwards": 1,
+      "decode_forwards": 58,
+      "phase_kernel_totals": {
+        "prefill": {
+          "_woa_m1_gemv": 0,
+          "_woa_m1_combine": 0
+        },
+        "decode": {
+          "_woa_m1_gemv": 2320,
+          "_woa_m1_combine": 2320
+        }
+      },
+      "unattributed_kernel_events": {
+        "_woa_m1_gemv": 0,
+        "_woa_m1_combine": 0
+      },
+      "verified": true,
+      "per_phase_forwards": {
+        "prefill": [
+          {
+            "forward": 1,
+            "phase_annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+            "host_start_ns": 7269188349090142,
+            "host_duration_ns": 953905071,
+            "hip_graph_launches": [
+              28,
+              65,
+              68,
+              115,
+              127,
+              130,
+              150,
+              191,
+              219,
+              252,
+              255,
+              275,
+              278,
+              298,
+              301,
+              321,
+              324,
+              344,
+              347,
+              367,
+              406,
+              426,
+              459,
+              462,
+              482,
+              485,
+              505,
+              508,
+              528,
+              531,
+              551,
+              554,
+              574,
+              586,
+              623,
+              643,
+              676,
+              679,
+              699,
+              702,
+              722,
+              725,
+              745,
+              748,
+              768,
+              771,
+              791
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0
+            }
+          }
+        ],
+        "decode": [
+          {
+            "forward": 1,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189575246315,
+            "host_duration_ns": 2297260,
+            "hip_graph_launches": [
+              2535
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 2,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189580831671,
+            "host_duration_ns": 642811,
+            "hip_graph_launches": [
+              2574
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 3,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189586107585,
+            "host_duration_ns": 671738,
+            "hip_graph_launches": [
+              2612
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 4,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189593288547,
+            "host_duration_ns": 543701,
+            "hip_graph_launches": [
+              2650
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 5,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189600586410,
+            "host_duration_ns": 529134,
+            "hip_graph_launches": [
+              2688
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 6,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189607933086,
+            "host_duration_ns": 513600,
+            "hip_graph_launches": [
+              2726
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 7,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189615294085,
+            "host_duration_ns": 510296,
+            "hip_graph_launches": [
+              2764
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 8,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189622569147,
+            "host_duration_ns": 531156,
+            "hip_graph_launches": [
+              2802
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 9,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189629899035,
+            "host_duration_ns": 509887,
+            "hip_graph_launches": [
+              2840
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 10,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189637232545,
+            "host_duration_ns": 519171,
+            "hip_graph_launches": [
+              2878
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 11,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189644586875,
+            "host_duration_ns": 524532,
+            "hip_graph_launches": [
+              2916
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 12,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189651981884,
+            "host_duration_ns": 498058,
+            "hip_graph_launches": [
+              2954
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 13,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189671678597,
+            "host_duration_ns": 12039766,
+            "hip_graph_launches": [
+              2992
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 14,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189698032813,
+            "host_duration_ns": 1943842,
+            "hip_graph_launches": [
+              3030
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 15,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189722750525,
+            "host_duration_ns": 5798991,
+            "hip_graph_launches": [
+              3068
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 16,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189749766054,
+            "host_duration_ns": 531113,
+            "hip_graph_launches": [
+              3106
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 17,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189752788793,
+            "host_duration_ns": 513932,
+            "hip_graph_launches": [
+              3144
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 18,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189759125945,
+            "host_duration_ns": 506985,
+            "hip_graph_launches": [
+              3182
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 19,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189766537053,
+            "host_duration_ns": 506810,
+            "hip_graph_launches": [
+              3220
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 20,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189775643232,
+            "host_duration_ns": 490049,
+            "hip_graph_launches": [
+              3258
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 21,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189784742419,
+            "host_duration_ns": 501030,
+            "hip_graph_launches": [
+              3296
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 22,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189792099035,
+            "host_duration_ns": 475944,
+            "hip_graph_launches": [
+              3334
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 23,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189799441797,
+            "host_duration_ns": 488372,
+            "hip_graph_launches": [
+              3372
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 24,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189806831379,
+            "host_duration_ns": 490643,
+            "hip_graph_launches": [
+              3410
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 25,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189814074505,
+            "host_duration_ns": 472979,
+            "hip_graph_launches": [
+              3448
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 26,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189821401181,
+            "host_duration_ns": 501336,
+            "hip_graph_launches": [
+              3486
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 27,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189828683975,
+            "host_duration_ns": 482781,
+            "hip_graph_launches": [
+              3524
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 28,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189835979625,
+            "host_duration_ns": 494649,
+            "hip_graph_launches": [
+              3562
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 29,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189843287096,
+            "host_duration_ns": 504347,
+            "hip_graph_launches": [
+              3600
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 30,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189850595039,
+            "host_duration_ns": 476301,
+            "hip_graph_launches": [
+              3638
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 31,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189857979762,
+            "host_duration_ns": 499305,
+            "hip_graph_launches": [
+              3676
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 32,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189865271653,
+            "host_duration_ns": 482157,
+            "hip_graph_launches": [
+              3714
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 33,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189872540052,
+            "host_duration_ns": 494094,
+            "hip_graph_launches": [
+              3752
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 34,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189879793935,
+            "host_duration_ns": 485250,
+            "hip_graph_launches": [
+              3790
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 35,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189887051711,
+            "host_duration_ns": 476008,
+            "hip_graph_launches": [
+              3828
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 36,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189894434270,
+            "host_duration_ns": 501281,
+            "hip_graph_launches": [
+              3866
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 37,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189901636194,
+            "host_duration_ns": 484551,
+            "hip_graph_launches": [
+              3904
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 38,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189908976368,
+            "host_duration_ns": 482633,
+            "hip_graph_launches": [
+              3942
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 39,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189916197439,
+            "host_duration_ns": 499862,
+            "hip_graph_launches": [
+              3980
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 40,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189923485679,
+            "host_duration_ns": 480240,
+            "hip_graph_launches": [
+              4018
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 41,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189930745261,
+            "host_duration_ns": 495407,
+            "hip_graph_launches": [
+              4056
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 42,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189938034018,
+            "host_duration_ns": 472209,
+            "hip_graph_launches": [
+              4094
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 43,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189945307750,
+            "host_duration_ns": 493213,
+            "hip_graph_launches": [
+              4132
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 44,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189952611349,
+            "host_duration_ns": 492170,
+            "hip_graph_launches": [
+              4170
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 45,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189959934133,
+            "host_duration_ns": 477004,
+            "hip_graph_launches": [
+              4208
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 46,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189967139570,
+            "host_duration_ns": 490827,
+            "hip_graph_launches": [
+              4246
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 47,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189976117046,
+            "host_duration_ns": 501838,
+            "hip_graph_launches": [
+              4284
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 48,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189985160446,
+            "host_duration_ns": 488938,
+            "hip_graph_launches": [
+              4322
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 49,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189992451540,
+            "host_duration_ns": 491672,
+            "hip_graph_launches": [
+              4360
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 50,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189999721291,
+            "host_duration_ns": 502725,
+            "hip_graph_launches": [
+              4398
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 51,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190007016953,
+            "host_duration_ns": 482136,
+            "hip_graph_launches": [
+              4436
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 52,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190014391837,
+            "host_duration_ns": 476241,
+            "hip_graph_launches": [
+              4474
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 53,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190021582594,
+            "host_duration_ns": 491014,
+            "hip_graph_launches": [
+              4512
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 54,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190028877660,
+            "host_duration_ns": 472367,
+            "hip_graph_launches": [
+              4550
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 55,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190036094045,
+            "host_duration_ns": 480449,
+            "hip_graph_launches": [
+              4588
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 56,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190043363567,
+            "host_duration_ns": 484886,
+            "hip_graph_launches": [
+              4626
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 57,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190050619115,
+            "host_duration_ns": 475900,
+            "hip_graph_launches": [
+              4664
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 58,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190057912937,
+            "host_duration_ns": 491268,
+            "hip_graph_launches": [
+              4702
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "trace_file": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261224_153016_395.pt.trace.json.gz",
+      "trace_sha256": "3413ca888caa0443d79a0b2c40054f86d362c7146089bedbd6efa323a68a8e43",
+      "prefill_forwards": 1,
+      "decode_forwards": 58,
+      "phase_kernel_totals": {
+        "prefill": {
+          "_woa_m1_gemv": 0,
+          "_woa_m1_combine": 0
+        },
+        "decode": {
+          "_woa_m1_gemv": 2320,
+          "_woa_m1_combine": 2320
+        }
+      },
+      "unattributed_kernel_events": {
+        "_woa_m1_gemv": 0,
+        "_woa_m1_combine": 0
+      },
+      "verified": true,
+      "per_phase_forwards": {
+        "prefill": [
+          {
+            "forward": 1,
+            "phase_annotation": "prefill[bs=1 tok=551/1024 ctx=551 nctx=0.2M]",
+            "host_start_ns": 7269188349073622,
+            "host_duration_ns": 952499677,
+            "hip_graph_launches": [
+              28,
+              65,
+              68,
+              115,
+              127,
+              130,
+              150,
+              191,
+              219,
+              252,
+              255,
+              275,
+              278,
+              298,
+              301,
+              321,
+              324,
+              344,
+              347,
+              367,
+              406,
+              426,
+              459,
+              462,
+              482,
+              485,
+              505,
+              508,
+              528,
+              531,
+              551,
+              554,
+              574,
+              586,
+              623,
+              643,
+              676,
+              679,
+              699,
+              702,
+              722,
+              725,
+              745,
+              748,
+              768,
+              771,
+              791
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 0,
+              "_woa_m1_combine": 0
+            }
+          }
+        ],
+        "decode": [
+          {
+            "forward": 1,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189574743077,
+            "host_duration_ns": 977506,
+            "hip_graph_launches": [
+              2535
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 2,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189578854480,
+            "host_duration_ns": 780044,
+            "hip_graph_launches": [
+              2574
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 3,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189586155406,
+            "host_duration_ns": 613691,
+            "hip_graph_launches": [
+              2612
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 4,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189593328106,
+            "host_duration_ns": 495648,
+            "hip_graph_launches": [
+              2650
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 5,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189600599091,
+            "host_duration_ns": 487463,
+            "hip_graph_launches": [
+              2688
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 6,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189607978332,
+            "host_duration_ns": 466790,
+            "hip_graph_launches": [
+              2726
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 7,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189615312886,
+            "host_duration_ns": 464007,
+            "hip_graph_launches": [
+              2764
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 8,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189622575584,
+            "host_duration_ns": 485047,
+            "hip_graph_launches": [
+              2802
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 9,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189629914755,
+            "host_duration_ns": 455142,
+            "hip_graph_launches": [
+              2840
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 10,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189637260097,
+            "host_duration_ns": 491362,
+            "hip_graph_launches": [
+              2878
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 11,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189644592501,
+            "host_duration_ns": 472856,
+            "hip_graph_launches": [
+              2916
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 12,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189651976025,
+            "host_duration_ns": 455488,
+            "hip_graph_launches": [
+              2954
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 13,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189671027633,
+            "host_duration_ns": 8710826,
+            "hip_graph_launches": [
+              2992
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 14,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189696487905,
+            "host_duration_ns": 2173544,
+            "hip_graph_launches": [
+              3030
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 15,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189722451253,
+            "host_duration_ns": 12891051,
+            "hip_graph_launches": [
+              3068
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 16,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189749738697,
+            "host_duration_ns": 478673,
+            "hip_graph_launches": [
+              3106
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 17,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189752779288,
+            "host_duration_ns": 445106,
+            "hip_graph_launches": [
+              3144
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 18,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189759122363,
+            "host_duration_ns": 503082,
+            "hip_graph_launches": [
+              3182
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 19,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189766505691,
+            "host_duration_ns": 461931,
+            "hip_graph_launches": [
+              3220
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 20,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189775654532,
+            "host_duration_ns": 473089,
+            "hip_graph_launches": [
+              3258
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 21,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189784729074,
+            "host_duration_ns": 465140,
+            "hip_graph_launches": [
+              3296
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 22,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189792084435,
+            "host_duration_ns": 449956,
+            "hip_graph_launches": [
+              3334
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 23,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189799434789,
+            "host_duration_ns": 479223,
+            "hip_graph_launches": [
+              3372
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 24,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189806800814,
+            "host_duration_ns": 459233,
+            "hip_graph_launches": [
+              3410
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 25,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189814075656,
+            "host_duration_ns": 470608,
+            "hip_graph_launches": [
+              3448
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 26,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189821420913,
+            "host_duration_ns": 473409,
+            "hip_graph_launches": [
+              3486
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 27,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189828667898,
+            "host_duration_ns": 457561,
+            "hip_graph_launches": [
+              3524
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 28,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189835968588,
+            "host_duration_ns": 466787,
+            "hip_graph_launches": [
+              3562
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 29,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189843288306,
+            "host_duration_ns": 463231,
+            "hip_graph_launches": [
+              3600
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 30,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189850595632,
+            "host_duration_ns": 471301,
+            "hip_graph_launches": [
+              3638
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 31,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189857982576,
+            "host_duration_ns": 468424,
+            "hip_graph_launches": [
+              3676
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 32,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189865272583,
+            "host_duration_ns": 459619,
+            "hip_graph_launches": [
+              3714
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 33,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189872538711,
+            "host_duration_ns": 477105,
+            "hip_graph_launches": [
+              3752
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 34,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189879770030,
+            "host_duration_ns": 454822,
+            "hip_graph_launches": [
+              3790
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 35,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189887056164,
+            "host_duration_ns": 459156,
+            "hip_graph_launches": [
+              3828
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 36,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189894422534,
+            "host_duration_ns": 467377,
+            "hip_graph_launches": [
+              3866
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 37,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189901634259,
+            "host_duration_ns": 457072,
+            "hip_graph_launches": [
+              3904
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 38,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189908964251,
+            "host_duration_ns": 468541,
+            "hip_graph_launches": [
+              3942
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 39,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189916177746,
+            "host_duration_ns": 455026,
+            "hip_graph_launches": [
+              3980
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 40,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189923492935,
+            "host_duration_ns": 469650,
+            "hip_graph_launches": [
+              4018
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 41,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189930738007,
+            "host_duration_ns": 464911,
+            "hip_graph_launches": [
+              4056
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 42,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189938023584,
+            "host_duration_ns": 453010,
+            "hip_graph_launches": [
+              4094
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 43,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189945301196,
+            "host_duration_ns": 478447,
+            "hip_graph_launches": [
+              4132
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 44,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189952586303,
+            "host_duration_ns": 463211,
+            "hip_graph_launches": [
+              4170
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 45,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189959930488,
+            "host_duration_ns": 461280,
+            "hip_graph_launches": [
+              4208
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 46,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189967121744,
+            "host_duration_ns": 464750,
+            "hip_graph_launches": [
+              4246
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 47,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189976122756,
+            "host_duration_ns": 479470,
+            "hip_graph_launches": [
+              4284
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 48,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189985655681,
+            "host_duration_ns": 464934,
+            "hip_graph_launches": [
+              4322
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 49,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189992451947,
+            "host_duration_ns": 459677,
+            "hip_graph_launches": [
+              4360
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 50,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269189999719475,
+            "host_duration_ns": 466858,
+            "hip_graph_launches": [
+              4398
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 51,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190006994134,
+            "host_duration_ns": 454456,
+            "hip_graph_launches": [
+              4436
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 52,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190014357414,
+            "host_duration_ns": 464591,
+            "hip_graph_launches": [
+              4474
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 53,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190021579353,
+            "host_duration_ns": 468716,
+            "hip_graph_launches": [
+              4512
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 54,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190028843816,
+            "host_duration_ns": 450798,
+            "hip_graph_launches": [
+              4550
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 55,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190036086166,
+            "host_duration_ns": 464745,
+            "hip_graph_launches": [
+              4588
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 56,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190043373590,
+            "host_duration_ns": 458372,
+            "hip_graph_launches": [
+              4626
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 57,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190050590812,
+            "host_duration_ns": 466527,
+            "hip_graph_launches": [
+              4664
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          },
+          {
+            "forward": 58,
+            "phase_annotation": "decode[bs=1 tok=1 d=1]",
+            "host_start_ns": 7269190057875923,
+            "host_duration_ns": 458350,
+            "hip_graph_launches": [
+              4702
+            ],
+            "kernel_launches": {
+              "_woa_m1_gemv": 40,
+              "_woa_m1_combine": 40
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
