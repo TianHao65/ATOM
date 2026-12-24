@@ -1,4 +1,4 @@
-# DeepSeek V4.1 Flash PR validation · December 24, 2026
+# DeepSeek V4.1 Flash PR validation · December 24–25, 2026
 
 The ATOM CPU suites below were rerun on the three PR heads. The linked MI308X operator receipts are from the earlier December 24 checks on the same revisions. The A/B serving measurements in the PRs are scoped to the revisions named in those reports.
 
@@ -13,7 +13,7 @@ The ATOM CPU suites below were rerun on the three PR heads. The linked MI308X op
 | PR and head | Strict match, off → on | Flexible extract, off → on | Scope |
 |---|---:|---:|---|
 | #4385 `6d38a453` | 1,215/1,319 → 1,222/1,319 | 1,214/1,319 → 1,221/1,319 | 361 exact completions. [Protocol](4385/gsm8k/protocol.json) · [Scores](4385/gsm8k/scores.json) · [Per-question results](4385/gsm8k/per-question.csv.gz) · [PTL](4385/gsm8k/ptl.jsonl.gz) · [Dispatch](4385/gsm8k/dispatch.json) · [Profile PTL](4385/gsm8k/profile-ptl.jsonl.gz) |
-| #4384 `3b48a999` | Pending | Pending | Native ATOM on the stated head |
+| #4384 `3b48a999` | 1,220/1,319 → 1,218/1,319 | 1,220/1,319 → 1,217/1,319 | 388 exact completions. Both arms used the replicated scorer. [Protocol](4384/gsm8k/protocol.json) · [Scores](4384/gsm8k/scores.json) · [Per-question results](4384/gsm8k/per-question.csv.gz) · [PTL](4384/gsm8k/ptl.jsonl.gz) · [Dispatch](4384/gsm8k/dispatch.json) |
 | #4386 `8976ab95` | Pending | Pending | Native ATOM on the stated head |
 
 The #4385 100K serving comparison used four starts on the same commit in off/on/on/off order. Zero of two disabled starts and one of two enabled starts qualified. The eligible enabled start measured 141.50 output tok/s, TTFT 581.17 ms, TPOT 6.670 ms and E2E 10.579 s. Both modes showed multi-second streaming gaps in other starts. [All four starts](4385/serving/summary.json) · [Per-request results](4385/serving/requests.csv) · [Serving PTL](4385/serving/ptl.jsonl.gz)
