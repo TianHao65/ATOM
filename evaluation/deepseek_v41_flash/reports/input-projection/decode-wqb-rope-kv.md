@@ -4,6 +4,17 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/wqb-rope-tp4.md) · [ROCm/ATOM #4386](https://github.com/ROCm/ATOM/pull/4386)
 
+## December 24 · [#4386](https://github.com/ROCm/ATOM/pull/4386) against main
+
+TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main comparisons. The comparison uses online PTPC FP8 experts, TP4 and C1, with 100K input and 1,500 output tokens.
+
+| Build | Output tok/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
+|---|---:|---:|---:|---:|
+| Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
+| [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
+
+One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Validation pending for these commits](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#validation)
+
 ## December 16 · Five-operation update
 
 The [#4386](https://github.com/ROCm/ATOM/pull/4386) study compares the original projection, RoPE and KV write fusion with a kernel that also handles Q/KV RMSNorm and FP8 Q quantization. Both PR builds use the same ATOM base, AITER `e62e1a7e` and online PTPC FP8 experts. The December 18 integrated comparison used AITER `0077ce21` and MXFP4 routed experts. [Integrated three- vs five-operation results](../serving/integrated-20261218/README.md)
@@ -29,13 +40,13 @@ All three runs used matching 3-shot prompts, greedy decoding at temperature 0, C
 
 ## December 10 · Original three-operation study
 
-The integrated launcher sets `ATOM_DSV41_DECODE_WQ_B_Q_KV=1` for this earlier implementation. Its three-operation kernel fuses the projection, Q RoPE and KV write. The older measurements below used a different base revision.
+The original study used `ATOM_DSV41_DECODE_WQ_B_Q_KV=1`. Its three-operation kernel fuses the projection, Q RoPE and KV write. The older measurements below used a different base revision.
 
 | Historical comparison | Before | After | Change |
 |---|---:|---:|---:|
 | Rank 0 µs per Decode step, original three-operation #4386 | 410.76 | 310.80 | −24.34% |
 
-The measurements below apply to the original experiments. The December 18 report gives the latest integrated serving results and the matched GSM8K evaluation on the tested pair. [December 14 integrated serving](../serving/integrated-20261214/README.md) · [December 18 integrated report](../serving/integrated-20261218/README.md)
+The measurements below apply to the original experiments. The December 18 report includes matched GSM8K results for that pair. [December 14 integrated serving](../serving/integrated-20261214/README.md) · [December 18 integrated report](../serving/integrated-20261218/README.md)
 
 ## What
 

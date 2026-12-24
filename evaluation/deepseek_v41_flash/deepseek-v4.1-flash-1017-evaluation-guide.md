@@ -37,6 +37,21 @@ The [December 18 build](reports/serving/integrated-20261218/README.md) delivered
 
 The separate 100K profile captured 731 → 691 forward kernels per step on each rank. [Four-rank evidence](reports/serving/integrated-20261223/kernels.json) · [Validation](#validation) · [All module reports](reports/README.md) · [Reproduction](#tracked-repositories)
 
+### December 24 · Individual PRs against ATOM main
+
+Each PR ran alone with online PTPC FP8 experts on MI308X TP4, C1. The weekly build uses mixed A8W4 experts. These results have separate baselines.
+
+| ATOM build | Output tok/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
+|---|---:|---:|---:|---:|
+| Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
+| [#4384](https://github.com/ROCm/ATOM/pull/4384) · Prefill Indexer TP4 · [`3b48a999`](https://github.com/ROCm/ATOM/commit/3b48a999102788e833e2e8e28fcb46e4690ed554) | 139.51 (+0.58%) | **536.53 (−7.74%)** | 6.811 (−0.08%) | 10.746 (−0.52%) |
+| [#4385](https://github.com/ROCm/ATOM/pull/4385) · Decode `wo_a` + FP8 · [`2f8f2280`](https://github.com/ROCm/ATOM/commit/2f8f2280896c20d3b7dac6dde328ac0ecc00eab2) | **142.91 (+3.03%)** | 581.39 (−0.02%) | 6.608 (−3.06%) | 10.489 (−2.90%) |
+| [#4386](https://github.com/ROCm/ATOM/pull/4386) · Decode Q/KV fusion · [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
+
+For each metric, compare one stable start per PR with the mean of two stable main starts. Each start contained eight timed requests. Four other PR starts missed the stability limits. Including those starts puts all three PRs below main in pooled throughput. Matched GSM8K and new profiles are pending for these revisions.
+
+[Full comparison](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Summary JSON](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/summary.json) · [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) · [72 requests](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/requests.csv) · [PTL samples](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/ptl.csv)
+
 <details>
 <summary>Earlier upstream PR measurements</summary>
 
@@ -44,7 +59,7 @@ The separate 100K profile captured 731 → 691 forward kernels per step on each 
 
 **December 16 update · #4386 on the official ATOM base**
 
-The [#4386](https://github.com/ROCm/ATOM/pull/4386) study compares the original projection, RoPE and KV write fusion with a kernel that also handles Q/KV RMSNorm and FP8 Q quantization. Both PR builds use the same ATOM base, AITER `e62e1a7e` and online PTPC FP8 experts. The December 18 integrated measurements above use AITER `0077ce21`, MXFP4 routed experts and the other integrated optimizations.
+The [#4386](https://github.com/ROCm/ATOM/pull/4386) study compares the original projection, RoPE and KV write fusion with a kernel that also handles Q/KV RMSNorm and FP8 Q quantization. Both PR builds use the same ATOM base, AITER `e62e1a7e` and online PTPC FP8 experts. The December 18 integrated measurements use AITER `0077ce21`, MXFP4 routed experts and the other integrated optimizations.
 
 | Warm prefix · E2E P50 | No PR | Three operations | Five operations | Five vs no PR | Five vs three |
 |---|---:|---:|---:|---:|---:|
@@ -400,6 +415,8 @@ Check `EVAL_STATUS.json` for `complete`. The evaluator verifies the task, data a
 
 ### Validation
 
+**December 24 · Individual PRs.** The [serving comparison](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#validation) covers timing and output hashes. Matching GSM8K runs on `918343dc`, `3b48a999`, `2f8f2280` and `8976ab95` are pending. The scores below belong to the listed builds.
+
 **December 23 · MI308X TP4, PTL52**
 
 | Configuration | ATOM | Strict match | Flexible extract |
@@ -464,7 +481,7 @@ The original PRs used different revisions. The #4386 row covers the earlier thre
 
 Read `weekly_results[0]` from [dashboard.json](dashboard.json) and match it to the only `weekly_source=1` row in [pr-comparisons.csv](pr-comparisons.csv). The week starts on December 21. The measured code is in `stack` and `trackedRepos`. The [integrated report](reports/serving/integrated-20261223/README.md) and `integration.comparison` use the same two fresh starts per arm.
 
-For automated updates, use the [raw dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) and [raw comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv). The CSV also contains one row per pair. Earlier measurements and the Split8 trial are outside the weekly selection.
+For automated updates, use the [raw dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) and [raw comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv). The December 24 rows use `weekly_source=0`. Read `latest_operator_study` for the separate PRs and [all nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) for restarts. The CSV leaves `requests_per_arm` blank where a mean of two main starts (16 requests) is compared with one PR start (8 requests).
 
 <details>
 <summary>Historical comparisons · December 9–10, 2026</summary>

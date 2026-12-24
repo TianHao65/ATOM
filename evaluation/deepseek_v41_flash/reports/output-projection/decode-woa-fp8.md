@@ -4,13 +4,26 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/woa-m1-tp4.md) · [ROCm/ATOM #4385](https://github.com/ROCm/ATOM/pull/4385) · [S4 → S5 validation](../validation/README.md)
 
-The integrated launcher sets `ATOM_DSV41_DECODE_WOA_FP8=1`. The measured #4385 kernel was already present. This commit adds the review tests and report.
+## December 24 · [#4385](https://github.com/ROCm/ATOM/pull/4385) against main
+
+TPOT fell by 3.06%. All eight requests finished sooner than on either main start. The comparison uses online PTPC FP8 experts, TP4 and C1, with 100K input and 1,500 output tokens.
+
+| Build | Output tok/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
+|---|---:|---:|---:|---:|
+| Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
+| [`2f8f2280`](https://github.com/ROCm/ATOM/commit/2f8f2280896c20d3b7dac6dde328ac0ecc00eab2) | 142.91 (+3.03%) | 581.39 (−0.02%) | 6.608 (−3.06%) | 10.489 (−2.90%) |
+
+One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Validation pending for these commits](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#validation)
+
+## Earlier measurements
+
+The historical #4385 study measured the single-row `wo_a` path. The [December 23 integration](../serving/integrated-20261223/README.md#output-projection) used the packed projection and fused `wo_b` path.
 
 | Historical comparison | Before | After | Change |
 |---|---:|---:|---:|
 | Rank 0 µs per decode step, #4385 | 657.56 | 461.69 | −29.79% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). The [December 23 validation](../serving/integrated-20261223/README.md#validation) covers the weekly builds.
 
 ## What
 
