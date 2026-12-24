@@ -1,0 +1,102 @@
+[
+  {
+    "iteration": 0,
+    "shape": [
+      8192,
+      49024
+    ],
+    "live": 8192,
+    "ids": 4194304,
+    "mismatches": 0,
+    "gather": {
+      "rows": 8192,
+      "stride": 2048,
+      "before": {
+        "free": 197214076928,
+        "allocated": 4140024832,
+        "reserved": 4339007488
+      },
+      "after": {
+        "free": 197214076928,
+        "allocated": 4140024832,
+        "reserved": 4339007488
+      },
+      "same_storage": true
+    }
+  },
+  {
+    "iteration": 1,
+    "shape": [
+      8192,
+      49024
+    ],
+    "live": 8192,
+    "ids": 4194304,
+    "mismatches": 0,
+    "gather": {
+      "rows": 8192,
+      "stride": 2048,
+      "before": {
+        "free": 197205688320,
+        "allocated": 4156802048,
+        "reserved": 4339007488
+      },
+      "after": {
+        "free": 197205688320,
+        "allocated": 4156802048,
+        "reserved": 4339007488
+      },
+      "same_storage": true
+    }
+  },
+  {
+    "iteration": 0,
+    "shape": [
+      2048,
+      50048
+    ],
+    "live": 1952,
+    "ids": 1048576,
+    "mismatches": 0,
+    "gather": {
+      "rows": 2048,
+      "stride": 512,
+      "before": {
+        "free": 196385701888,
+        "allocated": 2165527552,
+        "reserved": 5158993920
+      },
+      "after": {
+        "free": 196385701888,
+        "allocated": 2165527552,
+        "reserved": 5158993920
+      },
+      "same_storage": true
+    }
+  },
+  {
+    "iteration": 1,
+    "shape": [
+      2048,
+      50048
+    ],
+    "live": 1952,
+    "ids": 1048576,
+    "mismatches": 0,
+    "gather": {
+      "rows": 2048,
+      "stride": 512,
+      "before": {
+        "free": 196383604736,
+        "allocated": 2152944640,
+        "reserved": 5158993920
+      },
+      "after": {
+        "free": 196383604736,
+        "allocated": 2152944640,
+        "reserved": 5158993920
+      },
+      "same_storage": true
+    }
+  }
+]

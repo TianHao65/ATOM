@@ -1,0 +1,13 @@
+{
+  "before": {
+    "free": 201251094528,
+    "allocated": 1082130432,
+    "reserved": 1096810496
+  },
+  "after": {
+    "free": 200596783104,
+    "allocated": 1082130432,
+    "reserved": 1096810496
+  },
+  "voted_rank": 3
+}

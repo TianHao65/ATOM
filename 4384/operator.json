@@ -1,0 +1,31 @@
+{
+  "atom_head": "3b48a999102788e833e2e8e28fcb46e4690ed554",
+  "test_base": "3b48a999102788e833e2e8e28fcb46e4690ed554",
+  "gpu_expectation": {
+    "4": {
+      "bdf": "0001:0b:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "5": {
+      "bdf": "0001:81:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "6": {
+      "bdf": "0001:a5:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "7": {
+      "bdf": "0001:c9:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+  "exit": 0,
+  "samples": 24,
+  "ptl_ok": true,
+  "overlap": 0
+}

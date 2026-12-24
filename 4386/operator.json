@@ -1,0 +1,16 @@
+{
+  "atom_head": "8976ab954196d64463109ceda2878f614bf7fcc3",
+  "test_base": "8976ab954196d64463109ceda2878f614bf7fcc3",
+  "gpu_expectation": {
+    "1": {
+      "bdf": "0000:80:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+  "exit": 0,
+  "samples": 21,
+  "ptl_ok": true,
+  "overlap": 0
+}

@@ -1,0 +1,17 @@
+{
+  "atom_head": "6d38a453eb26e7447a8c91da333d253299e6495c",
+  "test_base": "2f8f2280896c20d3b7dac6dde328ac0ecc00eab2",
+  "gpu_expectation": {
+    "0": {
+      "bdf": "0000:0a:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+  "exit": 0,
+  "samples": 21,
+  "ptl_ok": true,
+  "overlap": 0,
+  "patch_matches_head": true
+}
