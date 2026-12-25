@@ -2,6 +2,8 @@
 
 > **[December 24 · #4385 vs ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TPOT fell by 3.06%. All eight requests finished sooner than on either main start. [All starts](../../serving/pr-main-20261224.md#all-starts)
 
+> **#4385 `6d38a453` retest.** The GSM8K trace confirmed optimized Decode dispatch. One enabled start and zero disabled starts passed the serving stability checks, leaving a stable throughput gain unverified. [GSM8K scores and coverage](../../serving/pr-main-20261224.md#pr-head-switch-validation) · [Four serving starts](../../serving/pr-main-20261224.md#4385-serving-retest)
+
 > **December 23 · MI308X.** Decode keeps the packed `wo_a` GEMV and passes its two partials to `wo_b`. GPU time across 40 layers fell from 641.048 to 481.120 µs on rank 0. [Current projection](wo-ab-mi308x.md) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 5 for the isolated

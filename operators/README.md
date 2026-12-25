@@ -1,10 +1,12 @@
 # DeepSeek-V4.1-Flash-1017 execution on MI308X
 
-[Report home](../README.md) · [Serving results](../serving/README.md) · [Input projection](input-projection/wqkv-a-mi308x.md) · [Output projection](output-projection/wo-ab-mi308x.md) · [Layer 10](#layer-10) · [Evidence](#evidence)
+[Report home](../README.md) · [December 24 serving and profiles](../serving/integrated-20261224.md) · [December 23 serving](../serving/README.md#december-23--ordered-input-and-fused-output) · [Input projection](input-projection/wqkv-a-mi308x.md) · [Output projection](output-projection/wo-ab-mi308x.md) · [Layer 10](#layer-10) · [Evidence](#evidence)
 
-**[December 24 · Individual ATOM PRs against main](../serving/pr-main-20261224.md).** The stable runs show 7.74% lower TTFT for #4384, 3.06% lower TPOT for #4385 and 0.52% higher throughput for #4386. See all nine starts, including four that missed the stability limits. The December 23 diagram below covers the weekly integration.
+**December 24 · Combined profile.** The matched 100K profiles show 690 kernels per decode step, down from 691, and a forward span of 4,565–4,570 µs across rank medians, down from 4,793–4,798 µs. [Per-module times and dispatch](../serving/integrated-20261224.md)
 
-**December 23, 2026 · TP4 · C1.** The input projection keeps one launch per layer and runs faster. The output projection removes one launch in each of 40 layers. Together the changes take the model forward from **731 to 691 kernels** per rank. The [100K/1.5K serving test](../serving/README.md) measured **187.91 → 197.66 output tokens/s**.
+**December 24 · Individual ATOM PRs.** The stable runs against main show 7.74% lower TTFT for #4384, 3.06% lower TPOT for #4385 and 0.52% higher throughput for #4386. [All starts](../serving/pr-main-20261224.md#all-starts) · [PR head GSM8K and dispatch](../serving/pr-main-20261224.md#pr-head-switch-validation)
+
+**December 23, 2026 · TP4 · C1.** The input projection keeps one launch per layer and runs faster. The output projection removes one launch in each of 40 layers. Together the changes take the model forward from **731 to 691 kernels** per rank. The [100K/1.5K serving test](../serving/README.md#december-23--ordered-input-and-fused-output) measured **187.91 → 197.66 output tokens/s**.
 
 ![Decode graph on four MI308X GPUs. Ordered wqkv_a replaces one FP8 GEMM. The output chain keeps packed wo_a and combines two launches into wo_b.](../serving/decode-20261223.png)
 

@@ -1,0 +1,11 @@
+run,scope,baseline_us,candidate_us,change_pct,decision
+query02,"Q/KV window, 40 layers",349.5012,273.1622,-21.842,Serving A/B
+mhcp01_1,"Attention mHC, 40 layers",512.2228,472.289,-7.796,Retain for integration
+index04_1,"Paged Indexer score and selection, one L20 call",55.6218,48.7755,-12.309,Retain for integration
+moe01,"Router to Down and TP sum, layer 20",30.294,31.0283,2.424,Reject extra Router workgroup
+moe02,"mHC finish to Down and TP sum, layer 20",34.7312,36.4418,4.925,Reject scalar loads
+mega03,"AITER #10190, GateUp through TP sum, layer 20",20.6394,22.4909,8.971,Keep existing two kernels
+moe04_3,"FFN mHC finish through GateUp, rank 0",25.1997,23.9542,-4.942,Packed dual output
+seam01_1,"FFN mHC alone, per layer",7.5456,7.6972,2.009,Measure together with GateUp
+moe05,"FFN mHC finish through Down and TP sum, layer 20",34.2021,33.0008,-3.513,Packed dual output
+wo01,"wo_a + wo_b, per layer",11.752,11.8117,0.508,Separate correctness fix

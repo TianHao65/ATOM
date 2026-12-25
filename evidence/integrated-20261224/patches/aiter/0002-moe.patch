@@ -1,0 +1,345 @@
+From 620b037184b8f6cf6a677bf1fdb06cc05af8ccc6 Mon Sep 17 00:00:00 2001
+From: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 17:12:17 +0800
+Subject: [PATCH 2/2] perf(moe): share the quantized activation across MI308X
+ GateUp blocks
+
+Signed-off-by: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+---
+ .../moe_gemm_2stage/gfx9_fp8/decode_a8w4.py   |  12 +-
+ aiter/ops/flydsl/mega_moe_tp_gfx942.py        |  27 ++++-
+ aiter/ops/flydsl/moe_a8w4.py                  |   6 +-
+ aiter/ops/mega_mhc.py                         |  28 +++++
+ .../triton/fusions/mhc_gates_norm_gfx942.py   | 106 ++++++++++++++++++
+ 5 files changed, 174 insertions(+), 5 deletions(-)
+
+diff --git a/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py b/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py
+index 0a988cb..c2bbdda 100644
+--- a/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py
++++ b/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py
+@@ -1214,6 +1214,7 @@ def compile_a8w4_gateup_decode_mixed(
+     SWIGLU_LIMIT=0.0,
+     SHARED=True,
+     PREQUANT=False,
++    M2_PREQUANT=False,
+     ID_COLS=None,
+     BLOCKS=1,
+     I_REAL=None,
+@@ -1293,7 +1294,12 @@ def compile_a8w4_gateup_decode_mixed(
+     D_BYTES = a8w4.delta_bytes(N, K)
+     S_BLOCK = 2 * a8w4.W_BLOCK_BYTES  # one 16-row x 64-K FP8 block
+     S_UP = NJ * KB * S_BLOCK  # from a gate row's block to the same up row's block
+-    PREFETCH = PAIRS if PREQUANT else min(PAIRS, GATEUP_PREFETCH_PAIRS)
++    # M=1 MI308X: stage six pairs as the BF16 kernel does. Preloading
++    # all 20 pairs raises register pressure on this mixed expert shape.
++    if M2_PREQUANT:
++        assert PREQUANT and SHARED and (N, K, TOPK, E) == (1152, 5120, 7, 384)
++    full_prefetch = PREQUANT and not M2_PREQUANT
++    PREFETCH = PAIRS if full_prefetch else min(PAIRS, GATEUP_PREFETCH_PAIRS)
+ 
+     @fx.struct
+     class SharedStorage:
+@@ -1307,7 +1313,9 @@ def compile_a8w4_gateup_decode_mixed(
+     # kernel's x_scale with PREQUANT (a kernel argument of that variant only) follows M.
+     X_SCALE = fx.Pointer if SHARED and PREQUANT else fx.Constexpr
+ 
+-    @flyc.kernel(name=a8w4.swiglu_kernel_name("a8w4_gateup_decode", SWIGLU_LIMIT))
++    name = "a8w4_gateup_decode_m2_pq" if M2_PREQUANT else "a8w4_gateup_decode"
++
++    @flyc.kernel(name=a8w4.swiglu_kernel_name(name, SWIGLU_LIMIT))
+     def a8w4_gateup_decode(
+         p_x: fx.Pointer,
+         p_ids: fx.Pointer,
+diff --git a/aiter/ops/flydsl/mega_moe_tp_gfx942.py b/aiter/ops/flydsl/mega_moe_tp_gfx942.py
+index 6213f66..0d1237f 100644
+--- a/aiter/ops/flydsl/mega_moe_tp_gfx942.py
++++ b/aiter/ops/flydsl/mega_moe_tp_gfx942.py
+@@ -1144,26 +1144,47 @@ class MegaMoeTPGfx942:
+         out: torch.Tensor | None = None,
+         tail=None,
+         bf16: bool = False,
++        *,
++        x_scale: torch.Tensor | None = None,
+     ) -> torch.Tensor:
+         """x [M, H] BF16, replicated on every rank, with its routing (topk_weights / topk_ids [M, topk], with a shared
+         expert [M, topk + 1] ending in its id E; see the module docstring) -> y [M, H] BF16, the whole layer's
+         output, identical on every rank (``out`` if given, else a new tensor).
+ 
++        With x_scale, ar accepts one prequantized FP8 M2 row and its FP32
++        scale from the MI308X mHC seam.
++
+         ag_rs: x_local [M_r, H] BF16 holds this rank's own tokens (the same M_r on every rank, padding rows routed to
+         -1) with their routing [M_r, topk] ([M_r, topk + 1]) -> their output [M_r, H] BF16 (``out`` if given).
+         """
+         if tail is not None:
+             raise ValueError("MegaMoeTPGfx942: no fused tail (gfx950 ag_rs only)")
++        if x_scale is not None and (
++            self.cfg.comm_mode != "ar"
++            or self.cfg.world_size != 4
++            or not self._shared
++            or self.cfg.model_dim != 5120
++            or self.cfg.inter_dim != 576
++            or self.cfg.experts != 384
++            or self.cfg.topk != 6
++            or x_local.shape != (1, 5120)
++            or x_local.device != self.device
++            or x_scale.device != self.device
++            or not x_local.is_contiguous()
++            or x_local.data_ptr() % 16
++            or torch.cuda.get_device_properties(self.device).multi_processor_count != 80
++        ):
++            raise ValueError("Prequantized M2 input requires one aligned MI308X TP4 row")
+         if self.cfg.comm_mode == "ag_rs":
+             return self._forward_ag_rs(x_local, topk_weights, topk_ids, out)
+         cfg = self.cfg
+         if (
+             x_local.dim() != 2
+             or x_local.shape[1] != cfg.model_dim
+-            or x_local.dtype != torch.bfloat16
++            or x_local.dtype != (torch.bfloat16 if x_scale is None else torch.float8_e4m3fnuz)
+         ):
+             raise ValueError(
+-                f"MegaMoeTPGfx942: x must be bfloat16 [M, {cfg.model_dim}], got {x_local.dtype} "
++                f"MegaMoeTPGfx942: invalid input [M, {cfg.model_dim}], got {x_local.dtype} "
+                 f"{tuple(x_local.shape)}"
+             )
+         M = x_local.shape[0]
+@@ -1230,6 +1251,8 @@ class MegaMoeTPGfx942:
+                 stream_slim=self._stream_slim(),
+                 shared_gemm=_shared_gemm_cfg,
+                 unpad=bool(UNPAD_I),
++                x_scale=x_scale,
++                m2_prequant=x_scale is not None,
+             ),
+         )
+         if fused:
+diff --git a/aiter/ops/flydsl/moe_a8w4.py b/aiter/ops/flydsl/moe_a8w4.py
+index c020c86..2d9a842 100644
+--- a/aiter/ops/flydsl/moe_a8w4.py
++++ b/aiter/ops/flydsl/moe_a8w4.py
+@@ -1209,7 +1209,8 @@ def _mixed_down_vec4(mid, weight):
+ 
+ @functools.cache
+ def _decode_mixed_kernels(
+-    N1, H, I, KP, topk, experts, limit, device, *, gateup_pq=False, down_vec4=False
++    N1, H, I, KP, topk, experts, limit, device, *, gateup_pq=False,
++    down_vec4=False, m2_prequant=False
+ ):
+     """Mixed decode Gate/Up and Down launchers (a shared FP8 expert, id ``experts``, in the last of ``topk`` columns;
+     its Down weight's K padded to ``KP``; ``gateup_pq``: the Gate/Up on pre-quantized rows, ``_TPHooks.x_scale``).
+@@ -1222,6 +1223,7 @@ def _decode_mixed_kernels(
+         SWIGLU_LIMIT=limit,
+         SHARED=True,
+         **({"PREQUANT": True} if gateup_pq else {}),
++        **({"M2_PREQUANT": True} if m2_prequant else {}),
+     )
+     down = decode_a8w4.compile_a8w4_down_decode_mixed(
+         N=H, K=I, KP=KP, TOPK=topk, E=experts, SHARED=True, VEC4=down_vec4
+@@ -1608,6 +1610,7 @@ def _fused_moe_decode_mixed(
+         limit,
+         hidden_states.device.index,
+         gateup_pq=x_scale is not None,
++        m2_prequant=hooks is not None and hooks.m2_prequant,
+         down_vec4=local_down and _mixed_down_vec4(mid, weight),
+     )
+     _launch(
+@@ -2543,6 +2546,7 @@ class _TPHooks:
+     stream_slim: bool = False
+     shared_gemm: object = None
+     unpad: bool = False
++    m2_prequant: bool = False
+ 
+ 
+ def _unpad_inter(weight, hooks):
+diff --git a/aiter/ops/mega_mhc.py b/aiter/ops/mega_mhc.py
+index 28f755b..69e1ef8 100644
+--- a/aiter/ops/mega_mhc.py
++++ b/aiter/ops/mega_mhc.py
+@@ -636,6 +636,7 @@ def mega_mhc(
+     out_dtype: str = "bf16",
+     res_preshuffle: bool = False,
+     scale_row_major: bool = False,
++    m2_prequant: bool = False,
+ ):
+     """Delayed post/pre/RMSNorm seam, returning (R, post, comb, norm, next_pre).
+ 
+@@ -701,6 +702,10 @@ def mega_mhc(
+     FP8 GEMM reads. No BF16 norm is written. It quantizes the FP32 norm, where
+     norm + dynamic_per_token_scaled_quant would quantize its BF16 rounding.
+ 
++    m2_prequant=True returns (norm, q, scale) for a single MI308X FFN row.
++    The router consumes BF16 norm. Mixed GateUp consumes its rounded values
++    quantized to E4M3FNUZ and one FP32 scale.
++
+     res_preshuffle=True (gfx1250 only): residual and the returned residual are
+     in the aiter.ops.mhc.mhc_res_shuffle layout with ks=32, that is
+     resS[k // 32][stream][token][k % 32] in the same (T, 4, H) shape.
+@@ -760,6 +765,16 @@ def mega_mhc(
+         residual_out = residual
+     with torch.cuda.device(device):
+         arch = get_gfx_runtime()
++        if m2_prequant and (
++            arch != "gfx942"
++            or (t, h) != (1, 5120)
++            or not has_post
++            or w_preshuffle_bf16
++            or out_dtype != "bf16"
++            or norm_weight.data_ptr() % 8
++            or torch.cuda.get_device_properties(device).multi_processor_count != 80
++        ):
++            raise ValueError("M2 prequantization requires the one-row MI308X ASM path")
+         if out_dtype == "mxfp8" and arch not in ("gfx950", "gfx1250"):
+             raise RuntimeError("Mega-MHC mxfp8 requires gfx950 or gfx1250")
+         if out_dtype == "mxfp8" and arch == "gfx1250" and h % 128:
+@@ -792,7 +807,10 @@ def mega_mhc(
+                     norm_eps,
+                     residual_out,
+                     per_token=out_dtype == "fp8_per_token",
++                    m2_prequant=m2_prequant,
+                 )
++        if m2_prequant:
++            raise RuntimeError("M2 prequantization requires ASM post-mix")
+         if out_dtype == "fp8_per_token":
+             raise RuntimeError(
+                 "Mega-MHC fp8_per_token requires the gfx942 ASM seam: raw FP32 fn, "
+@@ -963,6 +981,7 @@ def _mega_mhc_asm(
+     norm_eps,
+     residual_out,
+     per_token=False,
++    m2_prequant=False,
+ ):
+     """gfx942 H=5120 path of mega_mhc: ASM seam kernels, then aiter.rms_norm
+     (or rmsnorm_quant's per-row FP8 with ``per_token``)."""
+@@ -1013,6 +1032,15 @@ def _mega_mhc_asm(
+             _mhc_seam_small_max_t(num_cu),
+         )
+         norm = quant if per_token else torch.empty_like(layer_input)
++        if m2_prequant:
++            from .triton.fusions.mhc_gates_norm_gfx942 import finish_m2_gates_norm
++
++            outputs = finish_m2_gates_norm(
++                part, layer_input, hc_scale, hc_base, norm_weight, norm,
++                post_out, comb_out, next_pre, rms_eps, hc_pre_eps, hc_sinkhorn_eps,
++                hc_post_mult_value, sinkhorn_repeat, norm_eps,
++            )
++            return residual_out, post_out, comb_out, outputs, next_pre
+         finish_gates_norm(
+             part,
+             layer_input,
+diff --git a/aiter/ops/triton/fusions/mhc_gates_norm_gfx942.py b/aiter/ops/triton/fusions/mhc_gates_norm_gfx942.py
+index 8182662..9814d9b 100644
+--- a/aiter/ops/triton/fusions/mhc_gates_norm_gfx942.py
++++ b/aiter/ops/triton/fusions/mhc_gates_norm_gfx942.py
+@@ -414,3 +414,109 @@ def finish_gates_norm(
+         num_warps=1,
+         enable_fp_fusion=False,
+     )
++
++
++@triton.jit
++def _m2_gates_norm_kernel(
++    part, x, scale, base, weight, norm, q, qs, post, comb, pre, inv_k,
++    rms_eps, pre_eps, sk_eps, post_mult,
++    NORM_EPS: tl.constexpr, SK_ITERS: tl.constexpr,
++):
++    """MI308X M=1. Preserve the BF16 router row and quantize its rounded values for GateUp."""
++    pid = tl.program_id(0)
++    if pid == 0:
++        _gates(
++            pid.to(tl.int64), tl.arange(0, 64), part, 32, 32, scale, base, post, comb, pre,
++            inv_k, rms_eps, pre_eps, sk_eps, post_mult, NS=40, SK_ITERS=SK_ITERS,
++        )
++    else:
++        # Three 512-channel tiles per wave, one on wave 3. Keep
++        # _norm_exact's lane order and balanced tree across the four waves.
++        tid = tl.arange(0, 256)
++        first = (tid // 64) * 192 + (tid % 64)
++        xs = ()
++        ws = ()
++        for chunk in tl.static_range(3):
++            block = first + chunk * 64
++            for k in tl.static_range(2):
++                offset = block * 2 + k
++                a = tl.load(x + offset, block < 640, 0)
++                w = tl.load(weight + offset, block < 640, 0)
++                xs += (_lo(_lo32(a)), _hi(_lo32(a)), _lo(_hi32(a)), _hi(_hi32(a)))
++                ws += (_lo(_lo32(w)), _hi(_lo32(w)), _lo(_hi32(w)), _hi(_hi32(w)))
++        ss = xs[0] * xs[0]
++        for k in tl.static_range(1, 24):
++            ss += xs[k] * xs[k]
++        subtotal = _wave_sum(ss)
++        # The first two waves form the left child of the final sum.
++        totals = ()
++        for w in tl.static_range(4):
++            totals += (tl.sum(tl.where(tid == w * 64 + 63, subtotal, 0.0), 0),)
++        total = tl.zeros([256], tl.float32) + (
++            (totals[0] + totals[1]) + (totals[2] + totals[3])
++        )
++        mean = total * _vop(tl.zeros_like(total) + 5120, "v_rcp_iflag_f32")
++        eps = tl.full([256], NORM_EPS, tl.float64)
++        rstd = _vop((mean.to(tl.float64) + eps).to(tl.float32), "v_rsq_f32")
++        vals = ()
++        mx = tl.zeros([256], tl.float32)
++        for i in tl.static_range(6):
++            bits = tl.full([256], 0, tl.int64)
++            for j in tl.static_range(4):
++                z = (xs[4 * i + j] * rstd) * ws[4 * i + j]
++                rounded = _rne_bits(z)
++                bits |= rounded.to(tl.int64) << (j * 16)
++                bf = _lo(rounded)
++                vals += (bf,)
++                mx = tl.maximum(mx, tl.abs(bf))
++            index = first * 2 + (i // 2) * 128 + (i % 2)
++            tl.store(norm + index, bits, index < 1280)
++        peak = tl.max(mx, 0)
++        sx = tl.div_rn(peak, 240.0)
++        sx = tl.where(sx == 0.0, 1.0, sx)
++        tl.store(qs, sx)
++        inv = tl.div_rn(1.0, sx)
++        # Use decode_a8w4._quant_fast's one FMA correction only in its
++        # supported BF16 range [2**-60, 2**127). Fall back to IEEE division.
++        fast = (peak == 0.0) | (
++            (peak >= 8.673617379884035e-19) & (peak < 1.7014118346046923e38)
++        )
++        if fast:
++            for group in tl.static_range(3):
++                packed = tl.full([256], 0, tl.int64)
++                for j in tl.static_range(8):
++                    v = vals[8 * group + j]
++                    initial = v * inv
++                    z = tl.fma(tl.fma(-initial, sx, v), inv, initial)
++                    packed |= _q8b(z) << (8 * j)
++                pos = first + group * 64
++                tl.store(q + pos, packed, pos < 640)
++        else:
++            for group in tl.static_range(3):
++                packed = tl.full([256], 0, tl.int64)
++                for j in tl.static_range(8):
++                    z = tl.div_rn(vals[8 * group + j], sx)
++                    packed |= _q8b(z) << (8 * j)
++                pos = first + group * 64
++                tl.store(q + pos, packed, pos < 640)
++
++
++def finish_m2_gates_norm(
++    part, x, scale, base, weight, norm, post, comb, pre, rms_eps, pre_eps,
++    sk_eps, post_mult, sinkhorn_repeat, norm_eps,
++):
++    """Return the BF16 router row and its E4M3FNUZ row and scale."""
++    if part.shape != (40, 1, 32) or x.shape != (1, 5120):
++        raise ValueError("M2 requires 40 ASM partials for one 5120-channel row")
++    q = torch.empty_like(norm, dtype=torch.float8_e4m3fnuz)
++    qs = torch.empty((1,), device=x.device, dtype=torch.float32)
++    _m2_gates_norm_kernel[(2,)](
++        part, x.view(torch.int64), scale, base, weight.view(torch.int64),
++        norm.view(torch.int64), q.view(torch.int64), qs, post, comb, pre,
++        _f32(1.0 / (4 * 5120)), rms_eps, pre_eps, sk_eps, post_mult,
++        NORM_EPS=float(norm_eps),
++        SK_ITERS=int(sinkhorn_repeat),
++        num_warps=4,
++        enable_fp_fusion=False,
++    )
++    return norm, q, qs
+-- 
+2.43.5
+

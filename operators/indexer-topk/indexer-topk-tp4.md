@@ -2,6 +2,8 @@
 
 > **[December 24 · #4384 vs ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TTFT fell by 44.99 ms (7.74%). All eight prompts reached the first token sooner than on either main start. [All starts](../../serving/pr-main-20261224.md#all-starts)
 
+> **#4384 `3b48a999` validation.** Both GSM8K arms used the replicated scorer. The split scorer matched all 10,485,760 K512 IDs per rank across the two target shapes. [GSM8K scores and coverage](../../serving/pr-main-20261224.md#pr-head-switch-validation) · [Target-shape check](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/indexer-checks.json)
+
 > **December 23 · MI308X.** Eight layers run the fused FP8 query and Wave-Ballot selector per decode step in both builds. [Layer IDs and Indexer path](../README.md#indexer-and-sparse-attention) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3 for serving,

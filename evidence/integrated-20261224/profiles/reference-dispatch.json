@@ -1,0 +1,4622 @@
+{
+  "long": [
+    {
+      "rank": 0,
+      "sha256": "f2d51647cc417689582f9bfa576368733278bd60ed191882463b943e659704ad",
+      "steps": 23,
+      "query_calls": 920,
+      "median_query_us": 352.88100000000003,
+      "median_span_us": 4797.6435546875,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.642,
+          "forward_us": 4848.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.20199999999994,
+          "forward_us": 4777.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.24199999999996,
+          "forward_us": 4777.81640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.36099999999993,
+          "forward_us": 4782.0576171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.8419999999999,
+          "forward_us": 4769.8173828125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.48100000000005,
+          "forward_us": 4789.9775390625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.1209999999999,
+          "forward_us": 4789.6962890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.56,
+          "forward_us": 4797.6435546875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.403,
+          "forward_us": 4814.4580078125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.04099999999994,
+          "forward_us": 4777.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.562,
+          "forward_us": 4812.6171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.281,
+          "forward_us": 4802.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.28199999999987,
+          "forward_us": 4782.578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.322,
+          "forward_us": 4799.498046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.6819999999999,
+          "forward_us": 4764.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.88100000000003,
+          "forward_us": 4823.7763671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.761,
+          "forward_us": 4805.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.04100000000005,
+          "forward_us": 4836.3779296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.64,
+          "forward_us": 4801.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.76100000000014,
+          "forward_us": 4816.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.76200000000006,
+          "forward_us": 4792.72265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.0409999999999,
+          "forward_us": 4816.0185546875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.841,
+          "forward_us": 4742.77734375
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "sha256": "14a88ef168e6dc0149fe833e6bd2f29a1ccd29c44edb66b15e7a825acb3c02cc",
+      "steps": 23,
+      "query_calls": 920,
+      "median_query_us": 358.162,
+      "median_span_us": 4798.056640625,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 361.92199999999997,
+          "forward_us": 4846.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.7619999999999,
+          "forward_us": 4777.6171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.40100000000007,
+          "forward_us": 4777.0576171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.44199999999995,
+          "forward_us": 4776.9775390625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.88200000000006,
+          "forward_us": 4769.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.92,
+          "forward_us": 4788.6962890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.641,
+          "forward_us": 4785.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.64000000000004,
+          "forward_us": 4800.2802734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.16200000000003,
+          "forward_us": 4812.578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.72200000000004,
+          "forward_us": 4774.537109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.362,
+          "forward_us": 4810.9765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.041,
+          "forward_us": 4799.4169921875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.8030000000001,
+          "forward_us": 4781.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.2820000000001,
+          "forward_us": 4802.177734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.162,
+          "forward_us": 4763.896484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 360.721,
+          "forward_us": 4826.6962890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 359.92000000000013,
+          "forward_us": 4803.1376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.76200000000006,
+          "forward_us": 4837.7373046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.841,
+          "forward_us": 4798.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.52200000000005,
+          "forward_us": 4815.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 359.162,
+          "forward_us": 4788.583984375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.80100000000004,
+          "forward_us": 4810.9384765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.9200000000001,
+          "forward_us": 4737.376953125
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "sha256": "2d28656f69e116df5add4ecc8973f517360b49860492af0f7a53c8b0b71a3f68",
+      "steps": 23,
+      "query_calls": 920,
+      "median_query_us": 354.241,
+      "median_span_us": 4793.537109375,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.5239999999999,
+          "forward_us": 4842.818359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.20099999999996,
+          "forward_us": 4771.9775390625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.32199999999995,
+          "forward_us": 4771.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.841,
+          "forward_us": 4775.658203125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.64099999999985,
+          "forward_us": 4763.8583984375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.76,
+          "forward_us": 4784.2177734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.04100000000005,
+          "forward_us": 4785.7763671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.3220000000001,
+          "forward_us": 4798.4169921875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.76199999999994,
+          "forward_us": 4808.728515625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.04299999999984,
+          "forward_us": 4777.6181640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.0029999999999,
+          "forward_us": 4812.1376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.00099999999986,
+          "forward_us": 4798.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.96100000000007,
+          "forward_us": 4776.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.48,
+          "forward_us": 4797.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.5230000000001,
+          "forward_us": 4758.4580078125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.241,
+          "forward_us": 4826.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.15999999999997,
+          "forward_us": 4800.9375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.52099999999996,
+          "forward_us": 4836.1376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.16299999999995,
+          "forward_us": 4793.537109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.00199999999995,
+          "forward_us": 4809.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.122,
+          "forward_us": 4783.498046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.2010000000001,
+          "forward_us": 4806.5712890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.8410000000001,
+          "forward_us": 4732.0166015625
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "sha256": "5b5c9cb7b7f40957270987df236f5df8d1cec94c825706df8b1957da30604556",
+      "steps": 23,
+      "query_calls": 920,
+      "median_query_us": 352.56199999999995,
+      "median_span_us": 4792.8173828125,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.32099999999997,
+          "forward_us": 4842.498046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.0830000000001,
+          "forward_us": 4774.2578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.7620000000001,
+          "forward_us": 4775.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.52099999999996,
+          "forward_us": 4773.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.96199999999993,
+          "forward_us": 4767.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.11999999999995,
+          "forward_us": 4784.3779296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.23999999999995,
+          "forward_us": 4787.177734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.92100000000005,
+          "forward_us": 4792.8173828125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.76099999999997,
+          "forward_us": 4809.9765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.1619999999999,
+          "forward_us": 4775.095703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.881,
+          "forward_us": 4809.818359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.881,
+          "forward_us": 4797.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.40099999999995,
+          "forward_us": 4776.017578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.1210000000001,
+          "forward_us": 4799.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.0819999999999,
+          "forward_us": 4761.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.2419999999999,
+          "forward_us": 4820.5380859375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.482,
+          "forward_us": 4802.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.6820000000001,
+          "forward_us": 4833.177734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.56199999999995,
+          "forward_us": 4795.6982421875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.641,
+          "forward_us": 4810.896484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.80199999999996,
+          "forward_us": 4789.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.2799999999999,
+          "forward_us": 4811.8271484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.56,
+          "forward_us": 4732.3369140625
+        }
+      ]
+    }
+  ],
+  "gsm": [
+    {
+      "rank": 0,
+      "sha256": "74ac5abbec688cc03f3dbbc787fc0d54f3fb8680a87b0e0f56f9b01a194cac6b",
+      "steps": 58,
+      "query_calls": 2320,
+      "median_query_us": 353.98249999999996,
+      "median_span_us": 4652.31689453125,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.881,
+          "forward_us": 7231.1875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.8410000000001,
+          "forward_us": 4665.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.44099999999986,
+          "forward_us": 4657.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.64300000000003,
+          "forward_us": 4676.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.2799999999999,
+          "forward_us": 4645.775390625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.36199999999997,
+          "forward_us": 4670.3359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.28,
+          "forward_us": 4675.4169921875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.52099999999996,
+          "forward_us": 4668.9365234375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.1599999999999,
+          "forward_us": 4660.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.88100000000003,
+          "forward_us": 4668.1943359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.844,
+          "forward_us": 4680.4169921875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.6010000000001,
+          "forward_us": 4672.5771484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.32300000000015,
+          "forward_us": 4659.6572265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.24100000000004,
+          "forward_us": 4660.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.88199999999983,
+          "forward_us": 4661.9765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.44199999999995,
+          "forward_us": 4661.5771484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.2419999999999,
+          "forward_us": 4665.81640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.122,
+          "forward_us": 4661.5361328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.19999999999993,
+          "forward_us": 4666.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.56,
+          "forward_us": 4662.1357421875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.44399999999996,
+          "forward_us": 4662.896484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.601,
+          "forward_us": 4666.8564453125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.48,
+          "forward_us": 4675.3662109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.2399999999999,
+          "forward_us": 4665.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.8410000000002,
+          "forward_us": 4625.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.1219999999999,
+          "forward_us": 4631.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.72299999999996,
+          "forward_us": 4649.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.0809999999999,
+          "forward_us": 4655.216796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.242,
+          "forward_us": 4650.7763671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.5210000000001,
+          "forward_us": 4652.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.682,
+          "forward_us": 4656.2158203125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.40099999999995,
+          "forward_us": 4669.81640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.4410000000001,
+          "forward_us": 4645.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.96100000000007,
+          "forward_us": 4650.615234375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.0030000000001,
+          "forward_us": 4648.8564453125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.08000000000004,
+          "forward_us": 4655.71484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.40099999999984,
+          "forward_us": 4644.416015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.081,
+          "forward_us": 4652.4970703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.52200000000005,
+          "forward_us": 4645.216796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.28200000000004,
+          "forward_us": 4644.7373046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.203,
+          "forward_us": 4654.7373046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.8409999999999,
+          "forward_us": 4647.8974609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.2419999999999,
+          "forward_us": 4640.537109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.20099999999996,
+          "forward_us": 4646.49609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.76099999999985,
+          "forward_us": 4634.77734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.72299999999996,
+          "forward_us": 4629.65625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.282,
+          "forward_us": 4640.7373046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.47999999999985,
+          "forward_us": 4621.7373046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.442,
+          "forward_us": 4628.357421875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.24000000000007,
+          "forward_us": 4621.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.88300000000004,
+          "forward_us": 4634.49609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.961,
+          "forward_us": 4633.5771484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.79999999999995,
+          "forward_us": 4637.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.003,
+          "forward_us": 4628.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.96199999999993,
+          "forward_us": 4633.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.442,
+          "forward_us": 4628.1357421875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.04299999999995,
+          "forward_us": 4606.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.32099999999997,
+          "forward_us": 4611.1357421875
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "sha256": "14d361307c8aa270b78f3cff741a26027cf94856bcc9be9f02e15cfcf6804f2e",
+      "steps": 58,
+      "query_calls": 2320,
+      "median_query_us": 356.90150000000006,
+      "median_span_us": 4650.13623046875,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.24000000000007,
+          "forward_us": 7229.626953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.88,
+          "forward_us": 4667.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.884,
+          "forward_us": 4655.6572265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.24,
+          "forward_us": 4675.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.3619999999999,
+          "forward_us": 4644.4169921875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 359.36,
+          "forward_us": 4669.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.6820000000001,
+          "forward_us": 4677.6572265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.802,
+          "forward_us": 4666.8564453125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.91999999999996,
+          "forward_us": 4654.0556640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.36199999999997,
+          "forward_us": 4669.9404296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.64300000000003,
+          "forward_us": 4677.5771484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.0419999999999,
+          "forward_us": 4667.537109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.16100000000006,
+          "forward_us": 4658.9375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.0019999999999,
+          "forward_us": 4652.376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.521,
+          "forward_us": 4663.77734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.76199999999994,
+          "forward_us": 4660.5771484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.44000000000005,
+          "forward_us": 4668.9755859375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.79999999999995,
+          "forward_us": 4661.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.2420000000001,
+          "forward_us": 4661.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.442,
+          "forward_us": 4664.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.92100000000005,
+          "forward_us": 4661.537109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.161,
+          "forward_us": 4665.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.36000000000007,
+          "forward_us": 4673.765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.99999999999994,
+          "forward_us": 4662.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.68000000000006,
+          "forward_us": 4622.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.5609999999999,
+          "forward_us": 4631.6953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.36099999999993,
+          "forward_us": 4647.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.2809999999999,
+          "forward_us": 4653.4560546875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.882,
+          "forward_us": 4649.6962890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.60000000000014,
+          "forward_us": 4650.576171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.281,
+          "forward_us": 4654.4169921875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.12199999999996,
+          "forward_us": 4665.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.123,
+          "forward_us": 4639.376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.16100000000006,
+          "forward_us": 4654.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.24399999999997,
+          "forward_us": 4646.77734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.84000000000003,
+          "forward_us": 4654.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.4820000000001,
+          "forward_us": 4644.8564453125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.4400000000001,
+          "forward_us": 4646.9365234375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.5599999999999,
+          "forward_us": 4639.8955078125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.67999999999995,
+          "forward_us": 4643.65625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.96299999999997,
+          "forward_us": 4649.416015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.20300000000003,
+          "forward_us": 4643.6962890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.001,
+          "forward_us": 4639.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.801,
+          "forward_us": 4640.857421875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.5600000000001,
+          "forward_us": 4637.49609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.71999999999997,
+          "forward_us": 4630.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.7609999999999,
+          "forward_us": 4638.935546875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.521,
+          "forward_us": 4619.2958984375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.842,
+          "forward_us": 4627.185546875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.441,
+          "forward_us": 4620.9365234375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.9610000000001,
+          "forward_us": 4631.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.04200000000003,
+          "forward_us": 4632.09765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.44100000000003,
+          "forward_us": 4637.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.28099999999995,
+          "forward_us": 4631.015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 358.164,
+          "forward_us": 4631.65625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.16000000000014,
+          "forward_us": 4630.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 357.52000000000004,
+          "forward_us": 4600.857421875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.481,
+          "forward_us": 4610.7353515625
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "sha256": "e5e1db5e46d5a2f34521102b4ee3dfeffbf7d4b57eba08fbf3178145085f6313",
+      "steps": 58,
+      "query_calls": 2320,
+      "median_query_us": 353.8414999999999,
+      "median_span_us": 4648.4169921875,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.23999999999995,
+          "forward_us": 4848.09765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.68,
+          "forward_us": 4660.294921875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.8809999999999,
+          "forward_us": 4651.4560546875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.91999999999996,
+          "forward_us": 4669.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.76300000000003,
+          "forward_us": 4643.216796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.60300000000007,
+          "forward_us": 4669.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.9219999999999,
+          "forward_us": 4672.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.47999999999996,
+          "forward_us": 4664.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.36199999999997,
+          "forward_us": 4652.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.2,
+          "forward_us": 4666.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.76099999999997,
+          "forward_us": 4680.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.5999999999999,
+          "forward_us": 4668.8974609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.56000000000006,
+          "forward_us": 4654.8447265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.72100000000006,
+          "forward_us": 4656.896484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.6829999999999,
+          "forward_us": 4658.216796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.16100000000006,
+          "forward_us": 4658.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.8409999999999,
+          "forward_us": 4666.6572265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.24299999999994,
+          "forward_us": 4661.77734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.28200000000004,
+          "forward_us": 4659.6962890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.201,
+          "forward_us": 4662.6171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.4009999999999,
+          "forward_us": 4659.576171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.32,
+          "forward_us": 4662.2958984375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.4429999999999,
+          "forward_us": 4662.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.68199999999996,
+          "forward_us": 4658.1376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.92100000000005,
+          "forward_us": 4619.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.20099999999996,
+          "forward_us": 4625.0625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.60299999999995,
+          "forward_us": 4646.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.361,
+          "forward_us": 4651.416015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.64199999999994,
+          "forward_us": 4644.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.8409999999999,
+          "forward_us": 4651.77734375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.40299999999996,
+          "forward_us": 4651.1376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.042,
+          "forward_us": 4661.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.8010000000001,
+          "forward_us": 4638.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.72200000000004,
+          "forward_us": 4648.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.88100000000003,
+          "forward_us": 4647.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.48199999999997,
+          "forward_us": 4653.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.362,
+          "forward_us": 4638.095703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.76099999999997,
+          "forward_us": 4643.3359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.8419999999998,
+          "forward_us": 4639.0009765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.682,
+          "forward_us": 4642.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.91999999999996,
+          "forward_us": 4648.4970703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.8430000000001,
+          "forward_us": 4644.376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.4820000000001,
+          "forward_us": 4634.9765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 356.2809999999999,
+          "forward_us": 4639.7373046875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.96,
+          "forward_us": 4630.81640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.121,
+          "forward_us": 4629.3349609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.16,
+          "forward_us": 4638.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.20199999999994,
+          "forward_us": 4618.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.601,
+          "forward_us": 4622.6572265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.60000000000014,
+          "forward_us": 4622.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.16099999999994,
+          "forward_us": 4629.2958984375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.363,
+          "forward_us": 4635.2626953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.2420000000001,
+          "forward_us": 4633.255859375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.441,
+          "forward_us": 4629.896484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 355.0410000000001,
+          "forward_us": 4628.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 354.203,
+          "forward_us": 4625.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.842,
+          "forward_us": 4604.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.84099999999995,
+          "forward_us": 4605.6962890625
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "sha256": "66ebde8c9611eb3a3b82f38a0a76c94d44674dd38d7d2ff2aeab4eb8b6b64d39",
+      "steps": 58,
+      "query_calls": 2320,
+      "median_query_us": 351.2405,
+      "median_span_us": 4647.4365234375,
+      "per_step": [
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.40299999999996,
+          "forward_us": 4700.8955078125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.64199999999994,
+          "forward_us": 4663.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.442,
+          "forward_us": 4652.376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.52199999999993,
+          "forward_us": 4670.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.801,
+          "forward_us": 4643.296875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.7199999999999,
+          "forward_us": 4663.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.0009999999999,
+          "forward_us": 4670.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.2810000000001,
+          "forward_us": 4666.537109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.005,
+          "forward_us": 4650.8173828125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.32199999999995,
+          "forward_us": 4664.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.56300000000005,
+          "forward_us": 4678.4560546875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.161,
+          "forward_us": 4667.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.9599999999999,
+          "forward_us": 4650.5595703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.922,
+          "forward_us": 4652.2568359375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.1209999999999,
+          "forward_us": 4659.5771484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.12299999999993,
+          "forward_us": 4655.8974609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.7219999999999,
+          "forward_us": 4667.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.23999999999995,
+          "forward_us": 4658.056640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 348.99999999999994,
+          "forward_us": 4660.6962890625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.84299999999996,
+          "forward_us": 4659.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.121,
+          "forward_us": 4661.6162109375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.60099999999994,
+          "forward_us": 4660.9365234375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.75999999999993,
+          "forward_us": 4671.09765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.5640000000001,
+          "forward_us": 4658.4970703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.04299999999995,
+          "forward_us": 4620.9765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.19999999999993,
+          "forward_us": 4624.232421875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.00399999999996,
+          "forward_us": 4642.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.00199999999995,
+          "forward_us": 4651.6572265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.36199999999997,
+          "forward_us": 4643.17578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.36300000000006,
+          "forward_us": 4650.1376953125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 348.88299999999987,
+          "forward_us": 4649.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.5209999999999,
+          "forward_us": 4662.13671875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.883,
+          "forward_us": 4640.1767578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.92199999999997,
+          "forward_us": 4647.8564453125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.24099999999993,
+          "forward_us": 4645.45703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.44199999999995,
+          "forward_us": 4649.896484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.80000000000007,
+          "forward_us": 4637.2958984375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.442,
+          "forward_us": 4644.697265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.3599999999999,
+          "forward_us": 4640.3447265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.36100000000005,
+          "forward_us": 4641.0966796875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.362,
+          "forward_us": 4647.0166015625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.00100000000003,
+          "forward_us": 4643.9755859375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.16099999999994,
+          "forward_us": 4632.49609375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 353.5209999999999,
+          "forward_us": 4641.4970703125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.15999999999997,
+          "forward_us": 4635.3759765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.842,
+          "forward_us": 4628.9765625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.60100000000006,
+          "forward_us": 4640.6572265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.5210000000001,
+          "forward_us": 4621.3369140625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.2429999999999,
+          "forward_us": 4624.5361328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.562,
+          "forward_us": 4616.17578125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.88000000000005,
+          "forward_us": 4628.736328125
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.4820000000001,
+          "forward_us": 4634.22265625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.56300000000005,
+          "forward_us": 4634.6171875
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 349.3999999999999,
+          "forward_us": 4624.81640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 351.401,
+          "forward_us": 4626.896484375
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 350.60200000000003,
+          "forward_us": 4625.81640625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.32,
+          "forward_us": 4599.53515625
+        },
+        {
+          "counts": {
+            "qknr_kernel": 40,
+            "_packed_mhc_main_kernel": 0,
+            "_m2_gates_norm_kernel": 0,
+            "a8w4_gateup_decode": 40,
+            "a8w4_gateup_decode_m2_pq": 0,
+            "topk_ballot_candidates_kernel": 0,
+            "wqkv_a_mi308x": 40,
+            "wo_b_mi308x": 40
+          },
+          "query_us": 352.162,
+          "forward_us": 4605.8974609375
+        }
+      ]
+    }
+  ]
+}

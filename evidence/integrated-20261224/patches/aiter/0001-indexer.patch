@@ -1,0 +1,230 @@
+From f425e45989d01c494f793c4b328b7cfe724cfbdf Mon Sep 17 00:00:00 2001
+From: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 17:11:47 +0800
+Subject: [PATCH 1/2] perf(indexer): map compact ballot loads directly to
+ eight-token candidate blocks
+
+Keep ascending stable ID order on finite scores. Accept a pinned last block and return original IDs without allocating a separate gather plane. Cover changing live lengths and ties in graph replay.
+
+Signed-off-by: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+---
+ aiter/ops/topk_ballot_gfx942.py         | 32 +++++++++++++++++-
+ csrc/kernels/topk_ballot_kernels.cu     | 44 +++++++++++++++++++++----
+ op_tests/test_topk_ballot_candidates.py | 44 +++++++++++++++++++++++++
+ 3 files changed, 113 insertions(+), 7 deletions(-)
+ create mode 100644 op_tests/test_topk_ballot_candidates.py
+
+diff --git a/aiter/ops/topk_ballot_gfx942.py b/aiter/ops/topk_ballot_gfx942.py
+index 1578d89..5dadd8a 100644
+--- a/aiter/ops/topk_ballot_gfx942.py
++++ b/aiter/ops/topk_ballot_gfx942.py
+@@ -26,11 +26,17 @@ def _load_library():
+         [ctypes.c_void_p] * 4 + [ctypes.c_int] * 5 + [ctypes.c_void_p] * 2
+     )
+     library.topk_ballot_split_launch.restype = ctypes.c_int
++    library.topk_ballot_candidates.argtypes = [ctypes.c_void_p] * 5
++    library.topk_ballot_candidates.restype = ctypes.c_int
+     return library
+ 
+ 
+ def try_ballot_topk(
+-    logits: torch.Tensor, lengths: torch.Tensor, indices: torch.Tensor
++    logits: torch.Tensor,
++    lengths: torch.Tensor,
++    indices: torch.Tensor,
++    *,
++    candidates: torch.Tensor | None = None,
+ ) -> bool:
+     """Write the winning indices in ascending order on the current stream.
+ 
+@@ -38,6 +44,10 @@ def try_ballot_topk(
+     length selects its live prefix. Ties keep the lowest indices. Prefixes
+     shorter than 512 are padded with -1 in the int32 [1, 512] output.
+ 
++    Optional candidates must be the ascending stable top-2048 block IDs
++    selected from these same finite scores, with eight scores per block
++    and the newest visible block pinned. The output uses original row IDs.
++
+     Return False without writing if the layout or device is unsupported.
+     Warm up eagerly before graph capture to build and load the JIT module.
+     """
+@@ -69,6 +79,26 @@ def try_ballot_topk(
+         return False
+     with torch.cuda.device(logits.device):
+         library = _load_library()
++        if candidates is not None:
++            if not (
++                width == 102400
++                and candidates.shape == (1, 2048)
++                and candidates.device == logits.device
++                and candidates.dtype == torch.int32
++                and candidates.is_contiguous()
++                and not torch._C._overlaps(indices, candidates)
++            ):
++                return False
++            status = library.topk_ballot_candidates(
++                logits.data_ptr(),
++                lengths.data_ptr(),
++                candidates.data_ptr(),
++                indices.data_ptr(),
++                torch.cuda.current_stream().cuda_stream,
++            )
++            if status:
++                raise RuntimeError(f"Candidate block selection failed ({status})")
++            return True
+         parts = library.topk_ballot_parts(1, width)
+         if parts == 1 and width > _MAX_UNSPLIT_WIDTH:
+             return False
+diff --git a/csrc/kernels/topk_ballot_kernels.cu b/csrc/kernels/topk_ballot_kernels.cu
+index a5351d5..ea87aae 100644
+--- a/csrc/kernels/topk_ballot_kernels.cu
++++ b/csrc/kernels/topk_ballot_kernels.cu
+@@ -413,13 +413,21 @@ __device__ __forceinline__ void search_and_emit(Lds l, unsigned t, int b, unsign
+     STAMP(6);
+ }
+ 
++// A sorted list of 2048 eight-token blocks covers the stable K512.
++// Four-wide loads never cross a block. A null map selects the original row.
++__device__ __forceinline__ int score_column(int i, const int* blocks) {
++    if (!blocks) return i;
++    const int block = blocks[i >> 3];
++    return static_cast<unsigned>(block) < 12800u ? 8 * block + (i & 7) : 0;
++}
++
+ // Steps 1 and 2 for keys [s0, s1) of the row. Unsplit, the selection then
+ // finishes here. Split, the slice instead writes what it staged, or its exact
+ // winners when too many keys tie to stage, to `ent`, and its floors to `head`.
+ template <int Threads, int Vec, bool WriteValues, bool Split, int Cap = kCap>
+ __device__ __forceinline__ void select_slice(const float* __restrict__ rowp, int s0, int s1, int k,
+                                              int parts, Lds l, int* out, float* vout,
+-                                             SliceHead* head, uint2* ent, RowState* rs) {
++                                             SliceHead* head, uint2* ent, RowState* rs, const int* blocks = nullptr) {
+     constexpr int Waves = Threads / kWave;
+     using R = Regions<Waves, Cap>;
+     constexpr int Region = R::Region;
+@@ -456,12 +464,12 @@ __device__ __forceinline__ void select_slice(const float* __restrict__ rowp, int
+     for (int j = 0; j < Vec; ++j) {
+         const int i = base + j * kGroup;
+         uint4 v = make_uint4(kEmptyBits, kEmptyBits, kEmptyBits, kEmptyBits);
+-        if (i < end) v = *reinterpret_cast<const uint4*>(rowp + i);
++        if (i < end) v = *reinterpret_cast<const uint4*>(rowp + score_column(i, blocks));
+         key[j] = {key_of_bits(v.x), key_of_bits(v.y), key_of_bits(v.z), key_of_bits(v.w)};
+     }
+     {
+         unsigned v = kEmptyBits;
+-        if (tail >= 0) v = __float_as_uint(rowp[tail]);
++        if (tail >= 0) v = __float_as_uint(rowp[score_column(tail, blocks)]);
+         key[Vec] = {key_of_bits(v), 0u, 0u, 0u};
+     }
+ 
+@@ -629,7 +637,7 @@ __device__ __forceinline__ void select_slice(const float* __restrict__ rowp, int
+                     if constexpr (Split) {
+                         ent[pos] = make_uint2(key[j][c], static_cast<unsigned>(i));
+                     } else {
+-                        out[pos] = i;
++                        out[pos] = score_column(i, blocks);
+                         if constexpr (WriteValues) vout[pos] = rowp[i];
+                     }
+                 }
+@@ -687,8 +695,8 @@ __device__ __forceinline__ void select_slice(const float* __restrict__ rowp, int
+     }
+ 
+     search_and_emit<Waves, Cap>(l, t, b, bound, staged, hi_n, mine, parity, k,
+-                                [out, vout, rowp](int pos, int i) {
+-                                    out[pos] = i;
++                                [out, vout, rowp, blocks](int pos, int i) {
++                                    out[pos] = score_column(i, blocks);
+                                     if constexpr (WriteValues) vout[pos] = rowp[i];
+                                 });
+ }
+@@ -891,6 +899,23 @@ __device__ __forceinline__ void short_row(int len, int k, const float* rowp, int
+     if (threadIdx.x == 0) s_fin_n = 0;                                                        \
+     const Lds lds{s_key, s_idx, s_fin, &s_fin_n, &s_t, s_slot}
+ 
++// The block picker always keeps the newest block. It is the only block
++// that can be partial. For a short row the picked blocks are the identity.
++__global__ void __launch_bounds__(512, 1)
++    topk_ballot_candidates_kernel(const float* __restrict__ logits,
++                                  const int* __restrict__ visible,
++                                  const int* __restrict__ blocks, int* __restrict__ out) {
++    const int n = min(102400, max(0, visible[0]));
++    if (n <= 512) {
++        short_row<false>(n, 512, logits, out, nullptr);
++        return;
++    }
++    const int length = n <= 16384 ? n : 16384 - ((-n) & 7);
++    TOPK_DECLARE_LDS(8, kCap);
++    select_slice<512, 8, false, false>(
++        logits, 0, length, 512, 1, lds, out, nullptr, nullptr, nullptr, nullptr, blocks);
++}
++
+ // One workgroup per row.
+ template <int Threads, int Vec, bool WriteValues, int Cap = kCap>
+ __global__ void __launch_bounds__(Threads, 1)
+@@ -1008,6 +1033,13 @@ static size_t align256(size_t n) { return (n + 255) & ~static_cast<size_t>(255);
+ // available to the ctypes wrapper while hiding implementation details.
+ #pragma GCC visibility push(default)
+ 
++extern "C" int topk_ballot_candidates(const float* scores, const int* length,
++                                      const int* blocks, int* indices, hipStream_t stream) {
++    topk_ballot_candidates_kernel<<<1, 512, 0, stream>>>(scores, length, blocks, indices);
++    return hipGetLastError();
++}
++
++
+ // Return codes for both launchers: 0 on launch; 1 for k; 2 for a row pitch
+ // that is not a multiple of 4 floats; 3 for a row or slice too wide to hold in
+ // registers; 4 for parts or a missing workspace.
+diff --git a/op_tests/test_topk_ballot_candidates.py b/op_tests/test_topk_ballot_candidates.py
+new file mode 100644
+index 0000000..8131814
+--- /dev/null
++++ b/op_tests/test_topk_ballot_candidates.py
+@@ -0,0 +1,44 @@
++# SPDX-License-Identifier: MIT
++"""One MI308X decode row. The caller pins the newest 8-score block."""
++
++import pytest
++import torch
++
++from aiter.ops.topk_ballot_gfx942 import try_ballot_topk
++
++
++@pytest.mark.skipif(
++    not torch.cuda.is_available()
++    or not torch.cuda.get_device_properties(0).gcnArchName.startswith("gfx942"),
++    reason="requires gfx942",
++)
++def test_topk_candidates_replay():
++    width = 102400
++    logits = torch.zeros((1, width), device="cuda")
++    length = torch.tensor([width], dtype=torch.int32, device="cuda")
++    blocks = torch.arange(2048, device="cuda", dtype=torch.int32)[None, :]
++    out = torch.empty((1, 512), device="cuda", dtype=torch.int32)
++    assert not try_ballot_topk(logits, length, out, candidates=blocks[:, :-1])
++    assert not try_ballot_topk(logits, length, out, candidates=blocks.long())
++    assert try_ballot_topk(logits, length, out, candidates=blocks)
++    graph = torch.cuda.CUDAGraph()
++    with torch.cuda.graph(graph):
++        assert try_ballot_topk(logits, length, out, candidates=blocks)
++
++    for n in (0, 1, 511, 512, 513, 16383, 16385, 100000, 101499, 102400):
++        length.fill_(n)
++        logits[0] = torch.arange(width, device="cuda").remainder(47).float()
++        logits[0, n:] = 1e9
++        blocks.fill_(-1)
++        expected = torch.full_like(out, -1)
++        if n:
++            rows = logits[0, :n]
++            maxima = torch.nn.functional.pad(rows, (0, -n % 8), value=-torch.inf)
++            maxima = maxima.view(-1, 8).amax(1)
++            maxima[-1] = torch.inf
++            kept = maxima.argsort(descending=True, stable=True)[:2048].sort().values
++            blocks[0, : kept.numel()] = kept
++            ids = rows.argsort(descending=True, stable=True)[:512].sort().values
++            expected[0, : ids.numel()] = ids
++        graph.replay()
++        assert torch.equal(out, expected)
+-- 
+2.43.5
+

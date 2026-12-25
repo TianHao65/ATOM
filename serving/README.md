@@ -1,14 +1,20 @@
 # DeepSeek-V4.1-Flash-1017 serving on MI308X
 
-[Report home](../README.md) · [Decode structure](../operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Excel](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Earlier measurements](#earlier-measurements)
+[Report home](../README.md) · [December 24 integrated report](integrated-20261224.md) · [December 23 decode structure](../operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Earlier measurements](#earlier-measurements)
 
-**[December 24 · Individual ATOM PRs against main](../serving/pr-main-20261224.md).** The stable runs show 7.74% lower TTFT for #4384, 3.06% lower TPOT for #4385 and 0.52% higher throughput for #4386. See all nine starts, including four that missed the stability limits. The December 23 report below covers the weekly integration.
+## December 24 · Combined build
 
-## What
+The matched repeat reached **193.59 → 200.55 output tokens/s (+3.60%)** and **7.743 → 7.486 s E2E P50** at TP4, C1, 100K input and 1.5K output with DSpark off. The four MI308X GPUs reported PTL `Enabled / VECTOR,F8`. Both combined starts exceeded 200 tokens/s. The December 24 report includes the early reference start with high TTFT variation and the full GSM8K comparison, with 1,220/1,319 on both filters for both arms. [Integrated report](integrated-20261224.md)
+
+**December 24 · Individual ATOM PRs.** The stable main comparisons show 7.74% lower TTFT for #4384, 3.06% lower TPOT for #4385 and 0.52% higher throughput for #4386. In a later switch test on #4385 `6d38a453`, one enabled start and zero disabled starts passed stability checks. [Main comparison](pr-main-20261224.md) · [PR head GSM8K and coverage](pr-main-20261224.md#pr-head-switch-validation) · [#4385 serving retest](pr-main-20261224.md#4385-serving-retest)
+
+## December 23 · Ordered input and fused output
+
+### What
 
 On December 23, 2026 the integrated build served **197.66 output tokens/s** at 100K input and 1.5K output. The [ordered input projection](../operators/input-projection/wqkv-a-mi308x.md) and [fused output projection](../operators/output-projection/wo-ab-mi308x.md) together saved **391 ms per request**. Both builds already used the five-operation query and KV-window kernel.
 
-## Data
+### Data
 
 [DeepSeek-V4.1-Flash-1017-FP4PTPC](https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36) · MI308X × 4 · PTL `Enabled / VECTOR,F8` · TP4 · C1 · BF16 KV · FP8 index cache · Mixed A8W4 experts · Speculative decoding off
 
@@ -16,7 +22,7 @@ ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3
 
 [ATOM](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) and [AITER](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) use the same branch name `dsv41-flash-mi308x-opt`. The [launcher](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/server_tp4.sh) loads the pinned provider files over the image's AITER `e62e1a7e` and rebuilds Top-6 routing. Both builds use ROCm 7.2.4 and FlyDSL 0.5.5.
 
-## Benchmarking and Profiling
+### Benchmarking and Profiling
 
 | Output tokens/s | TTFT P50 (ms) | TPOT P50 (ms/token) | E2E P50 (s) |
 |---:|---:|---:|---:|
@@ -34,9 +40,9 @@ On node 52, GPUs 0–3, each start ran a smoke test, a prefix prime, one warmup 
 
 One earlier reference start exceeded the 5% latency CV threshold. An early two-dimensional input guard also caused a fallback. Both are documented separately. The other four GPUs were active during timing. The selected devices had no external contexts during the matched runs.
 
-[Start summaries](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/timings.csv) · [All 32 requests](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/requests.csv) · [PTL receipts](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/ptl.jsonl.gz) · [Excluded starts](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/excluded.json)
+[Excel](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Start summaries](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/timings.csv) · [All 32 requests](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/requests.csv) · [PTL receipts](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/ptl.jsonl.gz) · [Excluded starts](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/excluded.json)
 
-### Decode
+#### Decode
 
 In a separate 100K/24 profile on GPUs 4–7 each rank captured 23 decode steps. Forward kernel count fell from **731 to 691 per rank per step**. The rank 0 median forward span fell from 4,995.861 to 4,765.062 µs. The four rank medians ranged from 4,990–4,996 to 4,760–4,765 µs.
 
@@ -47,7 +53,7 @@ In a separate 100K/24 profile on GPUs 4–7 each rank captured 23 decode steps. 
 
 [Execution order and module timings](../operators/README.md) · [Four-rank kernel index](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json) · [Per-layer CSV](../evidence/integrated-20261223/layers.csv)
 
-### Prefill
+#### Prefill
 
 The service reports 89,984 cached tokens. ATOM [replays one 128-token block](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_engine/block_manager.py#L2228-L2243) to rebuild state, so the forward pass schedules 10,144 rows. The first chunk has 8,192 rows. The last 1,952 run at a [padded height](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_engine/run_labels.py#L60-L74) of 2,048. Neither single-row projection ran during prefill.
 
@@ -63,7 +69,7 @@ The following control shows the input GEMM preceding the 11th captured Q/KV RMSN
 
 [Capture manifest and SHA-256 hashes](../perfetto/integrated-20261223/capture-manifest.json) · [Reference trace](../perfetto/integrated-20261223/rank0-before.trace.json.gz) · [Optimized trace](../perfetto/integrated-20261223/rank0-after.trace.json.gz)
 
-## Validation
+### Validation
 
 | GSM8K test split | Strict match | Flexible extract |
 |---|---:|---:|

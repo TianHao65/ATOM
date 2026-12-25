@@ -2,6 +2,8 @@
 
 > **[December 24 · #4386 vs ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main comparisons. [All starts](../../serving/pr-main-20261224.md#all-starts)
 
+> **#4386 `8976ab95` validation.** A separate GSM8K trace ran the fused path in all 40 layers for each of 58 Decode steps. The later integrated build also prefetched `wq_b` weights. [GSM8K scores and coverage](../../serving/pr-main-20261224.md#pr-head-switch-validation) · [Integrated retest](../../serving/integrated-20261224.md)
+
 > **December 23 · MI308X.** Both builds run the five-operation query and KV-window kernel 40 times per step. The scan and window-row kernels still run once each in layer 0. [Query and KV window](../README.md#query-and-kv-window) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**

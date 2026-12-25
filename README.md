@@ -1,6 +1,19 @@
 # DeepSeek-V4.1-Flash serving and operator performance
 
-[December 24 PR comparison](serving/pr-main-20261224.md) · [Weekly serving report](serving/README.md) · [Decode structure](operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Run details](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) · [Excel](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
+[December 24 integrated report](serving/integrated-20261224.md) · [PR comparison](serving/pr-main-20261224.md) · [PR validation](serving/pr-main-20261224.md#pr-head-switch-validation) · [Decode structure](operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
+
+## December 24 · Integrated serving on MI308X
+
+The combined build reached **200.55 output tokens/s (+3.60%)** in the matched repeat on four MI308X GPUs. Both optimized starts exceeded 200 tokens/s. The repeat used TP4, C1, DSpark off, 100,000 input tokens, 89,984 cache hits and 1,500 generated tokens per request with PTL `Enabled / VECTOR,F8`.
+
+| Metric | Reference | Combined |
+|---|---:|---:|
+| Output tokens/s | 193.59 | **200.55** |
+| TTFT P50 (ms) | 399.39 | **398.80** |
+| TPOT P50 (ms/token) | 4.899 | **4.726** |
+| E2E P50 (s) | 7.743 | **7.486** |
+
+The combined build adds Q/KV weight prefetch, packed attention mHC weights, prequantized MoE input and Indexer candidate reuse. The full GSM8K comparison scored **1,220/1,319 (92.49%)** on both filters and both arms, with identical text for every question. The earlier reference start exceeded the TTFT variation limit. [All starts, validation and profiles](serving/integrated-20261224.md)
 
 ## December 23, 2026 · DeepSeek-V4.1-Flash-1017
 
@@ -17,7 +30,7 @@
 
 ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) → [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) with AITER [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) on both sides. Both builds include the five-operation query and KV-window kernel. The table averages two independent starts per build, with eight timed requests per start. All 16 paired outputs matched.
 
-[Per-start measurements](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/timings.csv) · [Requests](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/requests.csv) · [PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/ptl.jsonl.gz) · [All integrated reports](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/README.md)
+[December 23 serving report](serving/README.md#december-23--ordered-input-and-fused-output) · [December 23 Excel](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx) · [Per-start measurements](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/timings.csv) · [Requests](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/requests.csv) · [PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/ptl.jsonl.gz) · [All integrated reports](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/README.md)
 
 ### Decode optimizations
 
@@ -45,7 +58,7 @@ All 1,319 generations matched with 3-shot prompts, C1, greedy decoding at temper
 
 ## December 24 · Individual ATOM PRs against main
 
-Each PR ran separately on four MI308X GPUs with TP4, C1 and online PTPC FP8 experts. The December 23 weekly build uses mixed A8W4 experts. Each request used 100,000 input tokens, 89,984 cache hits and 1,500 output tokens.
+Each PR ran separately on four MI308X GPUs with TP4, C1 and online PTPC FP8 experts. The integrated builds use mixed A8W4 experts. Each request used 100,000 input tokens, 89,984 cache hits and 1,500 output tokens.
 
 | ATOM build | Output tok/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
 |---|---:|---:|---:|---:|
@@ -54,20 +67,21 @@ Each PR ran separately on four MI308X GPUs with TP4, C1 and online PTPC FP8 expe
 | [#4385](https://github.com/ROCm/ATOM/pull/4385) · Decode `wo_a` + FP8 · [`2f8f2280`](https://github.com/ROCm/ATOM/commit/2f8f2280896c20d3b7dac6dde328ac0ecc00eab2) | **142.91 (+3.03%)** | 581.39 (−0.02%) | 6.608 (−3.06%) | 10.489 (−2.90%) |
 | [#4386](https://github.com/ROCm/ATOM/pull/4386) · Decode Q/KV fusion · [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
 
-The table compares one stable start per PR with the mean of two main starts. Four additional PR starts missed the stability limits. Including those starts lowered the pooled throughput of each PR below main. GSM8K is pending for these revisions.
+The table compares one stable start per PR with the mean of two main starts. Four additional PR starts missed the stability limits. Including those starts lowered the pooled throughput of each PR below main. The main-versus-PR pairs await matched GSM8K. A separate full GSM8K comparison toggled each operator on its PR head. The four-start #4385 retest on `6d38a453` had one qualifying enabled start and zero qualifying disabled starts, leaving a stable throughput gain unverified.
 
-[All nine starts and selection criteria](serving/pr-main-20261224.md#all-starts) · [Excel](evidence/pr-main-20261224/pr-comparison.xlsx) · [Per-request data](evidence/pr-main-20261224/requests.csv)
+[All nine starts and selection criteria](serving/pr-main-20261224.md#all-starts) · [Excel](evidence/pr-main-20261224/pr-comparison.xlsx) · [PR head GSM8K and coverage](serving/pr-main-20261224.md#pr-head-switch-validation) · [#4385 serving retest](serving/pr-main-20261224.md#4385-serving-retest)
 
 ## Serving history
 
 | Measurement | Output tokens/s | TPOT P50 (ms/token) | E2E P50 (s) |
 |---|---:|---:|---:|
-| [Dec 23 · Ordered input and fused output](serving/README.md) | **197.66** | **4.788** | **7.575** |
+| [Dec 24 · Combined build, matched repeat](serving/integrated-20261224.md) | **200.55** | **4.726** | **7.486** |
+| [Dec 23 · Ordered input and fused output](serving/README.md#december-23--ordered-input-and-fused-output) | 197.66 | 4.788 | 7.575 |
 | [Dec 18 · Five-operation query and window](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md) | 163.56 | 5.841 | 9.153 |
 | [Dec 14 · Three-operation query and window](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261214/README.md) | 161.62 | 5.875 | 9.205 |
 | [Dec 4 · S8](serving/attention-projections-tp4-100k.md) | 153.56 | 6.223 | 9.763 |
 
-The builds and aggregation methods changed between dates. The December 23 improvement uses the 187.91 tokens/s reference measured that day.
+The builds and aggregation methods changed between dates. Each improvement uses the reference from its own comparison.
 
 ## Historical results and operator reports
 
