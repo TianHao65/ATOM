@@ -4,6 +4,10 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/wqb-rope-tp4.md) · [ROCm/ATOM #4386](https://github.com/ROCm/ATOM/pull/4386)
 
+## December 24 · Q/KV prefetch
+
+The later integrated trial starts four K64 `wq_b` weight reads after Q RMSNorm and before the peak reduction. A production-shape graph replay across 40 layers fell from 349.501 to 273.162 µs (−21.84%). The isolated serving repeat gained 0.71% throughput with mixed A8W4 experts. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [Numerical check](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/query02.json)
+
 ## December 24 · [#4386](https://github.com/ROCm/ATOM/pull/4386) against main
 
 TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main comparisons. The comparison uses online PTPC FP8 experts, TP4 and C1, with 100K input and 1,500 output tokens.
@@ -13,7 +17,9 @@ TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main c
 | Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
 | [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
 
-One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Validation pending for these commits](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#validation)
+One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Validation pending for these commits](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation)
+
+In a later same-head comparison at `8976ab95`, switching the fusion on changed GSM8K strict match from 1,226/1,319 to 1,219/1,319 and flexible extract from 1,226/1,319 to 1,218/1,319. A separate replay recorded the fused kernel in all 40 layers in each of 58 decode steps on every rank. [Protocol](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/scores.json) · [Per-question evidence](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/ptl.jsonl.gz) · [Dispatch](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/dispatch.json)
 
 ## December 16 · Five-operation update
 

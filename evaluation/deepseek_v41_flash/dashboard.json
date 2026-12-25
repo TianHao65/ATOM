@@ -16,21 +16,23 @@
       "repo": "TianHao65/ATOM",
       "branch": "dsv41-flash-mi308x-opt",
       "branch_url": "https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt",
-      "integration_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
-      "integration_url": "https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
+      "integration_sha": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+      "integration_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md#reproduce-the-source-trees",
+      "base_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
     },
     {
       "name": "AITER",
       "repo": "TianHao65/aiter",
       "branch": "dsv41-flash-mi308x-opt",
       "branch_url": "https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt",
-      "integration_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
-      "integration_url": "https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c"
+      "integration_sha": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6",
+      "integration_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md#reproduce-the-source-trees",
+      "base_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c"
     }
   ],
   "stack": {
-    "atom": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
-    "aiter": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+    "atom": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+    "aiter": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6",
     "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
     "rocm": "7.2.4",
     "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
@@ -53,6 +55,9 @@
       "ATOM_DSV41_ROUTER_MI308X": "1",
       "ATOM_DSV41_DECODE_WOA_PACKED": "1",
       "ATOM_DSV41_LM_HEAD_MI308X": "1",
+      "ATOM_DSV41_REUSE_K512_BLOCKS": "1",
+      "ATOM_DSV41_MHC_PACKED": "1",
+      "ATOM_DSV41_M2_PREQUANT": "1",
       "ATOM_DSV41_WOB_MI308X": "1",
       "ATOM_DSV41_WQKV_MI308X": "1"
     },
@@ -66,7 +71,7 @@
   },
   "weekly_results": [
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "week_start": "2026-12-21",
       "week_end": "2026-12-27",
       "key": "mi308x-tp4-mtp0-c1-100000-89984-1500-bf16kv-fp8idx",
@@ -75,7 +80,7 @@
         "tp": 4,
         "mtp": 0,
         "concurrency": 1,
-        "requests": 16,
+        "requests": 8,
         "input_tokens": 100000,
         "cached_tokens": 89984,
         "output_tokens": 1500,
@@ -85,39 +90,39 @@
       "stat": "P50",
       "source": [
         "ATOM",
-        "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
+        "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f"
       ],
       "pr_url": "",
-      "run": "combined",
+      "run": "all-r2",
       "arm": "after",
-      "ttft_ms": 395.6658449023962,
-      "tpot_ms": 4.788483577370991,
-      "e2e_ms": 7574.603007407859,
-      "qps_total": 0.1317713972743173,
-      "qps_per_gpu": 0.032942849318579326,
-      "output_tokens_per_s": 197.65709591147595,
-      "evidence": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/performance.json",
-      "atom_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
-      "aiter_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+      "ttft_ms": 398.8029179163277,
+      "tpot_ms": 4.725657555686585,
+      "e2e_ms": 7486.31517123431,
+      "qps_total": 0.13370267655844514,
+      "qps_per_gpu": 0.033425669139611286,
+      "output_tokens_per_s": 200.55401483766772,
+      "evidence": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/performance.json",
+      "atom_sha": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+      "aiter_sha": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6",
       "scope": "integrated",
-      "starts": 2,
+      "starts": 1,
       "requests_per_start": 8,
       "performance_status": "measured",
       "gsm8k_status": "measured",
-      "ptl_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/ptl.jsonl.gz",
-      "workbook_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx",
+      "ptl_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/serving-ptl.jsonl.gz",
+      "workbook_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/integrated.xlsx",
       "host": "PTL52",
-      "gsm8k_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k.json",
-      "gsm8k_measured_on": "2026-12-23",
-      "aggregation": "mean_of_two_start_p50_and_rates",
-      "report": "reports/serving/integrated-20261223/README.md",
-      "evidence_path": "reports/serving/integrated-20261223/performance.json"
+      "gsm8k_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/scores.json",
+      "gsm8k_measured_on": "2026-12-24",
+      "aggregation": "matched_repeat_one_start_per_arm",
+      "report": "reports/serving/integrated-20261224/README.md",
+      "evidence_path": "reports/serving/integrated-20261224/performance.json"
     }
   ],
   "guide": "deepseek-v4.1-flash-1017-evaluation-guide.md",
   "integration": {
-    "atom_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
-    "aiter_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+    "atom_sha": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+    "aiter_sha": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6",
     "image_aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
     "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
     "flydsl": "0.5.5",
@@ -137,15 +142,18 @@
       "ATOM_DSV41_ROUTER_MI308X": "1",
       "ATOM_DSV41_DECODE_WOA_PACKED": "1",
       "ATOM_DSV41_LM_HEAD_MI308X": "1",
+      "ATOM_DSV41_REUSE_K512_BLOCKS": "1",
+      "ATOM_DSV41_MHC_PACKED": "1",
+      "ATOM_DSV41_M2_PREQUANT": "1",
       "ATOM_DSV41_WOB_MI308X": "1",
       "ATOM_DSV41_WQKV_MI308X": "1"
     },
-    "launcher_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/server_tp4.sh",
+    "launcher_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md#reproduce-the-source-trees",
     "performance_status": "measured",
     "gsm8k_status": "measured",
     "weekly_source": true,
     "reports_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/README.md",
-    "validation_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md#validation",
+    "validation_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md#validation",
     "operator_reports": [
       {
         "name": "Project a single FP8 wqkv_a row in K order",
@@ -472,11 +480,18 @@
     ],
     "serving_reports": [
       {
+        "name": "December 24 MI308X integration repeat",
+        "report": "reports/serving/integrated-20261224/README.md",
+        "atom_commit": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+        "report_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md",
+        "weekly_source": true
+      },
+      {
         "name": "December 23 PTL52 integration, ordered input and fused output projections",
         "report": "reports/serving/integrated-20261223/README.md",
         "atom_commit": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
         "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md",
-        "weekly_source": true
+        "weekly_source": false
       },
       {
         "name": "December 18 PTL52 integration, three vs five operations",
@@ -507,132 +522,236 @@
         "weekly_source": false
       }
     ],
-    "measured_on": "2026-12-23",
-    "query_window": "Five operations (Q/KV RMSNorm, FP8 Q quantization, wq_b, Q RoPE, KV window write)",
-    "performance_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/performance.json",
-    "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md",
+    "measured_on": "2026-12-24",
+    "query_window": "Five-operation Q/KV kernel with earlier Wq_b weight prefetch.",
+    "performance_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/performance.json",
+    "report_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md",
     "historical_validation_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/README.md",
-    "method": "Two fresh starts per arm in reference, candidate, candidate, reference order. Eight timed requests per start. Latencies are the arithmetic mean of the two per-start medians. Output tokens/s and QPS are the arithmetic means of the two full-window rates. Duration is the sum of both timed windows.",
+    "method": "Matched second start for each arm. Eight timed requests per start. Latency fields are per-start medians. Output throughput and QPS use the full timed window. The first reference start exceeded the TTFT CV limit.",
     "runs": [
       {
-        "run": "combo-t1",
-        "status": "pass",
-        "start_cst": "2026-12-23T13:55:01.955+08:00",
-        "end_cst": "2026-12-23T13:56:02.749+08:00",
+        "run": "base-gsm1",
+        "status": "pending",
+        "start_cst": "2026-12-24T17:06:55.216+08:00",
+        "end_cst": "2026-12-24T17:07:57.439+08:00",
         "requests": 8,
-        "ttft_ms": 396.00367518141866,
-        "tpot_ms": 4.788663730663984,
-        "e2e_ms": 7573.078081943095,
-        "output_tokens_per_s": 197.39065342579113,
-        "qps_total": 0.1315937689505274,
-        "qps_per_gpu": 0.03289844223763185,
-        "duration_s": 60.79315201472491,
-        "cv_pct_ttft_ms": 0.626261724208455,
-        "cv_pct_tpot_ms": 0.7453859349954782,
-        "cv_pct_e2e_ms": 0.7301959558908357,
-        "max_inter_content_gap_ms": 63.79267852753401,
+        "atom_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
+        "aiter_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+        "ttft_ms": 396.68909600004554,
+        "tpot_ms": 4.899510097322741,
+        "e2e_ms": 7745.3145161271095,
+        "duration_s": 62.22389882616699,
+        "qps_total": 0.12856796425356368,
+        "qps_per_gpu": 0.03214199106339092,
+        "output_tokens_per_s": 192.8519463803455,
+        "cv_pct_ttft_ms": 7.957215674537828,
+        "cv_pct_tpot_ms": 0.7305657340745514,
+        "cv_pct_e2e_ms": 0.9641150830375075,
+        "max_inter_content_gap_ms": 48.98284841328859,
         "ptl_verified": true,
         "guard_samples_in_window": 27,
-        "other_quartet_context_samples": 23,
-        "foreign_samples_in_window": 0,
-        "foreign_samples_outside_window": 0,
-        "full_lifetime_audit": true,
         "cleanup_ok": true,
-        "foreign_samples": 0
+        "foreign_samples": 0,
+        "failed_checks": [
+          "stable"
+        ]
       },
       {
-        "run": "combo-t2",
+        "run": "prefetch-gsm1",
         "status": "pass",
-        "start_cst": "2026-12-23T14:01:13.867+08:00",
-        "end_cst": "2026-12-23T14:02:14.497+08:00",
+        "start_cst": "2026-12-24T17:27:00.394+08:00",
+        "end_cst": "2026-12-24T17:28:00.407+08:00",
         "requests": 8,
-        "ttft_ms": 395.32801462337375,
-        "tpot_ms": 4.788303424077999,
-        "e2e_ms": 7576.127932872623,
-        "output_tokens_per_s": 197.92353839716077,
-        "qps_total": 0.13194902559810717,
-        "qps_per_gpu": 0.03298725639952679,
-        "duration_s": 60.62947387248278,
-        "cv_pct_ttft_ms": 0.6017793170531691,
-        "cv_pct_tpot_ms": 0.13699545991237683,
-        "cv_pct_e2e_ms": 0.13046837331463063,
-        "max_inter_content_gap_ms": 14.173387549817562,
+        "atom_sha": "c9a883cd515e33498e59929664f4141b6904481c",
+        "aiter_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+        "ttft_ms": 394.78523237630725,
+        "tpot_ms": 4.726622080625475,
+        "e2e_ms": 7483.588552568108,
+        "duration_s": 60.013358088210225,
+        "qps_total": 0.13330365530022922,
+        "qps_per_gpu": 0.033325913825057306,
+        "output_tokens_per_s": 199.95548295034385,
+        "cv_pct_ttft_ms": 0.827772473819855,
+        "cv_pct_tpot_ms": 0.6446735612842995,
+        "cv_pct_e2e_ms": 0.6011976140649121,
+        "max_inter_content_gap_ms": 17.93861575424671,
         "ptl_verified": true,
         "guard_samples_in_window": 26,
-        "other_quartet_context_samples": 26,
-        "foreign_samples_in_window": 0,
-        "foreign_samples_outside_window": 0,
-        "full_lifetime_audit": true,
         "cleanup_ok": true,
-        "foreign_samples": 0
+        "foreign_samples": 0,
+        "failed_checks": []
+      },
+      {
+        "run": "prefetch-r2",
+        "status": "pass",
+        "start_cst": "2026-12-24T17:46:04.979+08:00",
+        "end_cst": "2026-12-24T17:47:06.529+08:00",
+        "requests": 8,
+        "atom_sha": "c9a883cd515e33498e59929664f4141b6904481c",
+        "aiter_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+        "ttft_ms": 395.64511738717556,
+        "tpot_ms": 4.86772657037179,
+        "e2e_ms": 7691.884369123727,
+        "duration_s": 61.54983344208449,
+        "qps_total": 0.12997598129209603,
+        "qps_per_gpu": 0.03249399532302401,
+        "output_tokens_per_s": 194.96397193814403,
+        "cv_pct_ttft_ms": 1.045054102010127,
+        "cv_pct_tpot_ms": 0.5526174918683576,
+        "cv_pct_e2e_ms": 0.4979432979001329,
+        "max_inter_content_gap_ms": 45.04256136715412,
+        "ptl_verified": true,
+        "guard_samples_in_window": 27,
+        "cleanup_ok": true,
+        "foreign_samples": 0,
+        "failed_checks": []
+      },
+      {
+        "run": "base-r2",
+        "status": "pass",
+        "start_cst": "2026-12-24T17:53:37.844+08:00",
+        "end_cst": "2026-12-24T17:54:39.830+08:00",
+        "requests": 8,
+        "atom_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
+        "aiter_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+        "ttft_ms": 399.38657311722636,
+        "tpot_ms": 4.898994190281654,
+        "e2e_ms": 7743.157239630818,
+        "duration_s": 61.986024437472224,
+        "qps_total": 0.12906135008012845,
+        "qps_per_gpu": 0.03226533752003211,
+        "output_tokens_per_s": 193.5920251201927,
+        "cv_pct_ttft_ms": 0.6011965945411788,
+        "cv_pct_tpot_ms": 0.7236728681435207,
+        "cv_pct_e2e_ms": 0.6876996869721463,
+        "max_inter_content_gap_ms": 68.64784471690655,
+        "ptl_verified": true,
+        "guard_samples_in_window": 27,
+        "cleanup_ok": true,
+        "foreign_samples": 0,
+        "failed_checks": []
+      },
+      {
+        "run": "all-gsm1",
+        "status": "pass",
+        "start_cst": "2026-12-24T18:00:29.902+08:00",
+        "end_cst": "2026-12-24T18:01:29.139+08:00",
+        "requests": 8,
+        "atom_sha": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+        "aiter_sha": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6",
+        "ttft_ms": 395.4383069649339,
+        "tpot_ms": 4.669009711595875,
+        "e2e_ms": 7392.749729566276,
+        "duration_s": 59.23720939643681,
+        "qps_total": 0.13505025104172463,
+        "qps_per_gpu": 0.03376256276043116,
+        "output_tokens_per_s": 202.57537656258694,
+        "cv_pct_ttft_ms": 0.8750105203351523,
+        "cv_pct_tpot_ms": 0.5694704762721097,
+        "cv_pct_e2e_ms": 0.532566919715716,
+        "max_inter_content_gap_ms": 47.562286257743835,
+        "ptl_verified": true,
+        "guard_samples_in_window": 26,
+        "cleanup_ok": true,
+        "foreign_samples": 0,
+        "failed_checks": []
+      },
+      {
+        "run": "all-r2",
+        "status": "pass",
+        "start_cst": "2026-12-24T18:18:52.108+08:00",
+        "end_cst": "2026-12-24T18:19:51.942+08:00",
+        "requests": 8,
+        "atom_sha": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+        "aiter_sha": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6",
+        "ttft_ms": 398.8029179163277,
+        "tpot_ms": 4.725657555686585,
+        "e2e_ms": 7486.31517123431,
+        "duration_s": 59.8342546755448,
+        "qps_total": 0.13370267655844514,
+        "qps_per_gpu": 0.033425669139611286,
+        "output_tokens_per_s": 200.55401483766772,
+        "cv_pct_ttft_ms": 1.267050820582518,
+        "cv_pct_tpot_ms": 0.5969575376937454,
+        "cv_pct_e2e_ms": 0.5632603973106957,
+        "max_inter_content_gap_ms": 53.27943153679371,
+        "ptl_verified": true,
+        "guard_samples_in_window": 26,
+        "cleanup_ok": true,
+        "foreign_samples": 0,
+        "failed_checks": []
       }
     ],
     "combined_all_completed_windows": {
-      "ttft_ms": 395.6658449023962,
-      "tpot_ms": 4.788483577370991,
-      "e2e_ms": 7574.603007407859,
-      "output_tokens_per_s": 197.65709591147595,
-      "qps_total": 0.1317713972743173,
-      "qps_per_gpu": 0.032942849318579326,
-      "duration_s": 121.42262588720769
+      "ttft_ms": 397.1206124406308,
+      "tpot_ms": 4.69733363364123,
+      "e2e_ms": 7439.532450400293,
+      "output_tokens_per_s": 201.56469570012734,
+      "qps_total": 0.1343764638000849,
+      "qps_per_gpu": 0.03359411595002122,
+      "duration_s": 119.07146407198161
     },
     "host": "PTL52",
-    "performance_raw_url": "https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/performance.json",
+    "performance_raw_url": "https://raw.githubusercontent.com/TianHao65/ATOM/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/performance.json",
     "current_source": {
       "branch_url": "https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt",
-      "operator_validation_atom_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
-      "operator_validation": "Single-row graph replay and four-rank dispatch checks on long-context and GSM8K prompts"
+      "reproduction_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md#reproduce-the-source-trees",
+      "operator_validation_atom_sha": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f",
+      "operator_validation": "Four-rank 100K and GSM8K Decode replays and target-shape numerical checks."
     },
     "comparison": {
       "atom_commits": {
-        "before": "9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d",
-        "after": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
+        "before": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
+        "after": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f"
       },
-      "requests_per_arm": 16,
+      "aiter_commits": {
+        "before": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+        "after": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6"
+      },
+      "reference_run": "base-r2",
+      "candidate_run": "all-r2",
+      "requests_per_arm": 8,
       "before": {
-        "ttft_ms": 394.97250760905445,
-        "tpot_ms": 5.050773137473341,
-        "e2e_ms": 7965.865046950057,
-        "output_tokens_per_s": 187.9092799967026,
-        "qps_total": 0.12527285333113505,
-        "qps_per_gpu": 0.03131821333278376,
-        "duration_s": 127.73690641112626
+        "ttft_ms": 399.38657311722636,
+        "tpot_ms": 4.898994190281654,
+        "e2e_ms": 7743.157239630818,
+        "duration_s": 61.986024437472224,
+        "qps_total": 0.12906135008012845,
+        "qps_per_gpu": 0.03226533752003211,
+        "output_tokens_per_s": 193.5920251201927
       },
       "after": {
-        "ttft_ms": 395.6658449023962,
-        "tpot_ms": 4.788483577370991,
-        "e2e_ms": 7574.603007407859,
-        "output_tokens_per_s": 197.65709591147595,
-        "qps_total": 0.1317713972743173,
-        "qps_per_gpu": 0.032942849318579326,
-        "duration_s": 121.42262588720769
+        "ttft_ms": 398.8029179163277,
+        "tpot_ms": 4.725657555686585,
+        "e2e_ms": 7486.31517123431,
+        "duration_s": 59.8342546755448,
+        "qps_total": 0.13370267655844514,
+        "qps_per_gpu": 0.033425669139611286,
+        "output_tokens_per_s": 200.55401483766772
       },
       "change_pct": {
-        "ttft_ms": 0.1755406464968523,
-        "tpot_ms": -5.19305763619311,
-        "e2e_ms": -4.911733217122515,
-        "output_tokens_per_s": 5.187511715730286,
-        "qps_total": 5.187511715730286,
-        "qps_per_gpu": 5.187511715730286
+        "ttft_ms": -0.14613791253501596,
+        "tpot_ms": -3.53820861716726,
+        "e2e_ms": -3.317019924146014,
+        "output_tokens_per_s": 3.596217206340313,
+        "qps_total": 3.596217206340313,
+        "qps_per_gpu": 3.596217206340313
       },
-      "report_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md",
-      "streaming_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/requests.csv",
-      "profile_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json",
-      "code_url": "https://github.com/TianHao65/ATOM/compare/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d...274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
-      "input_projection_commits": [
-        "ef373a55c4467c179142ba15ae84aea7830a8d2e",
-        "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
-      ],
-      "output_projection_commits": [
-        "fad1d2f932c655096d60f08144982a841e913e4f"
-      ]
+      "report_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md",
+      "streaming_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/requests.csv",
+      "profile_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/profiles/combined-dispatch.json",
+      "code_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md#reproduce-the-source-trees"
     },
     "gsm8k": {
-      "measured_on": "2026-12-23",
+      "measured_on": "2026-12-24",
       "host": "PTL52",
       "atom_commits": {
-        "before": "9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d",
-        "after": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
+        "before": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
+        "after": "ca1512a95e7fa0f7b309f15275e3c5c77f314c4f"
+      },
+      "aiter_commits": {
+        "before": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+        "after": "620b037184b8f6cf6a677bf1fdb06cc05af8ccc6"
       },
       "matched_outputs": 1319,
       "total": 1319,
@@ -662,14 +781,98 @@
           }
         }
       },
-      "protocol_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-protocol.json",
-      "scores_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k.json",
-      "per_question_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-per-question.csv.gz",
-      "ptl_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k-ptl.jsonl.gz",
-      "dispatch_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json"
+      "protocol_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/protocol.json",
+      "scores_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/scores.json",
+      "per_question_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/per-question.csv.gz",
+      "ptl_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/ptl.jsonl.gz",
+      "dispatch_url": "https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/profiles/combined-dispatch.json"
     }
   },
   "weekly_history": [
+    {
+      "date": "2026-12-23",
+      "week_start": "2026-12-21",
+      "week_end": "2026-12-27",
+      "key": "mi308x-tp4-mtp0-c1-100000-89984-1500-bf16kv-fp8idx",
+      "label": "MI308X TP4 C1 100K/1.5K",
+      "config": {
+        "tp": 4,
+        "mtp": 0,
+        "concurrency": 1,
+        "requests": 16,
+        "input_tokens": 100000,
+        "cached_tokens": 89984,
+        "output_tokens": 1500,
+        "kv_cache": "bf16",
+        "index_cache": "fp8"
+      },
+      "stat": "P50",
+      "source": [
+        "ATOM",
+        "274a5eeda8852b99bf8d7a258a99e1ae4461cc74"
+      ],
+      "pr_url": "",
+      "run": "combined",
+      "arm": "after",
+      "ttft_ms": 395.6658449023962,
+      "tpot_ms": 4.788483577370991,
+      "e2e_ms": 7574.603007407859,
+      "qps_total": 0.1317713972743173,
+      "qps_per_gpu": 0.032942849318579326,
+      "output_tokens_per_s": 197.65709591147595,
+      "evidence": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/performance.json",
+      "atom_sha": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
+      "aiter_sha": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+      "scope": "integrated",
+      "starts": 2,
+      "requests_per_start": 8,
+      "performance_status": "measured",
+      "gsm8k_status": "measured",
+      "ptl_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/ptl.jsonl.gz",
+      "workbook_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/integrated.xlsx",
+      "host": "PTL52",
+      "gsm8k_url": "https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/gsm8k.json",
+      "gsm8k_measured_on": "2026-12-23",
+      "aggregation": "mean_of_two_start_p50_and_rates",
+      "report": "reports/serving/integrated-20261223/README.md",
+      "evidence_path": "reports/serving/integrated-20261223/performance.json",
+      "stack": {
+        "atom": "274a5eeda8852b99bf8d7a258a99e1ae4461cc74",
+        "aiter": "49a234a9e08ca58f2ec0362d59ada9224bc13f5c",
+        "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+        "rocm": "7.2.4",
+        "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+        "triton": "3.9.0+amd.rocm7.2.0.git24d5394c",
+        "flydsl": "0.5.5",
+        "server_image": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+        "transformers": "5.16.1",
+        "feature_flags": {
+          "ATOM_DSV41_MHC_BACKEND": "auto",
+          "ATOM_USE_TRITON_MOE": "0",
+          "ATOM_DSV41_LUOCHENG_MOE": "mega_tp_m2",
+          "ATOM_DSV41_BALLOT_TOPK": "1",
+          "ATOM_DSV41_PREFILL_INDEXER_TP": "1",
+          "ATOM_DSV41_HIP_CSA": "1",
+          "ATOM_DSV41_DECODE_MHC_FP8": "1",
+          "ATOM_DSV41_DECODE_WQ_B_Q_KV": "1",
+          "ATOM_DSV41_DECODE_WOA_FP8": "1",
+          "ATOM_DSV41_PREFILL_WOA_BMM": "1",
+          "ATOM_DSV41_PREFILL_WOB_RCCL": "1",
+          "ATOM_DSV41_ROUTER_MI308X": "1",
+          "ATOM_DSV41_DECODE_WOA_PACKED": "1",
+          "ATOM_DSV41_LM_HEAD_MI308X": "1",
+          "ATOM_DSV41_WOB_MI308X": "1",
+          "ATOM_DSV41_WQKV_MI308X": "1"
+        },
+        "server_image_ref": "rocm/atom-dev@sha256:723e4d1562441a4465d6c15dccfa7f1c89a606b82fb14f359c8a7bd3c14e37cb",
+        "flydsl_repo": "https://github.com/ROCm/FlyDSL",
+        "lm_eval": "0.4.13",
+        "datasets": "5.2.0",
+        "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866",
+        "image_aiter_base": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+        "expert_weights": "MXFP4 routed, FP8 shared"
+      }
+    },
     {
       "date": "2026-12-18",
       "week_start": "2026-12-14",
@@ -874,15 +1077,15 @@
       }
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "publication_status": "published",
   "local_sources": {
     "guide": "deepseek-v4.1-flash-1017-evaluation-guide.md",
-    "weekly_report": "reports/serving/integrated-20261223/README.md",
+    "weekly_report": "reports/serving/integrated-20261224/README.md",
     "comparisons": "pr-comparisons.csv",
-    "performance": "reports/serving/integrated-20261223/performance.json",
-    "workbook": "reports/serving/integrated-20261223/integrated.xlsx",
-    "validation": "reports/serving/integrated-20261223/gsm8k.json"
+    "performance": "reports/serving/integrated-20261224/performance.json",
+    "workbook": "reports/serving/integrated-20261224/integrated.xlsx",
+    "validation": "reports/serving/integrated-20261224/gsm8k.json"
   },
   "dashboard_url": "https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json",
   "operator_study_history": [
@@ -1329,6 +1532,168 @@
         "duration_s": 271.299739137,
         "output_tokens_per_s": 132.6945618
       }
+    }
+  },
+  "latest_pr_validation": {
+    "last_measured": "2026-12-25",
+    "scope": "Matched operator-switch A/B on each current ATOM PR HEAD.",
+    "weekly_source": false,
+    "gsm8k_status": "measured",
+    "report_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/README.md",
+    "comparisons": [
+      {
+        "pr": 4384,
+        "name": "Prefill Indexer TP4",
+        "pr_url": "https://github.com/ROCm/ATOM/pull/4384",
+        "atom_sha": "3b48a999102788e833e2e8e28fcb46e4690ed554",
+        "aiter_sha": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+        "feature_flag": "ATOM_DSV41_PREFILL_INDEXER_TP=1",
+        "measured_on": "2026-12-25",
+        "scores": {
+          "before": {
+            "exact_match,strict-match": {
+              "correct": 1220,
+              "total": 1319,
+              "accuracy": 0.9249431387414708
+            },
+            "exact_match,flexible-extract": {
+              "correct": 1220,
+              "total": 1319,
+              "accuracy": 0.9249431387414708
+            }
+          },
+          "after": {
+            "exact_match,strict-match": {
+              "correct": 1218,
+              "total": 1319,
+              "accuracy": 0.9234268385140257
+            },
+            "exact_match,flexible-extract": {
+              "correct": 1217,
+              "total": 1319,
+              "accuracy": 0.9226686884003032
+            }
+          }
+        },
+        "matched_outputs": 388,
+        "protocol_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/protocol.json",
+        "scores_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/scores.json",
+        "per_question_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/per-question.csv.gz",
+        "ptl_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/ptl.jsonl.gz",
+        "dispatch_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/dispatch.json",
+        "target_shape_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/indexer-checks.json"
+      },
+      {
+        "pr": 4385,
+        "name": "Decode wo_a + FP8",
+        "pr_url": "https://github.com/ROCm/ATOM/pull/4385",
+        "atom_sha": "6d38a453eb26e7447a8c91da333d253299e6495c",
+        "aiter_sha": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+        "feature_flag": "ATOM_DSV41_DECODE_WOA_FP8=1",
+        "measured_on": "2026-12-24",
+        "scores": {
+          "before": {
+            "exact_match,strict-match": {
+              "correct": 1215,
+              "total": 1319,
+              "accuracy": 0.9211523881728583
+            },
+            "exact_match,flexible-extract": {
+              "correct": 1214,
+              "total": 1319,
+              "accuracy": 0.9203942380591357
+            }
+          },
+          "after": {
+            "exact_match,strict-match": {
+              "correct": 1222,
+              "total": 1319,
+              "accuracy": 0.9264594389689158
+            },
+            "exact_match,flexible-extract": {
+              "correct": 1221,
+              "total": 1319,
+              "accuracy": 0.9257012888551933
+            }
+          }
+        },
+        "matched_outputs": 361,
+        "protocol_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/protocol.json",
+        "scores_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/scores.json",
+        "per_question_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/per-question.csv.gz",
+        "ptl_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/ptl.jsonl.gz",
+        "dispatch_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/dispatch.json",
+        "profile_ptl_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/profile-ptl.jsonl.gz"
+      },
+      {
+        "pr": 4386,
+        "name": "Decode Q/KV fusion",
+        "pr_url": "https://github.com/ROCm/ATOM/pull/4386",
+        "atom_sha": "8976ab954196d64463109ceda2878f614bf7fcc3",
+        "aiter_sha": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+        "feature_flag": "ATOM_DSV41_DECODE_WQ_B_Q_KV=1",
+        "measured_on": "2026-12-25",
+        "scores": {
+          "before": {
+            "exact_match,strict-match": {
+              "correct": 1226,
+              "total": 1319,
+              "accuracy": 0.9294920394238059
+            },
+            "exact_match,flexible-extract": {
+              "correct": 1226,
+              "total": 1319,
+              "accuracy": 0.9294920394238059
+            }
+          },
+          "after": {
+            "exact_match,strict-match": {
+              "correct": 1219,
+              "total": 1319,
+              "accuracy": 0.9241849886277483
+            },
+            "exact_match,flexible-extract": {
+              "correct": 1218,
+              "total": 1319,
+              "accuracy": 0.9234268385140257
+            }
+          }
+        },
+        "matched_outputs": 410,
+        "protocol_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/protocol.json",
+        "scores_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/scores.json",
+        "per_question_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/per-question.csv.gz",
+        "ptl_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/ptl.jsonl.gz",
+        "dispatch_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/dispatch.json",
+        "profile_ptl_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/profile-ptl.jsonl.gz"
+      }
+    ],
+    "serving_repeat": {
+      "pr": 4385,
+      "atom_sha": "6d38a453eb26e7447a8c91da333d253299e6495c",
+      "stability": "inconclusive",
+      "run_order": [
+        "p4385off-gsm2",
+        "p4385on-gsm1",
+        "p4385on-r2",
+        "p4385off-r2"
+      ],
+      "qualifying_starts": {
+        "off": 0,
+        "on": 1
+      },
+      "stable_start_means": {
+        "on": {
+          "output_tokens_per_s": 141.50392795796267,
+          "ttft_ms": 581.171321682632,
+          "tpot_ms": 6.6702397337669215,
+          "e2e_ms": 10579.018478747457
+        }
+      },
+      "change_pct": null,
+      "summary_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/summary.json",
+      "requests_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/requests.csv",
+      "ptl_url": "https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/ptl.jsonl.gz"
     }
   }
 }

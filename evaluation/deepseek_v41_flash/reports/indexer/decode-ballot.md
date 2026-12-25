@@ -4,6 +4,12 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md) · [AITER `e9f461c0`](https://github.com/TianHao65/aiter/commit/e9f461c012f971bb7bd4844f00cb9b49c564a601) · [S1 → S2 validation](../validation/README.md)
 
+## December 24 · Reuse candidate blocks
+
+The combined build reuses layer 20 candidate blocks to select stable K512 IDs from up to 16,384 scores in a 102,400-wide plane. One paged scoring and selection call fell from 55.622 to 48.776 µs (−12.31%) in a graph replay. The check includes 819,200 ID comparisons. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [100K target-shape check](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/index04_1.json)
+
+## Earlier Wave-Ballot selector
+
 The integrated launcher sets `ATOM_DSV41_BALLOT_TOPK=1`. The current selector uses AITER JIT. The earlier shared library and a contended profiling run are documented below.
 
 | Historical comparison | Before | After | Change |

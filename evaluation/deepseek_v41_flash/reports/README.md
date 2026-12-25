@@ -2,6 +2,21 @@
 
 [Evaluation guide](../deepseek-v4.1-flash-1017-evaluation-guide.md) · [S0–S8 GSM8K evidence](validation/README.md) · [Dashboard JSON](../dashboard.json) · [PR comparisons](../pr-comparisons.csv)
 
+## December 24 · Integrated serving on MI308X
+
+The combined build delivered **200.55 tokens/s (+3.60%)**, with TTFT **398.80 ms**, TPOT **4.726 ms/token** and E2E **7.486 s** in the stable repeat. The reference delivered 193.59 tokens/s, 399.39 ms TTFT, 4.899 ms/token and 7.743 s E2E. The first combined start also passed at 202.58 tokens/s. Each fresh start timed eight 100K/1.5K requests on native ATOM, MI308X TP4, C1 with mixed A8W4 experts.
+
+| Module | Optimization | Isolated GPU replay, µs |
+|---|---|---:|
+| Q/KV window | [Prefetch four `wq_b` weight tiles](input-projection/decode-wqb-rope-kv.md#december-24--qkv-prefetch) | 349.501 → 273.162 (−21.84%), 40 layers |
+| Attention mHC | [Pack the two BF16 pieces of the projection weights](input-projection/decode-mhc-four-wave.md#december-24--packed-attention-mhc) | 512.223 → 472.289 (−7.80%), 40 layers |
+| FFN mHC and MoE | [Share the quantized activation row with GateUp](fused-moe/mixed-a8w4-tp4.md#december-24--reuse-the-fp8-activation) | 34.202 → 33.001 (−3.51%), layer 20 through Down and TP reduction |
+| Decode Indexer | [Reuse the selected candidate blocks for K512](indexer/decode-ballot.md#december-24--reuse-candidate-blocks) | 55.622 → 48.776 (−12.31%), one layer 20 score and selection call |
+
+The reference uses ATOM `274a5ee` and AITER `49a234a`. The combined build uses ATOM `ca1512a` and AITER `620b037`. Both arms scored 1,220/1,319 under both GSM8K rules and matched every generation. The detailed report includes run-by-run data, reproduction patches and per-question evidence.
+
+[Integrated report](serving/integrated-20261224/README.md) · [Validation](../deepseek-v4.1-flash-1017-evaluation-guide.md#validation) · [Detailed report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md)
+
 ## December 24 · Individual PRs against ATOM main
 
 Each PR ran alone with online PTPC FP8 experts on MI308X TP4, C1. The weekly build uses mixed A8W4 experts. These results have separate baselines.
@@ -13,15 +28,17 @@ Each PR ran alone with online PTPC FP8 experts on MI308X TP4, C1. The weekly bui
 | [#4385](https://github.com/ROCm/ATOM/pull/4385) · Decode `wo_a` + FP8 · [`2f8f2280`](https://github.com/ROCm/ATOM/commit/2f8f2280896c20d3b7dac6dde328ac0ecc00eab2) | **142.91 (+3.03%)** | 581.39 (−0.02%) | 6.608 (−3.06%) | 10.489 (−2.90%) |
 | [#4386](https://github.com/ROCm/ATOM/pull/4386) · Decode Q/KV fusion · [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
 
-For each metric, compare one stable start per PR with the mean of two stable main starts. Each start contained eight timed requests. Four other PR starts missed the stability limits. Including those starts puts all three PRs below main in pooled throughput. Matched GSM8K and new profiles are pending for these revisions.
+For each metric, compare one stable start per PR with the mean of two stable main starts. Each start contained eight timed requests. Four other PR starts missed the stability limits. Including those starts puts all three PRs below main in pooled throughput. GSM8K against main `918343dc` is pending.
 
-[Full comparison](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Summary JSON](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/summary.json) · [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) · [72 requests](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/requests.csv) · [PTL samples](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/ptl.csv)
+[Full comparison](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Summary JSON](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/summary.json) · [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) · [72 requests](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/requests.csv) · [PTL samples](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/ptl.csv)
+
+The later full GSM8K switch A/B keeps each PR revision fixed. See the [score table](../deepseek-v4.1-flash-1017-evaluation-guide.md#individual-pr-validation) and [validation evidence](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/README.md). The four-start #4385 retest at `6d38a453` yielded one stable enabled start and zero stable disabled starts. [Serving results](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/summary.json)
 
 ## December 23 · Integrated serving on MI308X
 
 **197.66 tokens/s** at TP4 and C1, up **5.19%** from 187.91 tokens/s on the matched reference. Both arms used 100,000 input tokens, 89,984 cache hits and 1,500 output tokens. The five-operation query kernel remained active. Both scored 1,220/1,319 for strict and flexible GSM8K, with identical generated text for every question.
 
-[Weekly report](serving/integrated-20261223/README.md) · [Excel](serving/integrated-20261223/integrated.xlsx) · [Per-start metrics](serving/integrated-20261223/timings.csv) · [Requests](serving/integrated-20261223/requests.csv) · [Validation](serving/integrated-20261223/README.md#validation) · [TP4 launcher](../server_tp4.sh)
+[December 23 report](serving/integrated-20261223/README.md) · [Excel](serving/integrated-20261223/integrated.xlsx) · [Per-start metrics](serving/integrated-20261223/timings.csv) · [Requests](serving/integrated-20261223/requests.csv) · [Validation](serving/integrated-20261223/README.md#validation) · [TP4 launcher](../server_tp4.sh)
 
 The measured candidate is ATOM [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) with AITER [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c). The paired reference uses ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) with the same provider. The table below gives rank 0 GPU time summed across 40 layers per decode step.
 

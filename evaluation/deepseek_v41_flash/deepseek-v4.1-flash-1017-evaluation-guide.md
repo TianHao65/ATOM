@@ -7,11 +7,28 @@ Each request has 100,000 input tokens, 89,984 cached tokens and 1,500 output tok
 
 ### Weekly performance
 
-**December 21–27, 2026 · Measured December 23 on PTL52**
+**December 21–27, 2026 · Measured December 24 on PTL52**
 
-The integrated build delivered **197.66 output tokens/s** and **7.575 s E2E**. An ordered FP8 `wqkv_a` projection and a fused `wo_a` reduction with `wo_b` saved 391 ms per request. Both builds include the five-operation query and KV-window kernel.
+The combined build delivered **200.55 output tokens/s (+3.60%)** and **7.486 s E2E** in the stable repeat. It adds Q/KV weight prefetch, packed attention mHC, FP8 activation reuse in mixed GateUp, and K512 candidate reuse to the December 23 build. The isolated Q/KV prefetch start reached 194.96 tokens/s in the same repeat (+0.71%).
 
-| Metric | Weekly · `274a5ee` | Reference · `9a33bc0` | Change |
+| Metric | Reference · `274a5ee` | Combined · `ca1512a` | Change |
+|---|---:|---:|---:|
+| Output tokens/s | 193.59 | **200.55** | **+3.60%** |
+| TTFT P50, ms | 399.39 | 398.80 | −0.15% |
+| TPOT P50, ms/token | 4.899 | **4.726** | **−3.54%** |
+| E2E P50, s | 7.743 | **7.486** | **−3.32%** |
+| Total QPS, req/s | 0.129061 | 0.133703 | +3.60% |
+| QPS per GPU, req/s | 0.032265 | 0.033426 | +3.60% |
+
+Each start timed eight requests. Latencies are medians within each start. The first combined start also passed stability checks at **202.58 tokens/s**. Its paired reference start exceeded the TTFT variation limit. All six starts are in the report. The reference and both candidates scored **1,220/1,319 (92.49%)** under both GSM8K rules and generated identical responses for all 1,319 questions.
+
+[December 24 report][dec24-integrated] · [Excel](reports/serving/integrated-20261224/integrated.xlsx) · [Per-start results][dec24-runs] · [Requests][dec24-requests] · [Serving PTL][dec24-serving-ptl] · [Validation](#validation) · [Dashboard JSON](dashboard.json) · [CSV](pr-comparisons.csv)
+
+### December 23 · Integrated serving
+
+The December 23 build delivered **197.66 output tokens/s** and **7.575 s E2E**. An ordered FP8 `wqkv_a` projection and a fused `wo_a` reduction with `wo_b` saved 391 ms per request. Both builds included the five-operation query and KV-window kernel.
+
+| Metric | Candidate · `274a5ee` | Reference · `9a33bc0` | Change |
 |---|---:|---:|---:|
 | Output tokens/s | **197.66** | 187.91 | **+5.19%** |
 | TTFT P50, ms | 395.67 | 394.97 | +0.18% |
@@ -28,14 +45,25 @@ The [December 18 build](reports/serving/integrated-20261218/README.md) delivered
 
 ### Operator results
 
+[December 24 operator screening][dec24-integrated] · [Four-rank module timings][dec24-module-timings]
+
+| December 24 isolated replay | GPU time (µs) | Change |
+|---|---:|---:|
+| [Q/KV weight prefetch, 40 layers][dec24-qkv-check] | 349.501 → 273.162 | −21.84% |
+| [Packed attention mHC, 40 layers][dec24-mhc-check] | 512.223 → 472.289 | −7.80% |
+| [FFN mHC through Down and TP reduction, layer 20][dec24-moe-check] | 34.202 → 33.001 | −3.51% |
+| [FP8 Indexer score and K512 selection, one layer 20 call][dec24-indexer-check] | 55.622 → 48.776 | −12.31% |
+
+The isolated measurements use separate controls and overlapping kernel regions. The combined throughput comes from the serving run above.
+
 [Report home](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md) · [Decode structure](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Module timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#module-timings) · [Implementation by module](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#implementation-by-module)
 
-| Change | Rank 0 per decode step, 40 layers | Latency change |
+| December 23 change | Rank 0 per decode step, 40 layers | Latency change |
 |---|---:|---:|
 | [Ordered FP8 `wqkv_a`](reports/serving/integrated-20261223/README.md#input-projection) | 314.603 → 250.123 µs | −20.50% |
 | [Fused `wo_a` reduction and `wo_b`](reports/serving/integrated-20261223/README.md#output-projection) | 641.048 → 481.120 µs | −24.95% |
 
-The separate 100K profile captured 731 → 691 forward kernels per step on each rank. [Four-rank evidence](reports/serving/integrated-20261223/kernels.json) · [Validation](#validation) · [All module reports](reports/README.md) · [Reproduction](#tracked-repositories)
+The December 23 profile captured 731 → 691 forward kernels per step on each rank. [Four-rank evidence](reports/serving/integrated-20261223/kernels.json) · [Validation](#validation) · [All module reports](reports/README.md) · [Reproduction](#tracked-repositories)
 
 ### December 24 · Individual PRs against ATOM main
 
@@ -48,9 +76,11 @@ Each PR ran alone with online PTPC FP8 experts on MI308X TP4, C1. The weekly bui
 | [#4385](https://github.com/ROCm/ATOM/pull/4385) · Decode `wo_a` + FP8 · [`2f8f2280`](https://github.com/ROCm/ATOM/commit/2f8f2280896c20d3b7dac6dde328ac0ecc00eab2) | **142.91 (+3.03%)** | 581.39 (−0.02%) | 6.608 (−3.06%) | 10.489 (−2.90%) |
 | [#4386](https://github.com/ROCm/ATOM/pull/4386) · Decode Q/KV fusion · [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
 
-For each metric, compare one stable start per PR with the mean of two stable main starts. Each start contained eight timed requests. Four other PR starts missed the stability limits. Including those starts puts all three PRs below main in pooled throughput. Matched GSM8K and new profiles are pending for these revisions.
+For each metric, compare one stable start per PR with the mean of two stable main starts. Each start contained eight timed requests. Four other PR starts missed the stability limits. Including those starts puts all three PRs below main in pooled throughput. [Later switch A/B validation](#individual-pr-validation) uses each PR revision as its own control.
 
-[Full comparison](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Summary JSON](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/summary.json) · [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) · [72 requests](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/requests.csv) · [PTL samples](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/ptl.csv)
+[Full comparison](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Summary JSON](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/summary.json) · [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) · [72 requests](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/requests.csv) · [PTL samples](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/ptl.csv)
+
+The later #4385 retest at `6d38a453` used four starts in off/on/on/off order. One enabled start met the stability limits at 141.50 tokens/s, 581.17 ms TTFT, 6.670 ms TPOT and 10.579 s E2E. Both disabled starts and the other enabled start had multi-second stream gaps. A stable throughput comparison for this head is pending. [Four-start results][pr4385-serving]
 
 <details>
 <summary>Earlier upstream PR measurements</summary>
@@ -81,6 +111,8 @@ The 1K–512K input sweep at C1 and the C1–128 concurrency sweep at 1K input e
 ### Tracked repositories
 
 Both repositories track `dsv41-flash-mi308x-opt`. The branch heads can advance as new reports and optimizations land. Use these pinned revisions to reproduce the December 23 result.
+
+For the December 24 build, use the source patches, measured tree IDs and launch settings in the [December 24 reproduction instructions][dec24-reproduce].
 
 | Repository | Tracking branch | Measured runtime commit |
 |---|---|---|
@@ -260,7 +292,7 @@ docker run \
 
 ### 3.1. Launch the ATOM server
 
-For the weekly build, run the [fixed TP4 launcher](server_tp4.sh) in the container. One server handles prefill and decode, with speculative decoding off. The launcher sets `ATOM_DSV41_WQKV_MI308X=1` and `ATOM_DSV41_WOB_MI308X=1`. Keep ordered accumulation for this measurement.
+For the December 23 build, run the [fixed TP4 launcher](server_tp4.sh) in the container. One server handles prefill and decode, with speculative decoding off. The launcher sets `ATOM_DSV41_WQKV_MI308X=1` and `ATOM_DSV41_WOB_MI308X=1`. Keep ordered accumulation for this measurement.
 
 ```bash
 bash /evaluation/server_tp4.sh
@@ -352,7 +384,7 @@ Run four independent starts in reference, candidate, candidate, reference order.
 
 [Layer 10](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#layer-10) shows the repeated 16 → 15 launch sequence. The ordered input projection replaces a GEMM one for one. The output path retains the packed `wo_a` GEMV, then combines the partial reduction and FP8 quantization with `wo_b`. The TP4 sum follows. Layers with additional Indexer or Engram work also save one launch.
 
-[December 23 kernel measurements](reports/serving/integrated-20261223/kernels.json) cover separate profiling runs. The 100K request generated 24 tokens for profiling. Every rank recorded 23 decode steps, with 40 calls per step to each new kernel. The forward span fell from 4,990–4,996 µs to 4,760–4,765 µs across rank medians. The weekly serving measurements used the full 1,500-token output with profiling disabled.
+[December 23 kernel measurements](reports/serving/integrated-20261223/kernels.json) cover separate profiling runs. The 100K request generated 24 tokens for profiling. Every rank recorded 23 decode steps, with 40 calls per step to each new kernel. The forward span fell from 4,990–4,996 µs to 4,760–4,765 µs across rank medians. The serving measurements used the full 1,500-token output with profiling disabled.
 
 <details>
 <summary>Earlier operator traces for #4385 and #4386</summary>
@@ -415,9 +447,32 @@ Check `EVAL_STATUS.json` for `complete`. The evaluator verifies the task, data a
 
 ### Validation
 
-**December 24 · Individual PRs.** The [serving comparison](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/serving/pr-main-20261224.md#validation) covers timing and output hashes. Matching GSM8K runs on `918343dc`, `3b48a999`, `2f8f2280` and `8976ab95` are pending. The scores below belong to the listed builds.
+#### December 24 · Integrated build
 
-**December 23 · MI308X TP4, PTL52**
+| Configuration | ATOM | AITER | Strict match | Flexible extract | Exact generations vs reference |
+|---|---|---|---:|---:|---:|
+| Reference | `274a5ee` | `49a234a` | 1,220/1,319 | 1,220/1,319 | Reference |
+| Q/KV prefetch | `c9a883c` | `49a234a` | 1,220/1,319 | 1,220/1,319 | 1,319/1,319 |
+| Combined | `ca1512a` | `620b037` | 1,220/1,319 | 1,220/1,319 | 1,319/1,319 |
+
+All four MI308X GPUs reported PTL `Enabled / VECTOR,F8` throughout scoring. A separate replay of question 0 recorded 58 decode steps per rank. In the combined build, Q/KV, packed attention mHC, FFN mHC dual output and FP8 GateUp ran across all 40 layers, and the candidate K512 path ran once per step. The [100K Indexer check][dec24-indexer-check] verifies selected IDs at the target shape.
+
+- Combined · [Protocol][dec24-gsm-protocol] · [Scores][dec24-gsm-scores] · [Per-question results][dec24-gsm-questions] · [PTL][dec24-gsm-ptl] · [Dispatch][dec24-gsm-dispatch]
+- Q/KV prefetch · [Protocol][dec24-prefetch-protocol] · [Scores][dec24-prefetch-scores] · [Per-question results][dec24-prefetch-questions] · [PTL][dec24-prefetch-ptl]
+
+#### Individual PR validation
+
+From December 24 to 25, each full GSM8K pair ran with the relevant switch off and on at the same PR revision, using the same MI308X TP4 setup and verified PTL `Enabled / VECTOR,F8`. The earlier serving comparison against `918343dc` has its own [validation scope](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation). GSM8K against that main revision is pending.
+
+| PR and ATOM revision | Strict match, off → on | Flexible extract, off → on | Exact generations |
+|---|---:|---:|---:|
+| [#4384][s4] · `3b48a999` | 1,220/1,319 → 1,218/1,319 | 1,220/1,319 → 1,217/1,319 | 388/1,319 |
+| [#4385][woa] · `6d38a453` | 1,215/1,319 → 1,222/1,319 | 1,214/1,319 → 1,221/1,319 | 361/1,319 |
+| [#4386][wqb] · `8976ab95` | 1,226/1,319 → 1,219/1,319 | 1,226/1,319 → 1,218/1,319 | 410/1,319 |
+
+Both #4384 arms used replicated Indexer scoring on GSM8K. A separate MI308X test matched every selected ID at both split-scoring shapes. In separate question-0 replays, #4385 and #4386 each exercised all 40 layers in all 58 decode steps per rank. [Protocols, scores, per-question results, PTL, dispatch and target-shape checks][pr-validation]
+
+#### December 23 · MI308X TP4, PTL52
 
 | Configuration | ATOM | Strict match | Flexible extract |
 |---|---|---:|---:|
@@ -479,9 +534,9 @@ The original PRs used different revisions. The #4386 row covers the earlier thre
 | Serving framework | ATOM |
 | Deployment guide | [Evaluation guide](#deepseek-v41-flash-1017-atom-evaluation-guide) |
 
-Read `weekly_results[0]` from [dashboard.json](dashboard.json) and match it to the only `weekly_source=1` row in [pr-comparisons.csv](pr-comparisons.csv). The week starts on December 21. The measured code is in `stack` and `trackedRepos`. The [integrated report](reports/serving/integrated-20261223/README.md) and `integration.comparison` use the same two fresh starts per arm.
+Read `weekly_results[0]` from [dashboard.json](dashboard.json) and match it to the only `weekly_source=1` row in [pr-comparisons.csv](pr-comparisons.csv). The week starts on December 21. The [December 24 report][dec24-integrated] gives the measured code and all starts. The weekly entry uses the stable repeat, with one eight-request start per arm. The December 23 measurement is in `weekly_history`.
 
-For automated updates, use the [raw dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) and [raw comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv). The December 24 rows use `weekly_source=0`. Read `latest_operator_study` for the separate PRs and [all nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) for restarts. The CSV leaves `requests_per_arm` blank where a mean of two main starts (16 requests) is compared with one PR start (8 requests).
+For automated updates, use the [raw dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) and [raw comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv). Read `latest_operator_study` for the independent PRs against main and `latest_pr_validation` for the later same-revision switch comparisons. The CSV leaves `requests_per_arm` blank where a mean of two main starts (16 requests) is compared with one PR start (8 requests). [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv)
 
 <details>
 <summary>Historical comparisons · December 9–10, 2026</summary>
@@ -576,6 +631,27 @@ Describe dispatch coverage and link numerical checks for any fallback shapes.
 </details>
 
 [aiter-sha]: https://github.com/TianHao65/aiter/commit/e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0
+[dec24-integrated]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md
+[dec24-gsm-dispatch]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/profiles/combined-dispatch.json
+[dec24-gsm-protocol]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/protocol.json
+[dec24-gsm-ptl]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/ptl.jsonl.gz
+[dec24-gsm-questions]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/per-question.csv.gz
+[dec24-gsm-scores]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/scores.json
+[dec24-indexer-check]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/index04_1.json
+[dec24-mhc-check]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/mhcp01_1.json
+[dec24-module-timings]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/profiles/modules.csv
+[dec24-moe-check]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/moe05.json
+[dec24-prefetch-protocol]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/prefetch/protocol.json
+[dec24-prefetch-ptl]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/prefetch/ptl.jsonl.gz
+[dec24-prefetch-questions]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/prefetch/per-question.csv.gz
+[dec24-prefetch-scores]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/prefetch/scores.json
+[dec24-qkv-check]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/query02.json
+[dec24-reproduce]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md#reproduce-the-source-trees
+[dec24-requests]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/requests.csv
+[dec24-runs]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/runs.csv
+[dec24-serving-ptl]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/serving-ptl.jsonl.gz
+[pr-validation]: https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/README.md
+[pr4385-serving]: https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/summary.json
 [compat]: https://github.com/TianHao65/ATOM/blob/f44a67d075faa2d2f51b1c791d9e619757b2feb3/validation/base-compatibility.json
 [csa]: https://github.com/AFDEAPAC/ATOM/pull/1
 [csa-aiter]: https://github.com/AFDEAPAC/aiter/pull/2

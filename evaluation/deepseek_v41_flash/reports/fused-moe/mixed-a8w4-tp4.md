@@ -4,6 +4,12 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/fused-a8w4-moe-tp4.md) · [AITER `0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) · [S0 → S1 validation](../validation/README.md)
 
+## December 24 · Reuse the FP8 activation
+
+The combined build writes a BF16 input for the router and a prequantized FP8 activation for mixed GateUp from the same FFN mHC operation. The layer 20 replay through Down and TP reduction fell from 34.202 to 33.001 µs (−3.51%). The four-rank numerical check covered 144 rows. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [Replay evidence](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/moe05.json)
+
+## Earlier mixed A8W4 implementation
+
 The integrated launcher sets `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2`. The mixed MoE keeps routed MXFP4 and shared FP8 weights. Prefill uses rank-local computation and ATOM reduction.
 
 | Historical comparison | Before | After | Change |
