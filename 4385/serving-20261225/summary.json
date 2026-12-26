@@ -1,0 +1,230 @@
+{
+  "atom_head": "6d38a453eb26e7447a8c91da333d253299e6495c",
+  "aiter_head": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+  "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+  "checkpoint_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "feature_flag": "ATOM_DSV41_DECODE_WOA_FP8",
+  "gpu_indices": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "stability_limits": {
+    "population_cv_pct": 5.0,
+    "adjacent_sse_gap_ms": 100.0
+  },
+  "workload": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tensor_parallel_size": 4,
+    "concurrency": 1,
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "prefix_tokens": 90000,
+    "prefix_seed": 42,
+    "suffix_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "token_id_range": [
+      16,
+      120000
+    ],
+    "prefix_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+    "warmup": {
+      "smoke_max_tokens": 512,
+      "reasoning_effort": 1,
+      "prefix_output_tokens": 1,
+      "target_shape_suffix_seed": 999,
+      "target_shape_output_tokens": 1500
+    },
+    "request_options": {
+      "ignore_eos": true,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "metrics": {
+      "ttft": "request start to first nonempty content or reasoning delta",
+      "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+      "e2e": "request start through SSE [DONE]",
+      "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings"
+    }
+  },
+  "qualifying_starts": {
+    "off": 1,
+    "on": 2
+  },
+  "paired_repeats": [
+    {
+      "reference": "p4385off-ret1",
+      "candidate": "p4385on-ret1",
+      "change_pct": null
+    },
+    {
+      "reference": "p4385off-ret2",
+      "candidate": "p4385on-ret2",
+      "change_pct": {
+        "output_tokens_per_s": 3.5881530652453364,
+        "ttft_ms": -0.056350945677730024,
+        "tpot_ms": -3.540839750091551,
+        "e2e_ms": -3.320349225882302
+      }
+    }
+  ],
+  "starts": [
+    {
+      "run": "p4385off-ret1",
+      "switch": "off",
+      "status": "pending",
+      "failed_checks": [
+        "stable"
+      ],
+      "metrics": {
+        "ttft_ms": 585.3148647584021,
+        "tpot_ms": 6.924520423443239,
+        "e2e_ms": 10962.906122207642,
+        "duration_s": 90.4717984450981,
+        "qps_total": 0.08842534510745599,
+        "qps_per_gpu": 0.022106336276863998,
+        "output_tokens_per_s": 132.638017661184
+      },
+      "population_cv_pct": {
+        "ttft_ms": 1.8189479777280302,
+        "tpot_ms": 8.12516186887188,
+        "e2e_ms": 7.735507809937942
+      },
+      "max_inter_content_gap_ms": 2611.8965353816748,
+      "gap_exceeded": [
+        "c1-r6"
+      ],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 40,
+      "other_gpu_contexts_in_window_range": [
+        3,
+        3
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798162914.2383318,
+        1798163004.710133
+      ]
+    },
+    {
+      "run": "p4385on-ret1",
+      "switch": "on",
+      "status": "pass",
+      "failed_checks": [],
+      "metrics": {
+        "ttft_ms": 583.5322025232017,
+        "tpot_ms": 6.724354980315882,
+        "e2e_ms": 10662.611375097185,
+        "duration_s": 85.35434779245406,
+        "qps_total": 0.0937269185097945,
+        "qps_per_gpu": 0.023431729627448626,
+        "output_tokens_per_s": 140.59037776469174
+      },
+      "population_cv_pct": {
+        "ttft_ms": 0.5151781134184468,
+        "tpot_ms": 0.4914440205304385,
+        "e2e_ms": 0.445371799720342
+      },
+      "max_inter_content_gap_ms": 64.98854421079159,
+      "gap_exceeded": [],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 38,
+      "other_gpu_contexts_in_window_range": [
+        3,
+        3
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798163273.6454775,
+        1798163358.9998279
+      ]
+    },
+    {
+      "run": "p4385on-ret2",
+      "switch": "on",
+      "status": "pass",
+      "failed_checks": [],
+      "metrics": {
+        "ttft_ms": 583.3435519598424,
+        "tpot_ms": 6.632822632834346,
+        "e2e_ms": 10527.656869031489,
+        "duration_s": 84.13214134424925,
+        "qps_total": 0.09508851043343651,
+        "qps_per_gpu": 0.023772127608359127,
+        "output_tokens_per_s": 142.63276565015477
+      },
+      "population_cv_pct": {
+        "ttft_ms": 1.5791054714412762,
+        "tpot_ms": 0.8422556762789665,
+        "e2e_ms": 0.82339431083317
+      },
+      "max_inter_content_gap_ms": 65.0078384205699,
+      "gap_exceeded": [],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 37,
+      "other_gpu_contexts_in_window_range": [
+        3,
+        3
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798163624.965506,
+        1798163709.0976503
+      ]
+    },
+    {
+      "run": "p4385off-ret2",
+      "switch": "off",
+      "status": "pass",
+      "failed_checks": [],
+      "metrics": {
+        "ttft_ms": 583.6724569089711,
+        "tpot_ms": 6.876301447835424,
+        "e2e_ms": 10889.216898009181,
+        "duration_s": 87.15093135274947,
+        "qps_total": 0.09179477345594211,
+        "qps_per_gpu": 0.02294869336398553,
+        "output_tokens_per_s": 137.69216018391316
+      },
+      "population_cv_pct": {
+        "ttft_ms": 0.4315781338122828,
+        "tpot_ms": 0.3292784597633327,
+        "e2e_ms": 0.30186836792021465
+      },
+      "max_inter_content_gap_ms": 67.69025605171919,
+      "gap_exceeded": [],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 38,
+      "other_gpu_contexts_in_window_range": [
+        6,
+        6
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798164018.0712361,
+        1798164105.2221694
+      ]
+    }
+  ]
+}
