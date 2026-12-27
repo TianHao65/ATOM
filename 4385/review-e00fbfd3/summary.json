@@ -1,0 +1,232 @@
+{
+  "atom_head": "e00fbfd331c65dfd977481c72f95a46fee1c1fcb",
+  "aiter_head": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+  "image_id": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+  "checkpoint_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "feature_flag": "ATOM_DSV41_DECODE_WOA_FP8",
+  "gpu_indices": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "stability_limits": {
+    "population_cv_pct": 5.0,
+    "adjacent_sse_gap_ms": 100.0
+  },
+  "workload": {
+    "url": "http://127.0.0.1:28657/v1/chat/completions",
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tensor_parallel_size": 4,
+    "concurrency": 1,
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "prefix_tokens": 90000,
+    "prefix_seed": 42,
+    "suffix_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "token_id_range": [
+      16,
+      120000
+    ],
+    "prefix_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+    "warmup": {
+      "smoke_max_tokens": 512,
+      "reasoning_effort": 1,
+      "prefix_output_tokens": 1,
+      "target_shape_suffix_seed": 999,
+      "target_shape_output_tokens": 1500
+    },
+    "request_options": {
+      "ignore_eos": true,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "metrics": {
+      "ttft": "request start to first nonempty content or reasoning delta",
+      "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+      "e2e": "request start through SSE [DONE]",
+      "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings"
+    }
+  },
+  "qualifying_starts": {
+    "off": 2,
+    "on": 2
+  },
+  "paired_repeats": [
+    {
+      "reference": "p4385off-ret1",
+      "candidate": "p4385on-ret1",
+      "change_pct": {
+        "output_tokens_per_s": 3.2312345515887353,
+        "ttft_ms": 0.030000867067681014,
+        "tpot_ms": -3.22453722368804,
+        "e2e_ms": -3.0287282533919657
+      }
+    },
+    {
+      "reference": "p4385off-gsm2",
+      "candidate": "p4385on-gsm2",
+      "change_pct": {
+        "output_tokens_per_s": 3.3512095357543847,
+        "ttft_ms": -0.3834621883040623,
+        "tpot_ms": -3.508882199788821,
+        "e2e_ms": -3.2383578099913657
+      }
+    }
+  ],
+  "starts": [
+    {
+      "run": "p4385off-ret1",
+      "switch": "off",
+      "status": "pass",
+      "failed_checks": [],
+      "metrics": {
+        "ttft_ms": 584.0558633208275,
+        "tpot_ms": 6.84322767566052,
+        "e2e_ms": 10841.745182871819,
+        "duration_s": 86.87622352130711,
+        "qps_total": 0.09208503403739614,
+        "qps_per_gpu": 0.023021258509349034,
+        "output_tokens_per_s": 138.1275510560942
+      },
+      "population_cv_pct": {
+        "ttft_ms": 3.1189536574531678,
+        "tpot_ms": 0.25862154554624894,
+        "e2e_ms": 0.3234487286742869
+      },
+      "max_inter_content_gap_ms": 51.226137205958366,
+      "gap_exceeded": [],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 39,
+      "other_gpu_contexts_in_window_range": [
+        3,
+        3
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798336310.3548703,
+        1798336397.2310958
+      ]
+    },
+    {
+      "run": "p4385on-ret1",
+      "switch": "on",
+      "status": "pass",
+      "failed_checks": [],
+      "metrics": {
+        "ttft_ms": 584.2310851439834,
+        "tpot_ms": 6.622565251957125,
+        "e2e_ms": 10513.378183357418,
+        "duration_s": 84.15691616851836,
+        "qps_total": 0.09506051747405474,
+        "qps_per_gpu": 0.023765129368513684,
+        "output_tokens_per_s": 142.5907762110821
+      },
+      "population_cv_pct": {
+        "ttft_ms": 0.422168987960185,
+        "tpot_ms": 0.4230689341495752,
+        "e2e_ms": 0.40293621216730124
+      },
+      "max_inter_content_gap_ms": 45.532978139817715,
+      "gap_exceeded": [],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 37,
+      "other_gpu_contexts_in_window_range": [
+        3,
+        3
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798336684.954896,
+        1798336769.1118143
+      ]
+    },
+    {
+      "run": "p4385on-gsm2",
+      "switch": "on",
+      "status": "pass",
+      "failed_checks": [],
+      "metrics": {
+        "ttft_ms": 583.275000564754,
+        "tpot_ms": 6.595224754672356,
+        "e2e_ms": 10477.370977867395,
+        "duration_s": 83.92125438246876,
+        "qps_total": 0.09532745975817074,
+        "qps_per_gpu": 0.023831864939542684,
+        "output_tokens_per_s": 142.9911896372561
+      },
+      "population_cv_pct": {
+        "ttft_ms": 2.8603626588984525,
+        "tpot_ms": 0.41219286012789036,
+        "e2e_ms": 0.4850756565404616
+      },
+      "max_inter_content_gap_ms": 48.573668114840984,
+      "gap_exceeded": [],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 38,
+      "other_gpu_contexts_in_window_range": [
+        3,
+        3
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798337062.6158354,
+        1798337146.5370922
+      ]
+    },
+    {
+      "run": "p4385off-gsm2",
+      "switch": "off",
+      "status": "pass",
+      "failed_checks": [],
+      "metrics": {
+        "ttft_ms": 585.5202493257821,
+        "tpot_ms": 6.835058920478089,
+        "e2e_ms": 10828.021042980254,
+        "duration_s": 86.73363146185875,
+        "qps_total": 0.09223642392418462,
+        "qps_per_gpu": 0.023059105981046154,
+        "output_tokens_per_s": 138.35463588627692
+      },
+      "population_cv_pct": {
+        "ttft_ms": 0.6090557662632063,
+        "tpot_ms": 0.22864727355784487,
+        "e2e_ms": 0.21756400042180313
+      },
+      "max_inter_content_gap_ms": 66.266605630517,
+      "gap_exceeded": [],
+      "ptl_verified": true,
+      "foreign_samples": 0,
+      "foreign_samples_in_window": 0,
+      "guard_samples_in_window": 39,
+      "other_gpu_contexts_in_window_range": [
+        3,
+        3
+      ],
+      "cleanup_ok": true,
+      "timed_window_unix": [
+        1798338366.211655,
+        1798338452.945289
+      ]
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-# DeepSeek V4.1 Flash PR validation · December 24–25, 2026
+# DeepSeek V4.1 Flash PR validation · December 24–27, 2026
+
+[December 27 · #4385 after merging main](4385/review-e00fbfd3/README.md) covers the new 100K runs, Split-K rounding, dispatch tests and full GSM8K scores on `e00fbfd3`.
 
 The ATOM CPU suites below were rerun on the three PR heads. The linked MI308X operator receipts are from the earlier December 24 checks on the same revisions. The A/B serving measurements in the PRs are scoped to the revisions named in those reports.
 

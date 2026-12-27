@@ -1,0 +1,4 @@
+tests/gpu/models/deepseek_v41/test_woa_m1.py::test_decode_woa_fp8_graph PASSED
+tests/gpu/models/deepseek_v41/test_woa_m1.py::test_decode_woa_fp8_tiny_row_replay[3.76158192263132e-37] PASSED
+tests/gpu/models/deepseek_v41/test_woa_m1.py::test_decode_woa_fp8_tiny_row_replay[3.6734198463196485e-40] PASSED
+========================= 3 passed, 1 warning in 9.58s =========================

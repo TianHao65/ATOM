@@ -1,0 +1,36 @@
+{
+  "head": "e00fbfd331c65dfd977481c72f95a46fee1c1fcb",
+  "image": "sha256:aad2b6de790cc3783e76a4683b55e44614102c41f8d0c52d5f1577a5c71e6c42",
+  "devices": [
+    {
+      "kfd_node": 8,
+      "gpu_id": 61148,
+      "drm_render_minor": 176,
+      "numa_node": 1,
+      "physical_gpu_index": 6
+    }
+  ],
+  "ptl_expected": {
+    "6": {
+      "bdf": "0001:a5:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "summary": {
+    "exit": 0,
+    "samples": 29,
+    "ptl_ok": true,
+    "overlap": 0
+  },
+  "aiter": "130008b1c226477b97acdcf0a54c7e162444ceb5",
+  "checkpoint_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "gpus": {
+    "6": {
+      "utilization_percent": 0,
+      "vram_bytes": 305283072,
+      "product": "AMD Instinct MI308X",
+      "gfx": "gfx942"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "dataset": "openai/gsm8k",
+  "dataset_name": "main",
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "dataset_files": {
+    "train": {
+      "rows": 7473,
+      "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+    },
+    "test": {
+      "rows": 1319,
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    }
+  },
+  "dataset_access": "offline verified Parquet",
+  "stock_task_sha256": "82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833",
+  "task_sha256": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+  "lm_eval_version": "0.4.13",
+  "datasets_version": "5.2.0",
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "tokenizer": "/models/DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "fewshot": 3,
+  "num_concurrent": 1,
+  "max_generated_tokens": 256,
+  "temperature": 0.0,
+  "do_sample": false,
+  "stop": [
+    "Question:",
+    "</s>",
+    "<|im_end|>"
+  ],
+  "expected_prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+  "seeds": [
+    0,
+    1234,
+    1234,
+    1234
+  ]
+}
