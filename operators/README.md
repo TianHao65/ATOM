@@ -1,10 +1,10 @@
 # DeepSeek-V4.1-Flash-1017 execution on MI308X
 
-**200.55 output tok/s** on four MI308X GPUs. The integrated build delivers **44.59% more throughput than official main** and **58.33% more than the original ATOM build (S0)**.
+**200.55 tok/s** · **+44.59%** vs. main · **+58.33%** vs. original ATOM
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](../serving/pr-main-20261224.md#stable-starts) | [Latest](../serving/integrated-20261224.md) |
+| Metric | [Original](fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](../serving/pr-main-20261224.md#stable-starts) | [Opt](../serving/integrated-20261224.md) |
 |---|---:|---:|---:|
 | Output<br>tok/s | 126.67 | 138.70 | **200.55** |
 | TTFT ms | 613.67 | 581.52 | **398.80** |
@@ -12,20 +12,22 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | QPS | 0.08445 | 0.09247 | **0.13370** |
 | E2E (s) | 11.727 | 10.802 | **7.486** |
 
-| Change | Latest vs. S0 | Latest vs. main |
+| Optimized | vs. original | vs. main |
 |---|---:|---:|
 | tok/s & QPS | **+58.33%** | **+44.59%** |
 | TTFT | −35.01% | −31.42% |
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](../serving/README.md#original-atom-and-latest-build)
+Original ATOM [`5f6bdb75`](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) · Upstream main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) · Optimized ATOM `ca1512a` + AITER `620b037`
+
+Same eight inputs, different GPU sets, software, expert formats and warmups. Original ATOM includes the first request (1.46 s TTFT). [Compare the three configurations](../serving/README.md#original-atom-and-latest-build)
 
 [Report home](../README.md) · [Prefill](#prefill) · [Decode](#decode) · [Module timings](#module-timings) · [Layer 10](#layer-10) · [Evidence](#evidence) · [Implementation by module](#implementation-by-module) · [Validation](../serving/README.md#validation-across-builds) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md)
 
 ## How the optimizations fit together
 
-The [S0–S8 study](../README.md#attention-follow-up-100k-serving) started with online FP8 experts. Mixed experts and a fused TP reduction reduced expert computation and communication. Sharded Indexer scoring, sparse attention and grouped projections then reduced the cost of processing the prompt and generating each token. **S8 reached 153.56 tok/s.**
+The [optimization study](../README.md#attention-follow-up-100k-serving) started with online FP8 experts. Mixed experts and a fused TP reduction reduced expert computation and communication. Sharded Indexer scoring, sparse attention and grouped projections then reduced the cost of processing the prompt and generating each token. **S8 reached 153.56 tok/s.**
 
 The integrated path takes those changes further. It combines five query and KV operations, specializes the two single-row projections, then reuses data inside attention, the Indexer and the experts. The tables below separate GPU measurements from end-to-end serving results.
 
@@ -64,7 +66,7 @@ The two projection rows come from a [rank 0 profile](../evidence/integrated-2026
 
 | Comparison | Baseline → optimized | What it measures |
 |---|---:|---|
-| [Mixed experts and fused TP reduction](../operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | S0 → S1 keeps routed weights in MXFP4 and combines the Down projection with TP reduction |
+| [Mixed experts and fused TP reduction](../operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | Keep routed weights in MXFP4 and fuse Down with TP reduction |
 | [Three to five Q/KV operations](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md) | 158.77 → **163.56 tok/s** (+3.02%) | Fold Q/KV RMSNorm and FP8 query quantization into the kernel that projects Q, applies RoPE and writes KV |
 | [Input and output projections](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) | 187.91 → **197.66 tok/s** (+5.19%) | Dedicated `wqkv_a` and fused `wo_b` with the five-operation Q/KV kernel present in both builds |
 | [Q/KV prefetch only](../serving/integrated-20261224.md#benchmarking-and-profiling) | 193.59 → **194.96 tok/s** (+0.71%) | Start the weight reads inside the existing fused kernel |
@@ -85,7 +87,7 @@ Open the [three serving configurations](../serving/README.md#original-atom-and-l
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from original ATOM.
 
 </details>
 

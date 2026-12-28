@@ -24,7 +24,7 @@ percentage and a correct count out of 1,319. Verify that each filter scores
 each question once. Link the run protocol, aggregate and per-question score
 artifacts or their checksummed audit, with the PTL and dispatch evidence.
 Record incomplete or unverified arms as pending and keep their attempt
-records for review. [S0–S8 GSM8K protocol and audit](evidence/gsm8k/stage-accuracy.json)
+records for review. [GSM8K protocol and audit](evidence/gsm8k/stage-accuracy.json)
 
 Check whether GSM8K exercises the optimized path. If a shape guard sends
 these prompts to the fallback, write that next to the scores and link
