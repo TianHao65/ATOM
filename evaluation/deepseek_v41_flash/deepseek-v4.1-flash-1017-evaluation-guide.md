@@ -1,24 +1,29 @@
 # DeepSeek-V4.1-Flash-1017 ATOM Evaluation Guide
 
-Run [DeepSeek-V4.1-Flash-1017-FP4PTPC][model] on four AMD Instinct MI308X GPUs with TP4 and one request at a time.
-Each request has 100,000 input tokens, 89,984 cached tokens and 1,500 output tokens.
-
 ## Results
+
+[DeepSeek-V4.1-Flash-1017-FP4PTPC][model] · MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+
+| Serving metric | [Dec 23 · Projections](reports/serving/integrated-20261223/README.md) | [Dec 24 · Latest](reports/serving/integrated-20261224/README.md) |
+|---|---:|---:|
+| Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
+| TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
+| TPOT P50 (ms) | 5.051 → **4.788** (−5.19%) | 4.899 → **4.726** (−3.54%) |
+| QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
+| E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
+| QPS per GPU | 0.031318 → **0.032943** (+5.19%) | 0.032265 → **0.033426** (+3.60%) |
+
+Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+
+**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+
+The Dec 23 build pairs a dedicated FP8 `wqkv_a` kernel with fused `wo_a` reduction, FP8 quantization and `wo_b`. The Dec 24 build adds Q/KV prefetch, packed attention mHC weights, FP8 reuse in GateUp and K512 candidate reuse.
 
 ### Weekly performance
 
 **December 21–27, 2026 · Measured December 24 on PTL52**
 
-The combined build delivered **200.55 output tokens/s (+3.60%)** and **7.486 s E2E** in the stable repeat. It adds Q/KV weight prefetch, packed attention mHC, FP8 activation reuse in mixed GateUp, and K512 candidate reuse to the December 23 build. The isolated Q/KV prefetch start reached 194.96 tokens/s in the same repeat (+0.71%).
-
-| Metric | Reference · `274a5ee` | Combined · `ca1512a` | Change |
-|---|---:|---:|---:|
-| Output tokens/s | 193.59 | **200.55** | **+3.60%** |
-| TTFT P50, ms | 399.39 | 398.80 | −0.15% |
-| TPOT P50, ms/token | 4.899 | **4.726** | **−3.54%** |
-| E2E P50, s | 7.743 | **7.486** | **−3.32%** |
-| Total QPS, req/s | 0.129061 | 0.133703 | +3.60% |
-| QPS per GPU, req/s | 0.032265 | 0.033426 | +3.60% |
+The Dec 24 baseline used ATOM `274a5ee` and AITER `49a234a`. The combined build used ATOM `ca1512a` and AITER `620b037`. Q/KV prefetch alone reached 194.96 tok/s (+0.71%) in that repeat.
 
 Each start timed eight requests. Latencies are medians within each start. The first combined start also passed stability checks at **202.58 tokens/s**. Its paired reference start exceeded the TTFT variation limit. All six starts are in the report. The reference and both candidates scored **1,220/1,319 (92.49%)** under both GSM8K rules and generated identical responses for all 1,319 questions.
 
@@ -26,22 +31,13 @@ Each start timed eight requests. Latencies are medians within each start. The fi
 
 ### December 23 · Integrated serving
 
-The December 23 build delivered **197.66 output tokens/s** and **7.575 s E2E**. An ordered FP8 `wqkv_a` projection and a fused `wo_a` reduction with `wo_b` saved 391 ms per request. Both builds included the five-operation query and KV-window kernel.
+The two projection changes saved 391 ms per request on Dec 23. Both builds included the five-operation query and KV-window kernel. ATOM changed from `9a33bc0` to `274a5ee` with AITER `49a234a` on both sides.
 
-| Metric | Candidate · `274a5ee` | Reference · `9a33bc0` | Change |
-|---|---:|---:|---:|
-| Output tokens/s | **197.66** | 187.91 | **+5.19%** |
-| TTFT P50, ms | 395.67 | 394.97 | +0.18% |
-| TPOT P50, ms/token | **4.788** | 5.051 | **−5.19%** |
-| E2E P50, s | **7.575** | 7.966 | **−4.91%** |
-| Total QPS, req/s | 0.131771 | 0.125273 | +5.19% |
-| QPS per GPU, req/s | 0.032943 | 0.031318 | +5.19% |
-
-Each build ran twice with eight timed requests per fresh start. The table averages the two start medians for latency and the two full-window rates for throughput. All 16 paired outputs matched. Both builds scored **1,220/1,319 (92.49%)** on strict and flexible GSM8K, with identical generations for every question.
+Each build ran twice with eight timed requests per fresh start. The Dec 23 column averages the two start medians for latency and the two full-window rates for throughput. All 16 paired outputs matched. Both builds scored **1,220/1,319 (92.49%)** on strict and flexible GSM8K, with identical generations for every question.
 
 [Integrated report](reports/serving/integrated-20261223/README.md) · [Excel](reports/serving/integrated-20261223/integrated.xlsx) · [Per-start results](reports/serving/integrated-20261223/timings.csv) · [Requests](reports/serving/integrated-20261223/requests.csv) · [PTL](reports/serving/integrated-20261223/ptl.jsonl.gz) · [Dashboard JSON](dashboard.json) · [CSV](pr-comparisons.csv)
 
-The [December 18 build](reports/serving/integrated-20261218/README.md) delivered 163.56 tokens/s. The [December 14 build](reports/serving/integrated-20261214/README.md) delivered 161.62 tokens/s. The gain above uses the matched December 23 reference.
+The [December 18 build](reports/serving/integrated-20261218/README.md) delivered 163.56 tokens/s. The [December 14 build](reports/serving/integrated-20261214/README.md) delivered 161.62 tokens/s. The 5.19% increase uses the matched December 23 reference.
 
 ### Operator results
 

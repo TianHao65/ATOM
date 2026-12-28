@@ -1,17 +1,24 @@
 # DeepSeek-V4.1-Flash-1017 on MI308X · 100K input and 1.5K output
 
-December 23, 2026 · Node 52 · TP4 · One request at a time · Standard decoding
+MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+
+| Serving metric | [Dec 23 · Projections](performance.json) | [Dec 24 · Latest](../integrated-20261224/README.md) |
+|---|---:|---:|
+| Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
+| TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
+| TPOT P50 (ms) | 5.051 → **4.788** (−5.19%) | 4.899 → **4.726** (−3.54%) |
+| QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
+| E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
+
+Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+
+**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+
+## December 23, 2026 · Projection changes
 
 [Evaluation guide](../../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [All reports](../../README.md) · [Excel](integrated.xlsx) · [Measurements](performance.json) · [Dashboard](../../../dashboard.json) · [Validation](#validation)
 
 The ordered input projection and fused output projection raised mean output throughput from **187.91 to 197.66 tokens/s** across two fresh starts per arm. Median request latency averaged **391 ms lower**. The first token arrived within 1 ms of the reference average. All 16 timed generations matched the corresponding reference text and reasoning hashes.
-
-| Metric | Integrated reference | Ordered projections | Change |
-|---|---:|---:|---:|
-| Output tokens/s | 187.91 | 197.66 | +5.19% |
-| TTFT, ms | 394.97 | 395.67 | +0.18% |
-| TPOT, ms | 5.051 | 4.788 | −5.19% |
-| E2E, s | 7.966 | 7.575 | −4.91% |
 
 ## Revisions and workload
 
