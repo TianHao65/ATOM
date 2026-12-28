@@ -1,8 +1,25 @@
 # Use four waves for the decode mHC reduction
 
+**Original ATOM (S0) vs. latest integration** · Dec 1 → Dec 24, 2026
+
+MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
+
+| Metric | [S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [Latest](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md) | Change |
+|---|---:|---:|---:|
+| Output<br>tok/s | 126.67 | **200.55** | **+58.33%** |
+| TTFT ms | 613.67 | **398.80** | **−35.01%** |
+| TPOT ms | 7.411 | **4.726** | **−36.24%** |
+| QPS | 0.08445 | **0.13370** | **+58.33%** |
+| E2E (s) | 11.727 | **7.486** | **−36.16%** |
+
+Median end-to-end latency fell by **4.241 s** on the same eight inputs. This cumulative comparison spans different GPU sets, software versions, expert precision and warmup. S0 includes the slow first request (1.46 s TTFT). [What changed since S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
+
 **512.223 → 472.289 µs (−7.80%)** for Packed attention mHC in the Dec 24 GPU replay (40 layers). The serving results below include all changes in each build.
 
-MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+<details>
+<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+
+The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
 
 | Serving metric | [Dec 23 · Projections](../serving/integrated-20261223/README.md) | [Dec 24 · Latest](../serving/integrated-20261224/README.md) |
 |---|---:|---:|
@@ -14,7 +31,7 @@ MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 outpu
 
 Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
 
-**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+</details>
 
 [December 23 serving results](../serving/integrated-20261223/README.md) · [Ordered input projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md)
 

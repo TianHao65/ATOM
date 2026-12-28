@@ -2,7 +2,25 @@
 
 ## Results
 
-[DeepSeek-V4.1-Flash-1017-FP4PTPC][model] · MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+**Original ATOM (S0) vs. latest integration** · Dec 1 → Dec 24, 2026
+
+[FP4PTPC][model] · MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
+
+| Metric | [S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [Latest](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md) | Change |
+|---|---:|---:|---:|
+| Output<br>tok/s | 126.67 | **200.55** | **+58.33%** |
+| TTFT ms | 613.67 | **398.80** | **−35.01%** |
+| TPOT ms | 7.411 | **4.726** | **−36.24%** |
+| QPS | 0.08445 | **0.13370** | **+58.33%** |
+| E2E (s) | 11.727 | **7.486** | **−36.16%** |
+| QPS/GPU | 0.02111 | **0.03343** | **+58.33%** |
+
+Median end-to-end latency fell by **4.241 s** on the same eight inputs. This cumulative comparison spans different GPU sets, software versions, expert precision and warmup. S0 includes the slow first request (1.46 s TTFT). [What changed since S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
+
+<details>
+<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+
+The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
 
 | Serving metric | [Dec 23 · Projections](reports/serving/integrated-20261223/README.md) | [Dec 24 · Latest](reports/serving/integrated-20261224/README.md) |
 |---|---:|---:|
@@ -15,7 +33,7 @@
 
 Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
 
-**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+</details>
 
 The Dec 23 build pairs a dedicated FP8 `wqkv_a` kernel with fused `wo_a` reduction, FP8 quantization and `wo_b`. The Dec 24 build adds Q/KV prefetch, packed attention mHC weights, FP8 reuse in GateUp and K512 candidate reuse.
 
@@ -33,7 +51,7 @@ Each start timed eight requests. Latencies are medians within each start. The fi
 
 The two projection changes saved 391 ms per request on Dec 23. Both builds included the five-operation query and KV-window kernel. ATOM changed from `9a33bc0` to `274a5ee` with AITER `49a234a` on both sides.
 
-Each build ran twice with eight timed requests per fresh start. The Dec 23 column averages the two start medians for latency and the two full-window rates for throughput. All 16 paired outputs matched. Both builds scored **1,220/1,319 (92.49%)** on strict and flexible GSM8K, with identical generations for every question.
+Each build ran twice with eight timed requests per fresh start. The Dec 23 same-day comparison averages the two start medians for latency and the two full-window rates for throughput. All 16 paired outputs matched. Both builds scored **1,220/1,319 (92.49%)** on strict and flexible GSM8K, with identical generations for every question.
 
 [Integrated report](reports/serving/integrated-20261223/README.md) · [Excel](reports/serving/integrated-20261223/integrated.xlsx) · [Per-start results](reports/serving/integrated-20261223/timings.csv) · [Requests](reports/serving/integrated-20261223/requests.csv) · [PTL](reports/serving/integrated-20261223/ptl.jsonl.gz) · [Dashboard JSON](dashboard.json) · [CSV](pr-comparisons.csv)
 
