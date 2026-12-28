@@ -1,18 +1,27 @@
 # Use four waves for the decode mHC reduction
 
-**Original ATOM (S0) vs. latest integration** · Dec 1 → Dec 24, 2026
+**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [Latest](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md) | Change |
+| Metric | [S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/pr-main-20261224.md#stable-starts) | [Latest](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md) |
 |---|---:|---:|---:|
-| Output<br>tok/s | 126.67 | **200.55** | **+58.33%** |
-| TTFT ms | 613.67 | **398.80** | **−35.01%** |
-| TPOT ms | 7.411 | **4.726** | **−36.24%** |
-| QPS | 0.08445 | **0.13370** | **+58.33%** |
-| E2E (s) | 11.727 | **7.486** | **−36.16%** |
+| Output<br>tok/s | 126.67 | 138.70 | **200.55** |
+| TTFT ms | 613.67 | 581.52 | **398.80** |
+| TPOT ms | 7.411 | 6.817 | **4.726** |
+| QPS | 0.08445 | 0.09247 | **0.13370** |
+| E2E (s) | 11.727 | 10.802 | **7.486** |
 
-Median end-to-end latency fell by **4.241 s** on the same eight inputs. This cumulative comparison spans different GPU sets, software versions, expert precision and warmup. S0 includes the slow first request (1.46 s TTFT). [What changed since S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
+| Change | Latest vs. S0 | Latest vs. main |
+|---|---:|---:|
+| tok/s & QPS | **+58.33%** | **+44.59%** |
+| TTFT | −35.01% | −31.42% |
+| TPOT | −36.24% | −30.68% |
+| E2E | −36.16% | −30.69% |
+
+**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+
+All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
 
 **512.223 → 472.289 µs (−7.80%)** for Packed attention mHC in the Dec 24 GPU replay (40 layers). The serving results below include all changes in each build.
 
