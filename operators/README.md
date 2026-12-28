@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash-1017 execution on MI308X
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+**200.55 output tok/s** on four MI308X GPUs. The integrated build delivers **44.59% more throughput than official main** and **58.33% more than the original ATOM build (S0)**.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,16 +19,65 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](../serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](../serving/README.md#original-atom-and-latest-build)
+[Report home](../README.md) · [Prefill](#prefill) · [Decode](#decode) · [Module timings](#module-timings) · [Layer 10](#layer-10) · [Evidence](#evidence) · [Implementation by module](#implementation-by-module) · [Validation](../serving/README.md#validation-across-builds) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md)
+
+## How the optimizations fit together
+
+The [S0–S8 study](../README.md#attention-follow-up-100k-serving) started with online FP8 experts. Mixed experts and a fused TP reduction reduced expert computation and communication. Sharded Indexer scoring, sparse attention and grouped projections then reduced the cost of processing the prompt and generating each token. **S8 reached 153.56 tok/s.**
+
+The integrated path takes those changes further. It combines five query and KV operations, specializes the two single-row projections, then reuses data inside attention, the Indexer and the experts. The tables below separate GPU measurements from end-to-end serving results.
+
+**Prefill** processes the uncached prompt and determines most of the wait for the first token. **Decode** repeats the attention and expert paths for every generated token. The sections below follow one request through both phases. Some layers prepare compressed KV before `wqkv_a`, and only the Indexer layers run the selection step.
+
+### Prefill
+
+| Work | What limited it | Change and evidence |
+|---|---|---|
+| Indexer | Each rank scored the same query rows | [Partition eligible rows across TP4](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/prefill-tp4.md) and gather the selected IDs. Rank 0 scoring over two chunks fell from 60.84 to 16.70 ms in the standalone test. |
+| Sparse attention | Window addressing and bounds checks repeated across prefill calls | Use [contiguous KV addresses](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/prefill-window.md), then specialize the [full 512-slot prefix](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/sparse-attention/prefill-full-prefix.md). The prefix specialization lowered weighted time across 60 calls from 83.687 to 80.203 ms. |
+| Attention output | Large prompt tiles and one-row decode have different shapes | Use [BF16 grouped BMM](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/prefill-woa.md) for `wo_a` and [TP reduction](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/output-projection/prefill-wob-rccl.md) after `wo_b`. The grouped projection plus quantization fell from 1,575.694 to 735.446 µs per 8,192-row call in isolation. |
+
+### Decode
+
+1. **Prepare the attention input.** The mHC reduction produces an FP8 row for the QKV projection. Packing the mHC weights avoids splitting them at each step. The ordered `wqkv_a` kernel handles one row without a general-purpose GEMM.
+2. **Prepare Q and KV.** The fused path normalizes Q and KV, quantizes Q, computes `wq_b`, rotates Q and writes KV into the sliding window. Issuing weight reads before the peak reduction overlaps memory access with the normalization work.
+3. **Choose the sparse KV rows.** Wave-Ballot selects the top 512 entries. Layer 20 reuses the candidate blocks in the final selection. Sparse attention reads the selected rows, then combines its splits and applies inverse RoPE.
+4. **Project the attention output.** Packed `wo_a` produces two FP32 partials. The `wo_b` kernel reduces them and quantizes the row as it projects it. That removes one launch per layer. The TP sum still follows the projection.
+5. **Route and execute experts.** FFN mHC produces BF16 for routing and FP8 for GateUp. The router picks six of 384 experts. GateUp reuses the FP8 row, and Down combines the routed and shared outputs with the TP reduction. The LM head and sampling follow the model forward.
+
+The two projection kernels reduce the cost of entering and leaving attention. The combined build keeps both kernels and reuses weights, candidate blocks and activations.
+
+| Part of the forward pass | What changed | GPU work before → after |
+|---|---|---:|
+| Attention input | [Pack mHC weights](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-mhc-four-wave.md#packed-attention-mhc) and reuse the packed values during decode | 512.223 → 472.289 µs (−7.80%) |
+| QKV projection | [Project one FP8 row](../operators/input-projection/wqkv-a-mi308x.md) with a dedicated `wqkv_a` kernel | 314.603 → 250.123 µs (−20.50%) |
+| Query and KV window | [Prefetch `wq_b` tiles](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/input-projection/decode-wqb-rope-kv.md#qkv-prefetch) while the fused query kernel finishes normalization | 349.501 → 273.162 µs (−21.84%) |
+| Sparse Indexer | [Reuse candidate blocks](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/indexer/decode-ballot.md#reuse-candidate-blocks) for the final K512 selection | 55.622 → 48.776 µs (−12.31%) |
+| Attention output | [Reduce and quantize inside `wo_b`](../operators/output-projection/wo-ab-mi308x.md) so the projection no longer needs a separate combine launch | 641.048 → 481.120 µs (−24.95%) |
+| Mixed experts | [Share the FP8 activation](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/fused-moe/mixed-a8w4-tp4.md#reuse-the-fp8-activation) between FFN mHC and GateUp | 34.202 → 33.001 µs (−3.51%) |
+
+The two projection rows come from a [rank 0 profile](../evidence/integrated-20261223/modules.csv) across 40 layers. The other four use [isolated replays](../evidence/integrated-20261224/operators/screening.csv). Attention mHC and Q/KV cover 40 layers. The Indexer covers one layer 20 call. The expert row covers layer 20 from FFN mHC through Down and TP reduction. These scopes overlap, so use the serving measurements for the combined gain.
+
+## From operator measurements to serving
+
+| Comparison | Baseline → optimized | What it measures |
+|---|---:|---|
+| [Mixed experts and fused TP reduction](../operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | S0 → S1 keeps routed weights in MXFP4 and combines the Down projection with TP reduction |
+| [Three to five Q/KV operations](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md) | 158.77 → **163.56 tok/s** (+3.02%) | Fold Q/KV RMSNorm and FP8 query quantization into the kernel that projects Q, applies RoPE and writes KV |
+| [Input and output projections](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) | 187.91 → **197.66 tok/s** (+5.19%) | Dedicated `wqkv_a` and fused `wo_b` with the five-operation Q/KV kernel present in both builds |
+| [Q/KV prefetch only](../serving/integrated-20261224.md#benchmarking-and-profiling) | 193.59 → **194.96 tok/s** (+0.71%) | Start the weight reads inside the existing fused kernel |
+| [Prefetch, packed mHC, FP8 reuse and K512](../serving/integrated-20261224.md) | 193.59 → **200.55 tok/s** (+3.60%) | Reuse packed attention weights, the GateUp input and Indexer candidates alongside Q/KV prefetch |
+
+Read each row against its own control. Other changes between builds include sparse attention, the Indexer, Engram and routing. The projection build is the control for the last two rows. It measured 197.66 tok/s on GPUs 0–3 and 193.59 tok/s on GPUs 2–5. The combined gain includes prefetch. The percentages do not add up to the full-stack gain.
+
+Open the [three serving configurations](../serving/README.md#original-atom-and-latest-build) for software and GPU differences or the [standalone main comparisons](../serving/pr-main-20261224.md) to evaluate the upstream PRs independently. [All starts](../serving/pr-main-20261224.md#all-starts) · [PR validation](../serving/pr-main-20261224.md#pr-head-switch-validation)
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](../serving/README.md#december-23--ordered-input-and-fused-output) | [Dec 24 · Latest](../serving/integrated-20261224.md) |
+| Serving metric | [Projection pair](../serving/README.md#december-23--ordered-input-and-fused-output) | [Combined build](../serving/integrated-20261224.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -36,31 +85,37 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-The Dec 23 build pairs a dedicated FP8 `wqkv_a` kernel with fused `wo_a` reduction, FP8 quantization and `wo_b`. The Dec 24 build adds Q/KV prefetch, packed attention mHC weights, FP8 reuse in GateUp and K512 candidate reuse.
+<a name="reading-the-profile"></a>
 
-[Report home](../README.md) · [December 24 serving and profiles](../serving/integrated-20261224.md) · [December 23 serving](../serving/README.md#december-23--ordered-input-and-fused-output) · [Input projection](input-projection/wqkv-a-mi308x.md) · [Output projection](output-projection/wo-ab-mi308x.md) · [Layer 10](#layer-10) · [Evidence](#evidence)
+## Module timings
 
-**December 24 · Combined profile.** The matched 100K profiles show 690 kernels per decode step, down from 691, and a forward span of 4,565–4,570 µs across rank medians, down from 4,793–4,798 µs. [Per-module times and dispatch](../serving/integrated-20261224.md)
+### Combined build
 
-**December 24 · Individual ATOM PRs.** The stable runs against main show 7.74% lower TTFT for #4384, 3.06% lower TPOT for #4385 and 0.52% higher throughput for #4386. [All starts](../serving/pr-main-20261224.md#all-starts) · [PR head GSM8K and dispatch](../serving/pr-main-20261224.md#pr-head-switch-validation)
+The combined forward moved from **691 to 690 launches per decode step**. The gains come mainly from doing less work inside each launch. Each range spans the four rank medians over 23 decode steps in a separate 100K/24 trace. The unprofiled serving runs generated 1,500 tokens.
 
-**December 23, 2026 · TP4 · C1.** The input projection keeps one launch per layer and runs faster. The output projection removes one launch in each of 40 layers. Together the changes take the model forward from **731 to 691 kernels** per rank. The [100K/1.5K serving test](../serving/README.md#december-23--ordered-input-and-fused-output) measured **187.91 → 197.66 output tokens/s**.
+| Region | Projection build (µs) | Combined build (µs) |
+|---|---:|---:|
+| Attention mHC and FP8 output | 586.4–594.2 | **526.4–530.2** |
+| Q/KV window | 352.6–358.2 | **276.8–278.8** |
+| Indexer score and selection, layer 20 | 92.3–93.0 | **54.0–54.2** |
+| FFN mHC through Down and TP sum | 1,655.4–1,669.6 | **1,613.2–1,625.0** |
+| Forward span | 4,792.8–4,798.1 | **4,564.9–4,569.6** |
 
-![Decode graph on four MI308X GPUs. Ordered wqkv_a replaces one FP8 GEMM. The output chain keeps packed wo_a and combines two launches into wo_b.](../serving/decode-20261223.png)
+The FFN region starts after the attention all-reduce. Forward span includes the gaps between kernels. The regional medians cannot be added to recover the span. [Rank measurements](../evidence/integrated-20261224/profiles/modules.csv) · [Combined dispatch](../evidence/integrated-20261224/profiles/combined-dispatch.json) · [Control dispatch](../evidence/integrated-20261224/profiles/reference-dispatch.json)
 
-## Reading the profile
+### Projection changes
+
+The dedicated input projection replaces one launch with one faster launch per layer. Fusing the output reduction into `wo_b` removes one launch per layer, reducing the model forward from **731 to 691 launches**. This comparison isolates the two projections and uses the projection build as its optimized arm.
 
 [DeepSeek-V4.1-Flash-1017-FP4PTPC](https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36) · MI308X × 4 · PTL `Enabled / VECTOR,F8` · TP4 · C1 · BF16 KV · FP8 index cache · Mixed A8W4 experts · Speculative decoding off
 
 ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) → [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) with AITER [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) on both sides. [Code changes](https://github.com/TianHao65/ATOM/compare/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d...274a5eeda8852b99bf8d7a258a99e1ae4461cc74) · [Launch settings](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/performance.json)
 
 The 100K/24 trace captures 23 single-token decode steps per rank. For each step we follow the model forward's HIP graph launch to the GPU events and order them by timestamp. The layer numbers below are zero-based and inferred from the repeating mHC input sequence. The forward ends before the separate LM head and sampling work. [Prefill chunk sizes and control traces](../serving/README.md#prefill)
-
-## Module timings
 
 The last two columns give **rank 0 GPU time in µs per decode step**. We sum the kernels in each group within a step and then take the median across 23 steps. The same launch counts held in all 184 rank-steps. Only the two highlighted projections changed in this comparison. Small movements elsewhere include timing variation. Separate medians do not sum to the forward span.
 
@@ -116,7 +171,7 @@ Thirty layers follow the sequence above. The other ten add 82 launches in total.
 
 ### Query and KV window
 
-Both arms run [`qknr_kernel_0`](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_ops/deepseek_v41/decode_query_window.py) once per layer. It performs Q/KV RMSNorm, FP8 Q quantization, `wq_b`, Q RoPE and the KV-window write. Layer 0 still runs `_indptr_scan_all` and `_window_rows` once each. The [earlier query report](input-projection/wqb-rope-tp4.md) and the [December 18 comparison](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md) document different stages of this work.
+Both projection profiles run [`qknr_kernel_0`](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_ops/deepseek_v41/decode_query_window.py) once per layer. It performs Q/KV RMSNorm, FP8 Q quantization, `wq_b`, Q RoPE and the KV-window write. Layer 0 still runs `_indptr_scan_all` and `_window_rows` once each. The [earlier query report](input-projection/wqb-rope-tp4.md) and the [five-operation comparison](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md) document different stages of this work.
 
 ### Indexer and sparse attention
 
@@ -130,7 +185,20 @@ After attention TP reduction, mHC produces the MoE input. The [six-way router](h
 
 ## Implementation by module
 
-This map includes earlier changes shared by both builds, including code outside the forward graph. Only ATOM `ef373a5`, `fad1d2f` and `274a5ee` differ in the December 23 pair. The short-prefix optimization is outside the 100K workload.
+### Combined implementation
+
+The [source patches and verified tree IDs](../evidence/integrated-20261224/reproduce.md) extend ATOM `274a5ee` and AITER `49a234a` to the measured trees for `ca1512a` and `620b037`.
+
+| Change | Code | Activation |
+|---|---|---|
+| Q/KV prefetch | [ATOM attention patches](../evidence/integrated-20261224/patches/atom) | Part of the combined Q/KV implementation |
+| Packed attention mHC | [ATOM patches](../evidence/integrated-20261224/patches/atom) | `ATOM_DSV41_MHC_PACKED=1` |
+| FP8 reuse in GateUp | [ATOM](../evidence/integrated-20261224/patches/atom) and [AITER](../evidence/integrated-20261224/patches/aiter) | `ATOM_DSV41_M2_PREQUANT=1` |
+| Candidate reuse | [ATOM](../evidence/integrated-20261224/patches/atom) and [AITER](../evidence/integrated-20261224/patches/aiter) | `ATOM_DSV41_REUSE_K512_BLOCKS=1` |
+
+### Projection build and common components
+
+This map includes earlier changes shared by both builds, including code outside the forward graph. Only ATOM `ef373a5`, `fad1d2f` and `274a5ee` differ between the two projection builds. The short-prefix optimization is outside the 100K workload.
 
 | Module | Implementation | ATOM | AITER |
 |---|---|---|---|

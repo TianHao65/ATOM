@@ -1,9 +1,9 @@
 # Decode Q/KV and Prefill Output Projections on TP4
 
-> **December 23 · MI308X.** The newer comparison covers ordered `wqkv_a` and fused `wo_b`. The S6–S8 study below retains its original measurements. [Projection breakdown](README.md#decode) · [Report home](../README.md)
+> **S6 → S8** covers Decode mHC and Prefill `wo_a`. The separate projection study covers ordered `wqkv_a` and fused `wo_b`. [Projection breakdown](README.md#decode) · [Report home](../README.md)
 
 **PTL was `Enabled / VECTOR,F8` on MI308X node 34, GPUs 0–3.**
-Measured on 2026-12-04. TianHao65/ATOM adapted the ROCm/AITER mHC
+TianHao65/ATOM adapted the ROCm/AITER mHC
 reducer and grouped BMM for these projection shapes.
 [Original mHC reducer](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/_triton_kernels/fusions/mhc_fused_post_pre_delayed_rmsnorm.py) ·
 [Original ATOM `wo_a`](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L439-L468) ·

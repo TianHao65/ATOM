@@ -1,6 +1,8 @@
 # Ordered FP8 input projection for one decode row
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+Rank 0 spent **314.603 → 250.123 µs (−20.50%)** per decode step on 40 input projections. A dedicated FP8 kernel replaces the general GEMM, with one launch per layer.
+
+**Whole-model results** · These measurements include all optimizations active in each build.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,18 +21,14 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](../../serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](../../serving/README.md#original-atom-and-latest-build)
-
-**314.603 → 250.123 µs per decode step (−20.50%)** across 40 layers on rank 0 in the Dec 23 profile. The serving results below include both projection changes.
+[Operator walkthrough](../../operators/README.md) · [Matched serving results](../../serving/README.md#matched-serving-results) · [Reproduction](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](../../serving/README.md#december-23--ordered-input-and-fused-output) | [Dec 24 · Latest](../../serving/integrated-20261224.md) |
+| Serving metric | [Projection pair](../../serving/README.md#december-23--ordered-input-and-fused-output) | [Combined build](../../serving/integrated-20261224.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -38,13 +36,15 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-[Operator map](../README.md) · [Serving report](../../serving/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Earlier mHC and FP8 study](qkv-input-tp4.md) · [Query and KV window](wqb-rope-tp4.md)
+[Operator map](../README.md) · [Serving report](../../serving/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Input from mHC and FP8 quantization](qkv-input-tp4.md) · [Query and KV window](wqb-rope-tp4.md)
 
 ## What
+
+The [mHC reducer](qkv-input-tp4.md) already produces a quantized activation. With one Decode row, the remaining work is a single matrix-vector product. The optimized path targets that shape while keeping one launch per layer.
 
 [ATOM `ef373a5`](https://github.com/TianHao65/ATOM/commit/ef373a55c4467c179142ba15ae84aea7830a8d2e) replaces the single-row FlyDSL GEMM with an [ordered HIP projection](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_ops/deepseek_v41/qkv_mi308x.hip). [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) preserves the leading request axis on graph replay. The kernel keeps the original accumulation order and writes the same Q and KV layout.
 
@@ -60,7 +60,7 @@ The [launcher](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/eva
 
 ## Benchmarking and Profiling
 
-Each layer retains one launch. The measurement excludes mHC, quantization of the projection input and the following query/window kernel.
+On rank 0, the median across 23 steps fell from **314.603 to 250.123 µs per step (−20.50%)** for all 40 projections. The measurement excludes mHC, quantization of the projection input and the following query/window kernel.
 
 [Per-rank measurements](../../evidence/integrated-20261223/modules.csv) · [Full kernel sequence](../../evidence/integrated-20261223/rank0-sequence.csv) · [Per-step timings](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json)
 

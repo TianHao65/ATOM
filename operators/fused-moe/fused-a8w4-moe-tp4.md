@@ -1,6 +1,8 @@
 # Fused MoE with A8W4 Routed Experts
 
-> **December 23 · MI308X.** Both builds run 40 mixed GateUp kernels and 40 Down kernels with TP reduction per decode step. [Routing and experts](../README.md#routing-and-experts) · [Serving results](../../serving/README.md)
+**Keep routed weights in MXFP4 and fuse the TP reduction into Decode Down.** The shared expert stays in FP8. The [S0 → S1 serving comparison](#end-to-end-serving) reached 134.85 tok/s, up from 126.67. The integrated build also reuses the FP8 row from FFN mHC in GateUp, reducing the [layer 20 replay through TP reduction](../../serving/integrated-20261224.md#operator-checks) from 34.202 to 33.001 µs.
+
+> **Projection comparison.** Both builds run 40 mixed GateUp kernels and 40 Down kernels with TP reduction per decode step. [Routing and experts](../README.md#routing-and-experts) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3** for the
 checkpoint-layer probe and paired serving test. The initial full-fusion
@@ -62,7 +64,7 @@ Peak GPU memory during weight loading and post-processing was
 [Middle-tier adapter patch](evidence/mega-tp-m2/m2-mid-rank-local.patch) ·
 [Prefill phase adapter patch](evidence/mega-tp-m2/m2-prefill-rank-local.patch)
 
-The December 2 S3 → S5 comparison kept M2, Decode Ballot and HIP CSA
+The S3 → S5 comparison kept M2, Decode Ballot and HIP CSA
 enabled in both arms. Its candidate added Prefill Indexer row partitioning
 and fused M1 output projection. [S3 → S5 serving report](../../serving/tp4-100k.md) · [Cumulative serving results](../../README.md#attention-follow-up-100k-serving)
 

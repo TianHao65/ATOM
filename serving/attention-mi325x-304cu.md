@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash Attention S2–S8 · MI325X 304 CU 适配评估
 
-> **December 23 · MI308X.** The December 23 measurements cover MI308X only. The MI325X assessment below remains untested. [MI308X structure](../operators/README.md) · [Report home](../README.md)
+> **MI308X measurements** cover the 80-CU configuration. The MI325X port remains untested. [MI308X structure](../operators/README.md) · [Report home](../README.md)
 
 **PTL 与测量状态**　MI308X（80 CU）的实测均为 `Enabled / VECTOR,F8`。MI325X（304 CU）的 PTL、算子性能、端到端性能和 GSM8K 均待实测。下文的 304 CU 分片数、工作组数和临时显存来自源码推算。[报告首页](../README.md)
 

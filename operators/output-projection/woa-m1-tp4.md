@@ -1,10 +1,12 @@
 # Attention Output Projection and FP8 Quantization
 
-> **[December 24 · #4385 vs ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TPOT fell by 3.06%. All eight requests finished sooner than on either main start. [All starts](../../serving/pr-main-20261224.md#all-starts)
+**Specialize the first projection for a single Decode row.** Grouped GEMV replaces BF16 batch matrix multiplication. Fusing FP8 quantization into the Split-K reduction cut the [isolated projection and quantization](#isolated-operator) from 14.041 to 9.067 µs per layer with 40 different weights. Prefill uses a [separate grouped BMM](#prefill-bf16-grouped-output-projection).
 
-> **#4385 `6d38a453` retest.** The GSM8K trace confirmed optimized Decode dispatch. One enabled start and zero disabled starts passed the serving stability checks, leaving a stable throughput gain unverified. [GSM8K scores and coverage](../../serving/pr-main-20261224.md#pr-head-switch-validation) · [Four serving starts](../../serving/pr-main-20261224.md#4385-serving-retest)
+> **[#4385 vs. ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TPOT fell by 3.06%. All eight requests finished sooner than on either main start. [All starts](../../serving/pr-main-20261224.md#all-starts)
 
-> **December 23 · MI308X.** Decode keeps the packed `wo_a` GEMV and passes its two partials to `wo_b`. GPU time across 40 layers fell from 641.048 to 481.120 µs on rank 0. [Current projection](wo-ab-mi308x.md) · [Serving results](../../serving/README.md)
+> **#4385 `6d38a453` retest.** The GSM8K trace confirmed optimized Decode dispatch. Only one enabled start and no disabled starts met the stability checks in this four-start comparison. [GSM8K scores and coverage](../../serving/pr-main-20261224.md#pr-head-switch-validation) · [Four serving starts](../../serving/pr-main-20261224.md#4385-serving-retest)
+
+> **Integrated projection.** Decode keeps the packed `wo_a` GEMV and passes its two partials to `wo_b`. GPU time across 40 layers fell from 641.048 to 481.120 µs on rank 0. [Current projection](wo-ab-mi308x.md) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 5 for the isolated
 operator and GPUs 0–3 for serving.** All 169 operator guard samples had
@@ -169,7 +171,7 @@ gains across the historical 20 calls per chunk correspond to about 20.47 ms
 of isolated BMM GPU work. [Round timings and exact configs](evidence/prefill/prefill-woa.json) ·
 [Initial tile sweep](evidence/prefill/initial-sweep.json)
 
-The original December 3 100K/24 S6 rank-0 profile recorded 20 large-chunk
+The S6 rank-0 profile at 100K/24 recorded 20 large-chunk
 CK BMM calls totaling approximately 30.82 ms. The 2,048-row chunk contributed
 another 8.02 ms in its 20 CK BMM calls. [S6 serving profile](../sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving)
 

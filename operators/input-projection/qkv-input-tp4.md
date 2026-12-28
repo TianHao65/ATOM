@@ -1,6 +1,8 @@
 # Decode Q/KV Input Projection and FP8 Quantization
 
-> **December 23 · MI308X.** Input mHC still produces the FP8 row. The following ordered `wqkv_a` took 250.123 µs across 40 layers on rank 0. [Current projection](wqkv-a-mi308x.md) · [Serving results](../../serving/README.md)
+**Fuse quantization into the mHC reducer.** S7 writes the FP8 row for `wqkv_a` alongside the BF16 row needed by the Indexer. This removes 40 quantizer launches per Decode step. [TPOT fell from 6.553 to 6.236 ms/token](#serving-impact) in the S6 → S7 serving test.
+
+> **Next operation · input projection.** The ordered `wqkv_a` kernel consumes the FP8 row and took 250.123 µs across 40 layers on rank 0 in the projection comparison. [Current projection](wqkv-a-mi308x.md) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 1.** [Device and ownership audit](evidence/isolated-benchmark-audit.json)
 
@@ -20,8 +22,8 @@ uses the row's maximum absolute value to quantize it, and writes an
 E4M3FNUZ row and one FP32 scale for `wqkv_a`. Both arms use the same
 mHC split-K producer and preshuffled AITER GEMM.
 
-The initial operator sweep also tested four waves. Its serving comparison
-uses a later baseline and appears under [Decode Four-Wave mHC Reduction](#decode-four-wave-mhc-reduction).
+The four-wave variant changes how the reducer divides the work. Its
+serving comparison uses S8 as the control. See [Decode Four-Wave mHC Reduction](#decode-four-wave-mhc-reduction).
 
 ## Data
 
@@ -47,7 +49,7 @@ the last sample with no foreign GPU context. Later samples recorded
 another process. [Round timings and validation](evidence/decode-qkv.json) ·
 [Initial tile sweep](evidence/initial-sweep.json)
 
-In the December 3 S6 100K/24 traces, GPU work for the mHC-to-`wqkv_a`
+In the S6 100K/24 traces, GPU work for the mHC-to-`wqkv_a`
 chain across 40 layers was approximately 1.25–1.26 ms per Decode replay
 on each rank. The separate FP8 input quantizer accounted for about
 0.19 ms of that GPU work.

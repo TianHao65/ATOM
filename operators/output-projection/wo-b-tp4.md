@@ -1,6 +1,8 @@
 # TP4 Attention Output Projection All-Reduce
 
-> **December 23 · MI308X.** The new `wo_b` consumes two partials and performs the FP8 conversion internally. The following TP4 sum still runs once per layer. [Current projection](wo-ab-mi308x.md) · [Serving results](../../serving/README.md)
+**Choose the collective by shape.** For the 2,048-row Prefill chunk, RCCL reduced the isolated all-reduce from 277.797 to 257.468 µs. All eight [serving outputs](#end-to-end-serving) changed, so the report uses a separate profile to isolate the Prefill saving.
+
+> **Decode projection.** The fused `wo_b` consumes two partials and performs the FP8 conversion internally. The following TP4 sum still runs once per layer. [Current projection](wo-ab-mi308x.md) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` for all operator measurements.**
 TianHao65/ATOM evaluated AITER's FlyDSL and custom collectives and added a shape-specific RCCL dispatch for Prefill `wo_b`. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L468) · [AITER collective dispatch](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/dist/device_communicators/communicator_cuda.py#L253-L300) · [AITER FlyDSL one-shot](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/flydsl/allreduce_policy.py#L309) · [Scoped ATOM patch](evidence/wo-b-tp4/prefill-wo-b.patch) · [Report overview](../../README.md)

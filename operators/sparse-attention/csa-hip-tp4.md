@@ -1,6 +1,8 @@
 # Compressed Sparse Attention (CSA)
 
-> **December 23 · MI308X.** The current profile shows 40 split stages and 40 combines per step. The first two layers use eight splits and the remaining layers use twenty. [Attention profile](../README.md#indexer-and-sparse-attention) · [Serving results](../../serving/README.md)
+**Apply inverse RoPE inside sparse attention.** The HIP epilogue removes a separate pass over the output. At C1, [isolated Decode GPU time](#isolated-sparse-attention-and-inverse-rope) fell from 793.32 to 644.49 µs per step. [Prefill](#prefill-csa-tp4-serving) also uses direct addressing when sliding-window slots are contiguous.
+
+> **Projection comparison.** Each Decode replay includes 40 split stages and 40 combines. The first two layers use eight splits and the remaining layers use twenty. [Attention profile](../README.md#indexer-and-sparse-attention) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on MI308X.** The original HIP comparison
 used node 52, GPUs 0–3 for serving, GPU 4 for isolated timing and the
@@ -18,7 +20,7 @@ TianHao65/ATOM contributed the tested contiguous-window Prefill variant.
 attention followed by inverse RoPE. With `ATOM_DSV41_HIP_SPARSE_ATTN_LIB`,
 ATOM passes compressed and sliding-window KV, CSR indices, the sink and
 active RoPE tables to AITER. The HIP kernel applies inverse RoPE in the
-BF16 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA. The S3 entry on the homepage comes from the December 1 FP4PTPC combined repeat. [S3 serving result and run conditions](../../serving/tp4-100k.md#combined-tp4-serving)
+BF16 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA. The S3 serving result uses the FP4PTPC combined repeat. [S3 serving result and run conditions](../../serving/tp4-100k.md#combined-tp4-serving)
 [Original Prefill kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237) · [Original Decode split and combine kernels](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L282-L404) · [Upstream operator benchmark](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/op_tests/op_benchmarks/hip/bench_sparse_attn_v4_gfx942.py) · [ATOM adapter patch](evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](../indexer-topk/indexer-topk-tp4.md)
 
 **S6 · Prefill sliding-window KV addressing.** When the window's slots are
@@ -88,7 +90,7 @@ location remains unresolved. The first HIP + Ballot start delivered
 and during profiling.
 [First-start observations](evidence/ptl-enabled/first-start-anomalies.json)
 
-The December 2 S3 → S5 comparison used HIP CSA in both arms and measured
+The S3 → S5 comparison used HIP CSA in both arms and measured
 the addition of TP4 Indexer row partitioning and Decode output projection
 at 100K/1.5K. [S3 → S5 serving comparison](../../serving/tp4-100k.md) · [Cumulative 100K serving results](../../README.md#attention-follow-up-100k-serving)
 
@@ -110,7 +112,7 @@ and 1,952-live-row chunks and the decoder's bounded replay.
 
 ### Prefill CSA kernel experiments
 
-Measured on 2026-12-03 with image `cfd987217fc4`, ROCm 7.2.4, and
+The sweep used image `cfd987217fc4`, ROCm 7.2.4 and
 PyTorch 2.10.0. The HIP libraries used `-O3 --offload-arch=gfx942 -std=c++17 -shared -fPIC`.
 [Benchmark](evidence/prefill-csa-study/bench_prefill_csa.py) · [Paired-query kernel](evidence/prefill-csa-study/sparse_attn_v4_prefill_pair_gfx942.cu) · [Four-wave kernels](evidence/prefill-csa-study/prefill_4wave.cu) · [Tested contiguous SWA slot check and address calculation](evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L139)
 
@@ -185,7 +187,7 @@ foreign compute, and every PTL readback qualified.
 
 ### Prefill CSA TP4 serving
 
-On 2026-12-03, both arms used node 52 MI308X GPU 0–3 with PTL
+Both arms used node 52 MI308X GPUs 0–3 with PTL
 `Enabled / VECTOR,F8` and DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`.
 S5, the control, enabled Ballot, HIP CSA, M2 MoE, TP4 Prefill Indexer and
 fused M1 output projection. S6 selected the
@@ -193,9 +195,9 @@ continuous-window HIP library for Prefill with at least 128 rows and 16
 local heads. The original library handled Decode and the final one-query
 Prefill call. [Phase-scoped ATOM adapter](evidence/prefill-csa-study/serving/atom-prefill-adapter.patch)
 
-The homepage S6 row comes from a separate December 4 start on node 34, where S6 served as the baseline for S7 and S8. [December 4 S6–S8 comparison](../../serving/attention-projections-tp4-100k.md#benchmarking-and-profiling)
+The S6 baseline for the mHC and output projection experiments came from a separate start on node 34. [S6–S8 comparison](../../serving/attention-projections-tp4-100k.md#benchmarking-and-profiling)
 
-Each December 3 server start warmed the same 90K prefix and target
+Each node 52 server start warmed the same 90K prefix and target
 100K/1.5K shape, then timed eight matched C1 requests with 89,984 cache
 hits and 1,500 output tokens each. DSpark was off, with BF16 KV and FP8
 index cache. The table includes all requests. [Paired benchmark](evidence/prefill-csa-study/serving/paired-serving.json)
@@ -392,7 +394,7 @@ object uses 156 VGPRs, 68 SGPRs, and adds 16 bytes of LDS with zero spills.
 
 ### Data
 
-The December 7 serving pair used node 52 GPUs 4–7, MI308X gfx942, TP4 C1,
+The full-prefix serving pair used node 52 GPUs 4–7, MI308X gfx942, TP4 C1,
 DSpark off, BF16 KV, and FP8 index cache. Both starts ran checkpoint
 `97cc9b32`, ATOM `5f6bdb75` with the S8 overlays, ROCm 7.2.4, and AITER
 `ad0d5e20`. Each arm timed eight matched 100K input / 1.5K output

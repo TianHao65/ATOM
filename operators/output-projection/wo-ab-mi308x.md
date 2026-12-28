@@ -1,6 +1,8 @@
 # Fuse the output reduction, FP8 quantization and wo_b projection
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+Rank 0 spent **641.048 → 481.120 µs (−24.95%)** per decode step on output projections. Folding the reduction and FP8 quantization into `wo_b` removed one launch per layer.
+
+**Whole-model results** · These measurements include all optimizations active in each build.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,18 +21,14 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](../../serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](../../serving/README.md#original-atom-and-latest-build)
-
-**641.048 → 481.120 µs per decode step (−24.95%)** across 40 layers on rank 0 in the Dec 23 profile. The serving results below include both projection changes.
+[Operator walkthrough](../../operators/README.md) · [Matched serving results](../../serving/README.md#matched-serving-results) · [Reproduction](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](../../serving/README.md#december-23--ordered-input-and-fused-output) | [Dec 24 · Latest](../../serving/integrated-20261224.md) |
+| Serving metric | [Projection pair](../../serving/README.md#december-23--ordered-input-and-fused-output) | [Combined build](../../serving/integrated-20261224.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -38,13 +36,15 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-[Operator map](../README.md) · [Serving report](../../serving/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Earlier grouped GEMV study](woa-m1-tp4.md) · [TP4 output reduction](wo-b-tp4.md)
+[Operator map](../README.md) · [Serving report](../../serving/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Grouped GEMV and FP8 reduction](woa-m1-tp4.md) · [TP4 output reduction](wo-b-tp4.md)
 
 ## What
+
+The packed `wo_a` projection produces two partial sums. A separate kernel used to reduce and quantize them, write an FP8 row and its scale to memory, and leave `wo_b` to read them back. Moving this work into `wo_b` removes the intermediate FP8 write and read.
 
 [ATOM `fad1d2f`](https://github.com/TianHao65/ATOM/commit/fad1d2f932c655096d60f08144982a841e913e4f) keeps the [packed `wo_a` GEMV](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_ops/deepseek_v41/woa_m1.py). It reads two groups of 4,096 BF16 values on each rank. Its two FP32 partials of length 2,048 go directly to [`wo_b_mi308x`](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_ops/deepseek_v41/wo_b_mi308x.hip). The kernel adds them, rounds to BF16, computes one FP8 scale for the row and projects to 5,120 BF16 values. The [TP4 all-reduce](https://github.com/TianHao65/ATOM/blob/274a5eeda8852b99bf8d7a258a99e1ae4461cc74/atom/model_ops/deepseek_v41/wo_b_mi308x.py) still follows.
 
@@ -64,7 +64,7 @@ The [launcher](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/eva
 
 ## Benchmarking and Profiling
 
-The measurement starts at the packed GEMV and ends before TP reduction. The output chain drops from 120 to 80 kernels, accounting for all 40 fewer launches per forward.
+On rank 0, the median across 23 steps fell from **641.048 to 481.120 µs per step (−24.95%)** for all 40 layers. The measurement starts at the packed GEMV and ends before TP reduction. The output chain drops from 120 to 80 kernels, accounting for all 40 fewer launches per forward.
 
 [Per-rank measurements](../../evidence/integrated-20261223/modules.csv) · [Full kernel sequence](../../evidence/integrated-20261223/rank0-sequence.csv) · [Per-step timings](https://github.com/TianHao65/ATOM/blob/cd23673a3ac483457087f338177db800bfb231ee/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/kernels.json)
 

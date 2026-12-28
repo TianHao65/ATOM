@@ -1,6 +1,8 @@
-# DeepSeek-V4.1-Flash-1017 on MI308X · December 24 integration
+<a name="deepseek-v41-flash-1017-on-mi308x--december-24-integration"></a>
 
-[Report home](../README.md) · [December 23 integration](README.md#december-23--ordered-input-and-fused-output) · [Individual ATOM PRs against main](pr-main-20261224.md) · [Reproduce](../evidence/integrated-20261224/reproduce.md)
+# DeepSeek-V4.1-Flash-1017 on MI308X · Q/KV prefetch, packed mHC, FP8 reuse and K512 selection
+
+[Report home](../README.md) · [Ordered input and fused output projections](README.md#december-23--ordered-input-and-fused-output) · [Individual ATOM PRs against main](pr-main-20261224.md) · [Reproduce](../evidence/integrated-20261224/reproduce.md)
 
 ## What
 
@@ -42,7 +44,7 @@ Each fresh server ran an arithmetic check, shared-prefix prime, full-shape warmu
 | Combined 1 | 202.58 | 395.44 | 4.669 | 7.393 | Pass |
 | Combined 2 | 200.55 | 398.80 | 4.726 | 7.486 | Pass |
 
-The first reference start exceeded the 5% TTFT variation limit after one 495.50 ms request. Its timings remain in the evidence. The matched repeat uses the second start of each build. Mean throughput across the two combined starts was 201.56 tok/s. The earlier 197.66 tok/s result used a different quartet and a separate reference.
+The first reference start exceeded the 5% TTFT variation limit after one 495.50 ms request. Its timings remain in the evidence. The matched repeat uses the second start of each build. Mean throughput across the two combined starts was 201.56 tok/s. The 197.66 tok/s projection result used a different quartet and a separate reference.
 
 [Excel](../evidence/integrated-20261224/integrated.xlsx) · [Performance JSON](../evidence/integrated-20261224/performance.json) · [Six starts](../evidence/integrated-20261224/runs.csv) · [48 requests and hashes](../evidence/integrated-20261224/requests.csv) · [Serving PTL receipts](../evidence/integrated-20261224/serving-ptl.jsonl.gz)
 

@@ -1,10 +1,12 @@
 # Decode FP8 Query Projection with Q RoPE and KV Window Write
 
-> **[December 24 · #4386 vs ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main comparisons. [All starts](../../serving/pr-main-20261224.md#all-starts)
+**From Q projection to KV update.** The operator study moves Q RoPE into `wq_b`, then adds the KV write. The fused path took 5.956 µs per layer against 8.781 µs for separate launches in the final ABI test. The integrated path also folds in Q/KV normalization and query quantization. [Weight prefetch](../../serving/integrated-20261224.md#operator-checks) reduced the isolated 40-layer replay from 349.501 to 273.162 µs.
 
-> **#4386 `8976ab95` validation.** A separate GSM8K trace ran the fused path in all 40 layers for each of 58 Decode steps. The later integrated build also prefetched `wq_b` weights. [GSM8K scores and coverage](../../serving/pr-main-20261224.md#pr-head-switch-validation) · [Integrated retest](../../serving/integrated-20261224.md)
+> **[#4386 vs. ATOM main](../../serving/pr-main-20261224.md)** · Stable starts. TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main comparisons. [All starts](../../serving/pr-main-20261224.md#all-starts)
 
-> **December 23 · MI308X.** Both builds run the five-operation query and KV-window kernel 40 times per step. The scan and window-row kernels still run once each in layer 0. [Query and KV window](../README.md#query-and-kv-window) · [Serving results](../../serving/README.md)
+> **#4386 `8976ab95` validation.** A separate GSM8K trace ran the fused path in all 40 layers for each of 58 Decode steps. The integrated build also prefetches four `wq_b` weight tiles. [GSM8K scores and coverage](../../serving/pr-main-20261224.md#pr-head-switch-validation) · [Integrated retest](../../serving/integrated-20261224.md)
+
+> **Projection comparison.** Both builds run the five-operation query and KV-window kernel 40 times per step. The scan and window-row kernels still run once each in layer 0. [Query and KV window](../README.md#query-and-kv-window) · [Serving results](../../serving/README.md)
 
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted AITER's preshuffled GEMM and ATOM's sliding-window
