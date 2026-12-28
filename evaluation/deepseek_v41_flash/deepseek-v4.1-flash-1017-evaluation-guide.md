@@ -2,11 +2,11 @@
 
 ## Results
 
-**200.55 output tok/s** on four MI308X GPUs. The integrated build delivers **44.59% more throughput than official main** and **58.33% more than the original ATOM build (S0)**.
+**200.55 tok/s** · **+44.59%** vs. main · **+58.33%** vs. original ATOM
 
 [FP4PTPC][model] · MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](operator-reports/serving/pr-main-20261224.md#stable-starts) | [Latest](operator-reports/serving/integrated-20261224.md) |
+| Metric | [Original](operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](operator-reports/serving/pr-main-20261224.md#stable-starts) | [Opt](operator-reports/serving/integrated-20261224.md) |
 |---|---:|---:|---:|
 | Output<br>tok/s | 126.67 | 138.70 | **200.55** |
 | TTFT ms | 613.67 | 581.52 | **398.80** |
@@ -15,20 +15,22 @@
 | E2E (s) | 11.727 | 10.802 | **7.486** |
 | QPS/GPU | 0.02111 | 0.02312 | **0.03343** |
 
-| Change | Latest vs. S0 | Latest vs. main |
+| Optimized | vs. original | vs. main |
 |---|---:|---:|
 | tok/s & QPS | **+58.33%** | **+44.59%** |
 | TTFT | −35.01% | −31.42% |
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](operator-reports/serving/README.md#original-atom-and-latest-build)
+Original ATOM [`5f6bdb75`](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) · Upstream main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) · Optimized ATOM `ca1512a` + AITER `620b037`
+
+Same eight inputs, different GPU sets, software, expert formats and warmups. Original ATOM includes the first request (1.46 s TTFT). [Compare the three configurations](operator-reports/serving/README.md#original-atom-and-latest-build)
 
 [Reproduce the combined build](#tracked-repositories) · [Run the client](#32-run-the-c1-client) · [Report home](operator-reports/README.md) · [Operator walkthrough](operator-reports/operators/README.md) · [Validation](#validation) · [Dashboard data](dashboard.json)
 
 ## What the optimizations change
 
-The [S0–S8 operator studies](operator-reports/README.md#attention-follow-up-100k-serving) cover the move from online FP8 experts to mixed experts, TP4 sharding, sparse attention and grouped projections. The integration builds on those paths.
+The [operator studies](operator-reports/README.md#attention-follow-up-100k-serving) cover the move from online FP8 experts to mixed experts, TP4 sharding, sparse attention and grouped projections. The integration builds on those paths.
 
 **Prefill.** The TP4 Indexer splits eligible query rows across ranks. Contiguous window addressing reduces KV lookup work, and grouped BF16 `wo_a` handles large tiles. [Prefill Indexer](reports/indexer/prefill-tp4.md) · [KV window](reports/sparse-attention/prefill-window.md) · [Grouped output](reports/output-projection/prefill-woa.md)
 
@@ -59,7 +61,7 @@ The two projection rows come from a [rank 0 profile](operator-reports/evidence/i
 
 | Comparison | Baseline → optimized | What it measures |
 |---|---:|---|
-| [Mixed experts and fused TP reduction](operator-reports/operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | S0 → S1 keeps routed weights in MXFP4 and combines the Down projection with TP reduction |
+| [Mixed experts and fused TP reduction](operator-reports/operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | Keep routed weights in MXFP4 and fuse Down with TP reduction |
 | [Three to five Q/KV operations](./reports/serving/integrated-20261218/README.md) | 158.77 → **163.56 tok/s** (+3.02%) | Fold Q/KV RMSNorm and FP8 query quantization into the kernel that projects Q, applies RoPE and writes KV |
 | [Input and output projections](./reports/serving/integrated-20261223/README.md) | 187.91 → **197.66 tok/s** (+5.19%) | Dedicated `wqkv_a` and fused `wo_b` with the five-operation Q/KV kernel present in both builds |
 | [Q/KV prefetch only](operator-reports/serving/integrated-20261224.md#benchmarking-and-profiling) | 193.59 → **194.96 tok/s** (+0.71%) | Start the weight reads inside the existing fused kernel |
@@ -83,7 +85,7 @@ Each start timed eight requests. The first combined run reached 202.58 tok/s, bu
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 | QPS per GPU | 0.031318 → **0.032943** (+5.19%) | 0.032265 → **0.033426** (+3.60%) |
 
-Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from original ATOM.
 
 </details>
 
@@ -161,7 +163,7 @@ The 1K–512K input sweep at C1 and the C1–128 concurrency sweep at 1K input e
 | Combined integration | `ca1512a` | `620b037` | Apply the [verified patches](operator-reports/evidence/integrated-20261224/patches), check both trees and run the combined launcher below |
 | Integration control | `274a5ee` | `49a234a` | Use the projection code with the same profiling configuration as the combined build |
 | Projection comparison | `9a33bc0` → `274a5ee` | `49a234a` | Use the separate projection commands on fresh servers |
-| Upstream control | `918343dc` | `130008b1` | [Official main setup with online PTPC FP8 experts](operator-reports/serving/pr-main-20261224.md#data) |
+| Upstream main | `918343dc` | `130008b1` | [Upstream main setup with online PTPC FP8 experts](operator-reports/serving/pr-main-20261224.md#data) |
 
 Both working repositories track `dsv41-flash-mi308x-opt`. The branches carry documentation and may advance beyond the measured revisions. Start from the pinned projection commits below. [Source manifest](operator-reports/evidence/integrated-20261224/manifest.json) · [Full reproduction notes][dec24-reproduce]
 
@@ -183,7 +185,7 @@ The projection-only control uses ATOM [`9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d
 | Input projection | [Ordered single-row `wqkv_a`](reports/serving/integrated-20261223/README.md#input-projection) · [Four-wave mHC and FP8](reports/input-projection/decode-mhc-four-wave.md) · [Five-operation Decode query fusion](reports/serving/integrated-20261218/README.md) |
 | Output projection | [Fused `wo_a` reduction and `wo_b`](reports/serving/integrated-20261223/README.md#output-projection) · [Decode `wo_a` and FP8](reports/output-projection/decode-woa-fp8.md) · [Prefill BF16 `wo_a`](reports/output-projection/prefill-woa.md) · [Prefill `wo_b` RCCL](reports/output-projection/prefill-wob-rccl.md) |
 
-[Feature commits and historical comparisons](reports/README.md) · [S0–S8 validation](reports/validation/README.md) · [Integration tests](https://github.com/TianHao65/ATOM/commit/86f519d932a2a63048d8b3f52d8a2be5c4cc1b98)
+[Feature commits and historical comparisons](reports/README.md) · [Validation by stage](reports/validation/README.md) · [Integration tests](https://github.com/TianHao65/ATOM/commit/86f519d932a2a63048d8b3f52d8a2be5c4cc1b98)
 
 </details>
 
@@ -718,7 +720,7 @@ The original AITER base [lacked `spec_verify_pick`][compat]. Only `ATOM_DSV41_HI
 
 After measurement, [`9f73faba`][s4-review] added regression tests for [#4384][s4].
 For [#4385][woa], [`5ce88269`][woa-review] added tests and a source header. The [executable code stayed identical][woa-id].
-The [S0–S8 cumulative report][history] used a different software stack.
+The [cumulative report][history] used a different software stack.
 
 </details>
 

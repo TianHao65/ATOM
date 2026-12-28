@@ -4,13 +4,13 @@
 
 [Ordered input and fused output projections](../serving/integrated-20261223/README.md) · [Matched validation and PTL receipts](../../operator-reports/serving/README.md#validation)
 
-The [S0–S8 study][history] evaluated nine cumulative configurations on four MI308X GPUs. S8 answered **1,218/1,319** questions correctly under strict-match and **1,217/1,319** under flexible-extract. These scores apply to the nine configurations below.
+The [optimization study][history] evaluated nine cumulative configurations on four MI308X GPUs. S8 answered **1,218/1,319** questions correctly under strict-match and **1,217/1,319** under flexible-extract. These scores apply to the nine configurations below.
 
 [Protocol, aggregate scores and coverage][audit] · [Per-question scores](gsm8k-per-question.csv.gz) · [PTL readings](gsm8k-ptl.csv.gz)
 
 ## Protocol
 
-All stages used the [FP4PTPC checkpoint][model] at `97cc9b32`, TP4, BF16 KV, FP8 Indexer, DSpark off and one request at a time. The base versions were ATOM `5f6bdb75` and AITER `ad0d5e20`. S0 converted routed experts to FP8 online. S1–S8 used the [M2 provider][m2] with FlyDSL 0.5.3 and rank-local prefill followed by ATOM TP reduction.
+All stages used the [FP4PTPC checkpoint][model] at `97cc9b32`, TP4, BF16 KV, FP8 Indexer, DSpark off and one request at a time. The base versions were ATOM `5f6bdb75` and AITER `ad0d5e20`. Original ATOM converted routed experts to FP8 online. S1–S8 used the [M2 provider][m2] with FlyDSL 0.5.3 and rank-local prefill followed by ATOM TP reduction.
 
 `lm-eval` 0.4.13 ran the full [GSM8K test split][data] with the same 1,319 three-shot prompts, greedy decoding at temperature 0 and a 256-token cap. The [audit][audit] records the seeds, stop strings, test data and prompt hashes. Both filters scored each response. Recomputing the scores from individual responses reproduced all 18 totals.
 
@@ -20,7 +20,7 @@ Each row compares consecutive stages. The two score columns show correct answers
 
 | Stages | Added change | strict-match | flexible-extract |
 |---|---|---:|---:|
-| S0 → S1 | [A8W4 MoE and fused decode TP reduction][s1] | 1213/1319 → 1224/1319 | 1212/1319 → 1223/1319 |
+| Original ATOM → S1 | [A8W4 MoE and fused decode TP reduction][s1] | 1213/1319 → 1224/1319 | 1212/1319 → 1223/1319 |
 | S1 → S2 | [Decode Indexer wave-ballot top-512][s2] | 1224/1319 → 1224/1319 | 1223/1319 → 1223/1319 |
 | S2 → S3 | [HIP compressed sparse attention and inverse RoPE][s3] | 1224/1319 → 1223/1319 | 1223/1319 → 1222/1319 |
 | S3 → S4 | [Prefill Indexer row partitioning across TP4][s4] | 1223/1319 → 1223/1319 | 1222/1319 → 1222/1319 |

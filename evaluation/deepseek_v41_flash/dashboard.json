@@ -392,7 +392,7 @@
         "setting": "ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2",
         "original_report": "https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/fused-a8w4-moe-tp4.md",
         "historical_comparison": {
-          "metric": "S0 → S1 output tokens/s, eight 100K/1.5K requests",
+          "metric": "Original ATOM → fused MoE, output tok/s at 100K/1.5K",
           "before": "126.67",
           "after": "134.85",
           "change": "+6.46%",

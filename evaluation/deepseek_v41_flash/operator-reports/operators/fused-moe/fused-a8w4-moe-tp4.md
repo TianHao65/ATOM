@@ -1,6 +1,6 @@
 # Fused MoE with A8W4 Routed Experts
 
-**Keep routed weights in MXFP4 and fuse the TP reduction into Decode Down.** The shared expert stays in FP8. The [S0 → S1 serving comparison](#end-to-end-serving) reached 134.85 tok/s, up from 126.67. The integrated build also reuses the FP8 row from FFN mHC in GateUp, reducing the [layer 20 replay through TP reduction](../../serving/integrated-20261224.md#operator-checks) from 34.202 to 33.001 µs.
+**Keep routed weights in MXFP4 and fuse the TP reduction into Decode Down.** The shared expert stays in FP8. The [matched serving comparison](#end-to-end-serving) reached 134.85 tok/s, up from 126.67. The integrated build also reuses the FP8 row from FFN mHC in GateUp, reducing the [layer 20 replay through TP reduction](../../serving/integrated-20261224.md#operator-checks) from 34.202 to 33.001 µs.
 
 > **Projection comparison.** Both builds run 40 mixed GateUp kernels and 40 Down kernels with TP reduction per decode step. [Routing and experts](../README.md#routing-and-experts) · [Serving results](../../serving/README.md)
 
@@ -19,9 +19,9 @@ at `cdf48a3b` with TianHao65/ATOM's serving adapter. [Original M2 technical repo
 
 ## What
 
-Both S0 (Original ATOM) and S1 (M2) use ATOM's router to select six
+Both original ATOM and S1 (M2) use ATOM's router to select six
 routed experts and include the shared expert as the seventh contribution.
-S0 loads all 385 experts as FP8 PTPC. S1 keeps the 384 routed experts'
+Original ATOM loads all 385 experts as FP8 PTPC. S1 keeps the 384 routed experts'
 weights in MXFP4 and the shared expert's weights in FP8.
 
 - **M1 Decode.** Gate/Up and SwiGLU run first. Down incorporates the FP8 shared expert and performs the TP4 output reduction. [A8W4 Gate/Up and SwiGLU](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py#L1208) · [Down with shared expert and TP reduction](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/decode_tp.py#L665)
@@ -50,8 +50,8 @@ checkpoint loader from `d4cb9b4`. [Original ATOM baseline](https://github.com/RO
 
 ### End-to-end serving
 
-The S0 → S1 comparison used eight matched 100K/1.5K requests per arm.
-S0 ran Original ATOM on FlyDSL 0.5.0. S1 ran M2 on FlyDSL 0.5.3 with
+The original vs. fused MoE comparison used eight matched 100K/1.5K requests per arm.
+Original ATOM ran on FlyDSL 0.5.0. S1 ran M2 on FlyDSL 0.5.3 with
 the phase-specific reductions described above.
 
 | Concurrency | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) |
@@ -155,7 +155,7 @@ serving result above uses M2 and 1,500 output tokens.
 
 ## Validation
 
-- **GSM8K, S0 → S1.** On the same node 34 quartet, strict match went from
+- **GSM8K, original ATOM vs. fused MoE.** On the same node 34 quartet, strict match went from
   1,213/1,319 (91.96%) to 1,224/1,319 (92.80%). Flexible extract went from
   1,212/1,319 (91.89%) to 1,223/1,319 (92.72%). Both arms used 3-shot
   prompts, C1, temperature 0 and a 256-token cap. S1 uses the single-server

@@ -6,7 +6,7 @@ The fused expert path combines Down with TP reduction. Sharing the FP8 row with 
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](../../operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](../../operator-reports/serving/pr-main-20261224.md#stable-starts) | [Latest](../../operator-reports/serving/integrated-20261224.md) |
+| Metric | [Original](../../operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](../../operator-reports/serving/pr-main-20261224.md#stable-starts) | [Opt](../../operator-reports/serving/integrated-20261224.md) |
 |---|---:|---:|---:|
 | Output<br>tok/s | 126.67 | 138.70 | **200.55** |
 | TTFT ms | 613.67 | 581.52 | **398.80** |
@@ -14,14 +14,16 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | QPS | 0.08445 | 0.09247 | **0.13370** |
 | E2E (s) | 11.727 | 10.802 | **7.486** |
 
-| Change | Latest vs. S0 | Latest vs. main |
+| Optimized | vs. original | vs. main |
 |---|---:|---:|
 | tok/s & QPS | **+58.33%** | **+44.59%** |
 | TTFT | −35.01% | −31.42% |
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](../../operator-reports/serving/README.md#original-atom-and-latest-build)
+Original ATOM [`5f6bdb75`](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) · Upstream main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) · Optimized ATOM `ca1512a` + AITER `620b037`
+
+Same eight inputs, different GPU sets, software, expert formats and warmups. Original ATOM includes the first request (1.46 s TTFT). [Compare the three configurations](../../operator-reports/serving/README.md#original-atom-and-latest-build)
 
 [Operator walkthrough](../../operator-reports/operators/README.md) · [Matched serving results](../../operator-reports/serving/README.md#matched-serving-results) · [Reproduction](../../deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
 
@@ -36,7 +38,7 @@ S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://git
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from original ATOM.
 
 </details>
 
@@ -44,7 +46,7 @@ Each column uses its own baseline. The projection comparison averaged two starts
 
 [Serving with both projection changes](../serving/integrated-20261223/README.md) · [Routing and mixed experts](../../operator-reports/operators/README.md#routing-and-experts)
 
-[Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/fused-a8w4-moe-tp4.md) · [AITER `0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) · [S0 → S1 validation](../validation/README.md)
+[Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/fused-a8w4-moe-tp4.md) · [AITER `0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) · [MoE validation](../validation/README.md)
 
 <a id="december-24--reuse-the-fp8-activation"></a>
 
@@ -60,7 +62,7 @@ The integrated launcher sets `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2`. The mixed MoE
 
 | Measurement | Before | After | Change |
 |---|---:|---:|---:|
-| S0 → S1 output tokens/s, eight 100K/1.5K requests | 126.67 | 134.85 | +6.46% |
+| Original ATOM → fused MoE, output tok/s at 100K/1.5K | 126.67 | 134.85 | +6.46% |
 
 Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
@@ -79,9 +81,9 @@ at `cdf48a3b` with TianHao65/ATOM's serving adapter. [Original M2 technical repo
 
 ## What
 
-Both S0 (Original ATOM) and S1 (M2) use ATOM's router to select six
+Both original ATOM and S1 (M2) use ATOM's router to select six
 routed experts and include the shared expert as the seventh contribution.
-S0 loads all 385 experts as FP8 PTPC. S1 keeps the 384 routed experts'
+Original ATOM loads all 385 experts as FP8 PTPC. S1 keeps the 384 routed experts'
 weights in MXFP4 and the shared expert's weights in FP8.
 
 - **M1 Decode.** Gate/Up and SwiGLU run first. Down incorporates the FP8 shared expert and performs the TP4 output reduction. [A8W4 Gate/Up and SwiGLU](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/moe_gemm_2stage/gfx9_fp8/decode_a8w4.py#L1208) · [Down with shared expert and TP reduction](https://github.com/luocheng25/aiter/blob/cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb/aiter/ops/flydsl/kernels/mega_moe_tp_gfx942/decode_tp.py#L665)
@@ -110,8 +112,8 @@ checkpoint loader from `d4cb9b4`. [Original ATOM baseline](https://github.com/RO
 
 ### End-to-end serving
 
-The S0 → S1 comparison used eight matched 100K/1.5K requests per arm.
-S0 ran Original ATOM on FlyDSL 0.5.0. S1 ran M2 on FlyDSL 0.5.3 with
+The original vs. fused MoE comparison used eight matched 100K/1.5K requests per arm.
+Original ATOM ran on FlyDSL 0.5.0. S1 ran M2 on FlyDSL 0.5.3 with
 the phase-specific reductions described above.
 
 | Concurrency | Output tok/s | P50 TTFT (ms) | P50 TPOT (ms/token) | P50 ETE (s) |
@@ -217,7 +219,7 @@ serving result above uses M2 and 1,500 output tokens.
 
 ## Validation
 
-- **GSM8K, S0 → S1.** On the same node 34 quartet, strict match went from
+- **GSM8K, original ATOM vs. fused MoE.** On the same node 34 quartet, strict match went from
   1,213/1,319 (91.96%) to 1,224/1,319 (92.80%). Flexible extract went from
   1,212/1,319 (91.89%) to 1,223/1,319 (92.72%). Both arms used 3-shot
   prompts, C1, temperature 0 and a 256-token cap. S1 uses the single-server

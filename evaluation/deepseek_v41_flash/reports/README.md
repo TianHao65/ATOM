@@ -1,10 +1,10 @@
 # DeepSeek-V4.1-Flash-1017 operator reports
 
-**200.55 output tok/s** on four MI308X GPUs. The integrated build delivers **44.59% more throughput than official main** and **58.33% more than the original ATOM build (S0)**.
+**200.55 tok/s** · **+44.59%** vs. main · **+58.33%** vs. original ATOM
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](../operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](../operator-reports/serving/pr-main-20261224.md#stable-starts) | [Latest](../operator-reports/serving/integrated-20261224.md) |
+| Metric | [Original](../operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](../operator-reports/serving/pr-main-20261224.md#stable-starts) | [Opt](../operator-reports/serving/integrated-20261224.md) |
 |---|---:|---:|---:|
 | Output<br>tok/s | 126.67 | 138.70 | **200.55** |
 | TTFT ms | 613.67 | 581.52 | **398.80** |
@@ -12,20 +12,22 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | QPS | 0.08445 | 0.09247 | **0.13370** |
 | E2E (s) | 11.727 | 10.802 | **7.486** |
 
-| Change | Latest vs. S0 | Latest vs. main |
+| Optimized | vs. original | vs. main |
 |---|---:|---:|
 | tok/s & QPS | **+58.33%** | **+44.59%** |
 | TTFT | −35.01% | −31.42% |
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](../operator-reports/serving/README.md#original-atom-and-latest-build)
+Original ATOM [`5f6bdb75`](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) · Upstream main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) · Optimized ATOM `ca1512a` + AITER `620b037`
 
-[Evaluation guide](../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Report home](../operator-reports/README.md) · [Operator walkthrough](../operator-reports/operators/README.md) · [S0–S8 GSM8K evidence](validation/README.md) · [Dashboard JSON](../dashboard.json) · [PR comparisons](../pr-comparisons.csv)
+Same eight inputs, different GPU sets, software, expert formats and warmups. Original ATOM includes the first request (1.46 s TTFT). [Compare the three configurations](../operator-reports/serving/README.md#original-atom-and-latest-build)
+
+[Evaluation guide](../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Report home](../operator-reports/README.md) · [Operator walkthrough](../operator-reports/operators/README.md) · [GSM8K evidence](validation/README.md) · [Dashboard JSON](../dashboard.json) · [PR comparisons](../pr-comparisons.csv)
 
 ## Optimization path
 
-The [S0–S8 study](../operator-reports/README.md#attention-follow-up-100k-serving) started with online FP8 experts. Mixed experts and a fused TP reduction reduced expert computation and communication. Sharded Indexer scoring, sparse attention and grouped projections then reduced the cost of processing the prompt and generating each token. **S8 reached 153.56 tok/s.**
+The [optimization study](../operator-reports/README.md#attention-follow-up-100k-serving) started with online FP8 experts. Mixed experts and a fused TP reduction reduced expert computation and communication. Sharded Indexer scoring, sparse attention and grouped projections then reduced the cost of processing the prompt and generating each token. **S8 reached 153.56 tok/s.**
 
 The integrated path takes those changes further. It combines five query and KV operations, specializes the two single-row projections, then reuses data inside attention, the Indexer and the experts. The tables below separate GPU measurements from end-to-end serving results.
 
@@ -60,7 +62,7 @@ The two projection rows come from a [rank 0 profile](../operator-reports/evidenc
 
 | Comparison | Baseline → optimized | What it measures |
 |---|---:|---|
-| [Mixed experts and fused TP reduction](../operator-reports/operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | S0 → S1 keeps routed weights in MXFP4 and combines the Down projection with TP reduction |
+| [Mixed experts and fused TP reduction](../operator-reports/operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | Keep routed weights in MXFP4 and fuse Down with TP reduction |
 | [Three to five Q/KV operations](../reports/serving/integrated-20261218/README.md) | 158.77 → **163.56 tok/s** (+3.02%) | Fold Q/KV RMSNorm and FP8 query quantization into the kernel that projects Q, applies RoPE and writes KV |
 | [Input and output projections](../reports/serving/integrated-20261223/README.md) | 187.91 → **197.66 tok/s** (+5.19%) | Dedicated `wqkv_a` and fused `wo_b` with the five-operation Q/KV kernel present in both builds |
 | [Q/KV prefetch only](../operator-reports/serving/integrated-20261224.md#benchmarking-and-profiling) | 193.59 → **194.96 tok/s** (+0.71%) | Start the weight reads inside the existing fused kernel |
@@ -79,7 +81,7 @@ Read each row against its own control. Other changes between builds include spar
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from original ATOM.
 
 </details>
 
@@ -172,7 +174,7 @@ Each row links to the feature commit and its own measurement. The controls, shap
 
 | Module | Feature report | ATOM | AITER | Measurement scope | Before → after | Change |
 |---|---|---|---|---|---:|---:|
-| MoE | [Mixed A8W4 and TP4 reduction](fused-moe/mixed-a8w4-tp4.md) | [`67280d0b`](https://github.com/TianHao65/ATOM/commit/67280d0b8dba4ffc90c352668c00f09484ae1441) | [`0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) | S0 → S1 output tokens/s, eight 100K/1.5K requests | 126.67 → 134.85 | +6.46% |
+| MoE | [Mixed A8W4 and TP4 reduction](fused-moe/mixed-a8w4-tp4.md) | [`67280d0b`](https://github.com/TianHao65/ATOM/commit/67280d0b8dba4ffc90c352668c00f09484ae1441) | [`0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) | Original ATOM → fused MoE, output tok/s at 100K/1.5K | 126.67 → 134.85 | +6.46% |
 | Indexer | [Prefill row sharding](indexer/prefill-tp4.md) | [`760c0fd9`](https://github.com/TianHao65/ATOM/commit/760c0fd96579b7d2cfb7e0e19ff0d478875766dd) | — | Rank 0 ms across two prefill chunks, #4384 | 60.84 → 16.70 | −72.55% |
 | Indexer | [Decode Wave-Ballot top-512](indexer/decode-ballot.md) | [`c82b668e`](https://github.com/TianHao65/ATOM/commit/c82b668ea53b545b969bab9aac74c2e2ff6979d9) | [`e9f461c0`](https://github.com/TianHao65/aiter/commit/e9f461c012f971bb7bd4844f00cb9b49c564a601) | TPOT P50 in ms/token, original 100K/150 pair | 7.691 → 7.300 | −5.08% |
 | Sparse attention | [HIP CSA and inverse RoPE](sparse-attention/hip-csa.md) | [`cc328cee`](https://github.com/TianHao65/ATOM/commit/cc328cee9beb44c2e308493967fc06499f535599) | [`b74467e1`](https://github.com/TianHao65/aiter/commit/b74467e100e2d0e77e16fcb277a23a0fef4de444) | Rank 0 µs per decode step, paired CSA PRs | 1,200.99 → 573.74 | −52.23% |
@@ -204,6 +206,6 @@ The four-wave reducer replaces single-wave mHC. Tiled scoring and the alternativ
 | [Compare TP4 serving configurations at 100K input tokens](serving/tp4-100k.md) | [`617b3fbc`](https://github.com/TianHao65/ATOM/commit/617b3fbc39bf9a605f05d54b6c1d63d980f50808) |
 | [Compare S6 through S8 attention projections on TP4](serving/attention-projections-tp4-100k.md) | [`5b54c529`](https://github.com/TianHao65/ATOM/commit/5b54c5290261861de395954d4363cb8b2b971aff) |
 | [Compare S8 and AFDEAPAC across prefill and decode](serving/tp4-serving-operator-comparison.md) | [`d4a278a1`](https://github.com/TianHao65/ATOM/commit/d4a278a1d3d97712b07a77766cbdb4c200b27756) |
-| [GSM8K scores, per-question evidence and PTL readings for S0–S8](validation/README.md) | [`a6fa35eb`](https://github.com/TianHao65/ATOM/commit/a6fa35ebf88e7306b08ec9fccb15cf7e4001c5d2) |
+| [GSM8K scores, per-question evidence and PTL readings by stage](validation/README.md) | [`a6fa35eb`](https://github.com/TianHao65/ATOM/commit/a6fa35ebf88e7306b08ec9fccb15cf7e4001c5d2) |
 
-[Report home](../operator-reports/README.md) · [S0–S8 snapshot](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md) · [MI325X porting assessment, untested](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-mi325x-304cu.md)
+[Report home](../operator-reports/README.md) · [Stage results](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md) · [MI325X porting assessment, untested](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-mi325x-304cu.md)

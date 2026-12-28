@@ -1,10 +1,10 @@
 # DeepSeek-V4.1-Flash-1017 serving on MI308X
 
-**200.55 output tok/s** on four MI308X GPUs. The integrated build delivers **44.59% more throughput than official main** and **58.33% more than the original ATOM build (S0)**.
+**200.55 tok/s** · **+44.59%** vs. main · **+58.33%** vs. original ATOM
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](pr-main-20261224.md#stable-starts) | [Latest](integrated-20261224.md) |
+| Metric | [Original](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](pr-main-20261224.md#stable-starts) | [Opt](integrated-20261224.md) |
 |---|---:|---:|---:|
 | Output<br>tok/s | 126.67 | 138.70 | **200.55** |
 | TTFT ms | 613.67 | 581.52 | **398.80** |
@@ -12,22 +12,26 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | QPS | 0.08445 | 0.09247 | **0.13370** |
 | E2E (s) | 11.727 | 10.802 | **7.486** |
 
-| Change | Latest vs. S0 | Latest vs. main |
+| Optimized | vs. original | vs. main |
 |---|---:|---:|
 | tok/s & QPS | **+58.33%** | **+44.59%** |
 | TTFT | −35.01% | −31.42% |
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](#original-atom-and-latest-build)
+Original ATOM [`5f6bdb75`](https://github.com/ROCm/ATOM/commit/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4) · Upstream main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) · Optimized ATOM `ca1512a` + AITER `620b037`
+
+Same eight inputs, different GPU sets, software, expert formats and warmups. Original ATOM includes the first request (1.46 s TTFT). [Compare the three configurations](#original-atom-and-latest-build)
 
 [Report home](../README.md) · [Combined serving report](integrated-20261224.md) · [Decode operators](../operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Earlier measurements](#earlier-measurements)
 
-## Original ATOM and latest build
+<a name="original-atom-and-latest-build"></a>
 
-The integrated build reached **200.55 tok/s**. That is **44.59% above official main at `918343dc`** and **58.33% above the original S0 build**. These figures compare complete serving configurations. Use the matched tests below to isolate each set of changes.
+## Serving configurations
 
-| Serving configuration | S0 | Official main | Latest |
+The integrated build reached **200.55 tok/s**. That is **44.59% above upstream main at `918343dc`** and **58.33% above the original ATOM build**. These figures compare complete serving configurations. Use the matched tests below to isolate each set of changes.
+
+| Serving configuration | Original ATOM | Upstream main | Optimized |
 |---|---|---|---|
 | ATOM | `5f6bdb75` | [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | `ca1512a` |
 | AITER | `ad0d5e20` | [`130008b1`](https://github.com/ROCm/aiter/commit/130008b1c226477b97acdcf0a54c7e162444ceb5) | `620b037` |
@@ -38,26 +42,26 @@ The integrated build reached **200.55 tok/s**. That is **44.59% above official m
 
 All three builds used checkpoint `97cc9b32`, TP4, C1, DSpark off, BF16 KV and an FP8 Indexer cache. PTL readbacks showed `Enabled / VECTOR,F8`. The same eight input hashes matched in order on every start. Each request had 100,000 input tokens, 89,984 cache hits and 1,500 output tokens.
 
-**Official main** ran without the PR switches or integration patches. The two starts, `updated-one` and `updated-two`, reached 138.44 and 138.97 tok/s. The main column averages their per-start median latencies and full-window rates with equal weight. For each start, QPS is eight requests divided by the elapsed time, including TTFT. The output rate is QPS × 1,500. Changes use unrounded values.
+**Upstream main** ran without the PR switches or integration patches. The two starts, `updated-one` and `updated-two`, reached 138.44 and 138.97 tok/s. The main column averages their per-start median latencies and full-window rates with equal weight. For each start, QPS is eight requests divided by the elapsed time, including TTFT. The output rate is QPS × 1,500. Changes use unrounded values.
 
-[Official main report](pr-main-20261224.md#stable-starts) · [Source and settings](../evidence/pr-main-20261224/summary.json) · [Runs](../evidence/pr-main-20261224/runs.csv) · [Requests](../evidence/pr-main-20261224/requests.csv) · [PTL samples](../evidence/pr-main-20261224/ptl.csv)
+[Upstream main report](pr-main-20261224.md#stable-starts) · [Source and settings](../evidence/pr-main-20261224/summary.json) · [Runs](../evidence/pr-main-20261224/runs.csv) · [Requests](../evidence/pr-main-20261224/requests.csv) · [PTL samples](../evidence/pr-main-20261224/ptl.csv)
 
-The first S0 request took 1,464.13 ms to return its first token. Its inclusion brings the TTFT coefficient of variation to 39.12%, above the later 5% stability limit. The table retains that request to preserve the original measurement.
+The first request on original ATOM took 1,464.13 ms to return its first token. Its inclusion brings the TTFT coefficient of variation to 39.12%, above the later 5% stability limit. The table retains that request to preserve the original measurement.
 
-[Original S0 timings and PTL](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) · [S0–S8 progression](../README.md#attention-follow-up-100k-serving) · [Latest eight requests](../evidence/integrated-20261224/requests.csv) · [Latest measurements](../evidence/integrated-20261224/performance.json) · [Latest PTL](../evidence/integrated-20261224/serving-ptl.jsonl.gz)
+[Original ATOM timings and PTL](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) · [Optimization steps](../README.md#attention-follow-up-100k-serving) · [Optimized requests](../evidence/integrated-20261224/requests.csv) · [Optimized measurements](../evidence/integrated-20261224/performance.json) · [Optimized PTL](../evidence/integrated-20261224/serving-ptl.jsonl.gz)
 
 ### Validation across builds
 
-The S0 and combined evaluations used all 1,319 GSM8K questions with the same prompt hashes, 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The scores come from separate evaluations of the two stacks. Full GSM8K scores for the official main snapshot are pending.
+The original and optimized evaluations used all 1,319 GSM8K questions with the same prompt hashes, 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The scores come from separate evaluations of the two stacks. Full GSM8K scores for the upstream main snapshot are pending.
 
 | Build | Strict match | Flexible extract |
 |---|---:|---:|
-| Original ATOM (S0) | 1,213/1,319 (91.96%) | 1,212/1,319 (91.89%) |
-| Official main (`918343dc`) | Pending | Pending |
-| Latest integration | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
+| Original ATOM | 1,213/1,319 (91.96%) | 1,212/1,319 (91.89%) |
+| Upstream main (`918343dc`) | Pending | Pending |
+| Optimized | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
 
-- S0 · [Protocol, scores and dispatch](../evidence/gsm8k/stage-accuracy.json) · [Per-question results](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-ptl.csv.gz)
-- Latest · [Protocol](../evidence/integrated-20261224/gsm8k/combined/protocol.json) · [Scores](../evidence/integrated-20261224/gsm8k/combined/scores.json) · [Per-question results](../evidence/integrated-20261224/gsm8k/combined/per-question.csv.gz) · [PTL](../evidence/integrated-20261224/gsm8k/combined/ptl.jsonl.gz) · [100K and GSM8K dispatch](../evidence/integrated-20261224/profiles/combined-dispatch.json)
+- Original ATOM · [Protocol, scores and dispatch](../evidence/gsm8k/stage-accuracy.json) · [Per-question results](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-ptl.csv.gz)
+- Optimized · [Protocol](../evidence/integrated-20261224/gsm8k/combined/protocol.json) · [Scores](../evidence/integrated-20261224/gsm8k/combined/scores.json) · [Per-question results](../evidence/integrated-20261224/gsm8k/combined/per-question.csv.gz) · [PTL](../evidence/integrated-20261224/gsm8k/combined/ptl.jsonl.gz) · [100K and GSM8K dispatch](../evidence/integrated-20261224/profiles/combined-dispatch.json)
 
 The separate GSM8K replay covered the 40-layer decode path and layer 20 Indexer candidate reuse on every rank. [Full replay counts and numerical checks](integrated-20261224.md)
 
@@ -65,7 +69,7 @@ The separate GSM8K replay covered the 40-layer decode path and layer 20 Indexer 
 
 | Comparison | Baseline → optimized | What it measures |
 |---|---:|---|
-| [Mixed experts and fused TP reduction](../operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | S0 → S1 keeps routed weights in MXFP4 and combines the Down projection with TP reduction |
+| [Mixed experts and fused TP reduction](../operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | Keep routed weights in MXFP4 and fuse Down with TP reduction |
 | [Three to five Q/KV operations](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261218/README.md) | 158.77 → **163.56 tok/s** (+3.02%) | Fold Q/KV RMSNorm and FP8 query quantization into the kernel that projects Q, applies RoPE and writes KV |
 | [Input and output projections](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/serving/integrated-20261223/README.md) | 187.91 → **197.66 tok/s** (+5.19%) | Dedicated `wqkv_a` and fused `wo_b` with the five-operation Q/KV kernel present in both builds |
 | [Q/KV prefetch only](../serving/integrated-20261224.md#benchmarking-and-profiling) | 193.59 → **194.96 tok/s** (+0.71%) | Start the weight reads inside the existing fused kernel |
@@ -84,7 +88,7 @@ Read each row against its own control. Other changes between builds include spar
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from original ATOM.
 
 </details>
 
@@ -177,4 +181,4 @@ Both builds produced identical text on all 1,319 questions under the same 3-shot
 
 Each report documents its own stack and aggregation. Only the projection pair isolates the two projection changes together.
 
-[S0–S8 progression](../README.md#attention-follow-up-100k-serving) · [S3 vs S5](tp4-100k.md) · [AFDEAPAC vs S8](tp4-serving-operator-comparison.md) · [MI325X porting assessment, untested](attention-mi325x-304cu.md)
+[Optimization steps](../README.md#attention-follow-up-100k-serving) · [S3 vs S5](tp4-100k.md) · [AFDEAPAC vs S8](tp4-serving-operator-comparison.md) · [MI325X porting assessment, untested](attention-mi325x-304cu.md)
