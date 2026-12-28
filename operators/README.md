@@ -1,5 +1,21 @@
 # DeepSeek-V4.1-Flash-1017 execution on MI308X
 
+MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+
+| Serving metric | [Dec 23 · Projections](../serving/README.md#december-23--ordered-input-and-fused-output) | [Dec 24 · Latest](../serving/integrated-20261224.md) |
+|---|---:|---:|
+| Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
+| TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
+| TPOT P50 (ms) | 5.051 → **4.788** (−5.19%) | 4.899 → **4.726** (−3.54%) |
+| QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
+| E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
+
+Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+
+**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+
+The Dec 23 build pairs a dedicated FP8 `wqkv_a` kernel with fused `wo_a` reduction, FP8 quantization and `wo_b`. The Dec 24 build adds Q/KV prefetch, packed attention mHC weights, FP8 reuse in GateUp and K512 candidate reuse.
+
 [Report home](../README.md) · [December 24 serving and profiles](../serving/integrated-20261224.md) · [December 23 serving](../serving/README.md#december-23--ordered-input-and-fused-output) · [Input projection](input-projection/wqkv-a-mi308x.md) · [Output projection](output-projection/wo-ab-mi308x.md) · [Layer 10](#layer-10) · [Evidence](#evidence)
 
 **December 24 · Combined profile.** The matched 100K profiles show 690 kernels per decode step, down from 691, and a forward span of 4,565–4,570 µs across rank medians, down from 4,793–4,798 µs. [Per-module times and dispatch](../serving/integrated-20261224.md)

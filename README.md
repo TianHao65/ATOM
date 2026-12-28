@@ -1,32 +1,32 @@
 # DeepSeek-V4.1-Flash serving and operator performance
 
+MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+
+| Serving metric | [Dec 23 · Projections](serving/README.md#december-23--ordered-input-and-fused-output) | [Dec 24 · Latest](serving/integrated-20261224.md) |
+|---|---:|---:|
+| Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
+| TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
+| TPOT P50 (ms) | 5.051 → **4.788** (−5.19%) | 4.899 → **4.726** (−3.54%) |
+| QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
+| E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
+
+Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+
+**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+
 [December 24 integrated report](serving/integrated-20261224.md) · [PR comparison](serving/pr-main-20261224.md) · [PR validation](serving/pr-main-20261224.md#pr-head-switch-validation) · [Decode structure](operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Dashboard JSON](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/dashboard.json) · [Comparison CSV](https://raw.githubusercontent.com/TianHao65/ATOM/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/pr-comparisons.csv)
 
 ## December 24 · Integrated serving on MI308X
 
-The combined build reached **200.55 output tokens/s (+3.60%)** in the matched repeat on four MI308X GPUs. Both optimized starts exceeded 200 tokens/s. The repeat used TP4, C1, DSpark off, 100,000 input tokens, 89,984 cache hits and 1,500 generated tokens per request with PTL `Enabled / VECTOR,F8`.
-
-| Metric | Reference | Combined |
-|---|---:|---:|
-| Output tokens/s | 193.59 | **200.55** |
-| TTFT P50 (ms) | 399.39 | **398.80** |
-| TPOT P50 (ms/token) | 4.899 | **4.726** |
-| E2E P50 (s) | 7.743 | **7.486** |
+The latest result uses the stable repeat. Both optimized starts exceeded 200 tok/s. The earlier reference missed the TTFT stability limit.
 
 The combined build adds Q/KV weight prefetch, packed attention mHC weights, prequantized MoE input and Indexer candidate reuse. The full GSM8K comparison scored **1,220/1,319 (92.49%)** on both filters and both arms, with identical text for every question. The earlier reference start exceeded the TTFT variation limit. [All starts, validation and profiles](serving/integrated-20261224.md)
 
 ## December 23, 2026 · DeepSeek-V4.1-Flash-1017
 
-**197.66 output tokens/s (+5.19%)** on four MI308X GPUs. The ordered input projection and fused output projection saved **391 ms per request** on the matched December 23 comparison.
+The ordered FP8 input projection and fused output projection saved **391 ms per request** in the matched Dec 23 comparison.
 
 [FP4PTPC checkpoint](https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36) · TP4 · C1 · 100,000 input tokens · 89,984 cache hits · 1,500 generated tokens · Speculative decoding off · PTL `Enabled / VECTOR,F8`
-
-| Metric | Reference | Optimized | Change |
-|---|---:|---:|---:|
-| Output tokens/s | 187.91 | **197.66** | +5.19% |
-| TTFT P50 (ms) | 394.97 | **395.67** | +0.18% |
-| TPOT P50 (ms/token) | 5.051 | **4.788** | −5.19% |
-| E2E P50 (s) | 7.966 | **7.575** | −4.91% |
 
 ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) → [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) with AITER [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) on both sides. Both builds include the five-operation query and KV-window kernel. The table averages two independent starts per build, with eight timed requests per start. All 16 paired outputs matched.
 
