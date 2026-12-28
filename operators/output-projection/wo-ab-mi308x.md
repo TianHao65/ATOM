@@ -1,8 +1,25 @@
 # Fuse the output reduction, FP8 quantization and wo_b projection
 
+**Original ATOM (S0) vs. latest integration** · Dec 1 → Dec 24, 2026
+
+MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
+
+| Metric | [S0](../fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [Latest](../../serving/integrated-20261224.md) | Change |
+|---|---:|---:|---:|
+| Output<br>tok/s | 126.67 | **200.55** | **+58.33%** |
+| TTFT ms | 613.67 | **398.80** | **−35.01%** |
+| TPOT ms | 7.411 | **4.726** | **−36.24%** |
+| QPS | 0.08445 | **0.13370** | **+58.33%** |
+| E2E (s) | 11.727 | **7.486** | **−36.16%** |
+
+Median end-to-end latency fell by **4.241 s** on the same eight inputs. This cumulative comparison spans different GPU sets, software versions, expert precision and warmup. S0 includes the slow first request (1.46 s TTFT). [What changed since S0](../../serving/README.md#original-atom-and-latest-build)
+
 **641.048 → 481.120 µs per decode step (−24.95%)** across 40 layers on rank 0 in the Dec 23 profile. The serving results below include both projection changes.
 
-MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+<details>
+<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+
+The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
 
 | Serving metric | [Dec 23 · Projections](../../serving/README.md#december-23--ordered-input-and-fused-output) | [Dec 24 · Latest](../../serving/integrated-20261224.md) |
 |---|---:|---:|
@@ -14,7 +31,7 @@ MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 outpu
 
 Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
 
-**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+</details>
 
 [Operator map](../README.md) · [Serving report](../../serving/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Earlier grouped GEMV study](woa-m1-tp4.md) · [TP4 output reduction](wo-b-tp4.md)
 

@@ -1,6 +1,23 @@
 # DeepSeek-V4.1-Flash-1017 serving on MI308X
 
-MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 output · DSpark off
+**Original ATOM (S0) vs. latest integration** · Dec 1 → Dec 24, 2026
+
+MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
+
+| Metric | [S0](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [Latest](integrated-20261224.md) | Change |
+|---|---:|---:|---:|
+| Output<br>tok/s | 126.67 | **200.55** | **+58.33%** |
+| TTFT ms | 613.67 | **398.80** | **−35.01%** |
+| TPOT ms | 7.411 | **4.726** | **−36.24%** |
+| QPS | 0.08445 | **0.13370** | **+58.33%** |
+| E2E (s) | 11.727 | **7.486** | **−36.16%** |
+
+Median end-to-end latency fell by **4.241 s** on the same eight inputs. This cumulative comparison spans different GPU sets, software versions, expert precision and warmup. S0 includes the slow first request (1.46 s TTFT). [What changed since S0](#original-atom-and-latest-build)
+
+<details>
+<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+
+The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
 
 | Serving metric | [Dec 23 · Projections](#december-23--ordered-input-and-fused-output) | [Dec 24 · Latest](integrated-20261224.md) |
 |---|---:|---:|
@@ -12,9 +29,40 @@ MI308X × 4 · TP4 · C1 · 100,000 input tokens · 89,984 cached · 1,500 outpu
 
 Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
 
-**Latest vs. Dec 23** · Throughput and QPS rose 1.47%, TPOT fell 1.31%, and E2E fell 1.17%. TTFT rose 0.79%. This comparison includes the change in GPUs.
+</details>
 
 [Report home](../README.md) · [December 24 integrated report](integrated-20261224.md) · [December 23 decode structure](../operators/README.md) · [Evaluation guide](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/deepseek-v4.1-flash-1017-evaluation-guide.md) · [Earlier measurements](#earlier-measurements)
+
+## Original ATOM and latest build
+
+The first table compares the original ATOM run on December 1 with the December 24 integrated repeat. The **58.33% throughput increase** covers the full stack across those dates. The same-day comparisons isolate the individual groups of changes.
+
+| Serving configuration | Dec 1 · Original ATOM (S0) | Dec 24 · Latest (`all-r2`) |
+|---|---|---|
+| ATOM / AITER | `5f6bdb75` / `ad0d5e20` | `ca1512a` / `620b037` |
+| Routed experts | Online PTPC FP8 | MXFP4 with FP8 activations |
+| MI308X on node 52 | GPUs 0–3 | GPUs 2–5 |
+| Warmup | Smoke request and prefix prime | Smoke request, prefix prime and full 100K/1.5K warmup |
+
+Both runs used checkpoint `97cc9b32`, TP4, C1, DSpark off, BF16 KV and an FP8 Indexer cache. PTL readbacks showed `Enabled / VECTOR,F8`. All eight input hashes matched in order. Each request had 100,000 input tokens, 89,984 cache hits and 1,500 output tokens.
+
+The latency rows use the median of all eight requests. QPS and output throughput cover the full eight-request interval. The first S0 request took 1,464.13 ms to return its first token. Its inclusion brings the TTFT coefficient of variation to 39.12%, above the later 5% stability limit. The table retains that request to preserve the original measurement.
+
+[Original S0 timings and PTL](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) · [S0–S8 progression](../README.md#attention-follow-up-100k-serving) · [Latest eight requests](../evidence/integrated-20261224/requests.csv) · [Latest measurements](../evidence/integrated-20261224/performance.json) · [Latest PTL](../evidence/integrated-20261224/serving-ptl.jsonl.gz)
+
+### Validation across builds
+
+The historical S0 and latest evaluations used all 1,319 GSM8K questions with the same prompt hashes, 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The scores come from separate evaluations of the two stacks.
+
+| Build | Strict match | Flexible extract |
+|---|---:|---:|
+| Original ATOM (S0) | 1,213/1,319 (91.96%) | 1,212/1,319 (91.89%) |
+| Latest integration | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
+
+- S0 · [Protocol, scores and dispatch](../evidence/gsm8k/stage-accuracy.json) · [Per-question results](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-ptl.csv.gz)
+- Latest · [Protocol](../evidence/integrated-20261224/gsm8k/combined/protocol.json) · [Scores](../evidence/integrated-20261224/gsm8k/combined/scores.json) · [Per-question results](../evidence/integrated-20261224/gsm8k/combined/per-question.csv.gz) · [PTL](../evidence/integrated-20261224/gsm8k/combined/ptl.jsonl.gz) · [100K and GSM8K dispatch](../evidence/integrated-20261224/profiles/combined-dispatch.json)
+
+The separate GSM8K replay covered the 40-layer decode path and layer 20 Indexer candidate reuse on every rank. [Full replay counts and numerical checks](integrated-20261224.md)
 
 ## December 24 · Combined build
 
@@ -38,7 +86,7 @@ ATOM [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3
 
 ### Benchmarking and Profiling
 
-On node 52, GPUs 0–3, each start ran a smoke test, a prefix prime, one warmup and eight timed requests with profiling off. Every request had 100,000 input tokens, 89,984 cache hits and 1,500 output tokens. The Dec 23 column averages the two start medians for each latency and the two full-window rates for throughput. All 16 paired generations matched.
+On node 52, GPUs 0–3, each start ran a smoke test, a prefix prime, one warmup and eight timed requests with profiling off. Every request had 100,000 input tokens, 89,984 cache hits and 1,500 output tokens. The Dec 23 same-day comparison averages the two start medians for each latency and the two full-window rates for throughput. All 16 paired generations matched.
 
 | Start in run order | Output tokens/s | TTFT (ms) | TPOT (ms/token) | E2E (s) |
 |---|---:|---:|---:|---:|
