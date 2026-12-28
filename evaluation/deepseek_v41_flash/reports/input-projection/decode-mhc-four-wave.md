@@ -1,6 +1,8 @@
 # Use four waves for the decode mHC reduction
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+Four waves share the mHC reduction. Packing the weights also removes repeated conversion work. The 40-layer replay fell from **512.223 to 472.289 µs (−7.80%)**.
+
+**Whole-model results** · These measurements include all optimizations active in each build.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,18 +21,14 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
-
-**512.223 → 472.289 µs (−7.80%)** for Packed attention mHC in the Dec 24 GPU replay (40 layers). The serving results below include all changes in each build.
+[Operator walkthrough](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Matched serving results](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#matched-serving-results) · [Reproduction](../../deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](../serving/integrated-20261223/README.md) | [Dec 24 · Latest](../serving/integrated-20261224/README.md) |
+| Serving metric | [Projection pair](../serving/integrated-20261223/README.md) | [Combined build](../serving/integrated-20261224/README.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -38,27 +36,33 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Ordered input projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md)
+**From reduction to weight packing.** The [single-wave reducer](decode-mhc.md) already produces the FP8 row for `wqkv_a`. Four waves share the reduction work. Packing the mHC weights separately removes the repeated FP32-to-BF16 split during Decode.
+
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Ordered input projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md)
 
-## December 24 · Packed attention mHC
+<a id="december-24--packed-attention-mhc"></a>
+
+## Packed attention mHC
 
 The combined build packs the FP32 mHC projection weights into two BF16 pieces and reuses them during decode. The isolated graph replay across 40 layers fell from 512.223 to 472.289 µs (−7.80%), with all seven outputs matching across five sets of 40 layers. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [Replay evidence](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/mhcp01_1.json)
 
-## Earlier four-wave reducer
+<a id="earlier-four-wave-reducer"></a>
 
-The integrated launcher sets `ATOM_DSV41_DECODE_MHC_FP8=1`. The control used the S8 single-wave reducer.
+## Four-wave reduction
 
-| Historical comparison | Before | After | Change |
+The integrated launcher sets `ATOM_DSV41_DECODE_MHC_FP8=1`. S8 provides the single-wave control.
+
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Isolated µs per layer through `wqkv_a`, S8 comparison | 26.910 | 26.302 | −2.26% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted the single-token Triton reducer from AITER.

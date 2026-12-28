@@ -2,13 +2,13 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md)
 
-This trial is archived. The integrated launcher keeps the faster control path. The eight-head variant was slower than the pinned baseline on both seeds. Full model validation is pending.
+**Decision.** Keep the pinned HIP CSA combine kernel. Grouping eight heads per workgroup increased weighted latency on both seeds. Full model validation is pending.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Weighted time relative to the same-round pinned control, eight heads per group | 100% | 100.24–100.72% | +0.24% to +0.72% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` throughout both runs.** TianHao65/ATOM
 tested alternative combine mappings on top of Tianxing Wu's AITER HIP CSA

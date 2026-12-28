@@ -2,9 +2,9 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/tp4-serving-operator-comparison.md) · [Stage validation](../validation/README.md)
 
-**[December 23 integrated results](integrated-20261223/README.md)** · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
+**AFDEAPAC → S8** increased throughput from 131.68 to 153.50 tok/s. Sparse attention with inverse RoPE accounted for the largest GPU savings.
 
-This historical comparison retains the versions and measurements below.
+Separate study · [Ordered input and fused output projections](integrated-20261223/README.md) · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
 
 **MI308X · PTL `Enabled / VECTOR,F8` · TP4 C1 · 100K input / 1.5K output**
 
@@ -41,7 +41,7 @@ The two configurations differ in ATOM, AITER and the expert weight representatio
 |---:|---:|---:|---:|---:|
 | 1 · AFDEAPAC → S8 | 131.68 → 153.50 (+16.57%) | 585.28 → 431.65 (−26.25%) | 7.205 → 6.227 (−13.57%) | 11.388 → 9.767 (−14.24%) |
 
-S8 had lower TTFT, TPOT and ETE in all eight pairs. Latencies are request medians. Throughput uses all 12,000 output tokens over each arm's complete timed window. The December 4 S8 reference on node 34 recorded 435.54 ms TTFT, 6.223 ms/token TPOT, 9.763 s ETE and 153.56 tok/s. All changes in the table use the two December 9 starts on node 52. [December 4 serving report](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-projections-tp4-100k.md)
+S8 had lower TTFT, TPOT and ETE in all eight pairs. Latencies are request medians. Throughput uses all 12,000 output tokens over each arm's complete timed window. The S8 reference on node 34 recorded 435.54 ms TTFT, 6.223 ms/token TPOT, 9.763 s ETE and 153.56 tok/s. The table compares the two starts on node 52. [S6–S8 serving report](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-projections-tp4-100k.md)
 
 Across the eight request pairs, the **mean ETE saving was 1.619 s**. The first token arrived 0.151 s earlier on average. The remaining 1,499 token intervals accounted for **1.467 s (90.6%)** of the mean saving. These are client-side stream timings, including host overhead. [Per-request decomposition](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/evidence/tp4-serving-comparison/paired-serving.json)
 
@@ -117,7 +117,7 @@ The native selections use the complete rank-0 traces. Prefill shows the first la
 
 ### GSM8K
 
-Both stacks ran the full `openai/gsm8k` test split on node 34, GPUs 0–3, using 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The AFDEAPAC run was scored on December 9. The S8 result is from December 4 on the same cards. Its checkpoint, serving flags, image, 18 source overlays and kernel dependencies were checked against the S8 performance configuration. The 1,319 prompts and targets matched by hash, and each filter scored each question exactly once. [Evaluation protocol](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/evidence/tp4-serving-comparison/gsm8k-protocol.json) · [Aggregate and dispatch audit](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/evidence/tp4-serving-comparison/gsm8k.json)
+Both stacks ran the full `openai/gsm8k` test split on node 34, GPUs 0–3, using 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The AFDEAPAC and S8 evaluations ran independently on the same cards. The S8 checkpoint, serving flags, image, 18 source overlays and kernel dependencies matched its performance configuration. The 1,319 prompts and targets matched by hash, and each filter scored each question exactly once. [Evaluation protocol](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/evidence/tp4-serving-comparison/gsm8k-protocol.json) · [Aggregate and dispatch audit](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/evidence/tp4-serving-comparison/gsm8k.json)
 
 | Stack | Strict match | Flexible extract |
 |---|---:|---:|

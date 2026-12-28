@@ -1,10 +1,14 @@
 # Fuse decode `wo_a` and FP8 quantization
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Fused output projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md)
+**Two output paths.** In #4385 the grouped GEMV writes partial sums and the combine kernel produces FP8 activations and a shared scale. The integrated path moves reduction and quantization into `wo_b` so the second projection consumes those partials directly.
+
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Fused output projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/woa-m1-tp4.md) · [ROCm/ATOM #4385](https://github.com/ROCm/ATOM/pull/4385) · [S4 → S5 validation](../validation/README.md)
 
-## December 24 · [#4385](https://github.com/ROCm/ATOM/pull/4385) against main
+<a id="december-24--4385-against-main"></a>
+
+## [#4385](https://github.com/ROCm/ATOM/pull/4385) against main
 
 TPOT fell by 3.06%. All eight requests finished sooner than on either main start. The comparison uses online PTPC FP8 experts, TP4 and C1, with 100K input and 1,500 output tokens.
 
@@ -13,21 +17,23 @@ TPOT fell by 3.06%. All eight requests finished sooner than on either main start
 | Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
 | [`2f8f2280`](https://github.com/ROCm/ATOM/commit/2f8f2280896c20d3b7dac6dde328ac0ecc00eab2) | 142.91 (+3.03%) | 581.39 (−0.02%) | 6.608 (−3.06%) | 10.489 (−2.90%) |
 
-One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Validation pending for these commits](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation)
+One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [GSM8K status for this main comparison](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation)
 
-The later same-head retest at `6d38a453` ran off/on/on/off. One of two enabled starts passed the stability limits at 141.50 tokens/s, 581.17 ms TTFT, 6.670 ms TPOT and 10.579 s E2E. Both disabled starts and the other enabled start had multi-second stream gaps. A stable throughput comparison remains pending. [Four-start results](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/summary.json) · [Per-request data](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/requests.csv) · [Serving PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/ptl.jsonl.gz)
+The switch comparison at `6d38a453` ran off/on/on/off. One of two enabled starts passed the stability limits at 141.50 tokens/s, 581.17 ms TTFT, 6.670 ms TPOT and 10.579 s E2E. Both disabled starts and the other enabled start had multi-second stream gaps. Neither pair in this run qualified for a throughput comparison. [Four-start results](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/summary.json) · [Per-request data](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/requests.csv) · [Serving PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/serving/ptl.jsonl.gz)
 
 Switching on the fusion changed GSM8K strict match from 1,215/1,319 to 1,222/1,319 and flexible extract from 1,214/1,319 to 1,221/1,319. A separate replay verified dispatch on all 40 layers. [Protocol](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/scores.json) · [Per-question evidence](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/ptl.jsonl.gz) · [Dispatch](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4385/gsm8k/dispatch.json)
 
-## Earlier measurements
+<a id="earlier-measurements"></a>
 
-The historical #4385 study measured the single-row `wo_a` path. The [December 23 integration](../serving/integrated-20261223/README.md#output-projection) used the packed projection and fused `wo_b` path.
+## Projection and FP8 quantization
 
-| Historical comparison | Before | After | Change |
+The #4385 test isolates the single-row `wo_a` path. The [integrated build](../serving/integrated-20261223/README.md#output-projection) uses the packed projection and fused `wo_b` path.
+
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Rank 0 µs per decode step, #4385 | 657.56 | 461.69 | −29.79% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). The [December 23 validation](../serving/integrated-20261223/README.md#validation) covers the weekly builds.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). The [projection validation](../serving/integrated-20261223/README.md#validation) covers the two integrated projection builds.
 
 ## What
 
@@ -117,7 +123,7 @@ GSM8K used all 1,319 test questions with 3-shot prompts, greedy decoding, C1 and
 On a separately captured GSM8K question, all four ranks used both the grouped GEMV and fused quantization in all 40 layers of each M1 Decode replay. [GSM8K dispatch receipt](https://github.com/TianHao65/ATOM/blob/3c426818990597ce820bb47aa67d288688878e59/woa/validation/gsm8k-dispatch.json)
 
 <details>
-<summary>Earlier operator study and tuning results</summary>
+<summary>Operator tuning, controls and trace evidence</summary>
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 5 for the isolated
 operator and GPUs 0–3 for serving.** All 169 operator guard samples had

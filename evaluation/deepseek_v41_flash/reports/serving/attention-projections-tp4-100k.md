@@ -2,12 +2,12 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-projections-tp4-100k.md) · [Stage validation](../validation/README.md)
 
-**[December 23 integrated results](integrated-20261223/README.md)** · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
+**S6 → S8** reduced median TPOT from 6.553 to 6.223 ms with the Decode and Prefill projection changes. The S6 run included a 2.24 s streaming gap.
 
-This historical comparison retains the versions and measurements below.
+Separate study · [Ordered input and fused output projections](integrated-20261223/README.md) · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on MI308X node 34, GPUs 0–3.**
-Measured on 2026-12-04. TianHao65/ATOM adapted the ROCm/AITER mHC
+TianHao65/ATOM adapted the ROCm/AITER mHC
 reducer and grouped BMM for these projection shapes.
 [Original mHC reducer](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/triton/_triton_kernels/fusions/mhc_fused_post_pre_delayed_rmsnorm.py) ·
 [Original ATOM `wo_a`](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L439-L468) ·

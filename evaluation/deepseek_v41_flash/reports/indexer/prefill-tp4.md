@@ -1,10 +1,14 @@
 # Shard prefill Indexer rows across TP4
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+**Avoid replicated scoring.** Each TP4 rank scores one quarter of the Prefill query rows. An all-gather restores the K512 indices in query order. The split applies only to the two supported row and score-plane shapes.
+
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md) · [ROCm/ATOM #4384](https://github.com/ROCm/ATOM/pull/4384) · [S3 → S4 validation](../validation/README.md)
 
-## December 24 · [#4384](https://github.com/ROCm/ATOM/pull/4384) against main
+<a id="december-24--4384-against-main"></a>
+
+## [#4384](https://github.com/ROCm/ATOM/pull/4384) against main
 
 TTFT fell by 44.99 ms (7.74%). All eight prompts reached the first token sooner than on either main start. The comparison uses online PTPC FP8 experts, TP4 and C1, with 100K input and 1,500 output tokens.
 
@@ -13,19 +17,21 @@ TTFT fell by 44.99 ms (7.74%). All eight prompts reached the first token sooner 
 | Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
 | [`3b48a999`](https://github.com/ROCm/ATOM/commit/3b48a999102788e833e2e8e28fcb46e4690ed554) | 139.51 (+0.58%) | 536.53 (−7.74%) | 6.811 (−0.08%) | 10.746 (−0.52%) |
 
-One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Validation pending for these commits](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation)
+One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [GSM8K status for this main comparison](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation)
 
-The later same-head A/B at `3b48a999` measured 1,220/1,319 off and 1,218/1,319 on for GSM8K strict match, and 1,220/1,319 off and 1,217/1,319 on for flexible extract. Both arms used replicated scoring on these prompts. Separate MI308X checks matched all 10,485,760 K512 IDs per rank across the two split shapes, including padding. [Protocol](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/scores.json) · [Per-question evidence](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/ptl.jsonl.gz) · [Dispatch](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/dispatch.json) · [Target-shape checks](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/indexer-checks.json)
+A switch comparison at `3b48a999` measured 1,220/1,319 off and 1,218/1,319 on for GSM8K strict match, and 1,220/1,319 off and 1,217/1,319 on for flexible extract. Both arms used replicated scoring on these prompts. Separate MI308X checks matched all 10,485,760 K512 IDs per rank across the two split shapes, including padding. [Protocol](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/scores.json) · [Per-question evidence](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/ptl.jsonl.gz) · [Dispatch](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/gsm8k/dispatch.json) · [Target-shape checks](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4384/indexer-checks.json)
 
-## Earlier measurements
+<a id="earlier-measurements"></a>
 
-The integrated launcher sets `ATOM_DSV41_PREFILL_INDEXER_TP=1`. The current second tile spans 50,048 columns. The earlier study below used 50,000.
+## TP4 row partition
 
-| Historical comparison | Before | After | Change |
+The integrated launcher sets `ATOM_DSV41_PREFILL_INDEXER_TP=1`. The paged scorer uses a second tile of 50,048 columns. The prototype study also reports a 50,000-column case.
+
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Rank 0 ms across two prefill chunks, #4384 | 60.84 | 16.70 | −72.55% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). The [December 23 validation](../serving/integrated-20261223/README.md#validation) covers the weekly builds.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). The [projection validation](../serving/integrated-20261223/README.md#validation) covers the two integrated projection builds.
 
 ## What
 
@@ -111,7 +117,7 @@ GSM8K used all 1,319 test questions with 3-shot prompts, greedy decoding, C1 and
 GSM8K prompts used the ordinary Prefill scorer. A separately captured benchmark question also showed no K512 ID gather on any rank. The long-shape check above exercises the optimized branch. [GSM8K dispatch receipt](https://github.com/TianHao65/ATOM/blob/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/s4/validation/gsm8k-dispatch.json) · [All scored prompt lengths and per-layer paths](https://github.com/TianHao65/ATOM/blob/bd6ef09f999ce0f48abb3aa5557cef1b52626e65/s4/validation/gsm8k-target-layers.json)
 
 <details>
-<summary>Earlier operator study and tuning results</summary>
+<summary>Operator tuning, controls and trace evidence</summary>
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3 for serving,
 GPU 4 for the Prefill scorer sweep, and GPUs 4–7 for the isolated TP4

@@ -1,16 +1,16 @@
 # Fuse HIP compressed sparse attention and inverse RoPE
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Split counts and layer coverage](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#indexer-and-sparse-attention)
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Split counts and layer coverage](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#indexer-and-sparse-attention)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md) · [AFDEAPAC/ATOM #1](https://github.com/AFDEAPAC/ATOM/pull/1) · [AFDEAPAC/aiter #2](https://github.com/AFDEAPAC/aiter/pull/2) · [AITER `b74467e1`](https://github.com/TianHao65/aiter/commit/b74467e100e2d0e77e16fcb277a23a0fef4de444) · [S2 → S3 validation](../validation/README.md)
 
-The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. The December 9 A/B test changed the CSA switch. Strict GSM8K fell by six answers. Count the two PRs once.
+The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. The HIP kernel applies inverse RoPE in its BF16 epilogue. The test varied only the CSA switch. Strict GSM8K fell by six answers. The ATOM and AITER PRs share this measurement.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Rank 0 µs per decode step, paired CSA PRs | 1,200.99 | 573.74 | −52.23% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 ## What
 
@@ -95,7 +95,7 @@ ATOM’s environment and attention adapter suites passed **189 tests** in the se
 Four GPU regression cases passed on the AITER PR base, including fragmented/empty CSR rows, partial head tiles, optional inverse RoPE and graph replay. The maximum absolute difference versus ATOM across the five target-shape fixtures was 0.000977 BF16 output units (tolerance 0.02). [Raw operator results, test receipts and benchmark](https://github.com/TianHao65/ATOM/tree/f44a67d075faa2d2f51b1c791d9e619757b2feb3/operator)
 
 <details>
-<summary>Earlier operator study and tuning results</summary>
+<summary>Operator tuning, controls and trace evidence</summary>
 
 **PTL was `Enabled / VECTOR,F8` on MI308X.** The original HIP comparison
 used node 52, GPUs 0–3 for serving, GPU 4 for isolated timing and the
@@ -113,14 +113,14 @@ TianHao65/ATOM contributed the tested contiguous-window Prefill variant.
 attention followed by inverse RoPE. With `ATOM_DSV41_HIP_SPARSE_ATTN_LIB`,
 ATOM passes compressed and sliding-window KV, CSR indices, the sink and
 active RoPE tables to AITER. The HIP kernel applies inverse RoPE in the
-BF16 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA. The S3 entry on the homepage comes from the December 1 FP4PTPC combined repeat. [S3 serving result and run conditions](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/tp4-100k.md#combined-tp4-serving)
+BF16 epilogue. The C1 Decode sweep tests the split schedule for SWA and CSA+SWA. The S3 entry on the homepage comes from the FP4PTPC combined repeat. [S3 serving result and run conditions](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/tp4-100k.md#combined-tp4-serving)
 [Original Prefill kernel](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L237) · [Original Decode split and combine kernels](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu#L282-L404) · [Upstream operator benchmark](https://github.com/ROCm/aiter/blob/3dcbc414ca0bc0c061a7073cd4dfaa10de97f550/op_tests/op_benchmarks/hip/bench_sparse_attn_v4_gfx942.py) · [ATOM adapter patch](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/atom-adapter.patch) · [FP8 Indexer Scoring and Top-k Selection](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md)
 
 **S6 · Prefill sliding-window KV addressing.** When the window's slots are
 consecutive, the kernel computes their addresses directly. It preserves
 the CSR path for irregular windows. [Prefill S5 → S6 serving pair](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving)
 
-The later experiments examine full-prefix traversal in Prefill and the
+Two variants examine full-prefix traversal in Prefill and the
 split-KV combine in Decode. The Prefill trial includes serving and GSM8K.
 The Decode trial ends at the operator comparison.
 [Prefill full-prefix KV traversal](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md#prefill-full-prefix-kv-traversal) · [Decode split-KV combine layout](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md#decode-split-kv-combine-layout)
@@ -183,7 +183,7 @@ location remains unresolved. The first HIP + Ballot start delivered
 and during profiling.
 [First-start observations](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/ptl-enabled/first-start-anomalies.json)
 
-The December 2 S3 → S5 comparison used HIP CSA in both arms and measured
+The S3 → S5 comparison used HIP CSA in both arms and measured
 the addition of TP4 Indexer row partitioning and Decode output projection
 at 100K/1.5K. [S3 → S5 serving comparison](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/tp4-100k.md) · [Cumulative 100K serving results](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md#attention-follow-up-100k-serving)
 

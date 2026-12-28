@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash-1017 on MI308X · 100K input and 1.5K output
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+**200.55 output tok/s** on four MI308X GPUs. The integrated build delivers **44.59% more throughput than official main** and **58.33% more than the original ATOM build (S0)**.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,16 +19,20 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
+<a name="december-23-2026--projection-changes"></a>
+
+## Projection changes
+
+[Evaluation guide](../../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [All reports](../../README.md) · [Excel](integrated.xlsx) · [Measurements](performance.json) · [Dashboard](../../../dashboard.json) · [Validation](#validation)
+
+The ordered input projection and fused output projection raised mean output throughput from **187.91 to 197.66 tokens/s** across two fresh starts per arm. Median request latency averaged **391 ms lower**. The first token arrived within 1 ms of the reference average. All 16 timed generations matched the corresponding reference text and reasoning hashes.
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](performance.json) | [Dec 24 · Latest](../integrated-20261224/README.md) |
+| Serving metric | [Projection pair](performance.json) | [Combined build](../integrated-20261224/README.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -36,19 +40,13 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-## December 23, 2026 · Projection changes
-
-[Evaluation guide](../../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [All reports](../../README.md) · [Excel](integrated.xlsx) · [Measurements](performance.json) · [Dashboard](../../../dashboard.json) · [Validation](#validation)
-
-The ordered input projection and fused output projection raised mean output throughput from **187.91 to 197.66 tokens/s** across two fresh starts per arm. Median request latency averaged **391 ms lower**. The first token arrived within 1 ms of the reference average. All 16 timed generations matched the corresponding reference text and reasoning hashes.
-
 ## Revisions and workload
 
-| Repository | Tracking branch | Reference | Weekly candidate |
+| Repository | Tracking branch | Reference | Projection build |
 |---|---|---|---|
 | [TianHao65/ATOM](https://github.com/TianHao65/ATOM/tree/dsv41-flash-mi308x-opt) | `dsv41-flash-mi308x-opt` | [`9a33bc0`](https://github.com/TianHao65/ATOM/commit/9a33bc06ef69d8edbeaaf3a40ce871a46d8a7b6d) | [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74) |
 | [TianHao65/aiter](https://github.com/TianHao65/aiter/tree/dsv41-flash-mi308x-opt) | `dsv41-flash-mi308x-opt` | [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) | [`49a234a`](https://github.com/TianHao65/aiter/commit/49a234a9e08ca58f2ec0362d59ada9224bc13f5c) |

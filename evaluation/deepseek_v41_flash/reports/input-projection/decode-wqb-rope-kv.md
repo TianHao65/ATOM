@@ -1,6 +1,8 @@
 # Fuse decode `wq_b`, query RoPE and KV writes
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+The fused query path combines normalization, quantization, projection, RoPE and KV writes. Moving weight reads earlier cut the 40-layer Q/KV replay from **349.501 to 273.162 µs (−21.84%)**.
+
+**Whole-model results** · These measurements include all optimizations active in each build.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,18 +21,14 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
-
-**349.501 → 273.162 µs (−21.84%)** for Q/KV prefetch in the Dec 24 GPU replay (40 layers). The serving results below include all changes in each build.
+[Operator walkthrough](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Matched serving results](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#matched-serving-results) · [Reproduction](../../deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](../serving/integrated-20261223/README.md) | [Dec 24 · Latest](../serving/integrated-20261224/README.md) |
+| Serving metric | [Projection pair](../serving/integrated-20261223/README.md) | [Combined build](../serving/integrated-20261224/README.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -38,19 +36,25 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Five-operation query and KV window](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#query-and-kv-window)
+**Query and KV data flow.** The [three-operation kernel](#three-operation-fusion) combines the query projection, Q RoPE and KV window write. The [five-operation kernel](#five-operation-fusion) also normalizes Q/KV and quantizes Q. [Weight prefetch](#qkv-prefetch) overlaps the projection loads with the Q reduction. The projection and cache writes stay in the same launch.
+
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Five-operation query and KV window](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#query-and-kv-window)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/wqb-rope-tp4.md) · [ROCm/ATOM #4386](https://github.com/ROCm/ATOM/pull/4386)
 
-## December 24 · Q/KV prefetch
+<a id="december-24--qkv-prefetch"></a>
 
-The later integrated trial starts four K64 `wq_b` weight reads after Q RMSNorm and before the peak reduction. A production-shape graph replay across 40 layers fell from 349.501 to 273.162 µs (−21.84%). The isolated serving repeat gained 0.71% throughput with mixed A8W4 experts. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [Numerical check](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/query02.json)
+## Q/KV prefetch
 
-## December 24 · [#4386](https://github.com/ROCm/ATOM/pull/4386) against main
+The integrated kernel starts four K64 `wq_b` weight reads after Q RMSNorm and before the peak reduction. A production-shape graph replay across 40 layers fell from 349.501 to 273.162 µs (−21.84%). The isolated serving repeat gained 0.71% throughput with mixed A8W4 experts. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [Numerical check](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/query02.json)
+
+<a id="december-24--4386-against-main"></a>
+
+## [#4386](https://github.com/ROCm/ATOM/pull/4386) against main
 
 TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main comparisons. The comparison uses online PTPC FP8 experts, TP4 and C1, with 100K input and 1,500 output tokens.
 
@@ -59,18 +63,20 @@ TPOT fell by 0.62%. The throughput gain was 0.33% to 0.71% across the two main c
 | Main [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | 138.70 | 581.52 | 6.817 | 10.802 |
 | [`8976ab95`](https://github.com/ROCm/ATOM/commit/8976ab954196d64463109ceda2878f614bf7fcc3) | 139.42 (+0.52%) | 582.13 (+0.11%) | 6.775 (−0.62%) | 10.739 (−0.58%) |
 
-One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Validation pending for these commits](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation)
+One PR start and two main starts passed the timing checks. [All starts, including the excluded runs](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#all-starts) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [GSM8K status for this main comparison](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/pr-main-20261224.md#validation)
 
-In a later same-head comparison at `8976ab95`, switching the fusion on changed GSM8K strict match from 1,226/1,319 to 1,219/1,319 and flexible extract from 1,226/1,319 to 1,218/1,319. A separate replay recorded the fused kernel in all 40 layers in each of 58 decode steps on every rank. [Protocol](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/scores.json) · [Per-question evidence](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/ptl.jsonl.gz) · [Dispatch](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/dispatch.json)
+In a switch comparison at `8976ab95`, switching the fusion on changed GSM8K strict match from 1,226/1,319 to 1,219/1,319 and flexible extract from 1,226/1,319 to 1,218/1,319. A separate replay recorded the fused kernel in all 40 layers in each of 58 decode steps on every rank. [Protocol](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/scores.json) · [Per-question evidence](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/ptl.jsonl.gz) · [Dispatch](https://github.com/TianHao65/ATOM/blob/96ac87474ce3d42d4fc75bc2cdfc39b6e2dc0644/4386/gsm8k/dispatch.json)
 
-## December 16 · Five-operation update
+<a id="december-16--five-operation-update"></a>
 
-The [#4386](https://github.com/ROCm/ATOM/pull/4386) study compares the original projection, RoPE and KV write fusion with a kernel that also handles Q/KV RMSNorm and FP8 Q quantization. Both PR builds use the same ATOM base, AITER `e62e1a7e` and online PTPC FP8 experts. The December 18 integrated comparison used AITER `0077ce21` and MXFP4 routed experts. [Integrated three- vs five-operation results](../serving/integrated-20261218/README.md)
+## Five-operation fusion
+
+The [#4386](https://github.com/ROCm/ATOM/pull/4386) study compares the original projection, RoPE and KV write fusion with a kernel that also handles Q/KV RMSNorm and FP8 Q quantization. Both PR builds use the same ATOM base, AITER `e62e1a7e` and online PTPC FP8 experts. The mixed-expert integration used AITER `0077ce21` and MXFP4 routed experts. [Results with three and five operations](../serving/integrated-20261218/README.md)
 
 | Warm prefix · E2E P50 | No PR | Three operations | Five operations | Five vs no PR | Five vs three |
 |---|---:|---:|---:|---:|---:|
-| Round 1 · Dec 14–15 | 11.080 s | 11.292 s | **10.909 s** | −1.54% | −3.39% |
-| Round 2 · Dec 15–16 | 11.344 s | 11.057 s | **10.940 s** | −3.56% | −1.06% |
+| Round 1 | 11.080 s | 11.292 s | **10.909 s** | −1.54% | −3.39% |
+| Round 2 | 11.344 s | 11.057 s | **10.940 s** | −3.56% | −1.06% |
 
 The 1K–512K input sweep at C1 and the C1–128 concurrency sweep at 1K input each generated 128 tokens per request. At 512K the E2E gain over main was below 0.1% in both rounds. Higher concurrency showed no consistent benefit. The two TP4 groups shared one host. Some timed requests coincided with server startup on the other group, including the second-round five-operation warm requests and C2–128 waves.
 
@@ -86,15 +92,17 @@ All three runs used matching 3-shot prompts, greedy decoding at temperature 0, C
 
 [Protocol](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k-protocol.json) · [Scores](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k.json) · [Per question](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k-per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/gsm8k-ptl.jsonl.gz) · [Three-operation trace audit](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/three-way/three-dispatch.json) · [Five-operation trace audit](https://github.com/TianHao65/ATOM/blob/08a708a7ec87adf8cb1b84907cd000e661db10ff/validation/gsm8k-dispatch.json)
 
-## December 10 · Original three-operation study
+<a id="december-10--original-three-operation-study"></a>
 
-The original study used `ATOM_DSV41_DECODE_WQ_B_Q_KV=1`. Its three-operation kernel fuses the projection, Q RoPE and KV write. The older measurements below used a different base revision.
+## Three-operation fusion
 
-| Historical comparison | Before | After | Change |
+The original study used `ATOM_DSV41_DECODE_WQ_B_Q_KV=1`. Its three-operation kernel fuses the projection, Q RoPE and KV write. This comparison uses a different base revision from the five-operation experiment.
+
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Rank 0 µs per Decode step, original three-operation #4386 | 410.76 | 310.80 | −24.34% |
 
-The measurements below apply to the original experiments. The December 18 report includes matched GSM8K results for that pair. [December 14 integrated serving](../serving/integrated-20261214/README.md) · [December 18 integrated report](../serving/integrated-20261218/README.md)
+The measurements below isolate the three-operation kernel. A separate integrated study compares the three- and five-operation kernels on matched GSM8K prompts. [Three-operation integration](../serving/integrated-20261214/README.md) · [Five-operation integration](../serving/integrated-20261218/README.md)
 
 ## What
 
@@ -180,7 +188,7 @@ GSM8K used all 1,319 test questions with 3-shot prompts, greedy decoding, C1 and
 On a separately captured GSM8K question, all four ranks used the fused Q projection and ring update in all 40 layers of every M1 Decode replay. [GSM8K dispatch receipt](https://github.com/TianHao65/ATOM/blob/3c426818990597ce820bb47aa67d288688878e59/wqb/validation/gsm8k-dispatch.json)
 
 <details>
-<summary>Earlier operator study and tuning results</summary>
+<summary>Operator tuning, controls and trace evidence</summary>
 
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted AITER's preshuffled GEMM and ATOM's sliding-window

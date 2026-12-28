@@ -1,16 +1,16 @@
 # Address contiguous sliding-window KV during prefill
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md) · [AITER `b74467e1`](https://github.com/TianHao65/aiter/commit/b74467e100e2d0e77e16fcb277a23a0fef4de444) · [S5 → S6 validation](../validation/README.md)
 
-The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. This path is part of the CSA provider. Irregular windows use CSR addressing.
+The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. The CSA provider computes addresses directly for contiguous KV windows. Irregular windows use CSR addressing.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Weighted ms for 60 calls, first address sweep | 84.792 | 83.296 | −1.76% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 ## What
 
@@ -18,7 +18,7 @@ For contiguous sliding windows, derive each KV address from the first row. When 
 
 ## Data
 
-Measured on 2026-12-03 with image `cfd987217fc4`, ROCm 7.2.4, and
+The operator test used image `cfd987217fc4`, ROCm 7.2.4, and
 PyTorch 2.10.0. The HIP libraries used `-O3 --offload-arch=gfx942 -std=c++17 -shared -fPIC`.
 [Benchmark](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/prefill-csa-study/bench_prefill_csa.py) · [Paired-query kernel](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/prefill-csa-study/sparse_attn_v4_prefill_pair_gfx942.cu) · [Four-wave kernels](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave.cu) · [Tested contiguous SWA slot check and address calculation](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/prefill-csa-study/prefill_4wave_linear.cu#L107-L139)
 
@@ -95,7 +95,7 @@ foreign compute, and every PTL readback qualified.
 
 ### Prefill CSA TP4 serving
 
-On 2026-12-03, both arms used node 52 MI308X GPU 0–3 with PTL
+Both arms used node 52 MI308X GPUs 0–3 with PTL
 `Enabled / VECTOR,F8` and DeepSeek-V4.1-Flash-1017-FP4PTPC `97cc9b32`.
 S5, the control, enabled Ballot, HIP CSA, M2 MoE, TP4 Prefill Indexer and
 fused M1 output projection. S6 selected the
@@ -103,9 +103,9 @@ continuous-window HIP library for Prefill with at least 128 rows and 16
 local heads. The original library handled Decode and the final one-query
 Prefill call. [Phase-scoped ATOM adapter](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/prefill-csa-study/serving/atom-prefill-adapter.patch)
 
-The homepage S6 row comes from a separate December 4 start on node 34, where S6 served as the baseline for S7 and S8. [December 4 S6–S8 comparison](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-projections-tp4-100k.md#benchmarking-and-profiling)
+The S6 row on the report homepage uses a separate start on node 34, where S6 served as the baseline for S7 and S8. [S6–S8 comparison](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/attention-projections-tp4-100k.md#benchmarking-and-profiling)
 
-Each December 3 server start warmed the same 90K prefix and target
+Each node 52 server start warmed the same 90K prefix and target
 100K/1.5K shape, then timed eight matched C1 requests with 89,984 cache
 hits and 1,500 output tokens each. DSpark was off, with BF16 KV and FP8
 index cache. The table includes all requests. [Paired benchmark](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/evidence/prefill-csa-study/serving/paired-serving.json)

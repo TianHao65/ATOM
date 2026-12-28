@@ -1,6 +1,8 @@
 # Select stable decode top-512 with Wave-Ballot
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+Wave-Ballot selects the top 512 entries. Reusing candidate blocks cut one layer 20 scoring and selection call from **55.622 to 48.776 µs (−12.31%)**.
+
+**Whole-model results** · These measurements include all optimizations active in each build.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,18 +21,14 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
-
-**55.622 → 48.776 µs (−12.31%)** for K512 candidate reuse in the Dec 24 GPU replay (one layer 20 score and selection call). The serving results below include all changes in each build.
+[Operator walkthrough](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Matched serving results](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#matched-serving-results) · [Reproduction](../../deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](../serving/integrated-20261223/README.md) | [Dec 24 · Latest](../serving/integrated-20261224/README.md) |
+| Serving metric | [Projection pair](../serving/integrated-20261223/README.md) | [Combined build](../serving/integrated-20261224/README.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -38,27 +36,33 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Indexer dispatch by layer](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#indexer-and-sparse-attention)
+**Two parts of K512 selection.** Wave-Ballot selects stable IDs from the score row. In layer 20 the integrated selector can also reuse candidate blocks, reducing the amount of data it reads for the final selection.
+
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Indexer dispatch by layer](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#indexer-and-sparse-attention)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md) · [AITER `e9f461c0`](https://github.com/TianHao65/aiter/commit/e9f461c012f971bb7bd4844f00cb9b49c564a601) · [S1 → S2 validation](../validation/README.md)
 
-## December 24 · Reuse candidate blocks
+<a id="december-24--reuse-candidate-blocks"></a>
+
+## Reuse candidate blocks
 
 The combined build reuses layer 20 candidate blocks to select stable K512 IDs from up to 16,384 scores in a 102,400-wide plane. One paged scoring and selection call fell from 55.622 to 48.776 µs (−12.31%) in a graph replay. The check includes 819,200 ID comparisons. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [100K target-shape check](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/index04_1.json)
 
-## Earlier Wave-Ballot selector
+<a id="earlier-wave-ballot-selector"></a>
 
-The integrated launcher sets `ATOM_DSV41_BALLOT_TOPK=1`. The current selector uses AITER JIT. The earlier shared library and a contended profiling run are documented below.
+## Wave-Ballot selection
 
-| Historical comparison | Before | After | Change |
+The integrated launcher sets `ATOM_DSV41_BALLOT_TOPK=1`. The integrated selector uses AITER JIT. The shared-library prototype and its contended profiling run are documented below.
+
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | TPOT P50 in ms/token, original 100K/150 pair | 7.691 | 7.300 | −5.08% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3 for serving,
 GPU 4 for the Prefill scorer sweep, and GPUs 4–7 for the isolated TP4

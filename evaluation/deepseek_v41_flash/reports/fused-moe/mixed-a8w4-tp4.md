@@ -1,6 +1,8 @@
 # Fuse mixed A8W4 MoE and TP4 decode reduction
 
-**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
+The fused expert path combines Down with TP reduction. Sharing the FP8 row with GateUp cut the layer 20 replay from FFN mHC through the TP sum from **34.202 to 33.001 µs (−3.51%)**.
+
+**Whole-model results** · These measurements include all optimizations active in each build.
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
@@ -19,18 +21,14 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
 
-All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
-
-**34.202 → 33.001 µs (−3.51%)** for FP8 reuse from FFN mHC through Down and TP reduction in the Dec 24 GPU replay (layer 20). The serving results below include all changes in each build.
+[Operator walkthrough](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Matched serving results](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#matched-serving-results) · [Reproduction](../../deepseek-v4.1-flash-1017-evaluation-guide.md#tracked-repositories)
 
 <details>
-<summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
+<summary>Matched serving comparisons for the projections and the combined build</summary>
 
-The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses each day’s own control to isolate the additional changes.
-
-| Serving metric | [Dec 23 · Projections](../serving/integrated-20261223/README.md) | [Dec 24 · Latest](../serving/integrated-20261224/README.md) |
+| Serving metric | [Projection pair](../serving/integrated-20261223/README.md) | [Combined build](../serving/integrated-20261224/README.md) |
 |---|---:|---:|
 | Output (tok/s) | 187.91 → **197.66** (+5.19%) | 193.59 → **200.55** (+3.60%) |
 | TTFT P50 (ms) | 394.97 → **395.67** (+0.18%) | 399.39 → **398.80** (−0.15%) |
@@ -38,27 +36,33 @@ The Dec 23 build reached **197.66 tok/s (+56.04% vs. S0)**. The table below uses
 | QPS (req/s) | 0.125273 → **0.131771** (+5.19%) | 0.129061 → **0.133703** (+3.60%) |
 | E2E P50 (s) | 7.966 → **7.575** (−4.91%) | 7.743 → **7.486** (−3.32%) |
 
-Each column shows the same-day baseline → optimized result. Dec 23 averages two starts per build on GPUs 0–3. Dec 24 uses the stable repeat on GPUs 2–5.
+Each column uses its own baseline. The projection comparison averaged two starts per build on GPUs 0–3. The combined comparison used the stable repeat on GPUs 2–5. Its first reference start exceeded the 5% TTFT variation limit. The projection build reached **197.66 tok/s**, up **56.04%** from S0 across the two stacks.
 
 </details>
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Routing and mixed experts](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#routing-and-experts)
+**Mixed precision and activation reuse.** M2 keeps the routed experts in MXFP4 and the shared expert in FP8, then folds the TP sum into Decode Down. Feeding GateUp the FP8 row produced by FFN mHC removes a second activation quantization.
+
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Routing and mixed experts](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#routing-and-experts)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/fused-a8w4-moe-tp4.md) · [AITER `0077ce21`](https://github.com/TianHao65/aiter/commit/0077ce2197d28d671554e3a22891637644946f98) · [S0 → S1 validation](../validation/README.md)
 
-## December 24 · Reuse the FP8 activation
+<a id="december-24--reuse-the-fp8-activation"></a>
+
+## Reuse the FP8 activation
 
 The combined build writes a BF16 input for the router and a prequantized FP8 activation for mixed GateUp from the same FFN mHC operation. The layer 20 replay through Down and TP reduction fell from 34.202 to 33.001 µs (−3.51%). The four-rank numerical check covered 144 rows. [Integrated report](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/serving/integrated-20261224.md) · [Replay evidence](https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/moe05.json)
 
-## Earlier mixed A8W4 implementation
+<a id="earlier-mixed-a8w4-implementation"></a>
+
+## Mixed A8W4 compute and TP reduction
 
 The integrated launcher sets `ATOM_DSV41_LUOCHENG_MOE=mega_tp_m2`. The mixed MoE keeps routed MXFP4 and shared FP8 weights. Prefill uses rank-local computation and ATOM reduction.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | S0 → S1 output tokens/s, eight 100K/1.5K requests | 126.67 | 134.85 | +6.46% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPUs 0–3** for the
 checkpoint-layer probe and paired serving test. The initial full-fusion
@@ -120,7 +124,7 @@ Peak GPU memory during weight loading and post-processing was
 [Middle-tier adapter patch](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/evidence/mega-tp-m2/m2-mid-rank-local.patch) ·
 [Prefill phase adapter patch](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/evidence/mega-tp-m2/m2-prefill-rank-local.patch)
 
-The December 2 S3 → S5 comparison kept M2, Decode Ballot and HIP CSA
+The S3 → S5 comparison kept M2, Decode Ballot and HIP CSA
 enabled in both arms. Its candidate added Prefill Indexer row partitioning
 and fused M1 output projection. [S3 → S5 serving report](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/serving/tp4-100k.md) · [Cumulative serving results](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md#attention-follow-up-100k-serving)
 
@@ -196,9 +200,11 @@ with matched routing and no sampled foreign process.
 
 [Open decode after in Perfetto](https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F72b2a3f1ccc62705eb54e16908f50cd84c4ca7f6%2Foperators%2Ffused-moe%2Fevidence%2Fmega-tp-m2%2Fperfetto%2Fm1-mega_moe_roofline_m2-rank0.trace.json.gz&visStart=5235570268760428&visEnd=5235570268860428&table=slice&ts=5235570268780428&dur=13119)
 
-### Previous PTL-enabled result
+<a id="previous-ptl-enabled-result"></a>
 
-This earlier implementation used rank-local Gate/Up and Down. Its M1 probe
+### Rank-local GateUp and Down
+
+This variant used rank-local Gate/Up and Down. Its M1 probe
 went from 28.70 to 31.16 µs (+8.57%). The table compares Original ATOM
 and this mixed fused A8W4 path at TP4, 100K input / 150 output. The S1
 serving result above uses M2 and 1,500 output tokens.
@@ -207,7 +213,7 @@ serving result above uses M2 and 1,500 output tokens.
 |---:|---:|---:|---:|---:|
 | 1 | 82.13 → 80.22 (−2.32%) | 612.40 → 625.84 (+2.19%) | 7.439 → 7.430 (−0.12%) | 1,721.17 → 1,756.68 (+2.06%) |
 
-[Previous test and original trace evidence](https://github.com/TianHao65/ATOM/blob/bf92d369f4f24143701413f41fd0467f6d6cce66/operators/fused-moe/luocheng-a8w4-moe.md)
+[Rank-local test and original trace evidence](https://github.com/TianHao65/ATOM/blob/bf92d369f4f24143701413f41fd0467f6d6cce66/operators/fused-moe/luocheng-a8w4-moe.md)
 
 ## Validation
 
@@ -230,7 +236,7 @@ serving result above uses M2 and 1,500 output tokens.
   maximum relative L2 error for M1–4 was 1.59% for Original ATOM and 4.50%
   for M2. Original Decode eager and graph results differed bitwise.
   [Per-seed numerical results](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/fused-moe/evidence/mega-tp-m2/tp4-checkpoint.json)
-- **Earlier full-fusion trials.** The first full-model integration loaded all 40 layers on each rank and
+- **Full-fusion trials.** The first full-model integration loaded all 40 layers on each rank and
   recorded the Decode graph. The arithmetic smoke request produced repeated
   text. On shutdown, ranks 0 and 3 reported layer 20 watchdog flags for
   `decode_tp` and `sum_tp` (mask 6). The first timed request had yet to

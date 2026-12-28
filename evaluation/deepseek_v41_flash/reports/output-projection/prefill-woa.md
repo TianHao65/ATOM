@@ -1,16 +1,16 @@
 # Tune the BF16 grouped prefill `wo_a` projection
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/woa-m1-tp4.md) · [S7 → S8 validation](../validation/README.md)
 
-The integrated launcher sets `ATOM_DSV41_PREFILL_WOA_BMM=1`. Both tuned shapes retain a strided output view. GSM8K used the short-input fallback.
+The integrated launcher sets `ATOM_DSV41_PREFILL_WOA_BMM=1`. A tuned Triton grouped BMM replaces `torch.bmm` for the two large Prefill chunks and keeps the strided output view. GSM8K used the short-input fallback.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Isolated µs per 8,192-row call including quantization | 1,575.694 | 735.446 | −53.33% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` on node 52 MI308X GPU 0.**
 [Device and ownership audit](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/evidence/prefill/isolated-benchmark-audit.json)
@@ -59,7 +59,7 @@ gains across the historical 20 calls per chunk correspond to about 20.47 ms
 of isolated BMM GPU work. [Round timings and exact configs](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/evidence/prefill/prefill-woa.json) ·
 [Initial tile sweep](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/evidence/prefill/initial-sweep.json)
 
-The original December 3 100K/24 S6 rank-0 profile recorded 20 large-chunk
+The S6 rank-0 100K/24 profile recorded 20 large-chunk
 CK BMM calls totaling approximately 30.82 ms. The 2,048-row chunk contributed
 another 8.02 ms in its 20 CK BMM calls. [S6 serving profile](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md#prefill-csa-tp4-serving)
 

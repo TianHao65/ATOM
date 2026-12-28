@@ -2,13 +2,13 @@
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md)
 
-This trial is archived. The integrated launcher keeps the faster control path. The fastest tile still increased latency at both target shapes. Full model validation is pending.
+**Decision.** Keep the full score plane. Tiling reduced scratch space, but packing and merging per-tile candidates raised latency at both target shapes. Full model validation is pending.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Rank-local ms for 2,048 × 49,024 | 3.855 | 4.340 | +12.59% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` throughout the benchmark.** TianHao65/ATOM
 tested a tiled composition of the existing AITER scorer and stable radix

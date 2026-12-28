@@ -1,8 +1,10 @@
-# DeepSeek-V4.1-Flash-1017 · Historical GSM8K validation
+<a name="deepseek-v41-flash-1017--historical-gsm8k-validation"></a>
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Matched validation and PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#validation)
+# DeepSeek-V4.1-Flash-1017 · GSM8K validation by optimization stage
 
-On December 4, 2026, the [S0–S8 study][history] evaluated nine cumulative configurations on four MI308X GPUs. S8 answered **1,218/1,319** questions correctly under strict-match and **1,217/1,319** under flexible-extract. These scores apply only to the historical builds below.
+[Ordered input and fused output projections](../serving/integrated-20261223/README.md) · [Matched validation and PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#validation)
+
+The [S0–S8 study][history] evaluated nine cumulative configurations on four MI308X GPUs. S8 answered **1,218/1,319** questions correctly under strict-match and **1,217/1,319** under flexible-extract. These scores apply to the nine configurations below.
 
 [Protocol, aggregate scores and coverage][audit] · [Per-question scores](gsm8k-per-question.csv.gz) · [PTL readings](gsm8k-ptl.csv.gz)
 
@@ -27,7 +29,7 @@ Each row compares consecutive stages. The two score columns show correct answers
 | S6 → S7 | [Decode mHC, RMSNorm and FP8 quantization][s7] | 1218/1319 → 1218/1319 | 1217/1319 → 1217/1319 |
 | S7 → S8 | [Prefill `wo_a` BF16 grouped BMM][s8] | 1218/1319 → 1218/1319 | 1217/1319 → 1217/1319 |
 
-The table follows the original study’s run selection. S1 and S6 use single-server repeats. In earlier runs with short outputs, S1 scored 162/1319 on both filters, then 217/1319 on both. S6 scored 147/1319 strict and 148/1319 flexible. The [audit][audit] retains these runs separately. The first S3 attempt failed PTL qualification during loading and was excluded. Some adjacent stages ran on different GPU groups. The 20-answer decline from S5 to S6 warrants a matched repeat before attributing it to the kernel.
+The table follows the original study’s run selection. S1 and S6 use single-server repeats. In the runs with short outputs, S1 scored 162/1319 on both filters, then 217/1319 on both. S6 scored 147/1319 strict and 148/1319 flexible. The [audit][audit] retains these runs separately. The first S3 attempt failed PTL qualification during loading and was excluded. Some adjacent stages ran on different GPU groups. The 20-answer decline from S5 to S6 warrants a matched repeat before attributing it to the kernel.
 
 ## Kernel coverage
 

@@ -1,16 +1,16 @@
 # Use RCCL for the 20 MiB prefill `wo_b` reduction
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/wo-b-tp4.md)
 
-The integrated launcher sets `ATOM_DSV41_PREFILL_WOB_RCCL=1`. The serving arms generated different output sequences. Short GSM8K prompts missed the target shape.
+The integrated launcher sets `ATOM_DSV41_PREFILL_WOB_RCCL=1` to select RCCL for the 2,048-row Prefill reduction. The other shapes keep their existing collectives. The serving arms generated different output sequences. Short GSM8K prompts missed the target shape.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Isolated µs per 2,048-row reduction | 277.797 | 257.468 | −7.32% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` for all operator measurements.**
 TianHao65/ATOM evaluated AITER's FlyDSL and custom collectives and added a shape-specific RCCL dispatch for Prefill `wo_b`. [Original ATOM output projection](https://github.com/ROCm/ATOM/blob/5f6bdb75c19a0e4bc57512ef425973d53f0f54f4/atom/models/deepseek_v41/attention.py#L425-L468) · [AITER collective dispatch](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/dist/device_communicators/communicator_cuda.py#L253-L300) · [AITER FlyDSL one-shot](https://github.com/ROCm/aiter/blob/ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1/aiter/ops/flydsl/allreduce_policy.py#L309) · [Scoped ATOM patch](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/output-projection/evidence/wo-b-tp4/prefill-wo-b.patch) · [Report overview](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/README.md)

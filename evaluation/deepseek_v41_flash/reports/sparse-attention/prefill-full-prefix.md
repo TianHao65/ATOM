@@ -1,16 +1,16 @@
 # Specialize fully populated 512-slot CSA prefixes
 
-[December 23 serving results](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/sparse-attention/csa-hip-tp4.md) · [AITER `d88e0158`](https://github.com/TianHao65/aiter/commit/d88e0158894f31b05a2663a2b8e6c85a3ad2dad4)
 
-The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. The provider keeps the masked path for invalid entries. S8 supplied the historical control.
+The integrated launcher sets `ATOM_DSV41_HIP_CSA=1`. One check lets fully populated 512-slot prefixes skip per-tile masks. Invalid entries retain the masked path. S8 supplied the control.
 
-| Historical comparison | Before | After | Change |
+| Measurement | Before | After | Change |
 |---|---:|---:|---:|
 | Weighted ms for 60 prefill calls | 83.687 | 80.203 | −4.16% |
 
-The measurements below apply to the original experiments. See the [December 14 integrated serving results](../serving/integrated-20261214/README.md). Integrated GSM8K validation is pending.
+Related build · [Three-operation query fusion](../serving/integrated-20261214/README.md). GSM8K validation for that specific build is pending.
 
 **PTL was `Enabled / VECTOR,F8` for all included measurements.**
 TianHao65/ATOM adapted Tianxing Wu's AITER HIP sparse attention kernel.
@@ -29,7 +29,7 @@ object uses 156 VGPRs, 68 SGPRs, and adds 16 bytes of LDS with zero spills.
 
 ## Data
 
-The December 7 serving pair used node 52 GPUs 4–7, MI308X gfx942, TP4 C1,
+The full-prefix serving pair used node 52 GPUs 4–7, MI308X gfx942, TP4 C1,
 DSpark off, BF16 KV, and FP8 index cache. Both starts ran checkpoint
 `97cc9b32`, ATOM `5f6bdb75` with the S8 overlays, ROCm 7.2.4, and AITER
 `ad0d5e20`. Each arm timed eight matched 100K input / 1.5K output
