@@ -1,0 +1,403 @@
+From 172f6538a479ef93ee2e825342e978a2dc9b1324 Mon Sep 17 00:00:00 2001
+From: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 22:00:46 +0800
+Subject: [PATCH 2/3] perf(moe): reuse the FFN norm FP8 row in mixed GateUp
+
+Keep the BF16 input for routing and pass the FP8 row and its scale to
+the M2 decode path. Enable ATOM_DSV41_M2_PREQUANT only with the
+matching AITER implementation at 620b037.
+
+At layer 20 on MI308X TP4, the median from the mHC finish through
+Down and TP reduction fell from 34.20 to 33.00 us (-3.51%).
+All four ranks matched byte for byte across 144 input rows.
+
+Signed-off-by: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+---
+ atom/config.py                                |  2 +
+ .../model_ops/deepseek_v41/mhc_pre_delayed.py | 16 ++++-
+ atom/model_ops/fused_moe/dsv41_mega_tp_m2.py  | 29 ++++++++
+ atom/models/deepseek_v41/model.py             | 33 +++++++---
+ atom/models/deepseek_v41/moe.py               | 15 ++++-
+ atom/utils/envs.py                            |  1 +
+ tests/test_config_compile_hash.py             |  1 +
+ tests/test_v41_mi308x_integration.py          | 66 +++++++++++++++++++
+ 8 files changed, 152 insertions(+), 11 deletions(-)
+
+diff --git a/atom/config.py b/atom/config.py
+index 7e63980..5ca036e 100644
+--- a/atom/config.py
++++ b/atom/config.py
+@@ -4206,6 +4206,8 @@ class Config:
+             factors.append("dsv41_decode_mhc_fp8")
+         if envs.ATOM_DSV41_MHC_PACKED:
+             factors.append("dsv41_mhc_packed")
++        if envs.ATOM_DSV41_M2_PREQUANT:
++            factors.append("dsv41_m2_prequant")
+         if envs.ATOM_DSV41_PREFILL_WOA_BMM:
+             factors.append("dsv41_prefill_woa_bmm")
+         if envs.ATOM_DSV41_PREFILL_WOB_RCCL:
+diff --git a/atom/model_ops/deepseek_v41/mhc_pre_delayed.py b/atom/model_ops/deepseek_v41/mhc_pre_delayed.py
+index bf96f8b..e58cbcb 100644
+--- a/atom/model_ops/deepseek_v41/mhc_pre_delayed.py
++++ b/atom/model_ops/deepseek_v41/mhc_pre_delayed.py
+@@ -107,6 +107,7 @@ def pre_delayed(
+     w_preshuffle_bf16=False,
+     fuse_quant=False,
+     fuse_ptpc_quant=False,
++    m2_prequant=False,
+     sublayer_output=None,
+     post_mix=None,
+     combination=None,
+@@ -120,10 +121,14 @@ def pre_delayed(
+     seams with a post, see `use_asm_seam`).
+     With `fuse_ptpc_quant`, the QKV input uses E4M3FNUZ with one FP32 scale.
+     This path accepts FP32 fn or a dedicated MI308X decode tile layout.
++    With `m2_prequant`, the FFN uses the same format but quantizes the
++    rounded BF16 norm with GateUp's own scale and rounding rules.
+     With `fuse_quant`, `normed_input` is `(bf16, fp8, e8m0_scale)` with
+     row-major scales; it needs the HIP backend and `fuse_quant_supported()`.
+     """
+-    if fuse_ptpc_quant and (fuse_quant or w_preshuffle_bf16):
++    if m2_prequant and (fuse_ptpc_quant or sublayer_output is None):
++        raise ValueError("M2 prequantization requires a dedicated FFN post-mix")
++    if (fuse_ptpc_quant or m2_prequant) and (fuse_quant or w_preshuffle_bf16):
+         raise ValueError("The per-token mHC reducer cannot use the HIP MXFP8 layout")
+     outputs = v41_mhc_pre_delayed(
+         residual,
+@@ -140,6 +145,7 @@ def pre_delayed(
+         w_preshuffle_bf16=w_preshuffle_bf16,
+         fuse_quant=fuse_quant,
+         fuse_ptpc_quant=fuse_ptpc_quant,
++        m2_prequant=m2_prequant,
+         sublayer_output=sublayer_output,
+         post_mix=post_mix,
+         combination=combination,
+@@ -147,7 +153,7 @@ def pre_delayed(
+     # Keep the guarded op's outputs flat and preserve the no-post input alias
+     # outside it. Only the attention-facing wrapper groups the norm outputs.
+     outputs = (residual, *outputs) if sublayer_output is None else tuple(outputs)
+-    if fuse_quant or fuse_ptpc_quant:
++    if fuse_quant or fuse_ptpc_quant or m2_prequant:
+         new_residual, normed, pre, post, comb, quant, scale = outputs
+         return new_residual, (normed, quant, scale), pre, post, comb
+     return outputs
+@@ -164,8 +170,10 @@ def _pre_delayed_fake(
+     sublayer_output=None,
+     fuse_quant=False,
+     fuse_ptpc_quant=False,
++    m2_prequant=False,
+     **kwargs,
+ ):
++    fuse_ptpc_quant = fuse_ptpc_quant or m2_prequant
+     *outer, hc, hidden = residual.shape
+     outputs = [
+         residual.new_empty((*outer, hidden)),
+@@ -215,6 +223,7 @@ def v41_mhc_pre_delayed(
+     w_preshuffle_bf16: bool = False,
+     fuse_quant: bool = False,
+     fuse_ptpc_quant: bool = False,
++    m2_prequant: bool = False,
+     sublayer_output: torch.Tensor | None = None,
+     post_mix: torch.Tensor | None = None,
+     combination: torch.Tensor | None = None,
+@@ -244,6 +253,8 @@ def v41_mhc_pre_delayed(
+     elif w_preshuffle_bf16 or (with_post and use_asm_seam(hc_mult, hidden)):
+         kernel = mega_mhc
+         options["out_dtype"] = "mxfp8" if fuse_quant else "bf16"
++        if m2_prequant:
++            options["m2_prequant"] = True
+         if w_preshuffle_bf16:
+             options["w_preshuffle_bf16"] = True
+             if fuse_quant:
+@@ -268,6 +279,7 @@ def v41_mhc_pre_delayed(
+         norm_eps=norm_eps,
+         **options,
+     )
++    fuse_ptpc_quant = fuse_ptpc_quant or m2_prequant
+     if fuse_quant or fuse_ptpc_quant:
+         normed, quant, scale = normed
+     outputs = [
+diff --git a/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+index 7b47283..3ca691d 100644
+--- a/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
++++ b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+@@ -9,6 +9,7 @@ import torch.distributed as dist
+ from aiter import ActivationType
+ from aiter.dist.parallel_state import get_tp_group
+ from aiter.jit.utils.chip_info import get_gfx_runtime
++from aiter.jit.utils.torch_guard import torch_compile_guard
+ from aiter.ops.shuffle import shuffle_weight
+ from aiter.utility.fp4_utils import e8m0_shuffle
+ 
+@@ -20,6 +21,30 @@ from atom.utils.forward_context import get_forward_context
+ logger = logging.getLogger("atom")
+ 
+ 
++def _m2_decode_fake(x, logits, q, scale, layer_name):
++    return torch.empty_like(x)
++
++
++@torch_compile_guard(mutates_args=[], gen_fake=_m2_decode_fake)
++def m2_decode(
++    x: torch.Tensor,
++    logits: torch.Tensor,
++    q: torch.Tensor,
++    scale: torch.Tensor,
++    layer_name: str,
++) -> torch.Tensor:
++    """Keep routing and placement on BF16 and pass FP8 only to M2 GateUp."""
++    cfg = get_current_atom_config()
++    layer = cfg.compilation_config.static_forward_context[layer_name]
++    logits = layer._routing_logits(x, logits)
++    context = get_forward_context().context
++    if context is None or context.is_prefill or x.shape != (1, 5120):
++        return layer.forward_impl(x, logits)
++    # M2 requires pure TP. No gather can move rows after placement.
++    weights, ids, placed = layer._route(x, logits, may_place=True)
++    return layer._run_experts(q, weights, ids, x_scale=scale, placed=placed)
++
++
+ class Dsv41M2Method(Mxfp4MoEMethod):
+     """Use ATOM's MXFP4 loader and router with AITER's mixed expert kernels."""
+ 
+@@ -88,6 +113,10 @@ class Dsv41M2Method(Mxfp4MoEMethod):
+         x = x.contiguous()
+         context = get_forward_context().context
+         if x.shape[0] == 1 and context is not None and not context.is_prefill:
++            if kwargs.get("x_scale") is not None:
++                return layer.mega_tp_m2(
++                    x, topk_weights, topk_ids, x_scale=kwargs["x_scale"]
++                )
+             return layer.mega_tp_m2(x, topk_weights, topk_ids)
+ 
+         # The last bounded replay can have just one row. Keep every prefill
+diff --git a/atom/models/deepseek_v41/model.py b/atom/models/deepseek_v41/model.py
+index 3103ad0..1a473d6 100644
+--- a/atom/models/deepseek_v41/model.py
++++ b/atom/models/deepseek_v41/model.py
+@@ -16,6 +16,7 @@ from atom.model_ops.deepseek_v41.mhc_pre_delayed import (
+     fuse_quant_supported,
+     pack_mhc_fn,
+     pre_delayed,
++    use_asm_seam,
+ )
+ from atom.model_ops.deepseek_v41.rotary import RotaryEmbedding
+ from atom.model_ops.embed_head import VocabParallelEmbedding
+@@ -127,6 +128,7 @@ class Block(nn.Module):
+         # Set with the packs: the FFN seam's MXFP8 norm output too, for a
+         # shared expert that reads it (`MoE.takes_mxfp8_input`).
+         self.hc_ffn_fuse_quant = False
++        self.m2_prequant = False
+         self.engram = None
+         if spec.layer_id in config.engram_layer_ids:
+             width = (
+@@ -183,6 +185,13 @@ class Block(nn.Module):
+                 )
+ 
+                 self.hc_attn_fn_ptpc = maybe_pack_attention_fn(self.hc_attn_fn)
++        self.m2_prequant = (
++            envs.ATOM_DSV41_M2_PREQUANT
++            and self.ffn.experts.use_dsv41_m2
++            and self.hc_ffn_fn_packed is None
++            and use_asm_seam(4, 5120)
++            and self.ffn_norm.weight.data_ptr() % 8 == 0
++        )
+         # The shared expert's gate_up reads the same pair of the FFN input
+         # (bit for bit what it would quantize x to) on target and draft layers,
+         # through the routed MegaMoE call where that computes it.
+@@ -243,7 +252,7 @@ class Block(nn.Module):
+         )
+         return normed, residual, pre, post, comb
+ 
+-    def prepare_ffn(self, output, residual, pre, post, comb):
++    def prepare_ffn(self, output, residual, pre, post, comb, *, m2_prequant=False):
+         # The attention post folds into this seam: the delayed kernel computes the
+         # new residual, the gates and the normed FFN input.
+         hc_fn = self.hc_ffn_fn_packed
+@@ -258,6 +267,7 @@ class Block(nn.Module):
+             norm_eps=self.ffn_norm.eps,
+             w_preshuffle_bf16=hc_fn is not None,
+             fuse_quant=self.hc_ffn_fuse_quant,
++            m2_prequant=m2_prequant,
+             sublayer_output=output,
+             post_mix=post,
+             combination=comb,
+@@ -275,9 +285,9 @@ class Block(nn.Module):
+         """``queries``: bounded replay's `QueryRows`, the rows the rest of the
+         layer runs on, those the attention outputs (the runtime's reads them
+         off the forward context, `runtime.v41_attention`)."""
+-        fuse_ptpc = False
++        regular_decode = False
+         if (
+-            self.hc_fuse_ptpc
++            (self.hc_fuse_ptpc or self.m2_prequant)
+             and queries is None
+             and state.residual.numel() == 4 * 5120
+             and state.residual.shape[-2:] == (4, 5120)
+@@ -287,22 +297,29 @@ class Block(nn.Module):
+             live = (
+                 step if step is not None else get_forward_context().attn_metadata.step
+             )
+-            fuse_ptpc = live.decode and not live.tentative
++            regular_decode = live.decode and not live.tentative
+         normed, residual, pre, post, comb = self.prepare_attention(
+-            state, embeddings, image_mask, fuse_ptpc_quant=fuse_ptpc
++            state,
++            embeddings,
++            image_mask,
++            fuse_ptpc_quant=self.hc_fuse_ptpc and regular_decode,
+         )
+         output = self.attention_forward(normed, cache, step, rope)
+         if queries is not None:
+             residual, pre, post, comb = queries.take(residual, pre, post, comb)
++        # A packed router is available only for native 80-CU MI308X inference.
++        if regular_decode and self.m2_prequant and self.ffn._mi308x_gate is not None:
++            return self.ffn_forward(output, residual, pre, post, comb, m2_prequant=True)
+         return self.ffn_forward(output, residual, pre, post, comb)
+ 
+-    def ffn_forward(self, output, residual, pre, post, comb):
++    def ffn_forward(self, output, residual, pre, post, comb, *, m2_prequant=False):
+         """The layer after its attention: ``output`` and the seam's state."""
++        opts = {"m2_prequant": True} if m2_prequant else {}
+         normed, residual, pre, post, comb = self.prepare_ffn(
+-            output, residual, pre, post, comb
++            output, residual, pre, post, comb, **opts
+         )
+         if isinstance(normed, tuple):
+-            # (bf16, fp8, e8m0): the shared expert reads the MXFP8 pair.
++            # M2 takes a single FP32 scale. Other backends use group32 E8M0.
+             return self.finish_ffn(self.ffn(*normed), residual, pre, post, comb)
+         return self.finish_ffn(self.ffn(normed), residual, pre, post, comb)
+ 
+diff --git a/atom/models/deepseek_v41/moe.py b/atom/models/deepseek_v41/moe.py
+index 7d8bb8c..955ad7e 100644
+--- a/atom/models/deepseek_v41/moe.py
++++ b/atom/models/deepseek_v41/moe.py
+@@ -187,12 +187,25 @@ class MoE(V4MoE):
+         return routed
+ 
+     def forward(self, hidden, hidden_fp8=None, hidden_scale=None):
+-        """``hidden_fp8`` / ``hidden_scale``: the MXFP8 pair of ``hidden`` that
++        """M2 reads one FP32 scale for GateUp and BF16 for routing.
++        Otherwise ``hidden_fp8`` / ``hidden_scale`` are the MXFP8 pair that
+         the FFN seam writes with the norm, for the shared expert in place of
+         its own quantize launch; only where `takes_mxfp8_input` holds."""
+         width = hidden.shape[-1]
+         if hidden_fp8 is None:
+             return super().forward(hidden.reshape(-1, width)).view_as(hidden)
++        if hidden_scale.dtype == torch.float32 and self.experts.use_dsv41_m2:
++            from atom.model_ops.fused_moe.dsv41_mega_tp_m2 import m2_decode
++
++            x = hidden.reshape(-1, width)
++            result = m2_decode(
++                x,
++                self.router_logits(x),
++                hidden_fp8.reshape(-1, width),
++                hidden_scale.reshape(-1),
++                self.experts.layer_name,
++            )
++            return result.view_as(hidden)
+         return self.single_stream_moe_forward(
+             hidden.reshape(-1, width),
+             hidden_fp8.reshape(-1, width),
+diff --git a/atom/utils/envs.py b/atom/utils/envs.py
+index 3bbaf17..99241a2 100644
+--- a/atom/utils/envs.py
++++ b/atom/utils/envs.py
+@@ -894,6 +894,7 @@ environment_variables: dict[str, Callable[[], Any]] = {
+     "ATOM_DSV41_DECODE_MHC_FP8": lambda: _flag_env("ATOM_DSV41_DECODE_MHC_FP8"),
+     # Prepack the attention gate projection for the MI308X PTPC decode path.
+     "ATOM_DSV41_MHC_PACKED": lambda: _flag_env("ATOM_DSV41_MHC_PACKED"),
++    "ATOM_DSV41_M2_PREQUANT": lambda: _flag_env("ATOM_DSV41_M2_PREQUANT"),
+     "ATOM_DSV41_PREFILL_WOA_BMM": lambda: _flag_env("ATOM_DSV41_PREFILL_WOA_BMM"),
+     "ATOM_DSV41_PREFILL_WOB_RCCL": lambda: _flag_env("ATOM_DSV41_PREFILL_WOB_RCCL"),
+     "ATOM_DSV41_DECODE_WQ_B_Q_KV": lambda: _flag_env("ATOM_DSV41_DECODE_WQ_B_Q_KV"),
+diff --git a/tests/test_config_compile_hash.py b/tests/test_config_compile_hash.py
+index a99f576..ddac60a 100644
+--- a/tests/test_config_compile_hash.py
++++ b/tests/test_config_compile_hash.py
+@@ -227,6 +227,7 @@ def test_a_factor_alone_changes_the_hash(no_extension_state):
+         "PREFILL_WOB_RCCL",
+         "DECODE_WOA_FP8",
+         "DECODE_WQ_B_Q_KV",
++        "M2_PREQUANT",
+         "LUOCHENG_MOE",
+     ],
+ )
+diff --git a/tests/test_v41_mi308x_integration.py b/tests/test_v41_mi308x_integration.py
+index ae7805d..84376dd 100644
+--- a/tests/test_v41_mi308x_integration.py
++++ b/tests/test_v41_mi308x_integration.py
+@@ -197,3 +197,69 @@ def test_attention_mhc_tile_selection(decode, packed):
+     assert run.call_args.args[2] is expected
+     assert not run.call_args.kwargs["w_preshuffle_bf16"]
+     assert run.call_args.kwargs["fuse_ptpc_quant"] == decode
++
++
++@pytest.mark.parametrize(
++    "enabled,packed,rows,decode,tentative,expected",
++    [
++        (False, True, 1, True, False, False),
++        (True, False, 1, True, False, False),
++        (True, True, 1, True, False, True),
++        (True, True, 2, True, False, False),
++        (True, True, 1, True, True, False),
++        (True, True, 1, False, False, False),
++    ],
++)
++def test_m2_prequant_dispatch(enabled, packed, rows, decode, tentative, expected):
++    forward = _method("models/deepseek_v41/model.py", "forward", class_name="Block")
++    block = Mock(hc_fuse_ptpc=False, m2_prequant=enabled)
++    block.ffn._mi308x_gate = object() if packed else None
++    block.prepare_attention.return_value = (None,) * 5
++    state = SimpleNamespace(residual=torch.empty(1, rows, 4, 5120, dtype=torch.bfloat16))
++    step = SimpleNamespace(decode=decode, tentative=tentative)
++    forward(block, state, None, step, None)
++    assert not block.prepare_attention.call_args.kwargs["fuse_ptpc_quant"]
++    assert block.ffn_forward.call_args.kwargs.get("m2_prequant", False) is expected
++
++
++@pytest.mark.parametrize("prefill", [False, True])
++def test_m2_routes_bf16_and_forwards_quantized_row(prefill):
++    layer = Mock()
++    cfg = SimpleNamespace(
++        compilation_config=SimpleNamespace(static_forward_context={"ffn": layer})
++    )
++    ctx = SimpleNamespace(context=SimpleNamespace(is_prefill=prefill))
++    run = _method(
++        "model_ops/fused_moe/dsv41_mega_tp_m2.py",
++        "m2_decode",
++        get_current_atom_config=lambda: cfg,
++        get_forward_context=lambda: ctx,
++    )
++    x = torch.empty(1, 5120, dtype=torch.bfloat16)
++    q = torch.empty_like(x, dtype=torch.float8_e4m3fnuz)
++    scale = torch.ones(1)
++    logits = torch.empty(1, 384, dtype=torch.bfloat16)
++    layer._routing_logits.return_value = logits
++    weights, ids = object(), object()
++    layer._route.return_value = weights, ids, False
++    run(x, logits, q, scale, "ffn")
++    if prefill:
++        layer.forward_impl.assert_called_once_with(x, logits)
++        layer._run_experts.assert_not_called()
++    else:
++        layer._route.assert_called_once_with(x, logits, may_place=True)
++        layer._run_experts.assert_called_once_with(
++            q, weights, ids, x_scale=scale, placed=False
++        )
++
++
++def test_m2_fake_outputs_have_one_fp32_scale_per_row():
++    fake = _method("model_ops/deepseek_v41/mhc_pre_delayed.py", "_pre_delayed_fake")
++    residual = torch.empty((1, 1, 4, 5120), dtype=torch.bfloat16)
++    args = (residual, None, None, None, None, None)
++    result = fake(*args, m2_prequant=True, sublayer_output=residual)
++    assert len(result) == 7
++    assert result[1].dtype == torch.bfloat16
++    assert result[-2].shape == (1, 1, 5120)
++    assert result[-2].dtype == torch.float8_e4m3fnuz
++    assert result[-1].shape == (1, 1, 1) and result[-1].dtype == torch.float32
+-- 
+2.43.5
+

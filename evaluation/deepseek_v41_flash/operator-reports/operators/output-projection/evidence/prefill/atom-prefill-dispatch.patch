@@ -1,0 +1,51 @@
+--- a/atom/models/deepseek_v41/attention.py
++++ b/atom/models/deepseek_v41/attention.py
+@@ -4,6 +4,7 @@
+ import logging
+
+ import torch
++from aiter.jit.utils.chip_info import get_gfx_runtime
+ from aiter import QuantType, dtypes
+ from aiter.dist.parallel_state import get_tp_group
+ from aiter.ops.batched_gemm_op_a8w8 import batched_gemm_a8w8_mxscale_bpreshuffle
+@@ -46,6 +47,7 @@
+     score_topk_quantized,
+ )
+ from atom.model_ops.deepseek_v41.woa_m1 import woa_m1
++from aiter.ops.triton.gemm.batched.batched_gemm_bf16 import batched_gemm_bf16
+ from atom.model_ops.fp4_mqa_ragged_metadata import Fp4MqaRaggedMetadata
+ from atom.model_ops.indexer import RowSplit
+ from atom.model_ops.layernorm import (
+@@ -72,6 +74,8 @@
+
+ logger = logging.getLogger("atom")
+
++
++_PREFILL_WOA_CONFIGS = {8192: {'BLOCK_SIZE_M': 128, 'BLOCK_SIZE_N': 128, 'BLOCK_SIZE_K': 64, 'GROUP_SIZE_M': 8, 'num_warps': 4, 'num_stages': 2, 'waves_per_eu': 2, 'matrix_instr_nonkdim': 32, 'cache_modifier': None, 'NUM_KSPLIT': 1, 'SPLITK_BLOCK_SIZE': 4096}, 2048: {'BLOCK_SIZE_M': 128, 'BLOCK_SIZE_N': 128, 'BLOCK_SIZE_K': 64, 'GROUP_SIZE_M': 4, 'num_warps': 4, 'num_stages': 2, 'waves_per_eu': 2, 'matrix_instr_nonkdim': 16, 'cache_modifier': None, 'NUM_KSPLIT': 1, 'SPLITK_BLOCK_SIZE': 4096}}
+
+ def _live_step():
+     """The step a replayed region serves: the live forward's, not the one
+@@ -507,7 +511,22 @@
+             y = torch.empty(
+                 rows, self.groups, self.o_rank, dtype=output.dtype, device=output.device
+             )
+-            torch.bmm(x.transpose(0, 1), w.transpose(1, 2), out=y.transpose(0, 1))
++            config = _PREFILL_WOA_CONFIGS.get(rows)
++            if (
++                not decode
++                and config is not None
++                and x.shape == (rows, 2, 4096)
++                and w.shape == (2, 1024, 4096)
++                and x.is_contiguous() and w.is_contiguous()
++                and x.dtype == torch.bfloat16
++                and get_gfx_runtime() == "gfx942"
++            ):
++                batched_gemm_bf16(
++                    x.transpose(0, 1), w, YQ=y.transpose(0, 1),
++                    config=config, backend="triton",
++                )
++            else:
++                torch.bmm(x.transpose(0, 1), w.transpose(1, 2), out=y.transpose(0, 1))
+             return self.wo_b(y.view(*output.shape[:-2], -1))
+         x_fp8, x_scale = inverse_rope_group_quant(
+             output.reshape(rows, self.heads, self.head_dim),

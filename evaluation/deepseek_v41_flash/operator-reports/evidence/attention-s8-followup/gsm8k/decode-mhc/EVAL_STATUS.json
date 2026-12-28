@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-12-07T03:09:16.446387+00:00",
+  "finished_utc": "2026-12-07T03:24:35.623630+00:00",
+  "elapsed_seconds": 919.177252533962,
+  "client_exit_code": 0,
+  "status": "complete",
+  "results": {
+    "path": "DeepSeek-V4.1-Flash-1017-FP4PTPC/results_2026-12-07T03-24-34.457701.json",
+    "sha256": "78ae1fe55a53127fb9f345f91171c19cf4ca153da35df4b94b057a9c88e4ad23"
+  },
+  "samples": {
+    "path": "DeepSeek-V4.1-Flash-1017-FP4PTPC/samples_gsm8k_2026-12-07T03-24-34.457701.jsonl",
+    "sha256": "4e4d2e20f0b7ce919d7127862697aa8e0ba2eda5102d8c467cd9f3f6955b6538",
+    "unique_test_ids": 1319,
+    "logged_rows": 2638,
+    "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac"
+  },
+  "metrics": {
+    "exact_match,strict-match": {
+      "correct": 1225,
+      "total": 1319,
+      "accuracy": 0.9287338893100834
+    },
+    "exact_match,flexible-extract": {
+      "correct": 1224,
+      "total": 1319,
+      "accuracy": 0.9279757391963609
+    }
+  }
+}

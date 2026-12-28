@@ -1,0 +1,17 @@
+{
+  "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+  "sample_sha256": "4e4d2e20f0b7ce919d7127862697aa8e0ba2eda5102d8c467cd9f3f6955b6538",
+  "sample_questions": 1319,
+  "generation_token_cap": 256,
+  "tokenizer": "TokenizersBackend",
+  "counts_with_special_tokens": {
+    "min": 289,
+    "p50": 543,
+    "max": 922
+  },
+  "counts_without_special_tokens": {
+    "min": 289,
+    "p50": 543,
+    "max": 922
+  }
+}

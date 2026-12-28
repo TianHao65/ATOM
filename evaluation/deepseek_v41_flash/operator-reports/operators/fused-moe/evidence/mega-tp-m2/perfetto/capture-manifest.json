@@ -1,0 +1,591 @@
+[
+  {
+    "phase": "decode",
+    "side": "before",
+    "evidence_scope": "Layer 20 checkpoint operator CUDA graph replay",
+    "phase_note": "Single-token decode-sized Gemm batch",
+    "source": "m1-original_fp8_ptpc-rank0.trace.json.gz",
+    "source_sha256": "1a02f9f168c110ec6629b24515baf08dd682a3279653727b775000356e2d9110",
+    "replay_index": 2,
+    "replay_count": 4,
+    "arm": "original_fp8_ptpc",
+    "rank": 0,
+    "tokens": 1,
+    "hidden": 5120,
+    "inter_per_rank": 576,
+    "experts": 385,
+    "topk": 7,
+    "window_start_ns": "5235570159875993",
+    "window_end_ns": "5235570159975993",
+    "area_events": [
+      {
+        "name": "moe_2stage_gateup_batch1_0",
+        "ts_ns": 5235570159895993,
+        "dur_ns": 15279,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "moe_2stage_down_batch1_0",
+        "ts_ns": 5235570159911273,
+        "dur_ns": 7479,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+        "ts_ns": 5235570159918753,
+        "dur_ns": 3839,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      }
+    ],
+    "selected": [
+      {
+        "name": "moe_2stage_gateup_batch1_0",
+        "ts_ns": 5235570159895993,
+        "dur_ns": 15279,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "moe_2stage_down_batch1_0",
+        "ts_ns": 5235570159911273,
+        "dur_ns": 7479,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+        "ts_ns": 5235570159918753,
+        "dur_ns": 3839,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      }
+    ],
+    "area_ns": 26599,
+    "rows": [
+      {
+        "id": 19,
+        "name": "moe_2stage_gateup_batch1_0",
+        "ts": "5235570159895993",
+        "dur": "15279",
+        "track_id": 4
+      },
+      {
+        "id": 21,
+        "name": "moe_2stage_down_batch1_0",
+        "ts": "5235570159911273",
+        "dur": "7479",
+        "track_id": 4
+      },
+      {
+        "id": 22,
+        "name": "void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4>(std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",
+        "ts": "5235570159918753",
+        "dur": "3839",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [],
+    "slice_count": 32,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5235570159875993",
+      "end": "5235570159975993"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-before.png",
+    "screenshot_sha256": "347648743e2acc3fbcda18c9dab1299981547b4a9394298b2fdd0ab35c32f6c2",
+    "service_worker_modal_closed": false
+  },
+  {
+    "phase": "decode",
+    "side": "after",
+    "evidence_scope": "Layer 20 checkpoint operator CUDA graph replay",
+    "phase_note": "Single-token decode-sized Gemm batch",
+    "source": "m1-mega_moe_roofline_m2-rank0.trace.json.gz",
+    "source_sha256": "c373f7cef1d7e1422f7ed226d613a9c6c880b66f01d41648ef0263f4d4e709e7",
+    "replay_index": 2,
+    "replay_count": 4,
+    "arm": "mega_moe_roofline_m2",
+    "rank": 0,
+    "tokens": 1,
+    "hidden": 5120,
+    "inter_per_rank": 576,
+    "experts": 385,
+    "topk": 7,
+    "window_start_ns": "5235570268760428",
+    "window_end_ns": "5235570268860428",
+    "area_events": [
+      {
+        "name": "a8w4_gateup_decode_swiglu",
+        "ts_ns": 5235570268780428,
+        "dur_ns": 13119,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 20
+      },
+      {
+        "name": "a8w4_down_decode_mixed_tp",
+        "ts_ns": 5235570268793548,
+        "dur_ns": 11239,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 20
+      }
+    ],
+    "selected": [
+      {
+        "name": "a8w4_gateup_decode_swiglu",
+        "ts_ns": 5235570268780428,
+        "dur_ns": 13119,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 20
+      },
+      {
+        "name": "a8w4_down_decode_mixed_tp",
+        "ts_ns": 5235570268793548,
+        "dur_ns": 11239,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 20
+      }
+    ],
+    "area_ns": 24359,
+    "rows": [
+      {
+        "id": 19,
+        "name": "a8w4_gateup_decode_swiglu",
+        "ts": "5235570268780428",
+        "dur": "13119",
+        "track_id": 4
+      },
+      {
+        "id": 20,
+        "name": "a8w4_down_decode_mixed_tp",
+        "ts": "5235570268793548",
+        "dur": "11239",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [],
+    "slice_count": 28,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5235570268760428",
+      "end": "5235570268860428"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "decode-after.png",
+    "screenshot_sha256": "8ffdeb4ce81dc4544dcf8160e45d80b70cea8e45e5d4adb161b3393a3bdb7289",
+    "service_worker_modal_closed": false
+  },
+  {
+    "phase": "prefill",
+    "side": "before",
+    "evidence_scope": "Layer 20 checkpoint operator CUDA graph replay",
+    "phase_note": "Prefill-sized Gemm batch",
+    "source": "m2048-original_fp8_ptpc-rank0.trace.json.gz",
+    "source_sha256": "57e1bee40b3dd8f3b08f038e5984dd7d00ce990d970f0587e748a8fd576da0b2",
+    "replay_index": 2,
+    "replay_count": 4,
+    "arm": "original_fp8_ptpc",
+    "rank": 0,
+    "tokens": 2048,
+    "hidden": 5120,
+    "inter_per_rank": 576,
+    "experts": 385,
+    "topk": 7,
+    "window_start_ns": "5235687073388852",
+    "window_end_ns": "5235687076588852",
+    "area_events": [
+      {
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingClearWorkspaceKernel<aiter::MoeSortingClearWorkspaceProblem<false, 1024, 1> >, aiter::MoeSortingClearWorkspaceKernel<aiter::MoeSortingClearWorkspaceProblem<false, 1024, 1> >::Kargs>(aiter::MoeSortingClearWorkspaceKernel<aiter::MoeSortingClearWorkspaceProblem<false, 1024, 1> >::Kargs)",
+        "ts_ns": 5235687073888852,
+        "dur_ns": 5079,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingMultiPhaseKernel_P0_v1<aiter::MoeSortingProblemMp<int, float, unsigned char, 4, false, false, true> >, aiter::MoeSortingMultiPhaseKernel_P0_v1<aiter::MoeSortingProblemMp<int, float, unsigned char, 4, false, false, true> >::Kargs>(aiter::MoeSortingMultiPhaseKernel_P0_v1<aiter::MoeSortingProblemMp<int, float, unsigned char, 4, false, false, true> >::Kargs)",
+        "ts_ns": 5235687073893932,
+        "dur_ns": 4759,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingMultiPhaseKernel_P1<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >, aiter::MoeSortingMultiPhaseKernel_P1<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs>(aiter::MoeSortingMultiPhaseKernel_P1<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs)",
+        "ts_ns": 5235687073898692,
+        "dur_ns": 4399,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingMultiPhaseKernel_P23<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >, aiter::MoeSortingMultiPhaseKernel_P23<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs>(aiter::MoeSortingMultiPhaseKernel_P23<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs)",
+        "ts_ns": 5235687073903092,
+        "dur_ns": 13399,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5235687073916492,
+        "dur_ns": 13759,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "moe_2stage_gateup_prefill_1x4_0",
+        "ts_ns": 5235687073930252,
+        "dur_ns": 898082,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts_ns": 5235687074828335,
+        "dur_ns": 33759,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "moe_2stage_down_prefill_1x4_0",
+        "ts_ns": 5235687074862095,
+        "dur_ns": 634601,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "sorted_sum_kernel_0",
+        "ts_ns": 5235687075496697,
+        "dur_ns": 50920,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts_ns": 5235687075547618,
+        "dur_ns": 303960,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      }
+    ],
+    "selected": [
+      {
+        "name": "moe_2stage_gateup_prefill_1x4_0",
+        "ts_ns": 5235687073930252,
+        "dur_ns": 898082,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "moe_2stage_down_prefill_1x4_0",
+        "ts_ns": 5235687074862095,
+        "dur_ns": 634601,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts_ns": 5235687075547618,
+        "dur_ns": 303960,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      }
+    ],
+    "area_ns": 1962726,
+    "rows": [
+      {
+        "id": 28,
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingClearWorkspaceKernel<aiter::MoeSortingClearWorkspaceProblem<false, 1024, 1> >, aiter::MoeSortingClearWorkspaceKernel<aiter::MoeSortingClearWorkspaceProblem<false, 1024, 1> >::Kargs>(aiter::MoeSortingClearWorkspaceKernel<aiter::MoeSortingClearWorkspaceProblem<false, 1024, 1> >::Kargs)",
+        "ts": "5235687073888852",
+        "dur": "5079",
+        "track_id": 4
+      },
+      {
+        "id": 29,
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingMultiPhaseKernel_P0_v1<aiter::MoeSortingProblemMp<int, float, unsigned char, 4, false, false, true> >, aiter::MoeSortingMultiPhaseKernel_P0_v1<aiter::MoeSortingProblemMp<int, float, unsigned char, 4, false, false, true> >::Kargs>(aiter::MoeSortingMultiPhaseKernel_P0_v1<aiter::MoeSortingProblemMp<int, float, unsigned char, 4, false, false, true> >::Kargs)",
+        "ts": "5235687073893932",
+        "dur": "4759",
+        "track_id": 4
+      },
+      {
+        "id": 30,
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingMultiPhaseKernel_P1<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >, aiter::MoeSortingMultiPhaseKernel_P1<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs>(aiter::MoeSortingMultiPhaseKernel_P1<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs)",
+        "ts": "5235687073898692",
+        "dur": "4399",
+        "track_id": 4
+      },
+      {
+        "id": 31,
+        "name": "void aiter::opus_moe_sorting_entry<aiter::MoeSortingMultiPhaseKernel_P23<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >, aiter::MoeSortingMultiPhaseKernel_P23<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs>(aiter::MoeSortingMultiPhaseKernel_P23<aiter::MoeSortingProblemMp<int, float, unsigned char, 16, false, false, true> >::Kargs)",
+        "ts": "5235687073903092",
+        "dur": "13399",
+        "track_id": 4
+      },
+      {
+        "id": 32,
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii",
+        "ts": "5235687073916492",
+        "dur": "13759",
+        "track_id": 4
+      },
+      {
+        "id": 33,
+        "name": "moe_2stage_gateup_prefill_1x4_0",
+        "ts": "5235687073930252",
+        "dur": "898082",
+        "track_id": 4
+      },
+      {
+        "id": 34,
+        "name": "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li8EEEvPT0_PfPT_PKfiPKii",
+        "ts": "5235687074828335",
+        "dur": "33759",
+        "track_id": 4
+      },
+      {
+        "id": 35,
+        "name": "moe_2stage_down_prefill_1x4_0",
+        "ts": "5235687074862095",
+        "dur": "634601",
+        "track_id": 4
+      },
+      {
+        "id": 36,
+        "name": "sorted_sum_kernel_0",
+        "ts": "5235687075496697",
+        "dur": "50920",
+        "track_id": 4
+      },
+      {
+        "id": 37,
+        "name": "void aiter::cross_device_reduce_2stage<std::bfloat16_t, 4, false, false, false>(aiter::RankData*, aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, std::bfloat16_t const*)",
+        "ts": "5235687075547618",
+        "dur": "303960",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [],
+    "slice_count": 60,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5235687073388852",
+      "end": "5235687076588852"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-before.png",
+    "screenshot_sha256": "33af01a66042616bb1e612bd88efd009583e889a785ce1717f7086e68b32b6e1",
+    "service_worker_modal_closed": false
+  },
+  {
+    "phase": "prefill",
+    "side": "after",
+    "evidence_scope": "Layer 20 checkpoint operator CUDA graph replay",
+    "phase_note": "Prefill-sized Gemm batch",
+    "source": "m2048-mega_moe_roofline_m2-rank0.trace.json.gz",
+    "source_sha256": "b07be3305f65759a756b6866f603b76a1b60bb0900c626968b0a932b81f73b7b",
+    "replay_index": 2,
+    "replay_count": 4,
+    "arm": "mega_moe_roofline_m2",
+    "rank": 0,
+    "tokens": 2048,
+    "hidden": 5120,
+    "inter_per_rank": 576,
+    "experts": 385,
+    "topk": 7,
+    "window_start_ns": "5235635035818469",
+    "window_end_ns": "5235635039018469",
+    "area_events": [
+      {
+        "name": "a8w4_stream_prep_0",
+        "ts_ns": 5235635036318469,
+        "dur_ns": 16999,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "kernel_gemm_0",
+        "ts_ns": 5235635036335469,
+        "dur_ns": 58760,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "a8w4_shared_mid_swiglu",
+        "ts_ns": 5235635036394230,
+        "dur_ns": 7079,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "a8w4_shared_down_0",
+        "ts_ns": 5235635036401310,
+        "dur_ns": 34399,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "a8w4_gateup_prefill_swiglu",
+        "ts_ns": 5235635036435710,
+        "dur_ns": 619241,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "row_quant_fp8_0",
+        "ts_ns": 5235635037054952,
+        "dur_ns": 12879,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "a8w4_down_prefill_tp",
+        "ts_ns": 5235635037067832,
+        "dur_ns": 549201,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "a8w4_tp_reduce_0",
+        "ts_ns": 5235635037617034,
+        "dur_ns": 13759,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      }
+    ],
+    "selected": [
+      {
+        "name": "a8w4_gateup_prefill_swiglu",
+        "ts_ns": 5235635036435710,
+        "dur_ns": 619241,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "a8w4_down_prefill_tp",
+        "ts_ns": 5235635037067832,
+        "dur_ns": 549201,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      },
+      {
+        "name": "a8w4_tp_reduce_0",
+        "ts_ns": 5235635037617034,
+        "dur_ns": 13759,
+        "pid": 2,
+        "tid": 0,
+        "correlation": 5
+      }
+    ],
+    "area_ns": 1312324,
+    "rows": [
+      {
+        "id": 26,
+        "name": "a8w4_stream_prep_0",
+        "ts": "5235635036318469",
+        "dur": "16999",
+        "track_id": 4
+      },
+      {
+        "id": 27,
+        "name": "kernel_gemm_0",
+        "ts": "5235635036335469",
+        "dur": "58760",
+        "track_id": 4
+      },
+      {
+        "id": 28,
+        "name": "a8w4_shared_mid_swiglu",
+        "ts": "5235635036394230",
+        "dur": "7079",
+        "track_id": 4
+      },
+      {
+        "id": 29,
+        "name": "a8w4_shared_down_0",
+        "ts": "5235635036401310",
+        "dur": "34399",
+        "track_id": 4
+      },
+      {
+        "id": 30,
+        "name": "a8w4_gateup_prefill_swiglu",
+        "ts": "5235635036435710",
+        "dur": "619241",
+        "track_id": 4
+      },
+      {
+        "id": 31,
+        "name": "row_quant_fp8_0",
+        "ts": "5235635037054952",
+        "dur": "12879",
+        "track_id": 4
+      },
+      {
+        "id": 32,
+        "name": "a8w4_down_prefill_tp",
+        "ts": "5235635037067832",
+        "dur": "549201",
+        "track_id": 4
+      },
+      {
+        "id": 33,
+        "name": "a8w4_tp_reduce_0",
+        "ts": "5235635037617034",
+        "dur": "13759",
+        "track_id": 4
+      }
+    ],
+    "track_uri": "/slice_4",
+    "import_errors": [],
+    "slice_count": 52,
+    "native_position_verified": true,
+    "native_navigation_window": {
+      "start": "5235635035818469",
+      "end": "5235635039018469"
+    },
+    "native_area": true,
+    "native_slices": true,
+    "screenshot": "prefill-after.png",
+    "screenshot_sha256": "e3a3997a100c25511dc41c5eded19554389f61fa6646787ca510d26b984a145a",
+    "service_worker_modal_closed": false
+  }
+]

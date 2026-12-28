@@ -1,0 +1,38 @@
+{
+  "isolated_operator": {
+    "site": "node52",
+    "physical_gpu": 4,
+    "start_utc": "2026-11-27T02:10:37.309621+00:00",
+    "end_utc": "2026-11-27T02:11:24.877724+00:00",
+    "ptl_before": {
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "ptl_after": {
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "ownership_samples": 44,
+    "foreign_process_samples": 0,
+    "measurement_file": "../microbench.json",
+    "measurement_sha256": "8ae2248fed81eefac16b8e93146c1e318a66657cc3a04db7fd2aabf996790cb0"
+  },
+  "adapter_validation": {
+    "site": "node52",
+    "physical_gpu": 1,
+    "start_utc": "2026-11-27T02:21:51.148804+00:00",
+    "end_utc": "2026-11-27T02:22:24.964899+00:00",
+    "ptl_before": {
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "ptl_after": {
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "ownership_samples": 33,
+    "foreign_process_samples": 0,
+    "measurement_file": "../adapter-validation.json",
+    "measurement_sha256": "d35d09fc0812aa3609771a1c1a9f90cc730b2ae867cb2a57d3b4fd067f4b5e34"
+  }
+}

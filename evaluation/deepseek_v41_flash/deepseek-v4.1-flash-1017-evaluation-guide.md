@@ -6,7 +6,7 @@
 
 [FP4PTPC][model] · MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/pr-main-20261224.md#stable-starts) | [Latest](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md) |
+| Metric | [S0](operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](operator-reports/serving/pr-main-20261224.md#stable-starts) | [Latest](operator-reports/serving/integrated-20261224.md) |
 |---|---:|---:|---:|
 | Output<br>tok/s | 126.67 | 138.70 | **200.55** |
 | TTFT ms | 613.67 | 581.52 | **398.80** |
@@ -22,13 +22,13 @@
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](operator-reports/serving/README.md#original-atom-and-latest-build)
 
-[Reproduce the combined build](#tracked-repositories) · [Run the client](#32-run-the-c1-client) · [Operator walkthrough](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Validation](#validation) · [Dashboard data](dashboard.json)
+[Reproduce the combined build](#tracked-repositories) · [Run the client](#32-run-the-c1-client) · [Report home](operator-reports/README.md) · [Operator walkthrough](operator-reports/operators/README.md) · [Validation](#validation) · [Dashboard data](dashboard.json)
 
 ## What the optimizations change
 
-The [S0–S8 operator studies](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md#attention-follow-up-100k-serving) cover the move from online FP8 experts to mixed experts, TP4 sharding, sparse attention and grouped projections. The integration builds on those paths.
+The [S0–S8 operator studies](operator-reports/README.md#attention-follow-up-100k-serving) cover the move from online FP8 experts to mixed experts, TP4 sharding, sparse attention and grouped projections. The integration builds on those paths.
 
 **Prefill.** The TP4 Indexer splits eligible query rows across ranks. Contiguous window addressing reduces KV lookup work, and grouped BF16 `wo_a` handles large tiles. [Prefill Indexer](reports/indexer/prefill-tp4.md) · [KV window](reports/sparse-attention/prefill-window.md) · [Grouped output](reports/output-projection/prefill-woa.md)
 
@@ -41,17 +41,17 @@ The two projection kernels reduce the cost of entering and leaving attention. Th
 | Part of the forward pass | What changed | GPU work before → after |
 |---|---|---:|
 | Attention input | [Pack mHC weights](./reports/input-projection/decode-mhc-four-wave.md#packed-attention-mhc) and reuse the packed values during decode | 512.223 → 472.289 µs (−7.80%) |
-| QKV projection | [Project one FP8 row](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md) with a dedicated `wqkv_a` kernel | 314.603 → 250.123 µs (−20.50%) |
+| QKV projection | [Project one FP8 row](operator-reports/operators/input-projection/wqkv-a-mi308x.md) with a dedicated `wqkv_a` kernel | 314.603 → 250.123 µs (−20.50%) |
 | Query and KV window | [Prefetch `wq_b` tiles](./reports/input-projection/decode-wqb-rope-kv.md#qkv-prefetch) while the fused query kernel finishes normalization | 349.501 → 273.162 µs (−21.84%) |
 | Sparse Indexer | [Reuse candidate blocks](./reports/indexer/decode-ballot.md#reuse-candidate-blocks) for the final K512 selection | 55.622 → 48.776 µs (−12.31%) |
-| Attention output | [Reduce and quantize inside `wo_b`](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md) so the projection no longer needs a separate combine launch | 641.048 → 481.120 µs (−24.95%) |
+| Attention output | [Reduce and quantize inside `wo_b`](operator-reports/operators/output-projection/wo-ab-mi308x.md) so the projection no longer needs a separate combine launch | 641.048 → 481.120 µs (−24.95%) |
 | Mixed experts | [Share the FP8 activation](./reports/fused-moe/mixed-a8w4-tp4.md#reuse-the-fp8-activation) between FFN mHC and GateUp | 34.202 → 33.001 µs (−3.51%) |
 
-The two projection rows come from a [rank 0 profile](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261223/modules.csv) across 40 layers. The other four use [isolated replays](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261224/operators/screening.csv). Attention mHC and Q/KV cover 40 layers. The Indexer covers one layer 20 call. The expert row covers layer 20 from FFN mHC through Down and TP reduction. These scopes overlap, so use the serving measurements for the combined gain.
+The two projection rows come from a [rank 0 profile](operator-reports/evidence/integrated-20261223/modules.csv) across 40 layers. The other four use [isolated replays](operator-reports/evidence/integrated-20261224/operators/screening.csv). Attention mHC and Q/KV cover 40 layers. The Indexer covers one layer 20 call. The expert row covers layer 20 from FFN mHC through Down and TP reduction. These scopes overlap, so use the serving measurements for the combined gain.
 
 [Isolated replays][dec24-integrated] · [Attention mHC][dec24-mhc-check] · [Q/KV prefetch][dec24-qkv-check] · [FFN and MoE][dec24-moe-check] · [Indexer][dec24-indexer-check]
 
-[Full operator index](reports/README.md) · [GPU profiles](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#module-timings) · [Implementation by module](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#implementation-by-module)
+[Full operator index](reports/README.md) · [GPU profiles](operator-reports/operators/README.md#module-timings) · [Implementation by module](operator-reports/operators/README.md#implementation-by-module)
 
 <a name="weekly-performance"></a>
 
@@ -59,11 +59,11 @@ The two projection rows come from a [rank 0 profile](https://github.com/TianHao6
 
 | Comparison | Baseline → optimized | What it measures |
 |---|---:|---|
-| [Mixed experts and fused TP reduction](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | S0 → S1 keeps routed weights in MXFP4 and combines the Down projection with TP reduction |
+| [Mixed experts and fused TP reduction](operator-reports/operators/fused-moe/fused-a8w4-moe-tp4.md#end-to-end-serving) | 126.67 → **134.85 tok/s** (+6.46%) | S0 → S1 keeps routed weights in MXFP4 and combines the Down projection with TP reduction |
 | [Three to five Q/KV operations](./reports/serving/integrated-20261218/README.md) | 158.77 → **163.56 tok/s** (+3.02%) | Fold Q/KV RMSNorm and FP8 query quantization into the kernel that projects Q, applies RoPE and writes KV |
 | [Input and output projections](./reports/serving/integrated-20261223/README.md) | 187.91 → **197.66 tok/s** (+5.19%) | Dedicated `wqkv_a` and fused `wo_b` with the five-operation Q/KV kernel present in both builds |
-| [Q/KV prefetch only](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md#benchmarking-and-profiling) | 193.59 → **194.96 tok/s** (+0.71%) | Start the weight reads inside the existing fused kernel |
-| [Prefetch, packed mHC, FP8 reuse and K512](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md) | 193.59 → **200.55 tok/s** (+3.60%) | Reuse packed attention weights, the GateUp input and Indexer candidates alongside Q/KV prefetch |
+| [Q/KV prefetch only](operator-reports/serving/integrated-20261224.md#benchmarking-and-profiling) | 193.59 → **194.96 tok/s** (+0.71%) | Start the weight reads inside the existing fused kernel |
+| [Prefetch, packed mHC, FP8 reuse and K512](operator-reports/serving/integrated-20261224.md) | 193.59 → **200.55 tok/s** (+3.60%) | Reuse packed attention weights, the GateUp input and Indexer candidates alongside Q/KV prefetch |
 
 Read each row against its own control. Other changes between builds include sparse attention, the Indexer, Engram and routing. The projection build is the control for the last two rows. It measured 197.66 tok/s on GPUs 0–3 and 193.59 tok/s on GPUs 2–5. The combined gain includes prefetch. The percentages do not add up to the full-stack gain.
 
@@ -125,7 +125,7 @@ Each PR ran alone with online PTPC FP8 experts on MI308X TP4, C1. The combined b
 
 For each metric, compare one stable start per PR with the mean of two stable main starts. Each start contained eight timed requests. Four other PR starts missed the stability limits. Including those starts puts all three PRs below main in pooled throughput. [Later switch A/B validation](#individual-pr-validation) uses each PR revision as its own control.
 
-[Full comparison](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/pr-main-20261224.md) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Summary JSON](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/summary.json) · [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) · [72 requests](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/requests.csv) · [PTL samples](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/ptl.csv)
+[Full comparison](operator-reports/serving/pr-main-20261224.md) · [Excel](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/pr-comparison.xlsx) · [Summary JSON](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/summary.json) · [All nine starts](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/runs.csv) · [72 requests](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/requests.csv) · [PTL samples](https://github.com/TianHao65/ATOM/blob/2039bba587f9c3a3662a1593b9cf879e008ddab4/evidence/pr-main-20261224/ptl.csv)
 
 The #4385 retest at `6d38a453` used four starts in off/on/on/off order. One enabled start met the stability limits at 141.50 tokens/s, 581.17 ms TTFT, 6.670 ms TPOT and 10.579 s E2E. Both disabled starts and the other enabled start had multi-second stream gaps. The [merge-head retest](https://github.com/TianHao65/ATOM/blob/ac0835220f6f4dd646bb339f8ec7293a3c7c963a/4385/review-e00fbfd3/README.md) at `e00fbfd3` separately measured 138.24 → 142.79 tok/s (+3.29%) with the switch off and on. [Four-start results][pr4385-serving]
 
@@ -158,12 +158,12 @@ The 1K–512K input sweep at C1 and the C1–128 concurrency sweep at 1K input e
 
 | Target | ATOM | AITER | What to run |
 |---|---|---|---|
-| Combined integration | `ca1512a` | `620b037` | Apply the [verified patches](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261224/patches), check both trees and run the combined launcher below |
+| Combined integration | `ca1512a` | `620b037` | Apply the [verified patches](operator-reports/evidence/integrated-20261224/patches), check both trees and run the combined launcher below |
 | Integration control | `274a5ee` | `49a234a` | Use the projection code with the same profiling configuration as the combined build |
 | Projection comparison | `9a33bc0` → `274a5ee` | `49a234a` | Use the separate projection commands on fresh servers |
-| Upstream control | `918343dc` | `130008b1` | [Official main setup with online PTPC FP8 experts](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/pr-main-20261224.md#data) |
+| Upstream control | `918343dc` | `130008b1` | [Official main setup with online PTPC FP8 experts](operator-reports/serving/pr-main-20261224.md#data) |
 
-Both working repositories track `dsv41-flash-mi308x-opt`. The branches carry documentation and may advance beyond the measured revisions. Start from the pinned projection commits below. [Source manifest](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261224/manifest.json) · [Full reproduction notes][dec24-reproduce]
+Both working repositories track `dsv41-flash-mi308x-opt`. The branches carry documentation and may advance beyond the measured revisions. Start from the pinned projection commits below. [Source manifest](operator-reports/evidence/integrated-20261224/manifest.json) · [Full reproduction notes][dec24-reproduce]
 
 | Repository | Tracking branch | Projection base commit |
 |---|---|---|
@@ -199,7 +199,7 @@ docker pull "$IMAGE"
 
 ### Check out the integrated branches
 
-Run the following from a fresh working directory. Use separate clones for the patched ATOM and AITER trees so the launcher can read Git metadata from each mounted repository.
+The ATOM checkout includes the [operator reports and benchmark evidence](operator-reports/README.md). Run the following from a fresh working directory. Use separate clones for the patched ATOM and AITER trees so the launcher can read Git metadata from each mounted repository.
 
 ```bash
 BRANCH=dsv41-flash-mi308x-opt
@@ -217,13 +217,7 @@ git clone \
 git -C aiter cat-file -e 49a234a9e08ca58f2ec0362d59ada9224bc13f5c^{commit}
 
 git -C aiter checkout --detach 49a234a9e08ca58f2ec0362d59ada9224bc13f5c
-git clone \
-  --single-branch \
-  --branch dsv41-gfx942-ballot-topk-report \
-  https://github.com/TianHao65/ATOM.git atom-evidence
-
-git -C atom-evidence checkout --detach 8c3d426973228f145e2866f2e26ec6b7f2d8b1bf
-EVIDENCE="$PWD/atom-evidence/evidence/integrated-20261224"
+EVIDENCE="$PWD/ATOM/evaluation/deepseek_v41_flash/operator-reports/evidence/integrated-20261224"
 (cd "$EVIDENCE" && sha256sum -c SHA256SUMS)
 
 git clone --no-hardlinks --no-checkout ATOM atom-combined
@@ -509,13 +503,13 @@ For the **projection comparison**, run four independent starts in reference, can
 
 ## 4. Profiling and analysis
 
-**Combined path.** [Four-rank timings][dec24-module-timings] show a reduction in forward span from 4,793–4,798 to 4,565–4,570 µs per decode step across rank medians. The combined path uses 690 launches per step, down from 691. [Operator breakdown](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#combined-build) · [Dispatch][dec24-gsm-dispatch]
+**Combined path.** [Four-rank timings][dec24-module-timings] show a reduction in forward span from 4,793–4,798 to 4,565–4,570 µs per decode step across rank medians. The combined path uses 690 launches per step, down from 691. [Operator breakdown](operator-reports/operators/README.md#combined-build) · [Dispatch][dec24-gsm-dispatch]
 
 **Projection pair.** The following traces isolate `wqkv_a` and `wo_b` on the same five-operation Q/KV path.
 
-[Prefill control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill) · [Input Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md#perfetto) · [Per-layer CSV](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261223/layers.csv)
+[Prefill control](operator-reports/serving/README.md#prefill) · [Input Perfetto](operator-reports/operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](operator-reports/operators/output-projection/wo-ab-mi308x.md#perfetto) · [Per-layer CSV](operator-reports/evidence/integrated-20261223/layers.csv)
 
-[Layer 10](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#layer-10) shows the repeated 16 → 15 launch sequence. The ordered input projection replaces a GEMM one for one. The output path retains the packed `wo_a` GEMV, then combines the partial reduction and FP8 quantization with `wo_b`. The TP4 sum follows. Layers with additional Indexer or Engram work also save one launch.
+[Layer 10](operator-reports/operators/README.md#layer-10) shows the repeated 16 → 15 launch sequence. The ordered input projection replaces a GEMM one for one. The output path retains the packed `wo_a` GEMV, then combines the partial reduction and FP8 quantization with `wo_b`. The TP4 sum follows. Layers with additional Indexer or Engram work also save one launch.
 
 [Projection kernel measurements](reports/serving/integrated-20261223/kernels.json) cover separate profiling runs. The 100K request generated 24 tokens for profiling. Every rank recorded 23 decode steps, with 40 calls per step to each new kernel. The forward span fell from 4,990–4,996 µs to 4,760–4,765 µs across rank medians. The serving measurements used the full 1,500-token output with profiling disabled.
 
@@ -597,7 +591,7 @@ All four MI308X GPUs reported PTL `Enabled / VECTOR,F8` throughout scoring. A se
 
 #### Individual PR validation
 
-Each full GSM8K pair ran with the relevant switch off and on at the same PR revision, using the same MI308X TP4 setup and verified PTL `Enabled / VECTOR,F8`. The earlier serving comparison against `918343dc` has its own [validation scope](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/pr-main-20261224.md#validation). GSM8K against that main revision is pending.
+Each full GSM8K pair ran with the relevant switch off and on at the same PR revision, using the same MI308X TP4 setup and verified PTL `Enabled / VECTOR,F8`. The earlier serving comparison against `918343dc` has its own [validation scope](operator-reports/serving/pr-main-20261224.md#validation). GSM8K against that main revision is pending.
 
 | PR and ATOM revision | Strict match, off → on | Flexible extract, off → on | Exact generations |
 |---|---:|---:|---:|
@@ -772,7 +766,7 @@ Describe dispatch coverage and link numerical checks for any fallback shapes.
 </details>
 
 [aiter-sha]: https://github.com/TianHao65/aiter/commit/e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0
-[dec24-integrated]: https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md
+[dec24-integrated]: operator-reports/serving/integrated-20261224.md
 [dec24-gsm-dispatch]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/profiles/combined-dispatch.json
 [dec24-gsm-protocol]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/protocol.json
 [dec24-gsm-ptl]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/combined/ptl.jsonl.gz
@@ -787,7 +781,7 @@ Describe dispatch coverage and link numerical checks for any fallback shapes.
 [dec24-prefetch-questions]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/prefetch/per-question.csv.gz
 [dec24-prefetch-scores]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/gsm8k/prefetch/scores.json
 [dec24-qkv-check]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/operators/query02.json
-[dec24-reproduce]: https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md#reproduce-the-source-trees
+[dec24-reproduce]: operator-reports/serving/integrated-20261224.md#reproduce-the-source-trees
 [dec24-requests]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/requests.csv
 [dec24-runs]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/runs.csv
 [dec24-serving-ptl]: https://github.com/TianHao65/ATOM/blob/8c3d426973228f145e2866f2e26ec6b7f2d8b1bf/evidence/integrated-20261224/serving-ptl.jsonl.gz
@@ -808,7 +802,7 @@ Describe dispatch coverage and link numerical checks for any fallback shapes.
 [csa-run]: https://github.com/TianHao65/ATOM/blob/f44a67d075faa2d2f51b1c791d9e619757b2feb3/serving/ete.json
 [csa-sha]: https://github.com/TianHao65/ATOM/commit/b27a7fecfd66385605bbfbb6e0b9bb2ca1b511b8
 [dataset]: https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866/main
-[history]: https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md
+[history]: operator-reports/README.md
 [model]: https://huggingface.co/ginsongsong/DeepSeek-V4.1-Flash-1017-FP4PTPC/tree/97cc9b32c970864edce0f3fc186d3042b04e3a36
 [parent]: https://github.com/ROCm/ATOM/commit/9a59c3c087bd62af576b2edef3be3667b70f88ca
 [patch]: https://github.com/TianHao65/ATOM/blob/f44a67d075faa2d2f51b1c791d9e619757b2feb3/validation/aiter-e62e1a7e-csa.patch

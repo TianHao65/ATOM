@@ -1,0 +1,112 @@
+diff --git a/atom/model_engine/model_runner.py b/atom/model_engine/model_runner.py
+index 7b6f1c2..50633c5 100644
+--- a/atom/model_engine/model_runner.py
++++ b/atom/model_engine/model_runner.py
+@@ -1109,9 +1109,17 @@ class ModelRunner:
+     def _maybe_warmup(self):
+         """Run model warmup. Override point: the rapidserve decode process
+         skips warmup since it imports weights/kvcache from prefill later."""
++        self._check_mega_m2_startup("before_model_warmup", prepare=True)
+         self.warmup_model()
++        self._check_mega_m2_startup("model_warmup")
+         logger.info(f"Model warmup done: {self.config.model}")
+
++    def _check_mega_m2_startup(self, stage, *, prepare=False):
++        if envs.ATOM_DSV41_LUOCHENG_MOE == "mega_tp_m2":
++            from atom.model_ops.fused_moe.dsv41_mega_tp_m2 import m2_startup_check
++
++            m2_startup_check(self.model, stage, prepare=prepare)
++
+     def _kv_budget_extra_reserve(self, total_bytes: int) -> int:
+         """Extra GPU bytes to hold back from the KV cache budget beyond the
+         base overhead. Base runner reserves nothing; override point for
+@@ -4515,6 +4523,7 @@ class ModelRunner:
+                     )
+                     outputs[:running_tokens] = model_output
+                     self._head_output(outputs[:running_tokens], logits_in_graph)
++                    self._check_mega_m2_startup(f"decode_eager_m{running_tokens}")
+
+                     if tr_hybrid:
+                         # TR_HYBRID: no manual whole-forward graph. The model's
+@@ -4549,6 +4558,7 @@ class ModelRunner:
+                             full_forward, key=request_bucket(bs, max_q_len)
+                         )
+                     torch.cuda.synchronize()
++                    self._check_mega_m2_startup(f"decode_record_m{running_tokens}")
+                     # After the sync: the warmup forward's kernels must have
+                     # completed before the window closes, or they spill into the
+                     # next bs's file.
+@@ -4672,6 +4682,7 @@ class ModelRunner:
+                     ),
+                     mode,
+                 )
++                self._check_mega_m2_startup(f"prefill_token_{mode}_m{running_tokens}")
+             torch.cuda.synchronize()
+         if sizes and self.rank == 0:
+             logger.info(
+@@ -4698,6 +4709,7 @@ class ModelRunner:
+                     # Every rank records the same synthetic step.
+                     self.running_tokens_per_dp_rank.fill(context.scheduled_tokens)
+                     self._run_capture_prefill(attn_metadata, context, mode)
++                    self._check_mega_m2_startup(f"prefill_req_{mode}_bs{running_bs}")
+             torch.cuda.synchronize()
+         if sizes and self.rank == 0:
+             logger.info("Prefill request graphs recorded for running_bs %s", sizes)
+diff --git a/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+index 1e36139..ebd0637 100644
+--- a/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
++++ b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+@@ -1,9 +1,11 @@
+ # SPDX-License-Identifier: MIT
+ """Prepare the DeepSeek-V4.1 checkpoint shard for the experimental Mega MoE."""
+
++import logging
+ import os
+
+ import torch
++import torch.distributed as dist
+ from aiter.dist.parallel_state import get_tp_group
+ from aiter.ops.shuffle import shuffle_weight
+ from aiter.utility.fp4_utils import e8m0_shuffle
+@@ -48,13 +50,38 @@ def prepare_m2(layer, routed_experts, shared):
+     )
+
+
+-def close_m2_layers(model):
+-    """Close the symmetric workspace and report watchdog failures on this rank."""
+-    layers = [
++def m2_layers(model):
++    return [
+         (name, module.mega_tp_m2)
+         for name, module in model.named_modules()
+         if hasattr(module, "mega_tp_m2")
+     ]
++
++
++def m2_startup_check(model, stage, *, prepare=False):
++    layers = m2_layers(model)
++    if not layers:
++        return
++    group = get_tp_group()
++    torch.cuda.synchronize()
++    if prepare:
++        dist.barrier(group=group.cpu_group)
++        # Decode M1 and the 128-row bounded-replay tail for one request.
++        # The implementation's AR prepare API takes ceil(M / TP).
++        layers[0][1].prepare((1, 32))
++    flags = torch.cat([backend.error_flag() for _, backend in layers]).tolist()
++    local = {name: bits for (name, _), bits in zip(layers, flags) if bits}
++    peers = [None] * group.world_size
++    dist.all_gather_object(peers, local, group=group.cpu_group)
++    if any(peers):
++        raise RuntimeError(f"Mega MoE TP M2 watchdog at {stage}: {peers}")
++    if group.rank_in_group == 0:
++        logging.getLogger("atom").info("Mega MoE TP M2 startup %s: all watchdogs clear", stage)
++
++
++def close_m2_layers(model):
++    """Close the symmetric workspace and report watchdog failures on this rank."""
++    layers = m2_layers(model)
+     if not layers:
+         return
+     flags = torch.cat([backend.error_flag() for _, backend in layers]).tolist()

@@ -1,0 +1,1712 @@
+{
+  "arms": {
+    "baseline": {
+      "run": "control/candidate/attempt-01",
+      "historical_reference": false,
+      "timed_window_utc": {
+        "start": "2026-12-02T02:35:11.720303+00:00",
+        "end": "2026-12-02T02:36:33.970784+00:00"
+      },
+      "flydsl": "0.5.3",
+      "dependencies": {
+        "m2_commit": "cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb",
+        "flydsl_wheel_sha256": "f728139772e82b69a08ee291bb751fb3abea741e07045d246aeb462dd1571104",
+        "runtime_loader_sha256": "af08f88006acb47d78d9afb7c04f31360c8924a1430559353e36a2fe0bf37c8b",
+        "operator_libraries": {
+          "ATOM_DSV41_BALLOT_TOPK_LIB": {
+            "file": "libballot_topk_gfx942.so",
+            "sha256": "8ffe36042da91cdad68062b800facd364a825556f30aaea107d10ecd757f6694"
+          },
+          "ATOM_DSV41_HIP_SPARSE_ATTN_LIB": {
+            "file": "libsparse_attn_v4_gfx942.so",
+            "sha256": "a0ef196c7d6655629d3c0105bb1b6224ac473352097bf2e3b3f9dbcbd8400273"
+          }
+        }
+      },
+      "source_files_sha256": {
+        "atom/model_engine/model_runner.py": "233148280df4193015bc47a901d41651e9b338d6d2bf73036bb6bc33e5aa79e0",
+        "atom/model_ops/deepseek_v41/ballot_topk.py": "235bb4343e46f0bf7f61376cb2e8548e43a082281d20f7ad167e22ad25010e7b",
+        "atom/model_ops/deepseek_v41/hip_sparse_attention.py": "38539386b64f199382269a056c90842fbb833b1fae700825871da687386b2016",
+        "atom/model_ops/deepseek_v41/paged_scoring.py": "4d9090d9fd3bd1e5eaecf776dd763e07ed9f68d7dc79aca15e0b9ca5dcb3c780",
+        "atom/model_ops/fused_moe/dsv41_mega_tp_m2.py": "0240d4680c3a346d860c240d2606e6219fa6d3c41f6cbba26f2a039189c0a4ba",
+        "atom/model_ops/fused_moe/mxfp8_shared_into_mxfp4.py": "6e613654bea03a354e14342e18b9604e91fcd2671f863e77f31aa3627d0475e9",
+        "atom/model_ops/indexer/score.py": "374563832970488502687463f47fe1a2ababb12c0654fb83401cc8051fe89449",
+        "atom/model_ops/linear.py": "41a5cb471db09cecac402507a473f869aa591f6e67ecaca11b59aa3d4d8a057c",
+        "atom/model_ops/moe.py": "332a50f73695940cfcd6fae7e91eac2d4d389e9b4178cceb41a0a16d3bce93cf",
+        "atom/model_ops/topK.py": "d390ffd8abfc30afd617af1562195a04acfa3211668d1da05b6395394c57b1c9",
+        "atom/models/deepseek_v41/attention.py": "a028de781f53b22e5c7a48666431a624e442b6acc32824dde7121af7a012d82c",
+        "atom/quant_spec.py": "cae727ee357e4074f0fb4cdae75251827beea4a86539e0467900ba27eed974e4",
+        "atom/utils/envs.py": "7336a958ed1e58d05d8a6ee6cf52bb818c516b110418b5984a5d48122b5bfaaa"
+      },
+      "m2_prefill_rank_local": true,
+      "m2_loaded_rank_layer_instances": 160,
+      "output_tokens_per_s": 145.89580569477695,
+      "weight_loading_peak_GB_by_rank": {
+        "2": 80.2,
+        "3": 80.2,
+        "1": 80.2,
+        "0": 80.2
+      },
+      "ptl": {
+        "verified": true,
+        "selected_expected": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "immediate_prelaunch_readback": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "all_sample_count": 67,
+        "measured_window_sample_count": 44,
+        "profile_stage_sample_count": 7
+      },
+      "foreign_gpu_process_samples": 0,
+      "cleanup_verified": true
+    },
+    "candidate": {
+      "run": "combined-attention/candidate/attempt-01",
+      "historical_reference": false,
+      "timed_window_utc": {
+        "start": "2026-12-02T03:16:49.626733+00:00",
+        "end": "2026-12-02T03:18:08.947966+00:00"
+      },
+      "flydsl": "0.5.3",
+      "dependencies": {
+        "m2_commit": "cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb",
+        "flydsl_wheel_sha256": "f728139772e82b69a08ee291bb751fb3abea741e07045d246aeb462dd1571104",
+        "runtime_loader_sha256": "af08f88006acb47d78d9afb7c04f31360c8924a1430559353e36a2fe0bf37c8b",
+        "operator_libraries": {
+          "ATOM_DSV41_BALLOT_TOPK_LIB": {
+            "file": "libballot_topk_gfx942.so",
+            "sha256": "8ffe36042da91cdad68062b800facd364a825556f30aaea107d10ecd757f6694"
+          },
+          "ATOM_DSV41_HIP_SPARSE_ATTN_LIB": {
+            "file": "libsparse_attn_v4_gfx942.so",
+            "sha256": "a0ef196c7d6655629d3c0105bb1b6224ac473352097bf2e3b3f9dbcbd8400273"
+          }
+        }
+      },
+      "source_files_sha256": {
+        "atom/model_engine/model_runner.py": "233148280df4193015bc47a901d41651e9b338d6d2bf73036bb6bc33e5aa79e0",
+        "atom/model_ops/deepseek_v41/ballot_topk.py": "235bb4343e46f0bf7f61376cb2e8548e43a082281d20f7ad167e22ad25010e7b",
+        "atom/model_ops/deepseek_v41/hip_sparse_attention.py": "38539386b64f199382269a056c90842fbb833b1fae700825871da687386b2016",
+        "atom/model_ops/deepseek_v41/paged_scoring.py": "e85c352fab9b232c2971f3907fc461cef00c6f2d29ee74f565f2e3d6662b9958",
+        "atom/model_ops/deepseek_v41/woa_m1.py": "69b5ad79d706ce43f3f7f4e6fed5e0a2eda97d860c59f7d9d5bd425b3425ce71",
+        "atom/model_ops/fused_moe/dsv41_mega_tp_m2.py": "0240d4680c3a346d860c240d2606e6219fa6d3c41f6cbba26f2a039189c0a4ba",
+        "atom/model_ops/fused_moe/mxfp8_shared_into_mxfp4.py": "6e613654bea03a354e14342e18b9604e91fcd2671f863e77f31aa3627d0475e9",
+        "atom/model_ops/indexer/score.py": "374563832970488502687463f47fe1a2ababb12c0654fb83401cc8051fe89449",
+        "atom/model_ops/linear.py": "41a5cb471db09cecac402507a473f869aa591f6e67ecaca11b59aa3d4d8a057c",
+        "atom/model_ops/moe.py": "332a50f73695940cfcd6fae7e91eac2d4d389e9b4178cceb41a0a16d3bce93cf",
+        "atom/model_ops/topK.py": "d390ffd8abfc30afd617af1562195a04acfa3211668d1da05b6395394c57b1c9",
+        "atom/models/deepseek_v41/attention.py": "28538433a4b86ff8b099975dd8e8b874e79a35c1205c9c7a5436e8b9b92fc504",
+        "atom/quant_spec.py": "cae727ee357e4074f0fb4cdae75251827beea4a86539e0467900ba27eed974e4",
+        "atom/utils/envs.py": "7336a958ed1e58d05d8a6ee6cf52bb818c516b110418b5984a5d48122b5bfaaa"
+      },
+      "m2_prefill_rank_local": true,
+      "m2_loaded_rank_layer_instances": 160,
+      "output_tokens_per_s": 151.28358221139806,
+      "weight_loading_peak_GB_by_rank": {
+        "3": 80.2,
+        "1": 80.2,
+        "2": 80.2,
+        "0": 80.2
+      },
+      "ptl": {
+        "verified": true,
+        "selected_expected": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "immediate_prelaunch_readback": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "all_sample_count": 65,
+        "measured_window_sample_count": 42,
+        "profile_stage_sample_count": 7
+      },
+      "foreign_gpu_process_samples": 0,
+      "cleanup_verified": true
+    }
+  },
+  "workload": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "tensor_parallel_size": 4,
+    "concurrency": 1,
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "prefix_tokens": 90000,
+    "prefix_seed": 42,
+    "suffix_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "token_id_range": [
+      16,
+      120000
+    ],
+    "prefix_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+    "workload_reference": "packages/atom-v41-tp4-bench/client_con1.sh",
+    "warmup": {
+      "smoke_max_tokens": 512,
+      "reasoning_effort": 1,
+      "prefix_output_tokens": 1,
+      "target_shape_suffix_seed": 999,
+      "target_shape_output_tokens": 1500
+    },
+    "request_options": {
+      "ignore_eos": true,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "metrics": {
+      "ttft": "request start to first nonempty content or reasoning delta",
+      "tpot": "(end of SSE stream minus first nonempty delta) / (output tokens - 1)",
+      "e2e": "request start through SSE [DONE]",
+      "output_sha256": "UTF-8 JSON array of fully assembled content and reasoning strings"
+    }
+  },
+  "graphs": {
+    "token_graph_sizes": null,
+    "prefill_token_graph_buckets": [
+      256,
+      512,
+      1024,
+      2048,
+      3072
+    ],
+    "decode_graph_batch_sizes": [
+      1
+    ]
+  },
+  "source_changes": [
+    "atom/model_ops/deepseek_v41/paged_scoring.py",
+    "atom/model_ops/deepseek_v41/woa_m1.py",
+    "atom/models/deepseek_v41/attention.py"
+  ],
+  "full_window_metrics": {
+    "ttft_ms": {
+      "baseline_p50": 501.0343580506742,
+      "candidate_p50": 457.6316704042256,
+      "p50_reduction_percent": 8.662617033951772,
+      "baseline_mean": 502.93358077760786,
+      "candidate_mean": 459.26747436169535,
+      "paired_p50_reduction_ms": 43.858764693140984
+    },
+    "tpot_ms": {
+      "baseline_p50": 6.521008853142643,
+      "candidate_p50": 6.302924445886823,
+      "p50_reduction_percent": 3.344335396059445,
+      "baseline_mean": 6.520107534423277,
+      "candidate_mean": 6.305113389980598,
+      "paired_p50_reduction_ms": 0.2159620150600654
+    },
+    "e2e_ms": {
+      "baseline_p50": 10279.302307870239,
+      "candidate_p50": 9908.308458980173,
+      "p50_reduction_percent": 3.609134528576114,
+      "baseline_mean": 10276.5747748781,
+      "candidate_mean": 9910.63244594261,
+      "paired_p50_reduction_ms": 369.4573608227074
+    }
+  },
+  "request_pairs": [
+    {
+      "seed": 1000,
+      "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 517.3558704555035,
+        "tpot_ms": 6.5133813669217915,
+        "e2e_ms": 10280.914539471269,
+        "output_sha256": "1b12cf3baac3c4e000df9c214f499a1df549ab1cfefdf771d53d4817f88dd216",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 13.233533129096031
+      },
+      "candidate": {
+        "ttft_ms": 473.66237081587315,
+        "tpot_ms": 6.295484549094431,
+        "e2e_ms": 9910.593709908426,
+        "output_sha256": "6eeed61e94d2031e3e09dd3ba0b9ccda883647945ede05168c471b5b15b0148d",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 19.070927053689957
+      }
+    },
+    {
+      "seed": 1001,
+      "input_ids_sha256": "3199d009a3f5967484a65dbac46c3be1a91b949ab1b51b6ff3c21c1aff14efc2",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 496.9875207170844,
+        "tpot_ms": 6.520534861830372,
+        "e2e_ms": 10271.269278600812,
+        "output_sha256": "092094e1f3ade173d9ca436e14a90bc4282c3f7223bf587091c7f20a01a9ab2b",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.505502440035343
+      },
+      "candidate": {
+        "ttft_ms": 460.06073243916035,
+        "tpot_ms": 6.301382421115147,
+        "e2e_ms": 9905.832981690764,
+        "output_sha256": "f45f242a8f1d2ddbae13dba18bbdb1c11599df5711d3b2e1d020e0cb988dcd19",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.109141796827316
+      }
+    },
+    {
+      "seed": 1002,
+      "input_ids_sha256": "568373c62144da4fffa370e7e35b3c6b40f6f2aa3dd012dce2a7c7ac7ca7a730",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 497.4537631496787,
+        "tpot_ms": 6.512875532640705,
+        "e2e_ms": 10260.254186578095,
+        "output_sha256": "d631d85ad6d790af3ec0f42729ee636f82d21f60b3fe433d7898dc4bc94f32f0",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 14.007452875375748
+      },
+      "candidate": {
+        "ttft_ms": 464.05451744794846,
+        "tpot_ms": 6.299193148899468,
+        "e2e_ms": 9906.545047648251,
+        "output_sha256": "d631d85ad6d790af3ec0f42729ee636f82d21f60b3fe433d7898dc4bc94f32f0",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.852192856371403
+      }
+    },
+    {
+      "seed": 1003,
+      "input_ids_sha256": "d842a0fe4e39f89e53f8b6293fa2d75ec5b1b13986674cd532cda820e676008b",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 503.39375436306,
+        "tpot_ms": 6.52576482769666,
+        "e2e_ms": 10285.515231080353,
+        "output_sha256": "44c0b04b759b2481aa4f5bad740651766ee4e534b9dfe124f1c65c0971a670f5",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.249435298144817
+      },
+      "candidate": {
+        "ttft_ms": 457.3059231042862,
+        "tpot_ms": 6.30281817881245,
+        "e2e_ms": 9905.23037314415,
+        "output_sha256": "50558c22e1bf5271174bbb9fcb19c03c9765daa490d674bbef2fe27054514ffd",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.057840824127197
+      }
+    },
+    {
+      "seed": 1004,
+      "input_ids_sha256": "960f0525a1d344b059b6d4d109d045cb4c4819dacc6e531bac31c636da3a4999",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 497.9811441153288,
+        "tpot_ms": 6.518662410146439,
+        "e2e_ms": 10269.456096924841,
+        "output_sha256": "8661313655eb18c8d3a9d6604128c670001fe8431104c016c2804493a113fa41",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.35903985798359
+      },
+      "candidate": {
+        "ttft_ms": 453.95711436867714,
+        "tpot_ms": 6.320475019126872,
+        "e2e_ms": 9928.349168039858,
+        "output_sha256": "043ec95fa2bf84ecb4277f906e049cff85e61210c66b54cd5ef7806c6743dc9d",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.05544639378786
+      }
+    },
+    {
+      "seed": 1005,
+      "input_ids_sha256": "9bb2abc645e2e328512eace929675552319efc8cbcd0d17263e1500f8e9c1b1a",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 502.9629785567522,
+        "tpot_ms": 6.521482844454913,
+        "e2e_ms": 10278.665762394667,
+        "output_sha256": "1cc180ef9d7c8522e5990b092ed7050e98b7c63e544ccf28340cfed914c5e230",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.279300950467587
+      },
+      "candidate": {
+        "ttft_ms": 452.43534073233604,
+        "tpot_ms": 6.309297217865082,
+        "e2e_ms": 9910.071870312095,
+        "output_sha256": "0064f3d107c5d45b016693daad3c3811daf36f38b2722ad6fff2bfd154d018fa",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.046478688716888
+      }
+    },
+    {
+      "seed": 1006,
+      "input_ids_sha256": "1730381f0308c6671674e91a0829901d73203b62c4663415e15316113e6b0900",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 508.2278773188591,
+        "tpot_ms": 6.523253084262901,
+        "e2e_ms": 10286.584250628948,
+        "output_sha256": "f2376b9815bd37c953b6ca96e7c1e6cb11735161dd25efc254f3c089aedeb7ef",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 17.035314813256264
+      },
+      "candidate": {
+        "ttft_ms": 454.7063782811165,
+        "tpot_ms": 6.30922587197013,
+        "e2e_ms": 9912.235960364342,
+        "output_sha256": "f2376b9815bd37c953b6ca96e7c1e6cb11735161dd25efc254f3c089aedeb7ef",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 13.001248240470886
+      }
+    },
+    {
+      "seed": 1007,
+      "input_ids_sha256": "b789be56b03ac5697cd452e92749e7651dbe065cfd9816e62c8e2c3204b9e2cb",
+      "cached_tokens": 89984,
+      "baseline": {
+        "ttft_ms": 499.1057375445962,
+        "tpot_ms": 6.524905347432432,
+        "e2e_ms": 10279.938853345811,
+        "output_sha256": "0ac7608d3ff5990a23a6063b3a589e7482357b8c47ed0dc241f32b180b41673a",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.996434234082699
+      },
+      "candidate": {
+        "ttft_ms": 457.957417704165,
+        "tpot_ms": 6.303030712961196,
+        "e2e_ms": 9906.200456432998,
+        "output_sha256": "e2e0c7569d9705f1ada424b9b5fb504a6a84a7e0cd5d1f93b9ffb95d4e3a0498",
+        "observed_gpu_overlap": false,
+        "max_inter_chunk_gap_ms": 12.876790016889572
+      }
+    }
+  ],
+  "exact_output_pairs": 2,
+  "paired_profile": {
+    "workload": {
+      "concurrency": 1,
+      "tensor_parallel_size": 4,
+      "input_tokens": 100000,
+      "shared_prefix_tokens": 90000,
+      "output_tokens": 24,
+      "token_generator": "random.Random.randrange",
+      "prefix_seed": 42,
+      "suffix_seed": 30001000,
+      "token_id_range": [
+        16,
+        119999
+      ]
+    },
+    "request": {
+      "input_ids_sha256": "ea44ee12f899a9d12698965a98a96512cb0ee4d5f26b602c3e0ac792f243450e",
+      "input_tokens": 100000,
+      "output_tokens": 24,
+      "cached_tokens": 89984,
+      "finish_reason": "length"
+    },
+    "ranks": {
+      "baseline": [
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 532.543,
+            "k512": 234.1135,
+            "moe_gateup_and_down": 873.6605,
+            "gpu_span": 6842.506
+          },
+          "rank": 0,
+          "original_trace_sha256": "46688e66fd3d08c0331bc051e494fd0b8f7630c58d79671c8fcae3f9e5f68b40",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 36526.82,
+              "paged_score_grids": [
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 11823.403,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 348567.998,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 10308.794,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 3381.965,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 112577.27,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 661.283,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            0,
+            0
+          ]
+        },
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 533.1615,
+            "k512": 233.5335,
+            "moe_gateup_and_down": 861.8825,
+            "gpu_span": 6837.5055
+          },
+          "rank": 1,
+          "original_trace_sha256": "57b7395f4478ba383306018f5f0273519732245cc8eb5831acabb5df8d95aacc",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 36423.259,
+              "paged_score_grids": [
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 11779.883,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 348873.531,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 10218.754,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 3349.165,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 112601.931,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 665.9045000000001,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            0,
+            0
+          ]
+        },
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 536.1215,
+            "k512": 235.134,
+            "moe_gateup_and_down": 853.0025,
+            "gpu_span": 6839.266
+          },
+          "rank": 2,
+          "original_trace_sha256": "551eddb8ee209bb87808780e51e0b53466b3346c3e600ca40cb66129859ed6cb",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 36668.859,
+              "paged_score_grids": [
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 11822.283,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 348565.312,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 10303.553,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 3402.845,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 112552.457,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 661.9445000000001,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            0,
+            0
+          ]
+        },
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 541.9025,
+            "k512": 231.914,
+            "moe_gateup_and_down": 847.342,
+            "gpu_span": 6834.2255
+          },
+          "rank": 3,
+          "original_trace_sha256": "874b3d87d383e6d20b9e9f04c75ed9da14ea81ca5f984e8c6183e2d09b9a5d21",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 36528.618,
+              "paged_score_grids": [
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ],
+                [
+                  16384,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 11758.243,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 348920.007,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 10217.029,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 3362.646,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 112548.542,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 667.7855,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            0,
+            0
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 537.1625,
+            "k512": 237.3335,
+            "moe_gateup_and_down": 853.7415,
+            "gpu_span": 6650.442
+          },
+          "rank": 0,
+          "original_trace_sha256": "b7fe21f1edc334424df0a007bf24123d4b2577b6ee467e161e021d9d3d989f42",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 8984.788,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 2967.327,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 313104.732,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 3447.004,
+              "paged_score_grids": [
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 1332.717,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 104008.475,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 461.001,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            960,
+            960
+          ]
+        },
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 539.121,
+            "k512": 238.313,
+            "moe_gateup_and_down": 891.6025,
+            "gpu_span": 6649.322
+          },
+          "rank": 1,
+          "original_trace_sha256": "e96a79a3d4baa29d711730ce6715a80e9c3377ea774513649ba364f00ada9aa2",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 9133.71,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 2978.646,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 313100.937,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 3459.602,
+              "paged_score_grids": [
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 1310.876,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 104009.268,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 456.02049999999997,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            960,
+            960
+          ]
+        },
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 533.8425,
+            "k512": 237.5525,
+            "moe_gateup_and_down": 874.604,
+            "gpu_span": 6647.442
+          },
+          "rank": 2,
+          "original_trace_sha256": "c8bcff2aa759d2d90ee7e59efcbc333579092fdd66b2aafc16a390751f2dc5f3",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 9429.909,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 3100.648,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 313163.377,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 3512.803,
+              "paged_score_grids": [
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 1338.477,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 103952.822,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 455.14,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            960,
+            960
+          ]
+        },
+        {
+          "prefill": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "hip_graph_launches": 0,
+              "attention_calls": 20,
+              "attention_kernel_counts": {
+                "hip_unsplit": 20
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 20,
+                "score": 3,
+                "hip_radix": 3
+              }
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "hip_graph_launches": 47,
+              "attention_calls": 40,
+              "attention_kernel_counts": {
+                "hip_unsplit": 39,
+                "hip_split": 1,
+                "hip_combine": 1
+              },
+              "indexer_kernel_counts": {
+                "moe_gating": 40,
+                "score": 8,
+                "hip_radix": 9,
+                "maxima": 1,
+                "lift": 4
+              }
+            }
+          ],
+          "decode_replays": 24,
+          "decode_attention_kernel_counts": {
+            "hip_split": 960,
+            "hip_combine": 960
+          },
+          "decode_moe_kernel_counts": {
+            "a8w4_gateup_decode_swiglu": 960,
+            "a8w4_down_decode_mixed_tp": 960
+          },
+          "decode_indexer_kernel_counts": {
+            "moe_gating": 960,
+            "score": 192,
+            "ballot": 168,
+            "maxima": 24,
+            "flydsl_k2048": 24,
+            "ballot_split": 24,
+            "lift": 96
+          },
+          "decode_p50_us_per_replay": {
+            "attention": 536.382,
+            "k512": 238.333,
+            "moe_gateup_and_down": 864.922,
+            "gpu_span": 6648.5415
+          },
+          "rank": 3,
+          "original_trace_sha256": "e42cea9e30ce2c37b9e2928c109f0470d6b34a7183ebeb75792f1714669fe169",
+          "prefill_kernel_times": [
+            {
+              "annotation": "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]",
+              "paged_score_us": 9556.95,
+              "paged_score_grids": [
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ],
+                [
+                  4096,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 3169.727,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 2
+              },
+              "gpu_span_us": 313124.443,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            },
+            {
+              "annotation": "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]",
+              "paged_score_us": 3121.883,
+              "paged_score_grids": [
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  1024,
+                  1,
+                  1
+                ],
+                [
+                  512,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ],
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "radix_topk_us": 1188.195,
+              "collective_names": {
+                "void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)": 3
+              },
+              "gpu_span_us": 103992.733,
+              "woa_m1_gemv_and_combine_calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "decode_woa_and_quant_p50_us": 450.12199999999996,
+          "decode_woa_m1_gemv_and_combine_calls": [
+            960,
+            960
+          ]
+        }
+      ]
+    }
+  }
+}

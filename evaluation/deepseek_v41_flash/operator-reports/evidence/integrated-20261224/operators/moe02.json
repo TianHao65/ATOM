@@ -1,0 +1,6886 @@
+{
+  "scope": "mHC gates + RMSNorm + BF16 router + Top6 + GateUp + Down with fused TP4 IPC",
+  "shape": {
+    "M": 1,
+    "H": 5120,
+    "I": 576,
+    "routed": 6,
+    "shared": 1,
+    "tp": 4
+  },
+  "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+  "layer": 20,
+  "seed": 42117,
+  "devices": [
+    "_CudaDeviceProperties(name='AMD Instinct MI308X', major=9, minor=4, gcnArchName='gfx942:sramecc+:xnack-', total_memory=196592MB, multi_processor_count=80, uuid=65616139-3030-3164-3339-626537643764, pci_bus_id=164, pci_device_id=0, pci_domain_id=0, L2_cache_size=4MB)",
+    "_CudaDeviceProperties(name='AMD Instinct MI308X', major=9, minor=4, gcnArchName='gfx942:sramecc+:xnack-', total_memory=196592MB, multi_processor_count=80, uuid=37303061-6533-6461-6432-613964643939, pci_bus_id=200, pci_device_id=0, pci_domain_id=0, L2_cache_size=4MB)",
+    "_CudaDeviceProperties(name='AMD Instinct MI308X', major=9, minor=4, gcnArchName='gfx942:sramecc+:xnack-', total_memory=196592MB, multi_processor_count=80, uuid=62653032-3238-3334-6363-633531383439, pci_bus_id=11, pci_device_id=0, pci_domain_id=1, L2_cache_size=4MB)",
+    "_CudaDeviceProperties(name='AMD Instinct MI308X', major=9, minor=4, gcnArchName='gfx942:sramecc+:xnack-', total_memory=196592MB, multi_processor_count=80, uuid=61633164-3532-6132-3234-623036653031, pci_bus_id=129, pci_device_id=0, pci_domain_id=1, L2_cache_size=4MB)"
+  ],
+  "hip": "7.2.53211",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "input_policy": "Synthetic partials and 144 BF16 collapsed rows. Layer 20 checkpoint router, routed and shared experts. C1 timing uses the first 16 rows.",
+  "validation_rows": 144,
+  "input_sha256": [
+    "b499905b4f3d4513d14f6b88d9df7e63af7946dea21ddb4cffad55c4410b8666",
+    "e4b52942839fb637732dadc503494b1a25831df39ac6dd1fa00f233124d8e446",
+    "0a36e3417feaa4b2a7c6b406857a7bcdae72939375cf9b93ea0150f6f7b71d25",
+    "d20027be1bc8d3e6947a1911c386324403db8ef03bd7f875ef4a06beb4cdd411"
+  ],
+  "order": "Rotate/reverse. Max across ranks per window, then median.",
+  "calls_per_graph": 16,
+  "replays_per_window": 32,
+  "windows": 24,
+  "cases": {
+    "base": [
+      "base",
+      "base"
+    ],
+    "bf16": [
+      "bf16",
+      "base"
+    ],
+    "ieee": [
+      "ieee",
+      "once_p6"
+    ],
+    "fast": [
+      "fast",
+      "once_p6"
+    ],
+    "fast10": [
+      "fast",
+      "once_p10"
+    ]
+  },
+  "validation": [
+    {
+      "base": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f6c507b7120ea371597b33e31b0f048769f3097e1dc9b639b7e56cafe3d52856"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "bf16": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f6c507b7120ea371597b33e31b0f048769f3097e1dc9b639b7e56cafe3d52856"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "ieee": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f6c507b7120ea371597b33e31b0f048769f3097e1dc9b639b7e56cafe3d52856"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f6c507b7120ea371597b33e31b0f048769f3097e1dc9b639b7e56cafe3d52856"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast10": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f6c507b7120ea371597b33e31b0f048769f3097e1dc9b639b7e56cafe3d52856"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      }
+    },
+    {
+      "base": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "3dd6d84a54ef95a60e7abe0eaa787c1230a8b1535dcfc0a27b57c70cc1df3372"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "bf16": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "3dd6d84a54ef95a60e7abe0eaa787c1230a8b1535dcfc0a27b57c70cc1df3372"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "ieee": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "3dd6d84a54ef95a60e7abe0eaa787c1230a8b1535dcfc0a27b57c70cc1df3372"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "3dd6d84a54ef95a60e7abe0eaa787c1230a8b1535dcfc0a27b57c70cc1df3372"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast10": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "3dd6d84a54ef95a60e7abe0eaa787c1230a8b1535dcfc0a27b57c70cc1df3372"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      }
+    },
+    {
+      "base": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "59ff15cecbb887c2c2ee2791d28443ab6b3fe0b3be5373262ae88deac5a96fa1"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "bf16": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "59ff15cecbb887c2c2ee2791d28443ab6b3fe0b3be5373262ae88deac5a96fa1"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "ieee": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "59ff15cecbb887c2c2ee2791d28443ab6b3fe0b3be5373262ae88deac5a96fa1"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "59ff15cecbb887c2c2ee2791d28443ab6b3fe0b3be5373262ae88deac5a96fa1"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast10": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "59ff15cecbb887c2c2ee2791d28443ab6b3fe0b3be5373262ae88deac5a96fa1"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      }
+    },
+    {
+      "base": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f3884c5afffa08ad964a768171917a9a1cc23ff42a824a0989d71851eb1b63fb"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "bf16": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f3884c5afffa08ad964a768171917a9a1cc23ff42a824a0989d71851eb1b63fb"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          }
+        }
+      },
+      "ieee": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f3884c5afffa08ad964a768171917a9a1cc23ff42a824a0989d71851eb1b63fb"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f3884c5afffa08ad964a768171917a9a1cc23ff42a824a0989d71851eb1b63fb"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      },
+      "fast10": {
+        "exact": true,
+        "fields": {
+          "post": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "a0d75d4cc89e5095f4e1d89ee863dfa44fa9d55636f5600964f8e7934ce8f8a3"
+          },
+          "comb": {
+            "elements": 2304,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6b10cf4d6af8543b217608fb71955043b66be25fef804aa4d6796ca59c999097"
+          },
+          "pre": {
+            "elements": 576,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "6928069dc494746d9d5fb2e17e0aafb0df42c42c1772ab7a4ae2d7cfd5499aa5"
+          },
+          "bf16": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "23dd80db37b0c0e7fb6b4a6e26dcbc16d4b56a345841178060748df197bc24d9"
+          },
+          "logits": {
+            "elements": 55296,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e3fdb910ecbe7cf5f06f8b8af30b75e1e792585b5f16f147a6bd349e29c5ae59"
+          },
+          "top6_ids": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "66bc3accd53f975047518d1de35966ca6ef7538186bb1d3629483e6e5cf45024"
+          },
+          "weights": {
+            "elements": 1008,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "1ae2f88b927f41fa5e3629da30a7c6b566278d4a98115ec5d62a75cfd3b8ba91"
+          },
+          "gateup": {
+            "elements": 580608,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "f3884c5afffa08ad964a768171917a9a1cc23ff42a824a0989d71851eb1b63fb"
+          },
+          "tp4": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "e5ec824cec18199ccb9cee3f5ee77677acba11d49c5882d90995106a8e5324c3"
+          },
+          "fp8": {
+            "elements": 737280,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "190cb13762822052b69aa55b6229a8833755372dcd63821fc344f6fda6e156e7"
+          },
+          "scale": {
+            "elements": 144,
+            "changed_bytes": 0,
+            "finite": true,
+            "max_abs": 0.0,
+            "sha256": "60a9d354c0545909b146f45a98e607bf0094fea9b550f99e02296f112405b893"
+          }
+        }
+      }
+    }
+  ],
+  "timed_ids": [
+    [
+      223,
+      303,
+      195,
+      373,
+      193,
+      21,
+      384
+    ],
+    [
+      294,
+      256,
+      259,
+      280,
+      128,
+      47,
+      384
+    ],
+    [
+      113,
+      296,
+      218,
+      180,
+      61,
+      26,
+      384
+    ],
+    [
+      328,
+      85,
+      136,
+      95,
+      38,
+      345,
+      384
+    ],
+    [
+      204,
+      160,
+      129,
+      231,
+      292,
+      119,
+      384
+    ],
+    [
+      232,
+      187,
+      215,
+      269,
+      258,
+      252,
+      384
+    ],
+    [
+      291,
+      20,
+      354,
+      333,
+      274,
+      173,
+      384
+    ],
+    [
+      279,
+      223,
+      95,
+      87,
+      80,
+      208,
+      384
+    ],
+    [
+      296,
+      316,
+      131,
+      54,
+      159,
+      215,
+      384
+    ],
+    [
+      270,
+      16,
+      297,
+      213,
+      41,
+      5,
+      384
+    ],
+    [
+      200,
+      372,
+      194,
+      174,
+      237,
+      100,
+      384
+    ],
+    [
+      166,
+      66,
+      258,
+      198,
+      44,
+      214,
+      384
+    ],
+    [
+      116,
+      65,
+      307,
+      234,
+      192,
+      1,
+      384
+    ],
+    [
+      55,
+      100,
+      213,
+      301,
+      279,
+      358,
+      384
+    ],
+    [
+      112,
+      325,
+      231,
+      256,
+      282,
+      178,
+      384
+    ],
+    [
+      208,
+      133,
+      214,
+      329,
+      285,
+      98,
+      384
+    ]
+  ],
+  "chain": {
+    "p50_us": {
+      "base": 34.73116271197796,
+      "bf16": 36.25851683318615,
+      "ieee": 36.86968795955181,
+      "fast": 36.44179366528988,
+      "fast10": 36.603281274437904
+    },
+    "paired_saved_us": {
+      "base": 0.0,
+      "bf16": -1.533016562461853,
+      "ieee": -2.1210629492998123,
+      "fast": -1.6156714409589767,
+      "fast10": -1.7950870096683502
+    },
+    "faster_windows": {
+      "base": 0,
+      "bf16": 7,
+      "ieee": 6,
+      "fast": 5,
+      "fast10": 5
+    },
+    "samples_us": {
+      "base": [
+        38.172073662281036,
+        53.77862975001335,
+        34.722063690423965,
+        34.60221737623215,
+        82.1918472647667,
+        34.794483333826065,
+        34.670110791921616,
+        38.008712232112885,
+        34.75964069366455,
+        34.7052663564682,
+        34.75401550531387,
+        34.607842564582825,
+        34.739404916763306,
+        34.70276668667793,
+        34.71557796001434,
+        34.652844071388245,
+        34.83440726995468,
+        34.44456309080124,
+        85.25638282299042,
+        37.73957118391991,
+        38.8510636985302,
+        34.58628058433533,
+        34.60003063082695,
+        34.72292050719261
+      ],
+      "bf16": [
+        36.24534606933594,
+        36.236051470041275,
+        36.23441234230995,
+        36.38175502419472,
+        36.233242601156235,
+        62.30195611715317,
+        57.203635573387146,
+        36.53964772820473,
+        36.35800629854202,
+        36.25871241092682,
+        36.32691502571106,
+        36.25832125544548,
+        36.251991987228394,
+        70.90022414922714,
+        36.15628927946091,
+        36.264799535274506,
+        36.29886731505394,
+        36.15996241569519,
+        36.30410134792328,
+        36.21566295623779,
+        36.29152476787567,
+        36.15175932645798,
+        36.2376943230629,
+        36.09722480177879
+      ],
+      "ieee": [
+        39.989423006772995,
+        36.839570850133896,
+        36.83136776089668,
+        37.13683411478996,
+        36.72691434621811,
+        36.74488142132759,
+        86.2196683883667,
+        36.903008818626404,
+        36.90777346491814,
+        36.97808459401131,
+        36.91308572888374,
+        36.89980506896973,
+        37.05371171236038,
+        37.08847612142563,
+        36.81589663028717,
+        40.6477116048336,
+        36.70566529035568,
+        36.68496012687683,
+        36.79206967353821,
+        36.76667809486389,
+        36.944493651390076,
+        36.78464889526367,
+        36.73285245895386,
+        36.63644567131996
+      ],
+      "fast": [
+        36.45722195506096,
+        36.363083869218826,
+        36.799412220716476,
+        39.7019237279892,
+        36.53097525238991,
+        36.31714731454849,
+        36.285195499658585,
+        36.568477749824524,
+        36.32519394159317,
+        36.32668033242226,
+        36.28652170300484,
+        36.34347766637802,
+        39.5544208586216,
+        36.31902486085892,
+        36.4263653755188,
+        69.42129880189896,
+        36.31558641791344,
+        38.91020268201828,
+        36.248162388801575,
+        39.52036052942276,
+        39.53317180275917,
+        39.46731239557266,
+        36.46707162261009,
+        36.28816083073616
+      ],
+      "fast10": [
+        36.90449148416519,
+        36.74847632646561,
+        36.4481657743454,
+        36.349643021821976,
+        36.43222525715828,
+        36.821212619543076,
+        36.4433191716671,
+        36.73543035984039,
+        36.57839819788933,
+        36.49410232901573,
+        36.628320813179016,
+        36.69605404138565,
+        36.5472249686718,
+        36.619726568460464,
+        36.37363016605377,
+        36.53253987431526,
+        36.586835980415344,
+        102.73358225822449,
+        36.665819585323334,
+        56.38205632567406,
+        70.50488889217377,
+        39.44004699587822,
+        36.40136867761612,
+        36.44746169447899
+      ]
+    },
+    "windows": [
+      {
+        "round": 0,
+        "name": "base",
+        "us": [
+          38.172073662281036,
+          37.72347792983055,
+          38.132235407829285,
+          37.62824460864067
+        ],
+        "unix_ns": [
+          1798102760157072590,
+          1798102760180736833
+        ]
+      },
+      {
+        "round": 0,
+        "name": "bf16",
+        "us": [
+          36.165814846754074,
+          36.24534606933594,
+          36.21215000748634,
+          36.24527528882027
+        ],
+        "unix_ns": [
+          1798102760181570490,
+          1798102760204483015
+        ]
+      },
+      {
+        "round": 0,
+        "name": "ieee",
+        "us": [
+          39.826374500989914,
+          39.989423006772995,
+          39.969973266124725,
+          39.890047162771225
+        ],
+        "unix_ns": [
+          1798102760205191359,
+          1798102760229719844
+        ]
+      },
+      {
+        "round": 0,
+        "name": "fast",
+        "us": [
+          36.18159517645836,
+          36.45722195506096,
+          36.27683222293854,
+          36.4551916718483
+        ],
+        "unix_ns": [
+          1798102760230416247,
+          1798102760252892126
+        ]
+      },
+      {
+        "round": 0,
+        "name": "fast10",
+        "us": [
+          36.436524242162704,
+          36.900196224451065,
+          36.64847835898399,
+          36.90449148416519
+        ],
+        "unix_ns": [
+          1798102760253868590,
+          1798102760283342158
+        ]
+      },
+      {
+        "round": 1,
+        "name": "fast10",
+        "us": [
+          36.684103310108185,
+          36.5714468061924,
+          36.74847632646561,
+          36.408789455890656
+        ],
+        "unix_ns": [
+          1798102760284155845,
+          1798102760307126748
+        ]
+      },
+      {
+        "round": 1,
+        "name": "fast",
+        "us": [
+          36.363083869218826,
+          36.197930574417114,
+          36.27042472362518,
+          36.22816503047943
+        ],
+        "unix_ns": [
+          1798102760307905227,
+          1798102760330229615
+        ]
+      },
+      {
+        "round": 1,
+        "name": "ieee",
+        "us": [
+          36.839570850133896,
+          36.78964823484421,
+          36.74214705824852,
+          36.78808733820915
+        ],
+        "unix_ns": [
+          1798102760330943896,
+          1798102760353181220
+        ]
+      },
+      {
+        "round": 1,
+        "name": "bf16",
+        "us": [
+          36.236051470041275,
+          36.14401817321777,
+          36.0831618309021,
+          36.14558279514313
+        ],
+        "unix_ns": [
+          1798102760353901988,
+          1798102760375752704
+        ]
+      },
+      {
+        "round": 1,
+        "name": "base",
+        "us": [
+          53.74360829591751,
+          53.70093137025833,
+          53.67056280374527,
+          53.77862975001335
+        ],
+        "unix_ns": [
+          1798102760376630955,
+          1798102760407596521
+        ]
+      },
+      {
+        "round": 2,
+        "name": "bf16",
+        "us": [
+          36.23441234230995,
+          36.11011803150177,
+          36.179181188344955,
+          36.20363399386406
+        ],
+        "unix_ns": [
+          1798102760408338193,
+          1798102760430650128
+        ]
+      },
+      {
+        "round": 2,
+        "name": "ieee",
+        "us": [
+          36.71761602163315,
+          36.83136776089668,
+          36.75597533583641,
+          36.804959177970886
+        ],
+        "unix_ns": [
+          1798102760431309113,
+          1798102760453943712
+        ]
+      },
+      {
+        "round": 2,
+        "name": "fast",
+        "us": [
+          36.799412220716476,
+          36.2357422709465,
+          36.66292876005173,
+          36.37199103832245
+        ],
+        "unix_ns": [
+          1798102760454760982,
+          1798102760477513657
+        ]
+      },
+      {
+        "round": 2,
+        "name": "fast10",
+        "us": [
+          36.44730523228645,
+          36.4481657743454,
+          36.41878813505173,
+          36.432694643735886
+        ],
+        "unix_ns": [
+          1798102760478318655,
+          1798102760500987344
+        ]
+      },
+      {
+        "round": 2,
+        "name": "base",
+        "us": [
+          34.63120386004448,
+          34.62956100702286,
+          34.546125680208206,
+          34.722063690423965
+        ],
+        "unix_ns": [
+          1798102760501632589,
+          1798102760523021428
+        ]
+      },
+      {
+        "round": 3,
+        "name": "base",
+        "us": [
+          34.60221737623215,
+          34.54198315739632,
+          34.54471752047539,
+          34.53901410102844
+        ],
+        "unix_ns": [
+          1798102760523876865,
+          1798102760545315142
+        ]
+      },
+      {
+        "round": 3,
+        "name": "fast10",
+        "us": [
+          36.30386292934418,
+          36.31925210356712,
+          36.31448745727539,
+          36.349643021821976
+        ],
+        "unix_ns": [
+          1798102760545948267,
+          1798102760568716091
+        ]
+      },
+      {
+        "round": 3,
+        "name": "fast",
+        "us": [
+          39.383720606565475,
+          39.49348255991936,
+          39.59793597459793,
+          39.7019237279892
+        ],
+        "unix_ns": [
+          1798102760569479267,
+          1798102760593923792
+        ]
+      },
+      {
+        "round": 3,
+        "name": "ieee",
+        "us": [
+          37.10605576634407,
+          36.84316575527191,
+          37.13683411478996,
+          36.730118095874786
+        ],
+        "unix_ns": [
+          1798102760594445550,
+          1798102760617309731
+        ]
+      },
+      {
+        "round": 3,
+        "name": "bf16",
+        "us": [
+          36.38175502419472,
+          36.18502989411354,
+          36.180898547172546,
+          36.185506731271744
+        ],
+        "unix_ns": [
+          1798102760617900797,
+          1798102760640298230
+        ]
+      },
+      {
+        "round": 4,
+        "name": "ieee",
+        "us": [
+          36.68121248483658,
+          36.72691434621811,
+          36.68089956045151,
+          36.72542795538902
+        ],
+        "unix_ns": [
+          1798102760640942813,
+          1798102760663611349
+        ]
+      },
+      {
+        "round": 4,
+        "name": "fast",
+        "us": [
+          36.53097525238991,
+          36.25253960490227,
+          36.47191449999809,
+          36.36808693408966
+        ],
+        "unix_ns": [
+          1798102760664431417,
+          1798102760687364082
+        ]
+      },
+      {
+        "round": 4,
+        "name": "fast10",
+        "us": [
+          36.372069269418716,
+          36.430664360523224,
+          36.365509033203125,
+          36.43222525715828
+        ],
+        "unix_ns": [
+          1798102760688017078,
+          1798102760710553657
+        ]
+      },
+      {
+        "round": 4,
+        "name": "base",
+        "us": [
+          82.18246698379517,
+          82.03528076410294,
+          82.1918472647667,
+          82.08607882261276
+        ],
+        "unix_ns": [
+          1798102760711127097,
+          1798102760756994828
+        ]
+      },
+      {
+        "round": 4,
+        "name": "bf16",
+        "us": [
+          36.099571734666824,
+          36.23246029019356,
+          36.1458994448185,
+          36.233242601156235
+        ],
+        "unix_ns": [
+          1798102760757692682,
+          1798102760779812589
+        ]
+      },
+      {
+        "round": 5,
+        "name": "bf16",
+        "us": [
+          62.30195611715317,
+          62.10529804229736,
+          62.28188052773476,
+          62.08111718297005
+        ],
+        "unix_ns": [
+          1798102760780504965,
+          1798102760816159889
+        ]
+      },
+      {
+        "round": 5,
+        "name": "base",
+        "us": [
+          34.794483333826065,
+          34.59307923913002,
+          34.71463918685913,
+          34.666672348976135
+        ],
+        "unix_ns": [
+          1798102760816772299,
+          1798102760839318276
+        ]
+      },
+      {
+        "round": 5,
+        "name": "fast10",
+        "us": [
+          36.6753526031971,
+          36.44394502043724,
+          36.821212619543076,
+          36.47777438163757
+        ],
+        "unix_ns": [
+          1798102760840766737,
+          1798102760863539479
+        ]
+      },
+      {
+        "round": 5,
+        "name": "fast",
+        "us": [
+          36.31714731454849,
+          36.26886382699013,
+          36.287616938352585,
+          36.317069083452225
+        ],
+        "unix_ns": [
+          1798102760864408332,
+          1798102760887067887
+        ]
+      },
+      {
+        "round": 5,
+        "name": "ieee",
+        "us": [
+          36.74488142132759,
+          36.718711256980896,
+          36.74410283565521,
+          36.72199323773384
+        ],
+        "unix_ns": [
+          1798102760887812716,
+          1798102760910857530
+        ]
+      },
+      {
+        "round": 6,
+        "name": "fast",
+        "us": [
+          36.21542826294899,
+          36.28011792898178,
+          36.20019555091858,
+          36.285195499658585
+        ],
+        "unix_ns": [
+          1798102760911456667,
+          1798102760934173812
+        ]
+      },
+      {
+        "round": 6,
+        "name": "fast10",
+        "us": [
+          36.4433191716671,
+          36.36675700545311,
+          36.41214966773987,
+          36.39800846576691
+        ],
+        "unix_ns": [
+          1798102760934844736,
+          1798102760957661474
+        ]
+      },
+      {
+        "round": 6,
+        "name": "base",
+        "us": [
+          34.60760787129402,
+          34.5795638859272,
+          34.670110791921616,
+          34.58885848522186
+        ],
+        "unix_ns": [
+          1798102760958355405,
+          1798102760980401609
+        ]
+      },
+      {
+        "round": 6,
+        "name": "bf16",
+        "us": [
+          57.18482658267021,
+          57.06328526139259,
+          57.203635573387146,
+          57.11377412080765
+        ],
+        "unix_ns": [
+          1798102760981108087,
+          1798102761015111183
+        ]
+      },
+      {
+        "round": 6,
+        "name": "ieee",
+        "us": [
+          86.16967499256134,
+          86.12007647752762,
+          86.2196683883667,
+          85.95459163188934
+        ],
+        "unix_ns": [
+          1798102761016035162,
+          1798102761064406808
+        ]
+      },
+      {
+        "round": 7,
+        "name": "ieee",
+        "us": [
+          36.84120997786522,
+          36.70566529035568,
+          36.903008818626404,
+          36.70566529035568
+        ],
+        "unix_ns": [
+          1798102761065083156,
+          1798102761087870936
+        ]
+      },
+      {
+        "round": 7,
+        "name": "bf16",
+        "us": [
+          36.13933548331261,
+          36.364804953336716,
+          36.48925945162773,
+          36.53964772820473
+        ],
+        "unix_ns": [
+          1798102761088664327,
+          1798102761118553315
+        ]
+      },
+      {
+        "round": 7,
+        "name": "base",
+        "us": [
+          37.95738145709038,
+          37.68371045589447,
+          38.008712232112885,
+          37.608787417411804
+        ],
+        "unix_ns": [
+          1798102761122172474,
+          1798102761145294885
+        ]
+      },
+      {
+        "round": 7,
+        "name": "fast10",
+        "us": [
+          36.60816326737404,
+          36.35941445827484,
+          36.73543035984039,
+          36.44628822803497
+        ],
+        "unix_ns": [
+          1798102761145935444,
+          1798102761168779676
+        ]
+      },
+      {
+        "round": 7,
+        "name": "fast",
+        "us": [
+          36.52777522802353,
+          36.31230443716049,
+          36.568477749824524,
+          36.313556134700775
+        ],
+        "unix_ns": [
+          1798102761169357211,
+          1798102761191739791
+        ]
+      },
+      {
+        "round": 8,
+        "name": "fast10",
+        "us": [
+          36.57839819788933,
+          36.39761358499527,
+          36.57480329275131,
+          36.39448806643486
+        ],
+        "unix_ns": [
+          1798102761192336800,
+          1798102761214775655
+        ]
+      },
+      {
+        "round": 8,
+        "name": "base",
+        "us": [
+          34.71213951706886,
+          34.597139805555344,
+          34.75964069366455,
+          34.60175171494484
+        ],
+        "unix_ns": [
+          1798102761215397949,
+          1798102761236848669
+        ]
+      },
+      {
+        "round": 8,
+        "name": "bf16",
+        "us": [
+          36.30589693784714,
+          36.14816442131996,
+          36.35800629854202,
+          36.14933416247368
+        ],
+        "unix_ns": [
+          1798102761237410350,
+          1798102761259905047
+        ]
+      },
+      {
+        "round": 8,
+        "name": "ieee",
+        "us": [
+          36.85824200510979,
+          36.67277470231056,
+          36.90777346491814,
+          36.74996271729469
+        ],
+        "unix_ns": [
+          1798102761260571976,
+          1798102761283521065
+        ]
+      },
+      {
+        "round": 8,
+        "name": "fast",
+        "us": [
+          36.30691394209862,
+          36.20582073926926,
+          36.32519394159317,
+          36.22433543205261
+        ],
+        "unix_ns": [
+          1798102761284180959,
+          1798102761306617207
+        ]
+      },
+      {
+        "round": 9,
+        "name": "fast",
+        "us": [
+          36.30894050002098,
+          36.3030806183815,
+          36.32668033242226,
+          36.30207106471062
+        ],
+        "unix_ns": [
+          1798102761309056732,
+          1798102761331811654
+        ]
+      },
+      {
+        "round": 9,
+        "name": "ieee",
+        "us": [
+          36.91410273313522,
+          36.781053990125656,
+          36.97808459401131,
+          36.69699281454086
+        ],
+        "unix_ns": [
+          1798102761332506684,
+          1798102761355235741
+        ]
+      },
+      {
+        "round": 9,
+        "name": "bf16",
+        "us": [
+          36.207616329193115,
+          36.25871241092682,
+          36.202069371938705,
+          36.20214760303497
+        ],
+        "unix_ns": [
+          1798102761355840177,
+          1798102761377966142
+        ]
+      },
+      {
+        "round": 9,
+        "name": "base",
+        "us": [
+          34.569405019283295,
+          34.7052663564682,
+          34.57995131611824,
+          34.55729782581329
+        ],
+        "unix_ns": [
+          1798102761378550384,
+          1798102761400166825
+        ]
+      },
+      {
+        "round": 9,
+        "name": "fast10",
+        "us": [
+          36.39832139015198,
+          36.49410232901573,
+          36.38245910406113,
+          36.4508219063282
+        ],
+        "unix_ns": [
+          1798102761400726804,
+          1798102761422807059
+        ]
+      },
+      {
+        "round": 10,
+        "name": "base",
+        "us": [
+          34.75401550531387,
+          34.74213927984238,
+          34.74893793463707,
+          34.59315747022629
+        ],
+        "unix_ns": [
+          1798102761423353975,
+          1798102761444747068
+        ]
+      },
+      {
+        "round": 10,
+        "name": "bf16",
+        "us": [
+          36.16034239530563,
+          36.32691502571106,
+          36.157455295324326,
+          36.235664039850235
+        ],
+        "unix_ns": [
+          1798102761445324443,
+          1798102761467410838
+        ]
+      },
+      {
+        "round": 10,
+        "name": "ieee",
+        "us": [
+          36.757148802280426,
+          36.91308572888374,
+          36.875274032354355,
+          36.71261668205261
+        ],
+        "unix_ns": [
+          1798102761468061976,
+          1798102761490108805
+        ]
+      },
+      {
+        "round": 10,
+        "name": "fast",
+        "us": [
+          36.28652170300484,
+          36.2502746284008,
+          36.221444606781006,
+          36.18699312210083
+        ],
+        "unix_ns": [
+          1798102761490767787,
+          1798102761513050128
+        ]
+      },
+      {
+        "round": 10,
+        "name": "fast10",
+        "us": [
+          36.628320813179016,
+          36.61269694566727,
+          36.50488331913948,
+          36.40199080109596
+        ],
+        "unix_ns": [
+          1798102761514012182,
+          1798102761537612674
+        ]
+      },
+      {
+        "round": 11,
+        "name": "fast10",
+        "us": [
+          36.612462252378464,
+          36.41168028116226,
+          36.69605404138565,
+          36.561522632837296
+        ],
+        "unix_ns": [
+          1798102761538429419,
+          1798102761560468636
+        ]
+      },
+      {
+        "round": 11,
+        "name": "fast",
+        "us": [
+          36.32276877760887,
+          36.196518689394,
+          36.34347766637802,
+          36.157455295324326
+        ],
+        "unix_ns": [
+          1798102761561128116,
+          1798102761583289650
+        ]
+      },
+      {
+        "round": 11,
+        "name": "ieee",
+        "us": [
+          36.842070519924164,
+          36.67222708463669,
+          36.89980506896973,
+          36.71269491314888
+        ],
+        "unix_ns": [
+          1798102761583971354,
+          1798102761606077304
+        ]
+      },
+      {
+        "round": 11,
+        "name": "bf16",
+        "us": [
+          36.01152449846268,
+          36.25832125544548,
+          36.00683435797691,
+          36.19324043393135
+        ],
+        "unix_ns": [
+          1798102761606987697,
+          1798102761628486417
+        ]
+      },
+      {
+        "round": 11,
+        "name": "base",
+        "us": [
+          34.607842564582825,
+          34.60768610239029,
+          34.53362360596657,
+          34.5313586294651
+        ],
+        "unix_ns": [
+          1798102761629226323,
+          1798102761650493723
+        ]
+      },
+      {
+        "round": 12,
+        "name": "bf16",
+        "us": [
+          36.180272698402405,
+          36.22410073876381,
+          36.251991987228394,
+          36.12082079052925
+        ],
+        "unix_ns": [
+          1798102761651180199,
+          1798102761680292729
+        ]
+      },
+      {
+        "round": 12,
+        "name": "ieee",
+        "us": [
+          36.911603063344955,
+          36.70511767268181,
+          37.05371171236038,
+          36.733631044626236
+        ],
+        "unix_ns": [
+          1798102761680946432,
+          1798102761703884269
+        ]
+      },
+      {
+        "round": 12,
+        "name": "fast",
+        "us": [
+          39.28832709789276,
+          39.5544208586216,
+          39.35473412275314,
+          39.45176675915718
+        ],
+        "unix_ns": [
+          1798102761704808823,
+          1798102761728517833
+        ]
+      },
+      {
+        "round": 12,
+        "name": "fast10",
+        "us": [
+          36.380585283041,
+          36.532070487737656,
+          36.46918013691902,
+          36.5472249686718
+        ],
+        "unix_ns": [
+          1798102761729120190,
+          1798102761751361089
+        ]
+      },
+      {
+        "round": 12,
+        "name": "base",
+        "us": [
+          34.5965139567852,
+          34.59518775343895,
+          34.739404916763306,
+          34.62174907326698
+        ],
+        "unix_ns": [
+          1798102761751952043,
+          1798102761773230188
+        ]
+      },
+      {
+        "round": 13,
+        "name": "base",
+        "us": [
+          34.58065539598465,
+          34.66089069843292,
+          34.70276668667793,
+          34.619249403476715
+        ],
+        "unix_ns": [
+          1798102761773840551,
+          1798102761795205685
+        ]
+      },
+      {
+        "round": 13,
+        "name": "fast10",
+        "us": [
+          36.4578515291214,
+          36.54550760984421,
+          36.619726568460464,
+          36.437615752220154
+        ],
+        "unix_ns": [
+          1798102761795713929,
+          1798102761817969448
+        ]
+      },
+      {
+        "round": 13,
+        "name": "fast",
+        "us": [
+          36.13972291350365,
+          36.31902486085892,
+          36.17323935031891,
+          36.17503494024277
+        ],
+        "unix_ns": [
+          1798102761818588610,
+          1798102761841217300
+        ]
+      },
+      {
+        "round": 13,
+        "name": "ieee",
+        "us": [
+          37.08847612142563,
+          36.84261813759804,
+          36.922696977853775,
+          36.74668073654175
+        ],
+        "unix_ns": [
+          1798102761841710939,
+          1798102761864243930
+        ]
+      },
+      {
+        "round": 13,
+        "name": "bf16",
+        "us": [
+          70.90022414922714,
+          70.86347043514252,
+          70.80008834600449,
+          70.8775669336319
+        ],
+        "unix_ns": [
+          1798102761865051177,
+          1798102761905537129
+        ]
+      },
+      {
+        "round": 14,
+        "name": "ieee",
+        "us": [
+          36.75183653831482,
+          36.81589663028717,
+          36.7601178586483,
+          36.732226610183716
+        ],
+        "unix_ns": [
+          1798102761906128871,
+          1798102761928771680
+        ]
+      },
+      {
+        "round": 14,
+        "name": "fast",
+        "us": [
+          36.29495948553085,
+          36.30050644278526,
+          36.4263653755188,
+          36.24207153916359
+        ],
+        "unix_ns": [
+          1798102761929526503,
+          1798102761952301353
+        ]
+      },
+      {
+        "round": 14,
+        "name": "fast10",
+        "us": [
+          36.372534930706024,
+          36.37363016605377,
+          36.369334906339645,
+          36.37011721730232
+        ],
+        "unix_ns": [
+          1798102761953246887,
+          1798102761975519967
+        ]
+      },
+      {
+        "round": 14,
+        "name": "base",
+        "us": [
+          34.5165953040123,
+          34.68729555606842,
+          34.56714004278183,
+          34.71557796001434
+        ],
+        "unix_ns": [
+          1798102761976410732,
+          1798102761998324304
+        ]
+      },
+      {
+        "round": 14,
+        "name": "bf16",
+        "us": [
+          36.09480336308479,
+          36.083631217479706,
+          36.087460815906525,
+          36.15628927946091
+        ],
+        "unix_ns": [
+          1798102761999008445,
+          1798102762025169158
+        ]
+      },
+      {
+        "round": 15,
+        "name": "bf16",
+        "us": [
+          36.23300418257713,
+          36.142535507678986,
+          36.264799535274506,
+          36.131445318460464
+        ],
+        "unix_ns": [
+          1798102762025976001,
+          1798102762048182911
+        ]
+      },
+      {
+        "round": 15,
+        "name": "base",
+        "us": [
+          34.65081378817558,
+          34.63956341147423,
+          34.652844071388245,
+          34.589797258377075
+        ],
+        "unix_ns": [
+          1798102762048820680,
+          1798102762070111680
+        ]
+      },
+      {
+        "round": 15,
+        "name": "fast10",
+        "us": [
+          36.430273205041885,
+          36.45988181233406,
+          36.43542900681496,
+          36.53253987431526
+        ],
+        "unix_ns": [
+          1798102762070878201,
+          1798102762093228264
+        ]
+      },
+      {
+        "round": 15,
+        "name": "fast",
+        "us": [
+          69.41358000040054,
+          69.40338015556335,
+          69.42110508680344,
+          69.42129880189896
+        ],
+        "unix_ns": [
+          1798102762093932163,
+          1798102762133756818
+        ]
+      },
+      {
+        "round": 15,
+        "name": "ieee",
+        "us": [
+          40.64645245671272,
+          40.37262499332428,
+          40.6477116048336,
+          40.338873863220215
+        ],
+        "unix_ns": [
+          1798102762134603476,
+          1798102762159168015
+        ]
+      },
+      {
+        "round": 16,
+        "name": "fast",
+        "us": [
+          36.31558641791344,
+          36.29011660814285,
+          36.26745939254761,
+          36.287616938352585
+        ],
+        "unix_ns": [
+          1798102762160015146,
+          1798102762182342994
+        ]
+      },
+      {
+        "round": 16,
+        "name": "fast10",
+        "us": [
+          36.48730367422104,
+          36.41277179121971,
+          36.586835980415344,
+          36.43019497394562
+        ],
+        "unix_ns": [
+          1798102762183061110,
+          1798102762205773576
+        ]
+      },
+      {
+        "round": 16,
+        "name": "base",
+        "us": [
+          34.83440726995468,
+          34.543704241514206,
+          34.8043292760849,
+          34.629251807928085
+        ],
+        "unix_ns": [
+          1798102762206437284,
+          1798102762234786239
+        ]
+      },
+      {
+        "round": 16,
+        "name": "bf16",
+        "us": [
+          36.29886731505394,
+          36.210428923368454,
+          36.29738464951515,
+          36.29495948553085
+        ],
+        "unix_ns": [
+          1798102762235432430,
+          1798102762257660681
+        ]
+      },
+      {
+        "round": 16,
+        "name": "ieee",
+        "us": [
+          36.70566529035568,
+          36.70230507850647,
+          36.70324385166168,
+          36.67496144771576
+        ],
+        "unix_ns": [
+          1798102762258398285,
+          1798102762280368588
+        ]
+      },
+      {
+        "round": 17,
+        "name": "ieee",
+        "us": [
+          36.68496012687683,
+          36.643944680690765,
+          36.683790385723114,
+          36.6075374186039
+        ],
+        "unix_ns": [
+          1798102762280955083,
+          1798102762302290308
+        ]
+      },
+      {
+        "round": 17,
+        "name": "bf16",
+        "us": [
+          36.15996241569519,
+          36.108240485191345,
+          36.12011671066284,
+          35.97097471356392
+        ],
+        "unix_ns": [
+          1798102762302730660,
+          1798102762324022271
+        ]
+      },
+      {
+        "round": 17,
+        "name": "base",
+        "us": [
+          34.42909196019173,
+          34.42870453000069,
+          34.42690521478653,
+          34.44456309080124
+        ],
+        "unix_ns": [
+          1798102762324488566,
+          1798102762345584047
+        ]
+      },
+      {
+        "round": 17,
+        "name": "fast10",
+        "us": [
+          102.64728218317032,
+          102.71505266427994,
+          102.73358225822449,
+          102.68198698759079
+        ],
+        "unix_ns": [
+          1798102762346319736,
+          1798102762402781435
+        ]
+      },
+      {
+        "round": 17,
+        "name": "fast",
+        "us": [
+          38.65019977092743,
+          38.91020268201828,
+          38.78770023584366,
+          36.25394403934479
+        ],
+        "unix_ns": [
+          1798102762403539166,
+          1798102762427767207
+        ]
+      },
+      {
+        "round": 18,
+        "name": "fast10",
+        "us": [
+          36.52128949761391,
+          36.618322134017944,
+          36.593787372112274,
+          36.665819585323334
+        ],
+        "unix_ns": [
+          1798102762428540161,
+          1798102762459244269
+        ]
+      },
+      {
+        "round": 18,
+        "name": "base",
+        "us": [
+          85.2540135383606,
+          85.18745005130768,
+          85.25638282299042,
+          85.14995127916336
+        ],
+        "unix_ns": [
+          1798102762460036350,
+          1798102762507985694
+        ]
+      },
+      {
+        "round": 18,
+        "name": "bf16",
+        "us": [
+          36.275818943977356,
+          36.18449345231056,
+          36.30410134792328,
+          36.274101585149765
+        ],
+        "unix_ns": [
+          1798102762508811436,
+          1798102762531894479
+        ]
+      },
+      {
+        "round": 18,
+        "name": "ieee",
+        "us": [
+          36.75113245844841,
+          36.745741963386536,
+          36.79206967353821,
+          36.73355653882027
+        ],
+        "unix_ns": [
+          1798102762532618617,
+          1798102762555791630
+        ]
+      },
+      {
+        "round": 18,
+        "name": "fast",
+        "us": [
+          36.24339401721954,
+          36.2352728843689,
+          36.23730316758156,
+          36.248162388801575
+        ],
+        "unix_ns": [
+          1798102762556531852,
+          1798102762579240873
+        ]
+      },
+      {
+        "round": 19,
+        "name": "fast",
+        "us": [
+          39.35934230685234,
+          39.51317071914673,
+          39.45590555667877,
+          39.52036052942276
+        ],
+        "unix_ns": [
+          1798102762580108973,
+          1798102762604367559
+        ]
+      },
+      {
+        "round": 19,
+        "name": "ieee",
+        "us": [
+          36.74222528934479,
+          36.73769533634186,
+          36.76667809486389,
+          36.69214993715286
+        ],
+        "unix_ns": [
+          1798102762605175916,
+          1798102762628434509
+        ]
+      },
+      {
+        "round": 19,
+        "name": "bf16",
+        "us": [
+          36.19566559791565,
+          36.152224987745285,
+          36.21566295623779,
+          36.1749604344368
+        ],
+        "unix_ns": [
+          1798102762629190209,
+          1798102762651945144
+        ]
+      },
+      {
+        "round": 19,
+        "name": "base",
+        "us": [
+          37.73957118391991,
+          37.64566779136658,
+          37.70363703370094,
+          37.60285675525665
+        ],
+        "unix_ns": [
+          1798102762652525923,
+          1798102762675971736
+        ]
+      },
+      {
+        "round": 19,
+        "name": "fast10",
+        "us": [
+          56.38205632567406,
+          56.26546964049339,
+          56.26451596617699,
+          56.25193566083908
+        ],
+        "unix_ns": [
+          1798102762676447732,
+          1798102762709848991
+        ]
+      },
+      {
+        "round": 20,
+        "name": "base",
+        "us": [
+          38.80254551768303,
+          38.8002023100853,
+          38.8510636985302,
+          38.48746791481972
+        ],
+        "unix_ns": [
+          1798102762710689963,
+          1798102762734551945
+        ]
+      },
+      {
+        "round": 20,
+        "name": "bf16",
+        "us": [
+          36.20878979563713,
+          36.19363158941269,
+          36.29152476787567,
+          36.17941588163376
+        ],
+        "unix_ns": [
+          1798102762735529904,
+          1798102762758038148
+        ]
+      },
+      {
+        "round": 20,
+        "name": "ieee",
+        "us": [
+          36.93043068051338,
+          36.71105578541756,
+          36.944493651390076,
+          36.710821092128754
+        ],
+        "unix_ns": [
+          1798102762758946119,
+          1798102762781851810
+        ]
+      },
+      {
+        "round": 20,
+        "name": "fast",
+        "us": [
+          39.53317180275917,
+          39.32059556245804,
+          39.320748299360275,
+          39.30043801665306
+        ],
+        "unix_ns": [
+          1798102762782680762,
+          1798102762807655583
+        ]
+      },
+      {
+        "round": 20,
+        "name": "fast10",
+        "us": [
+          70.42089104652405,
+          70.50488889217377,
+          70.39875537157059,
+          70.38810849189758
+        ],
+        "unix_ns": [
+          1798102762808464665,
+          1798102762848487649
+        ]
+      },
+      {
+        "round": 21,
+        "name": "fast10",
+        "us": [
+          39.40786048769951,
+          39.44004699587822,
+          39.40059244632721,
+          39.43067044019699
+        ],
+        "unix_ns": [
+          1798102762849305538,
+          1798102762873540316
+        ]
+      },
+      {
+        "round": 21,
+        "name": "fast",
+        "us": [
+          39.37114030122757,
+          39.32434320449829,
+          39.46731239557266,
+          39.28809240460396
+        ],
+        "unix_ns": [
+          1798102762874241333,
+          1798102762898466529
+        ]
+      },
+      {
+        "round": 21,
+        "name": "ieee",
+        "us": [
+          36.78464889526367,
+          36.71574220061302,
+          36.75628826022148,
+          36.70793026685715
+        ],
+        "unix_ns": [
+          1798102762899103623,
+          1798102762921497559
+        ]
+      },
+      {
+        "round": 21,
+        "name": "bf16",
+        "us": [
+          36.075662821531296,
+          36.15175932645798,
+          36.078084260225296,
+          36.14925965666771
+        ],
+        "unix_ns": [
+          1798102762922388930,
+          1798102762944772029
+        ]
+      },
+      {
+        "round": 21,
+        "name": "base",
+        "us": [
+          34.54573452472687,
+          34.565187990665436,
+          34.54596921801567,
+          34.58628058433533
+        ],
+        "unix_ns": [
+          1798102762945334883,
+          1798102762966710706
+        ]
+      },
+      {
+        "round": 22,
+        "name": "bf16",
+        "us": [
+          36.2376943230629,
+          36.110274493694305,
+          36.23511642217636,
+          36.106836050748825
+        ],
+        "unix_ns": [
+          1798102762967267224,
+          1798102762989534106
+        ]
+      },
+      {
+        "round": 22,
+        "name": "ieee",
+        "us": [
+          36.68113425374031,
+          36.73144429922104,
+          36.660272628068924,
+          36.73285245895386
+        ],
+        "unix_ns": [
+          1798102762990148102,
+          1798102763012801660
+        ]
+      },
+      {
+        "round": 22,
+        "name": "fast",
+        "us": [
+          36.404725164175034,
+          36.24847158789635,
+          36.40089929103851,
+          36.46707162261009
+        ],
+        "unix_ns": [
+          1798102763013375898,
+          1798102763036104492
+        ]
+      },
+      {
+        "round": 22,
+        "name": "fast10",
+        "us": [
+          36.40136867761612,
+          36.37668117880821,
+          36.39847785234451,
+          36.37957200407982
+        ],
+        "unix_ns": [
+          1798102763036915818,
+          1798102763059319401
+        ]
+      },
+      {
+        "round": 22,
+        "name": "base",
+        "us": [
+          34.53550115227699,
+          34.570030868053436,
+          34.529875963926315,
+          34.60003063082695
+        ],
+        "unix_ns": [
+          1798102763059999579,
+          1798102763080563636
+        ]
+      },
+      {
+        "round": 23,
+        "name": "base",
+        "us": [
+          34.554798156023026,
+          34.66792032122612,
+          34.65651720762253,
+          34.72292050719261
+        ],
+        "unix_ns": [
+          1798102763081297669,
+          1798102763101174657
+        ]
+      },
+      {
+        "round": 23,
+        "name": "fast10",
+        "us": [
+          36.44011542201042,
+          36.43918037414551,
+          36.44746169447899,
+          36.34832054376602
+        ],
+        "unix_ns": [
+          1798102763101541998,
+          1798102763122179169
+        ]
+      },
+      {
+        "round": 23,
+        "name": "fast",
+        "us": [
+          36.16277128458023,
+          36.28816083073616,
+          36.14448755979538,
+          36.283787339925766
+        ],
+        "unix_ns": [
+          1798102763122517675,
+          1798102763142751853
+        ]
+      },
+      {
+        "round": 23,
+        "name": "ieee",
+        "us": [
+          36.606211215257645,
+          36.63644567131996,
+          36.621835082769394,
+          36.621056497097015
+        ],
+        "unix_ns": [
+          1798102763143038880,
+          1798102763163699184
+        ]
+      },
+      {
+        "round": 23,
+        "name": "bf16",
+        "us": [
+          36.053553223609924,
+          36.01378574967384,
+          35.971127450466156,
+          36.09722480177879
+        ],
+        "unix_ns": [
+          1798102763163998917,
+          1798102763184116979
+        ]
+      }
+    ]
+  },
+  "router_gate": {
+    "p50_us": {
+      "base": 25.336915627121925,
+      "bf16": 26.97930485010147,
+      "ieee": 27.775947004556656,
+      "fast": 27.09742821753025,
+      "fast10": 27.332937344908714
+    },
+    "paired_saved_us": {
+      "base": 0.0,
+      "bf16": -1.6570379957556725,
+      "ieee": -2.483171410858631,
+      "fast": -1.7957063391804695,
+      "fast10": -2.025359310209751
+    },
+    "faster_windows": {
+      "base": 0,
+      "bf16": 2,
+      "ieee": 3,
+      "fast": 3,
+      "fast10": 3
+    },
+    "samples_us": {
+      "base": [
+        25.118205696344376,
+        39.922766387462616,
+        25.17039328813553,
+        25.127891451120377,
+        25.13960935175419,
+        25.113986805081367,
+        25.196408852934837,
+        25.146016851067543,
+        25.18141083419323,
+        25.381410494446754,
+        25.21703578531742,
+        25.360703468322754,
+        26.76914818584919,
+        27.88102813065052,
+        26.79969184100628,
+        44.24121230840683,
+        25.22859536111355,
+        25.37531591951847,
+        25.354456156492233,
+        25.319375097751617,
+        25.189142674207687,
+        25.38429945707321,
+        25.431407615542412,
+        25.383910164237022
+      ],
+      "bf16": [
+        26.806412264704704,
+        26.819458231329918,
+        27.175791561603546,
+        26.77610144019127,
+        26.76813118159771,
+        26.75781585276127,
+        26.832664385437965,
+        26.90453827381134,
+        26.863835752010345,
+        27.03547477722168,
+        26.903601363301277,
+        30.022908002138138,
+        27.037976309657097,
+        41.28057882189751,
+        28.37495505809784,
+        26.93258412182331,
+        26.979539543390274,
+        27.029696851968765,
+        27.07735262811184,
+        26.979070156812668,
+        26.88032016158104,
+        26.998134329915047,
+        63.350558280944824,
+        27.036961168050766
+      ],
+      "ieee": [
+        27.65391580760479,
+        31.016813591122627,
+        27.713758870959282,
+        27.603603899478912,
+        27.472587302327156,
+        60.41417270898819,
+        27.732668444514275,
+        27.800165116786957,
+        27.612587437033653,
+        27.87204086780548,
+        27.420949190855026,
+        27.596261352300644,
+        27.818679809570312,
+        27.87032164633274,
+        27.965163812041283,
+        27.598602697253227,
+        27.85993367433548,
+        27.928760275244713,
+        27.751728892326355,
+        27.919618412852287,
+        27.722429484128952,
+        27.660788968205452,
+        28.95180881023407,
+        27.990715578198433
+      ],
+      "fast": [
+        26.83562971651554,
+        39.452821016311646,
+        40.41342809796333,
+        26.8314927816391,
+        26.835711672902107,
+        27.023132890462875,
+        28.30757014453411,
+        26.94469317793846,
+        26.96063369512558,
+        27.17258594930172,
+        27.00977213680744,
+        26.968443766236305,
+        76.07831060886383,
+        27.066804468631744,
+        27.011491358280182,
+        26.965083554387093,
+        27.128051966428757,
+        27.2376649081707,
+        46.50948569178581,
+        74.34527575969696,
+        66.86025112867355,
+        27.186961844563484,
+        27.046959847211838,
+        27.29446068406105
+      ],
+      "fast10": [
+        27.072744444012642,
+        27.27540023624897,
+        27.331490069627762,
+        27.101729065179825,
+        27.28438191115856,
+        27.301570400595665,
+        27.406727895140648,
+        27.36649475991726,
+        27.217119932174683,
+        27.856338769197464,
+        30.329473316669464,
+        27.37203985452652,
+        27.33907289803028,
+        27.47594378888607,
+        27.304070070385933,
+        27.416257187724113,
+        27.321260422468185,
+        27.323992922902107,
+        27.40422636270523,
+        27.334384620189667,
+        27.116648852825165,
+        27.068760246038437,
+        30.142243951559067,
+        27.574777603149414
+      ]
+    },
+    "windows": [
+      {
+        "round": 0,
+        "name": "base",
+        "us": [
+          25.102658197283745,
+          25.104766711592674,
+          25.118205696344376,
+          24.96390789747238
+        ],
+        "unix_ns": [
+          1798102763287694216,
+          1798102763301551526
+        ]
+      },
+      {
+        "round": 0,
+        "name": "bf16",
+        "us": [
+          26.806412264704704,
+          26.803599670529366,
+          26.74946002662182,
+          26.759304106235504
+        ],
+        "unix_ns": [
+          1798102763301716254,
+          1798102763316411526
+        ]
+      },
+      {
+        "round": 0,
+        "name": "ieee",
+        "us": [
+          27.65391580760479,
+          27.643993496894836,
+          27.485478669404984,
+          27.475399896502495
+        ],
+        "unix_ns": [
+          1798102763316553118,
+          1798102763331690285
+        ]
+      },
+      {
+        "round": 0,
+        "name": "fast",
+        "us": [
+          26.772739365696907,
+          26.765864342451096,
+          26.808911934494972,
+          26.83562971651554
+        ],
+        "unix_ns": [
+          1798102763331895648,
+          1798102763346687723
+        ]
+      },
+      {
+        "round": 0,
+        "name": "fast10",
+        "us": [
+          26.929693296551704,
+          26.919929310679436,
+          27.053210884332657,
+          27.072744444012642
+        ],
+        "unix_ns": [
+          1798102763346864645,
+          1798102763361677976
+        ]
+      },
+      {
+        "round": 1,
+        "name": "fast10",
+        "us": [
+          27.27540023624897,
+          27.255946770310402,
+          27.03094482421875,
+          27.04657055437565
+        ],
+        "unix_ns": [
+          1798102763361846257,
+          1798102763376903592
+        ]
+      },
+      {
+        "round": 1,
+        "name": "fast",
+        "us": [
+          29.569508507847786,
+          29.50751595199108,
+          29.23036552965641,
+          39.452821016311646
+        ],
+        "unix_ns": [
+          1798102763377066499,
+          1798102763414770052
+        ]
+      },
+      {
+        "round": 1,
+        "name": "ieee",
+        "us": [
+          31.016813591122627,
+          28.042897582054138,
+          27.964772656559944,
+          27.525322511792183
+        ],
+        "unix_ns": [
+          1798102763414967883,
+          1798102763431885348
+        ]
+      },
+      {
+        "round": 1,
+        "name": "bf16",
+        "us": [
+          26.819458231329918,
+          26.80485136806965,
+          26.77539922297001,
+          26.773130521178246
+        ],
+        "unix_ns": [
+          1798102763432082181,
+          1798102763447269226
+        ]
+      },
+      {
+        "round": 1,
+        "name": "base",
+        "us": [
+          27.743251994252205,
+          39.922766387462616,
+          27.64131873846054,
+          27.577077969908714
+        ],
+        "unix_ns": [
+          1798102763447536176,
+          1798102763488580214
+        ]
+      },
+      {
+        "round": 2,
+        "name": "bf16",
+        "us": [
+          26.99078619480133,
+          26.77438035607338,
+          27.171803638339043,
+          27.175791561603546
+        ],
+        "unix_ns": [
+          1798102763488855570,
+          1798102763503957851
+        ]
+      },
+      {
+        "round": 2,
+        "name": "ieee",
+        "us": [
+          27.695635333657265,
+          27.713758870959282,
+          27.51508727669716,
+          27.514072135090828
+        ],
+        "unix_ns": [
+          1798102763504185926,
+          1798102763521845492
+        ]
+      },
+      {
+        "round": 2,
+        "name": "fast",
+        "us": [
+          40.41342809796333,
+          28.295109048485756,
+          28.080537915229797,
+          28.280166909098625
+        ],
+        "unix_ns": [
+          1798102763523083461,
+          1798102763545386485
+        ]
+      },
+      {
+        "round": 2,
+        "name": "fast10",
+        "us": [
+          27.331490069627762,
+          27.310552075505257,
+          27.152271941304207,
+          27.141336351633072
+        ],
+        "unix_ns": [
+          1798102763545585987,
+          1798102763560878199
+        ]
+      },
+      {
+        "round": 2,
+        "name": "base",
+        "us": [
+          25.15999972820282,
+          25.17039328813553,
+          25.121329352259636,
+          24.956094101071358
+        ],
+        "unix_ns": [
+          1798102763561108329,
+          1798102763575041191
+        ]
+      },
+      {
+        "round": 3,
+        "name": "base",
+        "us": [
+          25.111565366387367,
+          25.127891451120377,
+          25.07922053337097,
+          24.932969361543655
+        ],
+        "unix_ns": [
+          1798102763575202189,
+          1798102763589565115
+        ]
+      },
+      {
+        "round": 3,
+        "name": "fast10",
+        "us": [
+          26.93672478199005,
+          26.935946196317673,
+          27.095241472125053,
+          27.101729065179825
+        ],
+        "unix_ns": [
+          1798102763589793342,
+          1798102763604919876
+        ]
+      },
+      {
+        "round": 3,
+        "name": "fast",
+        "us": [
+          26.77258476614952,
+          26.776334270834923,
+          26.81383490562439,
+          26.8314927816391
+        ],
+        "unix_ns": [
+          1798102763605069632,
+          1798102763619781406
+        ]
+      },
+      {
+        "round": 3,
+        "name": "ieee",
+        "us": [
+          27.603603899478912,
+          27.598602697253227,
+          27.474384754896164,
+          27.470557019114494
+        ],
+        "unix_ns": [
+          1798102763619909351,
+          1798102763635161098
+        ]
+      },
+      {
+        "round": 3,
+        "name": "bf16",
+        "us": [
+          26.721803471446037,
+          26.715630665421486,
+          26.77610144019127,
+          26.758208870887756
+        ],
+        "unix_ns": [
+          1798102763635426358,
+          1798102763650484678
+        ]
+      },
+      {
+        "round": 4,
+        "name": "ieee",
+        "us": [
+          27.42360346019268,
+          27.412978932261467,
+          27.459071949124336,
+          27.472587302327156
+        ],
+        "unix_ns": [
+          1798102763650701121,
+          1798102763666093074
+        ]
+      },
+      {
+        "round": 4,
+        "name": "fast",
+        "us": [
+          26.759928092360497,
+          26.741020381450653,
+          26.826174929738045,
+          26.835711672902107
+        ],
+        "unix_ns": [
+          1798102763666273891,
+          1798102763681002681
+        ]
+      },
+      {
+        "round": 4,
+        "name": "fast10",
+        "us": [
+          27.275478467345238,
+          27.28438191115856,
+          26.93219482898712,
+          26.947977021336555
+        ],
+        "unix_ns": [
+          1798102763681163861,
+          1798102763696258884
+        ]
+      },
+      {
+        "round": 4,
+        "name": "base",
+        "us": [
+          25.139454752206802,
+          25.13960935175419,
+          25.108831003308296,
+          24.958517402410507
+        ],
+        "unix_ns": [
+          1798102763696447795,
+          1798102763715700434
+        ]
+      },
+      {
+        "round": 4,
+        "name": "bf16",
+        "us": [
+          26.726646348834038,
+          26.710085570812225,
+          26.7614908516407,
+          26.76813118159771
+        ],
+        "unix_ns": [
+          1798102763715921095,
+          1798102763730857301
+        ]
+      },
+      {
+        "round": 5,
+        "name": "bf16",
+        "us": [
+          26.7515666782856,
+          26.75781585276127,
+          26.747817173600197,
+          26.752742007374763
+        ],
+        "unix_ns": [
+          1798102763731079509,
+          1798102763745924388
+        ]
+      },
+      {
+        "round": 5,
+        "name": "base",
+        "us": [
+          25.07515624165535,
+          25.086095556616783,
+          25.113986805081367,
+          24.960001930594444
+        ],
+        "unix_ns": [
+          1798102763746090174,
+          1798102763760199413
+        ]
+      },
+      {
+        "round": 5,
+        "name": "fast10",
+        "us": [
+          27.300400659441948,
+          27.301570400595665,
+          26.98797732591629,
+          27.04031951725483
+        ],
+        "unix_ns": [
+          1798102763760425814,
+          1798102763775762618
+        ]
+      },
+      {
+        "round": 5,
+        "name": "fast",
+        "us": [
+          27.023132890462875,
+          27.008678764104843,
+          26.839617639780045,
+          26.831412687897682
+        ],
+        "unix_ns": [
+          1798102763775982602,
+          1798102763790909800
+        ]
+      },
+      {
+        "round": 5,
+        "name": "ieee",
+        "us": [
+          28.79878133535385,
+          60.41417270898819,
+          28.802668675780296,
+          28.740501031279564
+        ],
+        "unix_ns": [
+          1798102763791071793,
+          1798102763824092497
+        ]
+      },
+      {
+        "round": 6,
+        "name": "fast",
+        "us": [
+          28.21727655827999,
+          28.184231370687485,
+          28.26366387307644,
+          28.30757014453411
+        ],
+        "unix_ns": [
+          1798102763824748947,
+          1798102763841119052
+        ]
+      },
+      {
+        "round": 6,
+        "name": "fast10",
+        "us": [
+          27.406727895140648,
+          27.39281952381134,
+          27.093054726719856,
+          27.08430215716362
+        ],
+        "unix_ns": [
+          1798102763841383481,
+          1798102763857330507
+        ]
+      },
+      {
+        "round": 6,
+        "name": "base",
+        "us": [
+          25.146406143903732,
+          25.196408852934837,
+          25.179453194141388,
+          25.00757947564125
+        ],
+        "unix_ns": [
+          1798102763857618322,
+          1798102763873306861
+        ]
+      },
+      {
+        "round": 6,
+        "name": "bf16",
+        "us": [
+          26.773054152727127,
+          26.8013346940279,
+          26.826804503798485,
+          26.832664385437965
+        ],
+        "unix_ns": [
+          1798102763873688507,
+          1798102763890057251
+        ]
+      },
+      {
+        "round": 6,
+        "name": "ieee",
+        "us": [
+          27.72899530827999,
+          27.732668444514275,
+          27.52891555428505,
+          27.536651119589806
+        ],
+        "unix_ns": [
+          1798102763890366536,
+          1798102763907413223
+        ]
+      },
+      {
+        "round": 7,
+        "name": "ieee",
+        "us": [
+          27.800165116786957,
+          27.72321365773678,
+          27.5119636207819,
+          27.565086260437965
+        ],
+        "unix_ns": [
+          1798102763907698029,
+          1798102763924139167
+        ]
+      },
+      {
+        "round": 7,
+        "name": "bf16",
+        "us": [
+          26.81172452867031,
+          26.8253181129694,
+          26.825865730643272,
+          26.90453827381134
+        ],
+        "unix_ns": [
+          1798102763924478008,
+          1798102763940659639
+        ]
+      },
+      {
+        "round": 7,
+        "name": "base",
+        "us": [
+          25.146016851067543,
+          25.142893195152283,
+          25.133205577731133,
+          25.013986974954605
+        ],
+        "unix_ns": [
+          1798102763941082042,
+          1798102763956013481
+        ]
+      },
+      {
+        "round": 7,
+        "name": "fast10",
+        "us": [
+          27.36649475991726,
+          27.344226837158203,
+          27.030788362026215,
+          27.082975953817368
+        ],
+        "unix_ns": [
+          1798102763956412431,
+          1798102763972765664
+        ]
+      },
+      {
+        "round": 7,
+        "name": "fast",
+        "us": [
+          26.852115988731384,
+          26.84461697936058,
+          26.89414843916893,
+          26.94469317793846
+        ],
+        "unix_ns": [
+          1798102763973199106,
+          1798102763989381379
+        ]
+      },
+      {
+        "round": 8,
+        "name": "fast10",
+        "us": [
+          27.02922374010086,
+          27.057897299528122,
+          27.191489934921265,
+          27.217119932174683
+        ],
+        "unix_ns": [
+          1798102763990530393,
+          1798102764006978964
+        ]
+      },
+      {
+        "round": 8,
+        "name": "base",
+        "us": [
+          25.1768771559,
+          25.162579491734505,
+          25.18141083419323,
+          25.016330182552338
+        ],
+        "unix_ns": [
+          1798102764007585326,
+          1798102764023481690
+        ]
+      },
+      {
+        "round": 8,
+        "name": "bf16",
+        "us": [
+          26.848601177334785,
+          26.863835752010345,
+          26.8521960824728,
+          26.81203931570053
+        ],
+        "unix_ns": [
+          1798102764023939000,
+          1798102764040267487
+        ]
+      },
+      {
+        "round": 8,
+        "name": "ieee",
+        "us": [
+          27.5894608348608,
+          27.612587437033653,
+          27.585946023464203,
+          27.596022933721542
+        ],
+        "unix_ns": [
+          1798102764040654576,
+          1798102764057388610
+        ]
+      },
+      {
+        "round": 8,
+        "name": "fast",
+        "us": [
+          26.887821033596992,
+          26.912428438663483,
+          26.920007541775703,
+          26.96063369512558
+        ],
+        "unix_ns": [
+          1798102764057905219,
+          1798102764074757287
+        ]
+      },
+      {
+        "round": 9,
+        "name": "fast",
+        "us": [
+          27.13789790868759,
+          27.17258594930172,
+          26.908211410045624,
+          26.909776031970978
+        ],
+        "unix_ns": [
+          1798102764075316472,
+          1798102764092200735
+        ]
+      },
+      {
+        "round": 9,
+        "name": "ieee",
+        "us": [
+          27.87204086780548,
+          27.808917686343193,
+          27.613447979092598,
+          27.61508710682392
+        ],
+        "unix_ns": [
+          1798102764092861107,
+          1798102764110464323
+        ]
+      },
+      {
+        "round": 9,
+        "name": "bf16",
+        "us": [
+          26.890788227319717,
+          26.920555159449577,
+          26.93946100771427,
+          27.03547477722168
+        ],
+        "unix_ns": [
+          1798102764111099588,
+          1798102764128732845
+        ]
+      },
+      {
+        "round": 9,
+        "name": "base",
+        "us": [
+          25.324610993266106,
+          25.19632875919342,
+          25.381410494446754,
+          25.32375231385231
+        ],
+        "unix_ns": [
+          1798102764145124895,
+          1798102764221170766
+        ]
+      },
+      {
+        "round": 9,
+        "name": "fast10",
+        "us": [
+          27.786647900938988,
+          27.439385652542114,
+          27.46344543993473,
+          27.856338769197464
+        ],
+        "unix_ns": [
+          1798102764221567659,
+          1798102764238078688
+        ]
+      },
+      {
+        "round": 10,
+        "name": "base",
+        "us": [
+          25.198282673954964,
+          25.179926306009293,
+          25.21703578531742,
+          25.11461079120636
+        ],
+        "unix_ns": [
+          1798102764238448486,
+          1798102764253259880
+        ]
+      },
+      {
+        "round": 10,
+        "name": "bf16",
+        "us": [
+          26.813289150595665,
+          26.8085990101099,
+          26.860320940613747,
+          26.903601363301277
+        ],
+        "unix_ns": [
+          1798102764253582140,
+          1798102764269148142
+        ]
+      },
+      {
+        "round": 10,
+        "name": "ieee",
+        "us": [
+          27.404697611927986,
+          27.387585490942,
+          27.420949190855026,
+          27.413057163357735
+        ],
+        "unix_ns": [
+          1798102764269404021,
+          1798102764285370731
+        ]
+      },
+      {
+        "round": 10,
+        "name": "fast",
+        "us": [
+          27.00977213680744,
+          26.999304071068764,
+          26.85406804084778,
+          26.932114735245705
+        ],
+        "unix_ns": [
+          1798102764289980352,
+          1798102764305774184
+        ]
+      },
+      {
+        "round": 10,
+        "name": "fast10",
+        "us": [
+          27.005398645997047,
+          27.016492560505867,
+          30.141111463308334,
+          30.329473316669464
+        ],
+        "unix_ns": [
+          1798102764306171562,
+          1798102764323521149
+        ]
+      },
+      {
+        "round": 11,
+        "name": "fast10",
+        "us": [
+          27.35086716711521,
+          27.37203985452652,
+          27.157822623848915,
+          27.173055335879326
+        ],
+        "unix_ns": [
+          1798102764323943621,
+          1798102764339906245
+        ]
+      },
+      {
+        "round": 11,
+        "name": "fast",
+        "us": [
+          26.848912239074707,
+          26.84914879500866,
+          26.88727155327797,
+          26.968443766236305
+        ],
+        "unix_ns": [
+          1798102764341195311,
+          1798102764357031157
+        ]
+      },
+      {
+        "round": 11,
+        "name": "ieee",
+        "us": [
+          27.426961809396744,
+          27.414385229349136,
+          27.590947225689888,
+          27.596261352300644
+        ],
+        "unix_ns": [
+          1798102764357325947,
+          1798102764379653908
+        ]
+      },
+      {
+        "round": 11,
+        "name": "bf16",
+        "us": [
+          30.022908002138138,
+          26.76328457891941,
+          26.886414736509323,
+          26.940789073705673
+        ],
+        "unix_ns": [
+          1798102764380108763,
+          1798102764399272653
+        ]
+      },
+      {
+        "round": 11,
+        "name": "base",
+        "us": [
+          25.216562673449516,
+          25.250783190131187,
+          25.360703468322754,
+          25.258203968405724
+        ],
+        "unix_ns": [
+          1798102764406245798,
+          1798102764421638104
+        ]
+      },
+      {
+        "round": 12,
+        "name": "bf16",
+        "us": [
+          26.924461126327515,
+          26.931334286928177,
+          26.99078992009163,
+          27.037976309657097
+        ],
+        "unix_ns": [
+          1798102764422144108,
+          1798102764438701143
+        ]
+      },
+      {
+        "round": 12,
+        "name": "ieee",
+        "us": [
+          27.81071327626705,
+          27.818679809570312,
+          27.64079160988331,
+          27.664462104439735
+        ],
+        "unix_ns": [
+          1798102764439238385,
+          1798102764456037396
+        ]
+      },
+      {
+        "round": 12,
+        "name": "fast",
+        "us": [
+          29.788397252559662,
+          29.88997846841812,
+          29.86564300954342,
+          76.07831060886383
+        ],
+        "unix_ns": [
+          1798102764456647481,
+          1798102764500342859
+        ]
+      },
+      {
+        "round": 12,
+        "name": "fast10",
+        "us": [
+          27.28375606238842,
+          27.274461463093758,
+          27.312899008393288,
+          27.33907289803028
+        ],
+        "unix_ns": [
+          1798102764500851382,
+          1798102764518014759
+        ]
+      },
+      {
+        "round": 12,
+        "name": "base",
+        "us": [
+          26.670221239328384,
+          26.76914818584919,
+          26.567818596959114,
+          26.658523827791214
+        ],
+        "unix_ns": [
+          1798102764519078241,
+          1798102764536027868
+        ]
+      },
+      {
+        "round": 13,
+        "name": "base",
+        "us": [
+          27.88102813065052,
+          26.37398988008499,
+          26.805516332387924,
+          26.669146493077278
+        ],
+        "unix_ns": [
+          1798102764536772199,
+          1798102764553982874
+        ]
+      },
+      {
+        "round": 13,
+        "name": "fast10",
+        "us": [
+          27.47594378888607,
+          27.459150180220604,
+          27.352819219231606,
+          27.334149926900864
+        ],
+        "unix_ns": [
+          1798102764554529397,
+          1798102764571814525
+        ]
+      },
+      {
+        "round": 13,
+        "name": "fast",
+        "us": [
+          26.908835396170616,
+          26.892583817243576,
+          27.027353644371033,
+          27.066804468631744
+        ],
+        "unix_ns": [
+          1798102764572312142,
+          1798102764589953769
+        ]
+      },
+      {
+        "round": 13,
+        "name": "ieee",
+        "us": [
+          27.831727638840675,
+          27.87032164633274,
+          27.581963688135147,
+          27.59508788585663
+        ],
+        "unix_ns": [
+          1798102764590618144,
+          1798102764608508498
+        ]
+      },
+      {
+        "round": 13,
+        "name": "bf16",
+        "us": [
+          28.372492641210556,
+          28.426984325051308,
+          28.077883645892143,
+          41.28057882189751
+        ],
+        "unix_ns": [
+          1798102764609212442,
+          1798102764635722868
+        ]
+      },
+      {
+        "round": 14,
+        "name": "ieee",
+        "us": [
+          27.918914332985878,
+          27.965163812041283,
+          27.716336771845818,
+          27.76438742876053
+        ],
+        "unix_ns": [
+          1798102764636767108,
+          1798102764654691456
+        ]
+      },
+      {
+        "round": 14,
+        "name": "fast",
+        "us": [
+          26.917899027466774,
+          26.959149166941643,
+          26.94821171462536,
+          27.011491358280182
+        ],
+        "unix_ns": [
+          1798102764655638427,
+          1798102764673356520
+        ]
+      },
+      {
+        "round": 14,
+        "name": "fast10",
+        "us": [
+          27.132976800203323,
+          27.123132720589638,
+          27.265947312116623,
+          27.304070070385933
+        ],
+        "unix_ns": [
+          1798102764674062989,
+          1798102764692347267
+        ]
+      },
+      {
+        "round": 14,
+        "name": "base",
+        "us": [
+          26.667777448892593,
+          26.598189026117325,
+          26.79969184100628,
+          26.628073304891586
+        ],
+        "unix_ns": [
+          1798102764693142381,
+          1798102764709987884
+        ]
+      },
+      {
+        "round": 14,
+        "name": "bf16",
+        "us": [
+          28.264816850423813,
+          28.277786448597908,
+          28.37495505809784,
+          28.36528606712818
+        ],
+        "unix_ns": [
+          1798102764710503629,
+          1798102764728288288
+        ]
+      },
+      {
+        "round": 15,
+        "name": "bf16",
+        "us": [
+          26.827741414308548,
+          26.858914643526077,
+          26.92047692835331,
+          26.93258412182331
+        ],
+        "unix_ns": [
+          1798102764728967418,
+          1798102764745730660
+        ]
+      },
+      {
+        "round": 15,
+        "name": "base",
+        "us": [
+          27.91612222790718,
+          44.24121230840683,
+          28.219327330589294,
+          28.016241267323494
+        ],
+        "unix_ns": [
+          1798102764746242259,
+          1798102764772505783
+        ]
+      },
+      {
+        "round": 15,
+        "name": "fast10",
+        "us": [
+          27.41227298974991,
+          27.416257187724113,
+          27.220260351896286,
+          27.22625993192196
+        ],
+        "unix_ns": [
+          1798102764773046456,
+          1798102764789500638
+        ]
+      },
+      {
+        "round": 15,
+        "name": "fast",
+        "us": [
+          26.85399167239666,
+          26.84609964489937,
+          26.941901072859764,
+          26.965083554387093
+        ],
+        "unix_ns": [
+          1798102764789947305,
+          1798102764806212338
+        ]
+      },
+      {
+        "round": 15,
+        "name": "ieee",
+        "us": [
+          27.431650087237358,
+          27.4503231048584,
+          27.5754202157259,
+          27.598602697253227
+        ],
+        "unix_ns": [
+          1798102764806685584,
+          1798102764823835999
+        ]
+      },
+      {
+        "round": 16,
+        "name": "fast",
+        "us": [
+          27.120474725961685,
+          27.128051966428757,
+          26.883911341428757,
+          26.932820677757263
+        ],
+        "unix_ns": [
+          1798102764824401461,
+          1798102764840798609
+        ]
+      },
+      {
+        "round": 16,
+        "name": "fast10",
+        "us": [
+          27.312979102134705,
+          27.321260422468185,
+          27.201728895306587,
+          27.238914743065834
+        ],
+        "unix_ns": [
+          1798102764841382005,
+          1798102764857783520
+        ]
+      },
+      {
+        "round": 16,
+        "name": "base",
+        "us": [
+          25.155704468488693,
+          25.17656423151493,
+          25.22859536111355,
+          25.100545957684517
+        ],
+        "unix_ns": [
+          1798102764858196146,
+          1798102764884459627
+        ]
+      },
+      {
+        "round": 16,
+        "name": "bf16",
+        "us": [
+          26.88031829893589,
+          26.896566152572632,
+          26.936020702123642,
+          26.979539543390274
+        ],
+        "unix_ns": [
+          1798102764887862452,
+          1798102764905273034
+        ]
+      },
+      {
+        "round": 16,
+        "name": "ieee",
+        "us": [
+          27.842510491609573,
+          27.85993367433548,
+          27.661027386784554,
+          27.701808139681816
+        ],
+        "unix_ns": [
+          1798102764905952463,
+          1798102764935020326
+        ]
+      },
+      {
+        "round": 17,
+        "name": "ieee",
+        "us": [
+          27.9108714312315,
+          27.928760275244713,
+          27.75641717016697,
+          27.77610346674919
+        ],
+        "unix_ns": [
+          1798102764935933218,
+          1798102764953813559
+        ]
+      },
+      {
+        "round": 17,
+        "name": "bf16",
+        "us": [
+          27.004068717360497,
+          27.022505179047585,
+          27.022426947951317,
+          27.029696851968765
+        ],
+        "unix_ns": [
+          1798102764954495435,
+          1798102764972174032
+        ]
+      },
+      {
+        "round": 17,
+        "name": "base",
+        "us": [
+          25.322113186120987,
+          25.308752432465553,
+          25.37531591951847,
+          25.21359547972679
+        ],
+        "unix_ns": [
+          1798102764972988187,
+          1798102764990414881
+        ]
+      },
+      {
+        "round": 17,
+        "name": "fast10",
+        "us": [
+          27.10781991481781,
+          27.095163241028786,
+          27.30071358382702,
+          27.323992922902107
+        ],
+        "unix_ns": [
+          1798102764991051305,
+          1798102765008605692
+        ]
+      },
+      {
+        "round": 17,
+        "name": "fast",
+        "us": [
+          27.2376649081707,
+          27.219772338867188,
+          27.027351781725883,
+          27.015790343284607
+        ],
+        "unix_ns": [
+          1798102765009503037,
+          1798102765027145265
+        ]
+      },
+      {
+        "round": 18,
+        "name": "fast10",
+        "us": [
+          27.40422636270523,
+          27.383681386709213,
+          27.286257594823837,
+          27.315478771924973
+        ],
+        "unix_ns": [
+          1798102765027809641,
+          1798102765050509934
+        ]
+      },
+      {
+        "round": 18,
+        "name": "base",
+        "us": [
+          25.284454226493835,
+          25.303440168499947,
+          25.354456156492233,
+          25.28812550008297
+        ],
+        "unix_ns": [
+          1798102765051544732,
+          1798102765067947943
+        ]
+      },
+      {
+        "round": 18,
+        "name": "bf16",
+        "us": [
+          26.985710486769676,
+          26.92430280148983,
+          27.07735262811184,
+          27.01875939965248
+        ],
+        "unix_ns": [
+          1798102765068514115,
+          1798102765086097912
+        ]
+      },
+      {
+        "round": 18,
+        "name": "ieee",
+        "us": [
+          27.53164805471897,
+          27.550479397177696,
+          27.751728892326355,
+          27.72321365773678
+        ],
+        "unix_ns": [
+          1798102765086703824,
+          1798102765109023842
+        ]
+      },
+      {
+        "round": 18,
+        "name": "fast",
+        "us": [
+          32.854754477739334,
+          30.067380517721176,
+          29.609665274620056,
+          46.50948569178581
+        ],
+        "unix_ns": [
+          1798102765109830890,
+          1798102765138858287
+        ]
+      },
+      {
+        "round": 19,
+        "name": "fast",
+        "us": [
+          28.436319902539253,
+          74.34527575969696,
+          28.502121567726135,
+          28.567805886268616
+        ],
+        "unix_ns": [
+          1798102765139626517,
+          1798102765182654763
+        ]
+      },
+      {
+        "round": 19,
+        "name": "ieee",
+        "us": [
+          27.89321541786194,
+          27.919618412852287,
+          27.69852802157402,
+          27.77055650949478
+        ],
+        "unix_ns": [
+          1798102765183391631,
+          1798102765201059988
+        ]
+      },
+      {
+        "round": 19,
+        "name": "bf16",
+        "us": [
+          26.92188322544098,
+          26.93250961601734,
+          26.926258578896523,
+          26.979070156812668
+        ],
+        "unix_ns": [
+          1798102765201735816,
+          1798102765218858580
+        ]
+      },
+      {
+        "round": 19,
+        "name": "base",
+        "us": [
+          25.21156333386898,
+          25.21015703678131,
+          25.319375097751617,
+          25.23406408727169
+        ],
+        "unix_ns": [
+          1798102765219497153,
+          1798102765235611064
+        ]
+      },
+      {
+        "round": 19,
+        "name": "fast10",
+        "us": [
+          27.281416580080986,
+          27.31805481016636,
+          27.144772931933403,
+          27.334384620189667
+        ],
+        "unix_ns": [
+          1798102765236230085,
+          1798102765252706782
+        ]
+      },
+      {
+        "round": 20,
+        "name": "base",
+        "us": [
+          25.17242357134819,
+          25.175314396619797,
+          25.189142674207687,
+          25.057891383767128
+        ],
+        "unix_ns": [
+          1798102765253115119,
+          1798102765268475751
+        ]
+      },
+      {
+        "round": 20,
+        "name": "bf16",
+        "us": [
+          26.855474337935448,
+          26.863055303692818,
+          26.830164715647697,
+          26.88032016158104
+        ],
+        "unix_ns": [
+          1798102765268923079,
+          1798102765285495182
+        ]
+      },
+      {
+        "round": 20,
+        "name": "ieee",
+        "us": [
+          27.71282196044922,
+          27.722429484128952,
+          27.44297869503498,
+          27.472198009490967
+        ],
+        "unix_ns": [
+          1798102765285923598,
+          1798102765302584141
+        ]
+      },
+      {
+        "round": 20,
+        "name": "fast",
+        "us": [
+          28.406478464603424,
+          28.41995283961296,
+          28.192706406116486,
+          66.86025112867355
+        ],
+        "unix_ns": [
+          1798102765302998038,
+          1798102765341363238
+        ]
+      },
+      {
+        "round": 20,
+        "name": "fast10",
+        "us": [
+          27.08016149699688,
+          27.108600363135338,
+          27.089305222034454,
+          27.116648852825165
+        ],
+        "unix_ns": [
+          1798102765341883645,
+          1798102765358682248
+        ]
+      },
+      {
+        "round": 21,
+        "name": "fast10",
+        "us": [
+          27.050556614995003,
+          27.064617723226547,
+          27.06797607243061,
+          27.068760246038437
+        ],
+        "unix_ns": [
+          1798102765359216986,
+          1798102765376225191
+        ]
+      },
+      {
+        "round": 21,
+        "name": "fast",
+        "us": [
+          27.186961844563484,
+          27.183758094906807,
+          26.893679052591324,
+          26.95368230342865
+        ],
+        "unix_ns": [
+          1798102765376628593,
+          1798102765393752875
+        ]
+      },
+      {
+        "round": 21,
+        "name": "ieee",
+        "us": [
+          27.53617987036705,
+          27.55868248641491,
+          27.660788968205452,
+          27.64938212931156
+        ],
+        "unix_ns": [
+          1798102765394315150,
+          1798102765412109094
+        ]
+      },
+      {
+        "round": 21,
+        "name": "bf16",
+        "us": [
+          26.917586103081703,
+          26.963990181684494,
+          26.998134329915047,
+          26.932820677757263
+        ],
+        "unix_ns": [
+          1798102765412630758,
+          1798102765429776448
+        ]
+      },
+      {
+        "round": 21,
+        "name": "base",
+        "us": [
+          25.324610993266106,
+          25.30672214925289,
+          25.38429945707321,
+          25.160159915685654
+        ],
+        "unix_ns": [
+          1798102765430300731,
+          1798102765446737375
+        ]
+      },
+      {
+        "round": 22,
+        "name": "bf16",
+        "us": [
+          28.30885909497738,
+          63.350558280944824,
+          28.5359900444746,
+          28.352510184049606
+        ],
+        "unix_ns": [
+          1798102765447249494,
+          1798102765488070636
+        ]
+      },
+      {
+        "round": 22,
+        "name": "ieee",
+        "us": [
+          27.937429025769234,
+          27.83086709678173,
+          28.95180881023407,
+          27.574464678764343
+        ],
+        "unix_ns": [
+          1798102765488887048,
+          1798102765507402742
+        ]
+      },
+      {
+        "round": 22,
+        "name": "fast",
+        "us": [
+          27.02328935265541,
+          27.037039399147034,
+          27.04516425728798,
+          27.046959847211838
+        ],
+        "unix_ns": [
+          1798102765508042301,
+          1798102765525109852
+        ]
+      },
+      {
+        "round": 22,
+        "name": "fast10",
+        "us": [
+          30.123962089419365,
+          30.108317732810974,
+          30.133573338389397,
+          30.142243951559067
+        ],
+        "unix_ns": [
+          1798102765525600037,
+          1798102765545042290
+        ]
+      },
+      {
+        "round": 22,
+        "name": "base",
+        "us": [
+          25.35804733633995,
+          25.431407615542412,
+          25.404533371329308,
+          25.086799636483192
+        ],
+        "unix_ns": [
+          1798102765545636797,
+          1798102765562088352
+        ]
+      },
+      {
+        "round": 23,
+        "name": "base",
+        "us": [
+          25.38289502263069,
+          25.383910164237022,
+          25.350550189614296,
+          25.060705840587616
+        ],
+        "unix_ns": [
+          1798102765562795034,
+          1798102765587781958
+        ]
+      },
+      {
+        "round": 23,
+        "name": "fast10",
+        "us": [
+          27.56594680249691,
+          27.574777603149414,
+          27.34290063381195,
+          27.328835800290108
+        ],
+        "unix_ns": [
+          1798102765588432894,
+          1798102765606164071
+        ]
+      },
+      {
+        "round": 23,
+        "name": "fast",
+        "us": [
+          27.29102410376072,
+          27.29446068406105,
+          26.955945417284966,
+          26.977742090821266
+        ],
+        "unix_ns": [
+          1798102765606781590,
+          1798102765627815515
+        ]
+      },
+      {
+        "round": 23,
+        "name": "ieee",
+        "us": [
+          27.893291786313057,
+          27.990715578198433,
+          27.764074504375458,
+          27.785012498497963
+        ],
+        "unix_ns": [
+          1798102765628537787,
+          1798102765647479214
+        ]
+      },
+      {
+        "round": 23,
+        "name": "bf16",
+        "us": [
+          26.916101574897766,
+          26.955164968967438,
+          27.036961168050766,
+          27.021098881959915
+        ],
+        "unix_ns": [
+          1798102765648662001,
+          1798102765666426073
+        ]
+      }
+    ]
+  },
+  "finish_only": {
+    "p50_us": {
+      "base": 4.25817770883441,
+      "bf16": 5.877089919522405,
+      "ieee": 7.313381880521774,
+      "fast": 6.972130853682756
+    },
+    "paired_saved_us": {
+      "base": 0.0,
+      "bf16": -1.6163340769708157,
+      "ieee": -3.058056579902768,
+      "fast": -2.7200488839298487
+    },
+    "faster_windows": {
+      "base": 0,
+      "bf16": 0,
+      "ieee": 0,
+      "fast": 0
+    },
+    "samples_us": {
+      "base": [
+        4.284308757632971,
+        4.273998085409403,
+        4.3070451356470585,
+        4.268295131623745,
+        4.199701361358166,
+        4.210091661661863,
+        4.1720448061823845,
+        4.184935707598925,
+        4.166888538748026,
+        4.23852913081646,
+        4.24352940171957,
+        4.250638652592897,
+        4.257122986018658,
+        4.231888800859451,
+        4.267123062163591,
+        4.268216900527477,
+        4.270871169865131,
+        4.25001373514533,
+        4.260716959834099,
+        4.323216620832682,
+        4.259232431650162,
+        4.25290409475565,
+        4.279777407646179,
+        4.265170078724623
+      ],
+      "bf16": [
+        5.9008789248764515,
+        5.874863360077143,
+        5.865173880010843,
+        5.84079883992672,
+        5.800408311188221,
+        5.78478304669261,
+        5.801031365990639,
+        5.806035362184048,
+        5.7829865254461765,
+        5.821035243570805,
+        5.857673939317465,
+        5.915800575166941,
+        5.8691599406301975,
+        5.893144756555557,
+        5.849706940352917,
+        5.882519762963057,
+        5.915644578635693,
+        5.8868927881121635,
+        5.923376884311438,
+        5.879316478967667,
+        5.893847439438105,
+        5.897050723433495,
+        5.903222598135471,
+        5.922128912061453
+      ],
+      "ieee": [
+        7.320570293813944,
+        7.327445317059755,
+        7.309552747756243,
+        7.326585706323385,
+        7.265179883688688,
+        7.234788965433836,
+        7.24892970174551,
+        7.24892970174551,
+        7.2518205270171165,
+        7.277836091816425,
+        7.311117369681597,
+        7.3349433951079845,
+        7.330726366490126,
+        7.388927508145571,
+        7.2801015339791775,
+        7.3060388676822186,
+        7.384398486465216,
+        7.305179722607136,
+        7.316898554563522,
+        7.32025783509016,
+        7.315646391361952,
+        7.310726679861546,
+        7.3536173440515995,
+        7.3609608225524426
+      ],
+      "fast": [
+        6.989789195358753,
+        6.964398548007011,
+        6.972912233322859,
+        6.950021255761385,
+        6.920801009982824,
+        6.885021459311247,
+        6.9701760075986385,
+        6.910023279488087,
+        6.9161150604486465,
+        6.949396338313818,
+        6.96041202172637,
+        6.99978694319725,
+        6.9903358817100525,
+        6.942131090909243,
+        6.99564628303051,
+        6.971349474042654,
+        6.967208813875914,
+        6.995490286499262,
+        6.980179809033871,
+        6.989164277911186,
+        6.979867350310087,
+        6.980570498853922,
+        17.248939722776413,
+        7.021898403763771
+      ]
+    },
+    "windows": [
+      {
+        "round": 0,
+        "name": "base",
+        "us": [
+          4.088215064257383,
+          4.247980657964945,
+          4.284308757632971,
+          4.100169986486435
+        ],
+        "unix_ns": [
+          1798102765751172219,
+          1798102765756524539
+        ]
+      },
+      {
+        "round": 0,
+        "name": "bf16",
+        "us": [
+          5.739941261708736,
+          5.836581811308861,
+          5.9008789248764515,
+          5.728457123041153
+        ],
+        "unix_ns": [
+          1798102765757212446,
+          1798102765763029573
+        ]
+      },
+      {
+        "round": 0,
+        "name": "ieee",
+        "us": [
+          7.1628340519964695,
+          7.282523438334465,
+          7.320570293813944,
+          7.240648381412029
+        ],
+        "unix_ns": [
+          1798102765763631129,
+          1798102765770227472
+        ]
+      },
+      {
+        "round": 0,
+        "name": "fast",
+        "us": [
+          6.831036880612373,
+          6.968226749449968,
+          6.971271708607674,
+          6.989789195358753
+        ],
+        "unix_ns": [
+          1798102765770866834,
+          1798102765778152149
+        ]
+      },
+      {
+        "round": 1,
+        "name": "fast",
+        "us": [
+          6.836583837866783,
+          6.964398548007011,
+          6.961505860090256,
+          6.8543944507837296
+        ],
+        "unix_ns": [
+          1798102765778800173,
+          1798102765785045231
+        ]
+      },
+      {
+        "round": 1,
+        "name": "ieee",
+        "us": [
+          7.225568406283855,
+          7.31939822435379,
+          7.327445317059755,
+          7.160648237913847
+        ],
+        "unix_ns": [
+          1798102765785529214,
+          1798102765792027655
+        ]
+      },
+      {
+        "round": 1,
+        "name": "bf16",
+        "us": [
+          5.720722489058971,
+          5.839863326400518,
+          5.874863360077143,
+          5.666425917297602
+        ],
+        "unix_ns": [
+          1798102765792426509,
+          1798102765798205855
+        ]
+      },
+      {
+        "round": 1,
+        "name": "base",
+        "us": [
+          4.074308555573225,
+          4.273998085409403,
+          4.252435639500618,
+          4.073138814419508
+        ],
+        "unix_ns": [
+          1798102765798714854,
+          1798102765803648598
+        ]
+      },
+      {
+        "round": 2,
+        "name": "bf16",
+        "us": [
+          5.7135350070893764,
+          5.865173880010843,
+          5.837363190948963,
+          5.6617362424731255
+        ],
+        "unix_ns": [
+          1798102765804304330,
+          1798102765810042670
+        ]
+      },
+      {
+        "round": 2,
+        "name": "ieee",
+        "us": [
+          7.185099646449089,
+          7.309552747756243,
+          7.306193467229605,
+          7.165490183979273
+        ],
+        "unix_ns": [
+          1798102765810607589,
+          1798102765817390921
+        ]
+      },
+      {
+        "round": 2,
+        "name": "fast",
+        "us": [
+          6.842521484941244,
+          6.951974704861641,
+          6.972912233322859,
+          6.8051777780056
+        ],
+        "unix_ns": [
+          1798102765818049947,
+          1798102765824805438
+        ]
+      },
+      {
+        "round": 2,
+        "name": "base",
+        "us": [
+          4.202201031148434,
+          4.248529206961393,
+          4.3070451356470585,
+          4.141576122492552
+        ],
+        "unix_ns": [
+          1798102765825524288,
+          1798102765830666424
+        ]
+      },
+      {
+        "round": 3,
+        "name": "base",
+        "us": [
+          4.083060659468174,
+          4.218060523271561,
+          4.268295131623745,
+          4.110482521355152
+        ],
+        "unix_ns": [
+          1798102765831451923,
+          1798102765836827672
+        ]
+      },
+      {
+        "round": 3,
+        "name": "fast",
+        "us": [
+          6.858459208160639,
+          6.950021255761385,
+          6.944943219423294,
+          6.8796309642493725
+        ],
+        "unix_ns": [
+          1798102765837550479,
+          1798102765855890594
+        ]
+      },
+      {
+        "round": 3,
+        "name": "ieee",
+        "us": [
+          7.187210954725742,
+          7.326585706323385,
+          7.315414026379585,
+          7.237132638692856
+        ],
+        "unix_ns": [
+          1798102765857268265,
+          1798102765863367642
+        ]
+      },
+      {
+        "round": 3,
+        "name": "bf16",
+        "us": [
+          5.647363141179085,
+          5.832597613334656,
+          5.84079883992672,
+          5.762912333011627
+        ],
+        "unix_ns": [
+          1798102765864168637,
+          1798102765869605066
+        ]
+      },
+      {
+        "round": 4,
+        "name": "ieee",
+        "us": [
+          7.146742194890976,
+          7.253382820636034,
+          7.265179883688688,
+          7.235884666442871
+        ],
+        "unix_ns": [
+          1798102765870021170,
+          1798102765876550591
+        ]
+      },
+      {
+        "round": 4,
+        "name": "fast",
+        "us": [
+          6.772128865122795,
+          6.8985349498689175,
+          6.920801009982824,
+          6.871351506561041
+        ],
+        "unix_ns": [
+          1798102765877203125,
+          1798102765883330691
+        ]
+      },
+      {
+        "round": 4,
+        "name": "base",
+        "us": [
+          4.199701361358166,
+          4.151185508817434,
+          4.186574369668961,
+          4.096656106412411
+        ],
+        "unix_ns": [
+          1798102765884305003,
+          1798102765889644243
+        ]
+      },
+      {
+        "round": 4,
+        "name": "bf16",
+        "us": [
+          5.779626779258251,
+          5.76751958578825,
+          5.800408311188221,
+          5.719238426536322
+        ],
+        "unix_ns": [
+          1798102765890190230,
+          1798102765896026603
+        ]
+      },
+      {
+        "round": 5,
+        "name": "bf16",
+        "us": [
+          5.6175957433879375,
+          5.779001861810684,
+          5.78478304669261,
+          5.704160314053297
+        ],
+        "unix_ns": [
+          1798102765896490282,
+          1798102765902063584
+        ]
+      },
+      {
+        "round": 5,
+        "name": "base",
+        "us": [
+          4.004701040685177,
+          4.107904154807329,
+          4.210091661661863,
+          4.154544789344072
+        ],
+        "unix_ns": [
+          1798102765902599044,
+          1798102765907395896
+        ]
+      },
+      {
+        "round": 5,
+        "name": "fast",
+        "us": [
+          6.796585861593485,
+          6.868224591016769,
+          6.885021459311247,
+          6.854712963104248
+        ],
+        "unix_ns": [
+          1798102765908029327,
+          1798102765914276968
+        ]
+      },
+      {
+        "round": 5,
+        "name": "ieee",
+        "us": [
+          7.137211039662361,
+          7.234788965433836,
+          7.229945156723261,
+          7.20440037548542
+        ],
+        "unix_ns": [
+          1798102765914903748,
+          1798102765924583181
+        ]
+      },
+      {
+        "round": 6,
+        "name": "fast",
+        "us": [
+          6.7951795645058155,
+          6.917990278452635,
+          6.897130981087685,
+          6.9701760075986385
+        ],
+        "unix_ns": [
+          1798102765925262068,
+          1798102765931763198
+        ]
+      },
+      {
+        "round": 6,
+        "name": "base",
+        "us": [
+          4.016730468720198,
+          4.140794742852449,
+          4.1720448061823845,
+          4.12587309256196
+        ],
+        "unix_ns": [
+          1798102765932252863,
+          1798102765936784527
+        ]
+      },
+      {
+        "round": 6,
+        "name": "bf16",
+        "us": [
+          5.6636095978319645,
+          5.740953143686056,
+          5.801031365990639,
+          5.706189665943384
+        ],
+        "unix_ns": [
+          1798102765937562896,
+          1798102765943114748
+        ]
+      },
+      {
+        "round": 6,
+        "name": "ieee",
+        "us": [
+          7.136976346373558,
+          7.2310371324419975,
+          7.24892970174551,
+          7.2106486186385155
+        ],
+        "unix_ns": [
+          1798102765943650747,
+          1798102765949963829
+        ]
+      },
+      {
+        "round": 7,
+        "name": "ieee",
+        "us": [
+          7.128539029508829,
+          7.24658602848649,
+          7.24892970174551,
+          7.193695288151503
+        ],
+        "unix_ns": [
+          1798102765950495657,
+          1798102765956797553
+        ]
+      },
+      {
+        "round": 7,
+        "name": "bf16",
+        "us": [
+          5.642126780003309,
+          5.7497830130159855,
+          5.806035362184048,
+          5.707830190658569
+        ],
+        "unix_ns": [
+          1798102765957300622,
+          1798102765962842088
+        ]
+      },
+      {
+        "round": 7,
+        "name": "base",
+        "us": [
+          4.020482301712036,
+          4.117670003324747,
+          4.184935707598925,
+          4.101732280105352
+        ],
+        "unix_ns": [
+          1798102765963343675,
+          1798102765968085562
+        ]
+      },
+      {
+        "round": 7,
+        "name": "fast",
+        "us": [
+          6.789162289351225,
+          6.855880841612816,
+          6.910023279488087,
+          6.85064634308219
+        ],
+        "unix_ns": [
+          1798102765968622699,
+          1798102765974590927
+        ]
+      },
+      {
+        "round": 8,
+        "name": "base",
+        "us": [
+          4.015794955193996,
+          4.146888852119446,
+          4.166888538748026,
+          4.0993886068463326
+        ],
+        "unix_ns": [
+          1798102765975110185,
+          1798102765979801440
+        ]
+      },
+      {
+        "round": 8,
+        "name": "bf16",
+        "us": [
+          5.634939298033714,
+          5.75454905629158,
+          5.7829865254461765,
+          5.712441634386778
+        ],
+        "unix_ns": [
+          1798102765980347165,
+          1798102765985749347
+        ]
+      },
+      {
+        "round": 8,
+        "name": "ieee",
+        "us": [
+          7.143773604184389,
+          7.234085816890001,
+          7.2518205270171165,
+          7.199943531304598
+        ],
+        "unix_ns": [
+          1798102765986253134,
+          1798102765992940639
+        ]
+      },
+      {
+        "round": 8,
+        "name": "fast",
+        "us": [
+          6.813459098339081,
+          6.900256033986807,
+          6.9161150604486465,
+          6.876349449157715
+        ],
+        "unix_ns": [
+          1798102765993766941,
+          1798102766000004223
+        ]
+      },
+      {
+        "round": 9,
+        "name": "fast",
+        "us": [
+          6.815644446760416,
+          6.949396338313818,
+          6.911581847816706,
+          6.917365361005068
+        ],
+        "unix_ns": [
+          1798102766000616569,
+          1798102766006822898
+        ]
+      },
+      {
+        "round": 9,
+        "name": "ieee",
+        "us": [
+          7.162289228290319,
+          7.247914094477892,
+          7.277836091816425,
+          7.212679833173752
+        ],
+        "unix_ns": [
+          1798102766007313568,
+          1798102766013645749
+        ]
+      },
+      {
+        "round": 9,
+        "name": "bf16",
+        "us": [
+          5.671970546245575,
+          5.784548819065094,
+          5.821035243570805,
+          5.724785383790731
+        ],
+        "unix_ns": [
+          1798102766014193253,
+          1798102766019742864
+        ]
+      },
+      {
+        "round": 9,
+        "name": "base",
+        "us": [
+          4.070404451340437,
+          4.168138839304447,
+          4.23852913081646,
+          4.113372880965471
+        ],
+        "unix_ns": [
+          1798102766020302148,
+          1798102766024980466
+        ]
+      },
+      {
+        "round": 10,
+        "name": "bf16",
+        "us": [
+          5.699783097952604,
+          5.819158162921667,
+          5.857673939317465,
+          5.701658315956593
+        ],
+        "unix_ns": [
+          1798102766025505823,
+          1798102766030967349
+        ]
+      },
+      {
+        "round": 10,
+        "name": "ieee",
+        "us": [
+          7.171193137764931,
+          7.255258038640022,
+          7.311117369681597,
+          7.218070328235626
+        ],
+        "unix_ns": [
+          1798102766031596654,
+          1798102766037812356
+        ]
+      },
+      {
+        "round": 10,
+        "name": "fast",
+        "us": [
+          6.8333810195326805,
+          6.916037295013666,
+          6.96041202172637,
+          6.851974409073591
+        ],
+        "unix_ns": [
+          1798102766038417715,
+          1798102766044633078
+        ]
+      },
+      {
+        "round": 10,
+        "name": "base",
+        "us": [
+          4.078138619661331,
+          4.23384178429842,
+          4.24352940171957,
+          4.108216613531113
+        ],
+        "unix_ns": [
+          1798102766045332558,
+          1798102766051261998
+        ]
+      },
+      {
+        "round": 11,
+        "name": "base",
+        "us": [
+          4.081810358911753,
+          4.250638652592897,
+          4.244232550263405,
+          4.114777315407991
+        ],
+        "unix_ns": [
+          1798102766051899508,
+          1798102766056926464
+        ]
+      },
+      {
+        "round": 11,
+        "name": "fast",
+        "us": [
+          6.8016620352864265,
+          6.930099800229073,
+          6.99978694319725,
+          6.886898539960384
+        ],
+        "unix_ns": [
+          1798102766057461791,
+          1798102766064083819
+        ]
+      },
+      {
+        "round": 11,
+        "name": "ieee",
+        "us": [
+          7.209005765616894,
+          7.3349433951079845,
+          7.303224410861731,
+          7.240960840135813
+        ],
+        "unix_ns": [
+          1798102766064682175,
+          1798102766071507507
+        ]
+      },
+      {
+        "round": 11,
+        "name": "bf16",
+        "us": [
+          5.746658425778151,
+          5.915800575166941,
+          5.875877104699612,
+          5.732361227273941
+        ],
+        "unix_ns": [
+          1798102766072102016,
+          1798102766077922037
+        ]
+      },
+      {
+        "round": 12,
+        "name": "ieee",
+        "us": [
+          7.246427703648806,
+          7.3132263496518135,
+          7.330726366490126,
+          7.230023387819529
+        ],
+        "unix_ns": [
+          1798102766078523545,
+          1798102766085486519
+        ]
+      },
+      {
+        "round": 12,
+        "name": "fast",
+        "us": [
+          6.853070110082626,
+          6.958537269383669,
+          6.9903358817100525,
+          6.869396660476923
+        ],
+        "unix_ns": [
+          1798102766086020626,
+          1798102766092527773
+        ]
+      },
+      {
+        "round": 12,
+        "name": "base",
+        "us": [
+          4.109388682991266,
+          4.230248276144266,
+          4.257122986018658,
+          4.12501348182559
+        ],
+        "unix_ns": [
+          1798102766093158102,
+          1798102766098363130
+        ]
+      },
+      {
+        "round": 12,
+        "name": "bf16",
+        "us": [
+          5.724236369132996,
+          5.854236427694559,
+          5.8691599406301975,
+          5.707830190658569
+        ],
+        "unix_ns": [
+          1798102766098979267,
+          1798102766105497632
+        ]
+      },
+      {
+        "round": 13,
+        "name": "bf16",
+        "us": [
+          5.7414257898926735,
+          5.893144756555557,
+          5.804470740258694,
+          5.71525190025568
+        ],
+        "unix_ns": [
+          1798102766106119599,
+          1798102766114611730
+        ]
+      },
+      {
+        "round": 13,
+        "name": "base",
+        "us": [
+          4.113216884434223,
+          4.231888800859451,
+          4.155558533966541,
+          4.123527556657791
+        ],
+        "unix_ns": [
+          1798102766115285393,
+          1798102766120432388
+        ]
+      },
+      {
+        "round": 13,
+        "name": "fast",
+        "us": [
+          6.8135373294353485,
+          6.942131090909243,
+          6.887523457407951,
+          6.848146673291922
+        ],
+        "unix_ns": [
+          1798102766121227357,
+          1798102766127873672
+        ]
+      },
+      {
+        "round": 13,
+        "name": "ieee",
+        "us": [
+          7.181896362453699,
+          7.388927508145571,
+          7.282521575689316,
+          7.271351758390665
+        ],
+        "unix_ns": [
+          1798102766128582511,
+          1798102766135694619
+        ]
+      },
+      {
+        "round": 14,
+        "name": "fast",
+        "us": [
+          6.822913885116577,
+          6.99564628303051,
+          6.881818175315857,
+          6.879007909446955
+        ],
+        "unix_ns": [
+          1798102766136330889,
+          1798102766146050487
+        ]
+      },
+      {
+        "round": 14,
+        "name": "base",
+        "us": [
+          4.1043865494430065,
+          4.267123062163591,
+          4.116105381399393,
+          4.1503263637423515
+        ],
+        "unix_ns": [
+          1798102766146700336,
+          1798102766151970073
+        ]
+      },
+      {
+        "round": 14,
+        "name": "bf16",
+        "us": [
+          5.742439534515142,
+          5.849706940352917,
+          5.763300694525242,
+          5.737831816077232
+        ],
+        "unix_ns": [
+          1798102766152753295,
+          1798102766159357118
+        ]
+      },
+      {
+        "round": 14,
+        "name": "ieee",
+        "us": [
+          7.160804700106382,
+          7.2801015339791775,
+          7.27119529619813,
+          7.22072459757328
+        ],
+        "unix_ns": [
+          1798102766159988246,
+          1798102766166839435
+        ]
+      },
+      {
+        "round": 15,
+        "name": "ieee",
+        "us": [
+          7.165802642703056,
+          7.292601745575666,
+          7.3060388676822186,
+          7.226039189845324
+        ],
+        "unix_ns": [
+          1798102766167685850,
+          1798102766174333684
+        ]
+      },
+      {
+        "round": 15,
+        "name": "bf16",
+        "us": [
+          5.707908421754837,
+          5.882519762963057,
+          5.861347541213036,
+          5.730642471462488
+        ],
+        "unix_ns": [
+          1798102766175038924,
+          1798102766181004002
+        ]
+      },
+      {
+        "round": 15,
+        "name": "base",
+        "us": [
+          4.086105618625879,
+          4.268216900527477,
+          4.2487639002501965,
+          4.169466905295849
+        ],
+        "unix_ns": [
+          1798102766181510819,
+          1798102766186274871
+        ]
+      },
+      {
+        "round": 15,
+        "name": "fast",
+        "us": [
+          6.816115230321884,
+          6.959162186831236,
+          6.971349474042654,
+          6.889787036925554
+        ],
+        "unix_ns": [
+          1798102766186832596,
+          1798102766193127481
+        ]
+      },
+      {
+        "round": 16,
+        "name": "base",
+        "us": [
+          4.075168166309595,
+          4.270871169865131,
+          4.249855410307646,
+          4.123294726014137
+        ],
+        "unix_ns": [
+          1798102766193657818,
+          1798102766198735188
+        ]
+      },
+      {
+        "round": 16,
+        "name": "bf16",
+        "us": [
+          5.700955167412758,
+          5.915644578635693,
+          5.87462680414319,
+          5.725019611418247
+        ],
+        "unix_ns": [
+          1798102766199450774,
+          1798102766212773956
+        ]
+      },
+      {
+        "round": 16,
+        "name": "ieee",
+        "us": [
+          7.204866968095303,
+          7.338539231568575,
+          7.384398486465216,
+          7.250414229929447
+        ],
+        "unix_ns": [
+          1798102766213573467,
+          1798102766220383206
+        ]
+      },
+      {
+        "round": 16,
+        "name": "fast",
+        "us": [
+          6.814630702137947,
+          6.936115212738514,
+          6.967208813875914,
+          6.901036947965622
+        ],
+        "unix_ns": [
+          1798102766221042141,
+          1798102766227514613
+        ]
+      },
+      {
+        "round": 17,
+        "name": "fast",
+        "us": [
+          6.812834180891514,
+          6.9617400877177715,
+          6.995490286499262,
+          6.897132843732834
+        ],
+        "unix_ns": [
+          1798102766228086022,
+          1798102766234379440
+        ]
+      },
+      {
+        "round": 17,
+        "name": "ieee",
+        "us": [
+          7.152914069592953,
+          7.305179722607136,
+          7.292835973203182,
+          7.242054678499699
+        ],
+        "unix_ns": [
+          1798102766234942067,
+          1798102766241331406
+        ]
+      },
+      {
+        "round": 17,
+        "name": "bf16",
+        "us": [
+          5.6874412111938,
+          5.8868927881121635,
+          5.8649396523833275,
+          5.740171764045954
+        ],
+        "unix_ns": [
+          1798102766241909550,
+          1798102766247622128
+        ]
+      },
+      {
+        "round": 17,
+        "name": "base",
+        "us": [
+          4.072433803230524,
+          4.236966837197542,
+          4.25001373514533,
+          4.114935640245676
+        ],
+        "unix_ns": [
+          1798102766248269584,
+          1798102766252976087
+        ]
+      },
+      {
+        "round": 18,
+        "name": "bf16",
+        "us": [
+          5.688298959285021,
+          5.8418926782906055,
+          5.923376884311438,
+          5.732517689466476
+        ],
+        "unix_ns": [
+          1798102766253469089,
+          1798102766259075861
+        ]
+      },
+      {
+        "round": 18,
+        "name": "ieee",
+        "us": [
+          7.146117277443409,
+          7.292367052286863,
+          7.316898554563522,
+          7.209474686533213
+        ],
+        "unix_ns": [
+          1798102766259715436,
+          1798102766266411582
+        ]
+      },
+      {
+        "round": 18,
+        "name": "fast",
+        "us": [
+          6.804396398365498,
+          6.947132758796215,
+          6.980179809033871,
+          6.9754901342093945
+        ],
+        "unix_ns": [
+          1798102766268107732,
+          1798102766275097332
+        ]
+      },
+      {
+        "round": 18,
+        "name": "base",
+        "us": [
+          4.074232652783394,
+          4.235482309013605,
+          4.260716959834099,
+          4.146185703575611
+        ],
+        "unix_ns": [
+          1798102766275738321,
+          1798102766287649328
+        ]
+      },
+      {
+        "round": 19,
+        "name": "base",
+        "us": [
+          4.088216926902533,
+          4.323216620832682,
+          4.27227932959795,
+          4.119779448956251
+        ],
+        "unix_ns": [
+          1798102766288394178,
+          1798102766293637986
+        ]
+      },
+      {
+        "round": 19,
+        "name": "fast",
+        "us": [
+          6.843693554401398,
+          6.975336000323296,
+          6.989164277911186,
+          6.886038929224014
+        ],
+        "unix_ns": [
+          1798102766294381608,
+          1798102766301135921
+        ]
+      },
+      {
+        "round": 19,
+        "name": "ieee",
+        "us": [
+          7.191818207502365,
+          7.2953361086547375,
+          7.32025783509016,
+          7.249318528920412
+        ],
+        "unix_ns": [
+          1798102766301727707,
+          1798102766308507929
+        ]
+      },
+      {
+        "round": 19,
+        "name": "bf16",
+        "us": [
+          5.722988396883011,
+          5.879316478967667,
+          5.858767777681351,
+          5.732205230742693
+        ],
+        "unix_ns": [
+          1798102766309113928,
+          1798102766315430844
+        ]
+      },
+      {
+        "round": 20,
+        "name": "ieee",
+        "us": [
+          7.190097589045763,
+          7.315646391361952,
+          7.293302565813065,
+          7.224632892757654
+        ],
+        "unix_ns": [
+          1798102766316135486,
+          1798102766322973378
+        ]
+      },
+      {
+        "round": 20,
+        "name": "fast",
+        "us": [
+          6.846115458756685,
+          6.979867350310087,
+          6.95892795920372,
+          6.880490109324455
+        ],
+        "unix_ns": [
+          1798102766323637153,
+          1798102766330162478
+        ]
+      },
+      {
+        "round": 20,
+        "name": "base",
+        "us": [
+          4.093293100595474,
+          4.259232431650162,
+          4.2495448142290115,
+          4.171263892203569
+        ],
+        "unix_ns": [
+          1798102766330830989,
+          1798102766335697588
+        ]
+      },
+      {
+        "round": 20,
+        "name": "bf16",
+        "us": [
+          5.7221269235014915,
+          5.848300643265247,
+          5.893847439438105,
+          5.719236098229885
+        ],
+        "unix_ns": [
+          1798102766336368639,
+          1798102766343517532
+        ]
+      },
+      {
+        "round": 21,
+        "name": "bf16",
+        "us": [
+          5.7100956328213215,
+          5.878535099327564,
+          5.897050723433495,
+          5.745720583945513
+        ],
+        "unix_ns": [
+          1798102766344172860,
+          1798102766350334422
+        ]
+      },
+      {
+        "round": 21,
+        "name": "base",
+        "us": [
+          4.093449097126722,
+          4.25290409475565,
+          4.247279372066259,
+          4.129308741539717
+        ],
+        "unix_ns": [
+          1798102766350908989,
+          1798102766355870223
+        ]
+      },
+      {
+        "round": 21,
+        "name": "fast",
+        "us": [
+          6.831195205450058,
+          6.947054527699947,
+          6.980570498853922,
+          6.899320520460606
+        ],
+        "unix_ns": [
+          1798102766356515131,
+          1798102766362913644
+        ]
+      },
+      {
+        "round": 21,
+        "name": "ieee",
+        "us": [
+          7.178068161010742,
+          7.280335761606693,
+          7.310726679861546,
+          7.226273417472839
+        ],
+        "unix_ns": [
+          1798102766363499350,
+          1798102766370357981
+        ]
+      },
+      {
+        "round": 22,
+        "name": "fast",
+        "us": [
+          8.148035034537315,
+          8.317721076309681,
+          8.366473019123077,
+          17.248939722776413
+        ],
+        "unix_ns": [
+          1798102766370908854,
+          1798102766383124383
+        ]
+      },
+      {
+        "round": 22,
+        "name": "base",
+        "us": [
+          4.131495952606201,
+          4.277043044567108,
+          4.279777407646179,
+          4.226185381412506
+        ],
+        "unix_ns": [
+          1798102766383718883,
+          1798102766388783094
+        ]
+      },
+      {
+        "round": 22,
+        "name": "bf16",
+        "us": [
+          5.735253915190697,
+          5.903222598135471,
+          5.881191231310368,
+          5.7816579937934875
+        ],
+        "unix_ns": [
+          1798102766389428907,
+          1798102766398256040
+        ]
+      },
+      {
+        "round": 22,
+        "name": "ieee",
+        "us": [
+          7.3536173440515995,
+          7.330179680138826,
+          7.347913924604654,
+          7.281507831066847
+        ],
+        "unix_ns": [
+          1798102766398879980,
+          1798102766405963022
+        ]
+      },
+      {
+        "round": 23,
+        "name": "ieee",
+        "us": [
+          7.247054483741522,
+          7.316742092370987,
+          7.3609608225524426,
+          7.217523641884327
+        ],
+        "unix_ns": [
+          1798102766406498062,
+          1798102766413392127
+        ]
+      },
+      {
+        "round": 23,
+        "name": "bf16",
+        "us": [
+          5.922128912061453,
+          5.87689271196723,
+          5.8800955303013325,
+          5.728455260396004
+        ],
+        "unix_ns": [
+          1798102766415849246,
+          1798102766422715520
+        ]
+      },
+      {
+        "round": 23,
+        "name": "base",
+        "us": [
+          4.108371213078499,
+          4.265170078724623,
+          4.264076240360737,
+          4.2058732360601425
+        ],
+        "unix_ns": [
+          1798102766423315189,
+          1798102766428331244
+        ]
+      },
+      {
+        "round": 23,
+        "name": "fast",
+        "us": [
+          6.85752322897315,
+          6.97369547560811,
+          7.021898403763771,
+          6.878068204969168
+        ],
+        "unix_ns": [
+          1798102766428912478,
+          1798102766435202165
+        ]
+      }
+    ]
+  }
+}

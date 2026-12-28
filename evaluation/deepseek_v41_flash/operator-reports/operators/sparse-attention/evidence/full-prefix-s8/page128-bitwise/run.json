@@ -1,0 +1,37 @@
+{
+  "host": "hjbog-srdc-52.amd.com",
+  "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+  "topology": {
+    "kfd_node": 2,
+    "gpu_id": 63420,
+    "drm_render_minor": 128,
+    "numa_node": 0,
+    "physical_gpu_index": 0
+  },
+  "bdf": "0000:0a:00.0",
+  "command": [
+    "python3",
+    "/experiment/bench/bench_prefill_csa.py",
+    "--baseline",
+    "/experiment/build/libprefill_linear_swa.so",
+    "--candidate",
+    "full-prefix=/experiment/build/libprefill_full_prefix.so",
+    "--split-fallback",
+    "/experiment/operator/assets/libsparse_attn_v4_gfx942.so",
+    "--upstream-helper",
+    "/experiment/operator/assets/bench_sparse_attn_v4_gfx942.py",
+    "--model-config",
+    "/experiment/operator/assets/config.json",
+    "--output",
+    "/results/full-prefix-page128-bitwise.json",
+    "--page-tokens",
+    "128",
+    "--rounds",
+    "1",
+    "--calls",
+    "1",
+    "--long-edge",
+    "--seed",
+    "20261208"
+  ]
+}

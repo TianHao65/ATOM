@@ -1,0 +1,369 @@
+{
+  "run": "PTL52COMBINED/candidate/attempt-01",
+  "request": {
+    "label": "c1-r5",
+    "suffix_seed": 1005,
+    "status": "succeeded",
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "cached_tokens": 89984,
+    "ttft_ms": 499.7109156101942,
+    "tpot_ms": 24.449889552471955,
+    "e2e_ms": 37150.09535476565,
+    "started_utc": "2026-12-01T04:31:29.236435+00:00",
+    "finished_utc": "2026-12-01T04:32:06.386742+00:00"
+  },
+  "largest_gap_between_nonempty_sse_chunks": {
+    "seconds": 26.502833776175976,
+    "after_chunk_ordinal_one_based": 819,
+    "before_chunk_ordinal_one_based": 820,
+    "start_offset_s": 5.998524636030197,
+    "end_offset_s": 32.50135841220617,
+    "start_utc_estimated": "2026-12-01T04:31:35.234971+00:00",
+    "end_utc_estimated": "2026-12-01T04:32:01.737805+00:00"
+  },
+  "other_seven_requests": {
+    "largest_sse_gap_ms": 69.18274890631437,
+    "e2e_ms_min": 10613.82032185793,
+    "e2e_ms_max": 11590.064125135541
+  },
+  "selected_gpu_ptl_verified_in_every_gap_sample": {
+    "0": {
+      "bdf": "0000:0a:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "1": {
+      "bdf": "0000:80:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "2": {
+      "bdf": "0000:a4:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "3": {
+      "bdf": "0000:c8:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "foreign_process_samples_during_gap": 0,
+  "gap_guard_samples": [
+    {
+      "sample_utc": "2026-12-01T04:31:36.304862+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:38.198857+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 50,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 1,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 1,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:40.086382+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:41.974257+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 100,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:43.842952+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 97,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 100,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 66,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:45.702886+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:47.581948+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 100,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:49.447093+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:51.316420+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:53.178501+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:55.049604+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 92,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:56.918657+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:31:58.874249+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 10,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    },
+    {
+      "sample_utc": "2026-12-01T04:32:00.738226+00:00",
+      "selected_gpu_activity": {
+        "0": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "1": {
+          "gfx_activity_pct": 0,
+          "umc_activity_pct": 0
+        },
+        "2": {
+          "gfx_activity_pct": 11,
+          "umc_activity_pct": 0
+        },
+        "3": {
+          "gfx_activity_pct": 100,
+          "umc_activity_pct": 0
+        }
+      },
+      "foreign_process_count": 0
+    }
+  ],
+  "all_request_aggregate_retained": true,
+  "input_sha256": {
+    "guard.jsonl": "012bfd9ff0f67b4dd727ad39c42638c663e3232bb8dc2c07be814ed1d1a24fdb",
+    "client/c1/requests.jsonl": "613a511e4a3b0d62077576bde4fd715b3a57ecd046fa23d1ab6fd38c095b1846"
+  },
+  "scope": "Client streaming delay during profiler-off 100K/1500 timing. UTC bounds combine the request wall start and recorded monotonic offsets. Guard readings are samples of the selected GPUs. Per-kernel attribution is unavailable for this timed request."
+}

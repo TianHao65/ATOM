@@ -4,7 +4,7 @@
 
 **AFDEAPAC → S8** increased throughput from 131.68 to 153.50 tok/s. Sparse attention with inverse RoPE accounted for the largest GPU savings.
 
-Separate study · [Ordered input and fused output projections](integrated-20261223/README.md) · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
+Separate study · [Ordered input and fused output projections](integrated-20261223/README.md) · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](../../operator-reports/operators/README.md)
 
 **MI308X · PTL `Enabled / VECTOR,F8` · TP4 C1 · 100K input / 1.5K output**
 

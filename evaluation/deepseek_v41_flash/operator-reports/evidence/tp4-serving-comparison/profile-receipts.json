@@ -1,0 +1,547 @@
+{
+  "comparison": "Unmodified AFDEAPAC delivery branch (before) versus S8 cumulative (after)",
+  "direct_profile_matched": true,
+  "stacks": {
+    "bobo": {
+      "arm": "bobo",
+      "host": "hjbog-srdc-52.amd.com",
+      "image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+      "atom": "9abc75ea907781493783e756a1513373bac7ed64",
+      "aiter": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "selected_bdfs": {
+        "0": "0000:0a:00.0",
+        "1": "0000:80:00.0",
+        "2": "0000:a4:00.0",
+        "3": "0000:c8:00.0"
+      },
+      "effective_page_tokens": [
+        128
+      ],
+      "checkpoint_metadata_sha256": {
+        "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+        "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+      },
+      "profile_client_sha256": "cdf76ce441e50765d252c11a6408f047a8ab193f61cddb3cd642e83bef20f1a9",
+      "prefix_prime": {
+        "label": "trace_prefix_prime",
+        "status": "succeeded",
+        "request_id": "chatcmpl-1022b1b6a0ba4bfa88c1e79587b0367d",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "http_status": 200,
+        "started_utc": "2026-12-09T05:30:19.152400+00:00",
+        "finished_utc": "2026-12-09T05:30:23.413149+00:00",
+        "started_unix": 1796794219.1524167,
+        "finished_unix": 1796794223.4131236,
+        "start_s": 5897677.267749438,
+        "first_s": 5897681.528322681,
+        "end_s": 5897681.5284535,
+        "input_tokens": 90000,
+        "output_tokens": 1,
+        "cached_tokens": 0,
+        "finish_reason": "length",
+        "stream_done": true,
+        "usage": {
+          "prompt_tokens": 90000,
+          "completion_tokens": 1,
+          "total_tokens": 90001,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "e2e_ms": 4260.704061947763,
+        "ttft_ms": 4260.573242790997,
+        "tpot_ms": null,
+        "suffix_seed": null,
+        "input_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+        "output_sha256": "8ea2381a4b54c9c640a189e415b24194e2e052a3ef594b393e977765e20ab5f7",
+        "output_bytes": 11
+      },
+      "warmup": {
+        "label": "target_shape_warmup",
+        "status": "succeeded",
+        "request_id": "chatcmpl-5b6702f59f4b4a03b908c499cbc5b0bd",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "http_status": 200,
+        "started_utc": "2026-12-09T05:30:23.417895+00:00",
+        "finished_utc": "2026-12-09T05:30:35.532780+00:00",
+        "started_unix": 1796794223.4179106,
+        "finished_unix": 1796794235.5327327,
+        "start_s": 5897681.533243354,
+        "first_s": 5897682.788674279,
+        "end_s": 5897693.648061838,
+        "input_tokens": 100000,
+        "output_tokens": 1500,
+        "cached_tokens": 89984,
+        "finish_reason": "length",
+        "stream_done": true,
+        "usage": {
+          "prompt_tokens": 100000,
+          "completion_tokens": 1500,
+          "total_tokens": 101500,
+          "prompt_tokens_details": {
+            "cached_tokens": 89984
+          }
+        },
+        "e2e_ms": 12114.81848359108,
+        "ttft_ms": 1255.430924706161,
+        "tpot_ms": 7.244421320136704,
+        "suffix_seed": 999,
+        "input_ids_sha256": "9b7415a80631b6b0715a28982cd750acfc57295df72a93f645f0158e88d5a25a",
+        "output_sha256": "8661313655eb18c8d3a9d6604128c670001fe8431104c016c2804493a113fa41",
+        "output_bytes": 2018
+      },
+      "profiled_request": {
+        "label": "profiled_prefill_and_decode",
+        "status": "succeeded",
+        "request_id": "chatcmpl-1e2d4ad6b5af4bf894f501c89ad4ed66",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "http_status": 200,
+        "started_utc": "2026-12-09T05:30:35.570605+00:00",
+        "finished_utc": "2026-12-09T05:30:36.336025+00:00",
+        "started_unix": 1796794235.5706177,
+        "finished_unix": 1796794236.336,
+        "start_s": 5897693.685950024,
+        "first_s": 5897694.26724599,
+        "end_s": 5897694.451330454,
+        "input_tokens": 100000,
+        "output_tokens": 24,
+        "cached_tokens": 89984,
+        "finish_reason": "length",
+        "stream_done": true,
+        "usage": {
+          "prompt_tokens": 100000,
+          "completion_tokens": 24,
+          "total_tokens": 100024,
+          "prompt_tokens_details": {
+            "cached_tokens": 89984
+          }
+        },
+        "e2e_ms": 765.3804300352931,
+        "ttft_ms": 581.2959661707282,
+        "tpot_ms": 8.003672341937603,
+        "suffix_seed": 1000,
+        "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "aae0adb0d9aa9cb00d8c510ce6a6f385ef5dde387c76d3f4a80b59ec3252b448",
+        "output_bytes": 98
+      },
+      "traces": [
+        {
+          "rank": 0,
+          "file": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_684.pt.trace.json.gz",
+          "bytes": 1342118,
+          "sha256": "2b889ab13d4ccc5dd061aceb68bdf1e862e4e140753a0bfe060c25edbb90001f",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 26800,
+          "full_event_count": 82099
+        },
+        {
+          "rank": 1,
+          "file": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_685.pt.trace.json.gz",
+          "bytes": 1340873,
+          "sha256": "b5dcbc3fabeeaedb6af1773663176fa99056d794002d9eca1d9855fbf07eedd7",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 26800,
+          "full_event_count": 82103
+        },
+        {
+          "rank": 2,
+          "file": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_675.pt.trace.json.gz",
+          "bytes": 1341745,
+          "sha256": "fada3ca9f205c529f1a4a12065e8292facfcc614472602aad1861ffdca5f7b3b",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 26800,
+          "full_event_count": 82099
+        },
+        {
+          "rank": 3,
+          "file": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_053036_701.pt.trace.json.gz",
+          "bytes": 1344027,
+          "sha256": "28bbd00fb6d314009d5027f76c4667a515d53c4917eddde01a50a122a0e677d3",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 26800,
+          "full_event_count": 82099
+        }
+      ],
+      "verified_idle_before_server": {
+        "0": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "1": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "2": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "3": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        }
+      },
+      "read_only_ptl_state": "Enabled / VECTOR,F8",
+      "qualified_stage_guard_samples": 19,
+      "in_request_guard_samples": 1,
+      "request_adjacent_qualified_guard_times_unix": [
+        1796794234.8692167,
+        1796794236.10871,
+        1796794237.3450563
+      ],
+      "foreign_samples": [],
+      "cleanup": {
+        "container_id": "2f826d6b9c36b73a0366ef604cbaba9574774d5ecce5548fa29bf7e2fe81ac46",
+        "port_free": true,
+        "remaining_owned": [],
+        "ptl": {
+          "0": {
+            "bdf": "0000:0a:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "1": {
+            "bdf": "0000:80:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "2": {
+            "bdf": "0000:a4:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "3": {
+            "bdf": "0000:c8:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "4": {
+            "bdf": "0001:0b:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "5": {
+            "bdf": "0001:81:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "6": {
+            "bdf": "0001:a5:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          },
+          "7": {
+            "bdf": "0001:c9:00.0",
+            "ptl_state": "Enabled",
+            "ptl_format": "VECTOR,F8"
+          }
+        },
+        "time_unix": 1796794245.9867964
+      },
+      "receipt_sha256": {
+        "guard.jsonl": "15270a63d5faa750b654ce26221225eb739b6ffb9e28463137cd33410dc287ca",
+        "settings.json": "274b4f76b8a054b7bd3518332bdc1387c5e8a22f121bb847cbf535857d01a70a",
+        "cleanup.json": "ddcfd9901104c3c30b8ff8968dc8b850c4b0e7afda04df1f53fa6c0e8515fbc3",
+        "server.log": "cd0e346c34db7be19d347d7862f26e4e3e98ec164ccc9b55870c3d61f4511768",
+        "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-after.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "trace/TRACE_CAPTURE.json": "f657be876979e8d9ee66f52010255f3778175d5114e5d16b0490ea2f99a5fe6c",
+        "client/requests.jsonl": "dd31e797193e29f5161b280f25d09dfbf8c52b536feea81a4f50c07d0354269a",
+        "before-container.json": "76049ade0987fa16c10e0a6fb2d01d21e86b03780ca1ea376173a70677c75190",
+        "before-server.json": "5f74d4248ecf7aaf7a16436b42b6ae943bb9ba06b6229b3639a43af906f5085b",
+        "runtime.json": "0d377564b38965dbf011996b7afb6143b5c5a32d2e8b65b2bab12fb6b459884d"
+      }
+    },
+    "projection-pair": {
+      "arm": "projection-pair",
+      "host": "hjbog-srdc-52.amd.com",
+      "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+      "atom": "5f6bdb75c19a0e4bc57512ef425973d53f0f54f4",
+      "aiter": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "selected_bdfs": {
+        "0": "0000:0a:00.0",
+        "1": "0000:80:00.0",
+        "2": "0000:a4:00.0",
+        "3": "0000:c8:00.0"
+      },
+      "effective_page_tokens": [
+        128
+      ],
+      "checkpoint_metadata_sha256": {
+        "config.json": "58fbc3fed533c209d00a2720ef18f9388add04863d0f8b2c7a9db3184dfa5bd1",
+        "model.safetensors.index.json": "06480086557572c95620489c0226725af558257db3a6c077132c60d930007d50"
+      },
+      "profile_client_sha256": "cdf76ce441e50765d252c11a6408f047a8ab193f61cddb3cd642e83bef20f1a9",
+      "prefix_prime": {
+        "label": "trace_prefix_prime",
+        "status": "succeeded",
+        "request_id": "chatcmpl-c8dee56f25cf425cba9c312954ca0752",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "http_status": 200,
+        "started_utc": "2026-12-09T05:49:34.016852+00:00",
+        "finished_utc": "2026-12-09T05:49:37.450083+00:00",
+        "started_unix": 1796795374.0168672,
+        "finished_unix": 1796795377.4500592,
+        "start_s": 5898832.132199935,
+        "first_s": 5898835.565259994,
+        "end_s": 5898835.565389143,
+        "input_tokens": 90000,
+        "output_tokens": 1,
+        "cached_tokens": 0,
+        "finish_reason": "length",
+        "stream_done": true,
+        "usage": {
+          "prompt_tokens": 90000,
+          "completion_tokens": 1,
+          "total_tokens": 90001,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "e2e_ms": 3433.1892086192966,
+        "ttft_ms": 3433.060059323907,
+        "tpot_ms": null,
+        "suffix_seed": null,
+        "input_ids_sha256": "7c2efaeffc733734cec531f0ae245c314c40bc383b16723dcfa77ecf94336585",
+        "output_sha256": "7b0bdda08bf954e3d97bc149c326587c2f635eb0c89a3a6f299a3b3dc1b0c332",
+        "output_bytes": 13
+      },
+      "warmup": {
+        "label": "target_shape_warmup",
+        "status": "succeeded",
+        "request_id": "chatcmpl-a45410797c7448919fd0623259d33b26",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "http_status": 200,
+        "started_utc": "2026-12-09T05:49:37.454761+00:00",
+        "finished_utc": "2026-12-09T05:49:48.336834+00:00",
+        "started_unix": 1796795377.4547746,
+        "finished_unix": 1796795388.336771,
+        "start_s": 5898835.570107275,
+        "first_s": 5898836.784328033,
+        "end_s": 5898846.452100488,
+        "input_tokens": 100000,
+        "output_tokens": 1500,
+        "cached_tokens": 89984,
+        "finish_reason": "length",
+        "stream_done": true,
+        "usage": {
+          "prompt_tokens": 100000,
+          "completion_tokens": 1500,
+          "total_tokens": 101500,
+          "prompt_tokens_details": {
+            "cached_tokens": 89984
+          }
+        },
+        "e2e_ms": 10881.993213668466,
+        "ttft_ms": 1214.2207585275173,
+        "tpot_ms": 6.449481290954602,
+        "suffix_seed": 999,
+        "input_ids_sha256": "9b7415a80631b6b0715a28982cd750acfc57295df72a93f645f0158e88d5a25a",
+        "output_sha256": "d701b5b8b96773ee540ac41560128199ebcf97670d46e4f9f926c28b5c785989",
+        "output_bytes": 7498
+      },
+      "profiled_request": {
+        "label": "profiled_prefill_and_decode",
+        "status": "succeeded",
+        "request_id": "chatcmpl-5e1c6a9b6e5f4a0da70a7e2bbe692c12",
+        "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+        "http_status": 200,
+        "started_utc": "2026-12-09T05:49:48.385218+00:00",
+        "finished_utc": "2026-12-09T05:49:49.047375+00:00",
+        "started_unix": 1796795388.385233,
+        "finished_unix": 1796795389.0473464,
+        "start_s": 5898846.500565339,
+        "first_s": 5898846.942835013,
+        "end_s": 5898847.162676249,
+        "input_tokens": 100000,
+        "output_tokens": 24,
+        "cached_tokens": 89984,
+        "finish_reason": "length",
+        "stream_done": true,
+        "usage": {
+          "prompt_tokens": 100000,
+          "completion_tokens": 24,
+          "total_tokens": 100024,
+          "prompt_tokens_details": {
+            "cached_tokens": 89984
+          }
+        },
+        "e2e_ms": 662.110909819603,
+        "ttft_ms": 442.26967450231314,
+        "tpot_ms": 9.5583145790126,
+        "suffix_seed": 1000,
+        "input_ids_sha256": "7b306269b84dc6e87effa71ab39967a2fa09bc5d299960f44843abb27d5a82cd",
+        "output_sha256": "3573308cfaab7505eea1f8e8aea7dd5d7324ec5ecdd980c8027ba45952628c0a",
+        "output_bytes": 44
+      },
+      "traces": [
+        {
+          "rank": 0,
+          "file": "rank_0/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_291.pt.trace.json.gz",
+          "bytes": 1280851,
+          "sha256": "4b6595d2f4ea9af175cc61ff6663599c165e96422b498419aabc8d67e3dbc674",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 22371,
+          "full_event_count": 73876
+        },
+        {
+          "rank": 1,
+          "file": "rank_1/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_293.pt.trace.json.gz",
+          "bytes": 1281591,
+          "sha256": "4bcb93b8eb7745ae4e6c0097d3c92fd01d63dfe131f268bae742b78414717bae",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 22371,
+          "full_event_count": 73888
+        },
+        {
+          "rank": 2,
+          "file": "rank_2/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_291.pt.trace.json.gz",
+          "bytes": 1282335,
+          "sha256": "6172ec9cd22d2981e7d199bb1ad70e822e5246c433d12d7bfb1dff163ad5a8a3",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 22371,
+          "full_event_count": 73872
+        },
+        {
+          "rank": 3,
+          "file": "rank_3/DeepSeek-V4.1-Flash-1017-FP4PTPC_ts_20261209_054949_283.pt.trace.json.gz",
+          "bytes": 1281241,
+          "sha256": "d7b4f370f77098f4d75921d41ac6236d6961887c3f4a4c9c02eb73ed873ea2fa",
+          "phase_count": {
+            "prefill": 2,
+            "decode": 24
+          },
+          "forward_markers_and_counts": {
+            "prefill[bs=1 tok=8192 ctx=98048 nctx=769.7M]": 1,
+            "prefill[bs=1 tok=1952/2048 ctx=100000 nctx=193.3M]": 1,
+            "decode[bs=1 tok=1 d=1]": 24
+          },
+          "gpu_kernel_events_in_file": 22371,
+          "full_event_count": 73888
+        }
+      ],
+      "verified_idle_before_server": {
+        "0": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "1": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "2": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        },
+        "3": {
+          "utilization_percent": 0,
+          "vram_bytes": 309182464,
+          "product": "AMD Instinct MI308X",
+          "gfx": "gfx942"
+        }
+      },
+      "read_only_ptl_state": "Enabled / VECTOR,F8",
+      "qualified_stage_guard_samples": 20,
+      "in_request_guard_samples": 0,
+      "request_adjacent_qualified_guard_times_unix": [
+        1796795388.259728,
+        1796795389.4926069
+      ],
+      "foreign_samples": [],
+      "cleanup": {
+        "container_id": "b3ce7fd9dd01651cb1c3448edb4ec351375ed38ed80d72628e69902d68fa2dd1",
+        "port_free": true,
+        "owned_gpu_processes": [],
+        "cleaned_unix": 1796795401.7684495
+      },
+      "receipt_sha256": {
+        "guard.jsonl": "3c574339794f932f9c9af2ddbd82ad30f865f9c45a27b93151b51b1007f8fb6b",
+        "settings.json": "2117d703bd0b2e493e814881be128f95daf60febaa50c8bdbb81d97e9ec61703",
+        "cleanup.json": "db704e5bd0e1fd632e2267b00bded89868f1d49176ab483eb1ff64c10d9e5b00",
+        "server.log": "a5c3238ff36a26e555dfe9c80f28110c1e9c741a17a9e39e45c87dbb3adb501d",
+        "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-after.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "trace/TRACE_CAPTURE.json": "e103c30ea892b1e2b8f30c3d9a82c2e69fdd4d09eef8824a4674f6fb57610178",
+        "client/requests.jsonl": "f12f451662ac8ddec9cf906dac6b0b2c8a3936c03f70131f5e252b7dbd417ef9",
+        "gpu-before.txt": "1b24a687a68752044b570ea644457d09014f321c31ec005f64c23781c2eca31a",
+        "gpu-before-server.txt": "1b24a687a68752044b570ea644457d09014f321c31ec005f64c23781c2eca31a",
+        "gpu-processes-before-server.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    }
+  }
+}

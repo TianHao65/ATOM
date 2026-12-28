@@ -1,0 +1,111 @@
+{
+  "p50": [
+    {
+      "ttft_ms": 439.07720735296607,
+      "tpot_ms": 6.373280416391268,
+      "e2e_ms": 9996.538701932877,
+      "output_tok_s": 150.11061720582117,
+      "guard": {
+        "loading": 0,
+        "benchmarking": 0,
+        "profiling": 0,
+        "gsm8k": 0
+      },
+      "ptl_readbacks": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "max_sse_gap_ms": 86.10068913549185
+    },
+    {
+      "ttft_ms": 438.5600290261209,
+      "tpot_ms": 6.3164774138974975,
+      "e2e_ms": 9910.86775297299,
+      "output_tok_s": 151.30079094603266,
+      "guard": {
+        "loading": 0,
+        "benchmarking": 0,
+        "profiling": 0,
+        "gsm8k": 0
+      },
+      "ptl_readbacks": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "max_sse_gap_ms": 69.31674759835005
+    }
+  ],
+  "identical_output_hashes": 8,
+  "evidence_sha256": [
+    {
+      "settings.json": "0bb2f4fec0ce2b92db3b9ff62cae53c20c01aa34d789a8a324e862f928e208a3",
+      "guard.jsonl": "b4f2aa24c0c117798c7ffca919537939b7256bf289b8980b4245d19f87e8a39e",
+      "cleanup.json": "e8a8c48efbe0566b3657583eefaea4c0a1bcfd0965b822def7e3cea5f91f35fa",
+      "container.json": "561c7213366555655b69d3727dbcbd316e92e97f0581cc425c3cbb7e1a069541",
+      "server.log": "74721c4066c17ed82aef24b48eb749087f9934f08a69a7c37fc1f284b9bdd04f",
+      "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+      "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+      "ptl-after.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+      "gpu-before-server.txt": "13bfba463cd928de5abfedd0eb4dcd34b106df9a552073a7145e936500c0fbc2",
+      "gpu-processes-before-server.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "client/c1/WORKLOAD.json": "126d3bf5604a7dfde3c0dcb0ac03e24cc0afade9cc226d30560279ade4f6ee2f",
+      "client/c1/requests.jsonl": "cf0ea1627deb00d6b39befb849578c59206543beeb7278869b354caa64d201e9",
+      "client/c1/BENCHMARK.json": "1c27f4c0651310c17b27257def7ed6cd200695c84a28fbd1859f459410a7e127",
+      "trace/TRACE_CAPTURE.json": "00db50e4e87cd19c75bb04510c61976144e56914c4e4669e33b23868e8d51f9c",
+      "mhc-launch-metadata.json": "06b3f52c9b0cd651dca56453f068c015f33d6e161791bb9013702664193b8aa2"
+    },
+    {
+      "settings.json": "949dfc5cd37c558fd5cc83438393179b84930070879ae800e1e2ab6c31f299c9",
+      "guard.jsonl": "8d847aa8d1ed7e916985d293c99af661b390fedddbba240c6566a5a56f040c60",
+      "cleanup.json": "b9a63dac3ca3a90bdb21b5838691bb57f8c7327a408a9e4bb58613084f3c9bc8",
+      "container.json": "e9ea088c6778a2630292687df2adf2d507d7fb83f209b2fa3e84baff23a69b87",
+      "server.log": "b383f85e81009155bddb28f8b3ef4a6d5344472908e28273351ed4da65d88b15",
+      "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+      "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+      "ptl-after.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+      "gpu-before-server.txt": "1b6b3549e3d5a1de3d2f449a5f43dcab613c47a54bf2a2af7c4a61d63445ba5c",
+      "gpu-processes-before-server.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "client/c1/WORKLOAD.json": "126d3bf5604a7dfde3c0dcb0ac03e24cc0afade9cc226d30560279ade4f6ee2f",
+      "client/c1/requests.jsonl": "5332aa45b5047895900c6b5ee68994d1af6e239d7986939acb6dbb6ddfe41cab",
+      "client/c1/BENCHMARK.json": "071638be8619cecb87feba413173fda558ad5d0e846b61e5ede113d55fcae2a0",
+      "trace/TRACE_CAPTURE.json": "c43cf3c7c27cff8387802bf920a9f8a39c20e224bd1c1ce1d00010a01ea02b58",
+      "mhc-launch-metadata.json": "06b3f52c9b0cd651dca56453f068c015f33d6e161791bb9013702664193b8aa2"
+    }
+  ]
+}

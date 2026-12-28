@@ -4,7 +4,7 @@
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/pr-main-20261224.md#stable-starts) | [Latest](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/integrated-20261224.md) |
+| Metric | [S0](../../../operator-reports/operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](../../../operator-reports/serving/pr-main-20261224.md#stable-starts) | [Latest](../../../operator-reports/serving/integrated-20261224.md) |
 |---|---:|---:|---:|
 | Output<br>tok/s | 126.67 | 138.70 | **200.55** |
 | TTFT ms | 613.67 | 581.52 | **398.80** |
@@ -19,7 +19,7 @@ MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DS
 | TPOT | −36.24% | −30.68% |
 | E2E | −36.16% | −30.69% |
 
-S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#original-atom-and-latest-build)
+S0 is the unoptimized build. Official main is ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522). Latest is the tested integration of `ca1512a` (ATOM) and `620b037` (AITER). All builds used the same eight inputs. GPU sets, software versions, expert formats and warmups differed. S0 retains the slow first request (1.46 s TTFT). [Compare the three configurations](../../../operator-reports/serving/README.md#original-atom-and-latest-build)
 
 <a name="december-23-2026--projection-changes"></a>
 
@@ -66,13 +66,13 @@ export ATOM_DSV41_WOB_MI308X=1
 
 ### Input projection
 
-[Operator report and numerical checks](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md) · [Before and after in Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md#perfetto)
+[Operator report and numerical checks](../../../operator-reports/operators/input-projection/wqkv-a-mi308x.md) · [Before and after in Perfetto](../../../operator-reports/operators/input-projection/wqkv-a-mi308x.md#perfetto)
 
 The [single-row path](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.py) ([`ef373a5`](https://github.com/TianHao65/ATOM/commit/ef373a55c4467c179142ba15ae84aea7830a8d2e) and [`274a5ee`](https://github.com/TianHao65/ATOM/commit/274a5eeda8852b99bf8d7a258a99e1ae4461cc74)) projects a single FP8 row with 5,120 inputs and 1,792 outputs. The [HIP kernel](../../../../../atom/model_ops/deepseek_v41/qkv_mi308x.hip) follows the original accumulation order. The serving path preserves the leading batch dimension. Rank 0 spent **314.603 → 250.123 µs** per decode step across 40 layers, a **20.50% reduction**. [Graph replay test](../../../../../tests/models/deepseek_v41/test_qkv_mi308x.py)
 
 ### Output projection
 
-[Operator report and numerical checks](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md) · [Before and after in Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md#perfetto)
+[Operator report and numerical checks](../../../operator-reports/operators/output-projection/wo-ab-mi308x.md) · [Before and after in Perfetto](../../../operator-reports/operators/output-projection/wo-ab-mi308x.md#perfetto)
 
 The [output projection](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.py) ([`fad1d2f`](https://github.com/TianHao65/ATOM/commit/fad1d2f932c655096d60f08144982a841e913e4f)) feeds the two `wo_a` partials directly to the [`wo_b` kernel](../../../../../atom/model_ops/deepseek_v41/wo_b_mi308x.hip). It reduces the partials, rounds to BF16 and computes one FP8 scale per token. The TP4 sum stays unchanged. Rank 0 spent **641.048 → 481.120 µs** per step on both projections, a **24.95% reduction**. This removes one launch per layer. [Graph replay test](../../../../../tests/models/deepseek_v41/test_wo_b_mi308x.py)
 
@@ -93,11 +93,11 @@ An earlier reference start included a 12.89 s request and failed the 5% latency 
 
 ## Kernel coverage
 
-[Report home](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/README.md) · [Decode structure](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md) · [Module timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#module-timings) · [Implementation by module](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#implementation-by-module)
+[Report home](../../../operator-reports/README.md) · [Decode structure](../../../operator-reports/operators/README.md) · [Module timings](../../../operator-reports/operators/README.md#module-timings) · [Implementation by module](../../../operator-reports/operators/README.md#implementation-by-module)
 
-[Prefill control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill) · [Input Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/output-projection/wo-ab-mi308x.md#perfetto) · [All layers](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/evidence/integrated-20261223/layers.csv)
+[Prefill control](../../../operator-reports/serving/README.md#prefill) · [Input Perfetto](../../../operator-reports/operators/input-projection/wqkv-a-mi308x.md#perfetto) · [Output Perfetto](../../../operator-reports/operators/output-projection/wo-ab-mi308x.md#perfetto) · [All layers](../../../operator-reports/evidence/integrated-20261223/layers.csv)
 
-The input projection keeps one kernel per layer. The output chain drops from three to two. Thirty layers follow the [16 → 15 sequence](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#layer-10). The other ten add 82 kernels in total for window metadata, compression, Indexer work and Engram transitions. Including seven leading and two trailing kernels, the optimized forward has 40 × 15 + 82 + 9 = 691 launches. The LM head and sampling run outside this forward.
+The input projection keeps one kernel per layer. The output chain drops from three to two. Thirty layers follow the [16 → 15 sequence](../../../operator-reports/operators/README.md#layer-10). The other ten add 82 kernels in total for window metadata, compression, Indexer work and Engram transitions. Including seven leading and two trailing kernels, the optimized forward has 40 × 15 + 82 + 9 = 691 launches. The LM head and sampling run outside this forward.
 
 The separate profiling run used a 100K prompt and a 24-token generation cap. Each rank captured 23 decode steps. Both new kernels ran in all 40 layers per step. The five-operation query/window kernel remained active in all 40. The ranges show the smallest and largest of the four rank medians. Times are sums across layers, except for the forward span.
 

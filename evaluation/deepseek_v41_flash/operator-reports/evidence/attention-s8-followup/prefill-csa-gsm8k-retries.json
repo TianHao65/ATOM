@@ -1,0 +1,709 @@
+{
+  "combined_performance_then_scoring": [
+    {
+      "run": "serving/results/PTL52ATTNNUMA1/s8/attempt-01",
+      "state": "completed with anomalously short output",
+      "source": "Same server used for 100K/1.5K timing and 100K/24 profiling before GSM8K",
+      "runtime_recipe": {
+        "arm": "s8",
+        "site": "PTL52ATTNNUMA1",
+        "machine": "hjbog-srdc-52",
+        "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+        "atom_commit": "5f6bdb75c19a0e4bc57512ef425973d53f0f54f4",
+        "aiter_commit": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+        "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+        "source_files_sha256": {
+          "atom/model_engine/model_runner.py": "233148280df4193015bc47a901d41651e9b338d6d2bf73036bb6bc33e5aa79e0",
+          "atom/model_ops/deepseek_v41/ballot_topk.py": "235bb4343e46f0bf7f61376cb2e8548e43a082281d20f7ad167e22ad25010e7b",
+          "atom/model_ops/deepseek_v41/hip_sparse_attention.py": "dd59b7a97bd105dcc2034a749e27c1e67796e2ac22d3ed8f65d2d1b701148c68",
+          "atom/model_ops/deepseek_v41/mhc_pre_delayed.py": "77a0af4082a1ea29e31d01eb6ad6ed81a6193286999a7dfbd62140022059ebb4",
+          "atom/model_ops/deepseek_v41/paged_scoring.py": "e85c352fab9b232c2971f3907fc461cef00c6f2d29ee74f565f2e3d6662b9958",
+          "atom/model_ops/deepseek_v41/qkv_quant_mhc.py": "5231b99e335f0ae63cc7536c7f38b1cfc42e13a8404bea5efbe829aeeff9fe41",
+          "atom/model_ops/deepseek_v41/qkv_quant_reducer.py": "2341832d20e00732ec14dba6ff3e5d4f32acd7f8150a696486ac63e6781595a8",
+          "atom/model_ops/deepseek_v41/woa_m1.py": "69b5ad79d706ce43f3f7f4e6fed5e0a2eda97d860c59f7d9d5bd425b3425ce71",
+          "atom/model_ops/fused_moe/dsv41_mega_tp_m2.py": "0240d4680c3a346d860c240d2606e6219fa6d3c41f6cbba26f2a039189c0a4ba",
+          "atom/model_ops/fused_moe/mxfp8_shared_into_mxfp4.py": "6e613654bea03a354e14342e18b9604e91fcd2671f863e77f31aa3627d0475e9",
+          "atom/model_ops/indexer/score.py": "374563832970488502687463f47fe1a2ababb12c0654fb83401cc8051fe89449",
+          "atom/model_ops/linear.py": "41a5cb471db09cecac402507a473f869aa591f6e67ecaca11b59aa3d4d8a057c",
+          "atom/model_ops/moe.py": "332a50f73695940cfcd6fae7e91eac2d4d389e9b4178cceb41a0a16d3bce93cf",
+          "atom/model_ops/topK.py": "d390ffd8abfc30afd617af1562195a04acfa3211668d1da05b6395394c57b1c9",
+          "atom/models/deepseek_v41/attention.py": "f91196f87da1075366f348e2ce8b6023896a63ab834cc5d3479befe8aa132142",
+          "atom/models/deepseek_v41/model.py": "7b9ef882746c26b7669e6bd5814fdfff9750267d0fa05867a5faa82d69b08886",
+          "atom/quant_spec.py": "cae727ee357e4074f0fb4cdae75251827beea4a86539e0467900ba27eed974e4",
+          "atom/utils/envs.py": "7336a958ed1e58d05d8a6ee6cf52bb818c516b110418b5984a5d48122b5bfaaa"
+        },
+        "dependencies": {
+          "m2_commit": "cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb",
+          "flydsl_wheel_sha256": "f728139772e82b69a08ee291bb751fb3abea741e07045d246aeb462dd1571104",
+          "runtime_loader_sha256": "af08f88006acb47d78d9afb7c04f31360c8924a1430559353e36a2fe0bf37c8b",
+          "operator_libraries": {
+            "ATOM_DSV41_BALLOT_TOPK_LIB": {
+              "file": "libballot_topk_gfx942.so",
+              "sha256": "8ffe36042da91cdad68062b800facd364a825556f30aaea107d10ecd757f6694"
+            },
+            "ATOM_DSV41_HIP_SPARSE_ATTN_LIB": {
+              "file": "libsparse_attn_v4_gfx942.so",
+              "sha256": "a0ef196c7d6655629d3c0105bb1b6224ac473352097bf2e3b3f9dbcbd8400273"
+            },
+            "ATOM_DSV41_HIP_PREFILL_CSA_LIB": {
+              "file": "libprefill_linear_swa.so",
+              "sha256": "74e73f689d3c9e36189226eed388211033d90f2a7b1a40d7285bb8622f16fbc3"
+            }
+          }
+        }
+      },
+      "gpu": {
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "evidence_sha256": {
+        "settings.json": "d42e2b2ee156efa7fbaa756cd1b74783cf3946fbd21d0fb74f5d5d86bc250bf6",
+        "guard.jsonl": "be0a58dc79fcd88ee32ed40767a4403cb6402db165e7c5cc3dc32225dea074df",
+        "cleanup.json": "874b5967e9683d55416c1dd9cf7d319b761c0208454ab2cca7ca96e10fd53b7d",
+        "container.json": "05a1809075db120b8bb89f0ba0700316966c705b6d88afb0125094f1bf23353d",
+        "server.log": "03cfde5badec93dc4c145e5c7552e40e9f419be5179829b8e59e33e12dc38fce",
+        "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-after.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "gpu-before-server.txt": "7aa23135e487504d5639ddba89c676b6b8ae4ad041d6e8b7812c0567535cd793",
+        "gpu-processes-before-server.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "client/c1/WORKLOAD.json": "7f08b96f8f174554bf2cc581c6288bb0f20d30de59134d6e1012ffae6a6bc525",
+        "client/c1/requests.jsonl": "e3ad455cae9dcec7bb586840b3424cfa03c6cf22affeeec74f0ceca29dc6df18",
+        "client/c1/BENCHMARK.json": "7e8285fc5e0a3526ce01ae5850ef7a5aa62afb6e4f30c9e1f937e3d317cef104",
+        "trace/TRACE_CAPTURE.json": "4826c9b159520ee56237905fc53a8f3c0e54621af28c7d28296752178cedf437",
+        "mhc-launch-metadata.json": "6adaedf62489cd87621509d993f22ac6118f08f8f0092b4237db7ca210ebb5ed"
+      },
+      "accuracy": {
+        "started_utc": "2026-12-07T01:43:09.842456+00:00",
+        "finished_utc": "2026-12-07T02:15:03.145973+00:00",
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "protocol": {
+          "dataset": "openai/gsm8k",
+          "dataset_name": "main",
+          "revision": "740312add88f781978c0658806c59bc2815b9866",
+          "dataset_files": {
+            "train": {
+              "rows": 7473,
+              "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+            },
+            "test": {
+              "rows": 1319,
+              "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+            }
+          },
+          "dataset_access": "offline verified Parquet",
+          "stock_task_sha256": "82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833",
+          "task_sha256": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+          "lm_eval_version": "0.4.13",
+          "datasets_version": "5.2.0",
+          "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+          "tokenizer": "/models/DeepSeek-V4.1-Flash-1017-FP4PTPC",
+          "fewshot": 3,
+          "num_concurrent": 1,
+          "max_generated_tokens": 256,
+          "temperature": 0.0,
+          "do_sample": false,
+          "stop": [
+            "Question:",
+            "</s>",
+            "<|im_end|>"
+          ],
+          "expected_prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+          "seeds": [
+            0,
+            1234,
+            1234,
+            1234
+          ]
+        },
+        "metrics": {
+          "exact_match,strict-match": {
+            "correct": 427,
+            "total": 1319,
+            "accuracy": 0.3237300985595148
+          },
+          "exact_match,flexible-extract": {
+            "correct": 427,
+            "total": 1319,
+            "accuracy": 0.3237300985595148
+          }
+        },
+        "ptl_sample_count": 371,
+        "ptl_samples_inside_scoring_window": 365,
+        "foreign_gpu_sample_times_unix": [],
+        "dispatch": {
+          "log_boundary": "runner byte offsets",
+          "scored_log_sha256": "996e4237a39fccfd14caaed753e1bd57049bff981df2a64e7e596a2a36606701",
+          "completion_http_200": 1319,
+          "completion_http_other": 0,
+          "logged_prefill_request_ids": 1319,
+          "full_prefill_log_coverage": true,
+          "max_scheduled_prefill_rows": 922,
+          "max_logged_context": 922,
+          "inferred_max_padded_prefill_rows": 1024,
+          "long_indexer_shape_batches": 0,
+          "long_indexer_excluded_by_shape": true,
+          "large_woa_excluded_by_shape": true,
+          "pre_evaluation_markers": {
+            "ballot_library_loads": 4,
+            "hip_attention_library_paths": [
+              "/bench/libprefill_csa.so",
+              "/bench/libsparse_attn_v4_gfx942.so"
+            ],
+            "hip_attention_first_dispatches": [
+              {
+                "phase": "Decode",
+                "fused_inverse_rope": true
+              },
+              {
+                "phase": "Prefill",
+                "fused_inverse_rope": true
+              }
+            ]
+          },
+          "scored_window_markers": {
+            "ballot_library_loads": 0,
+            "hip_attention_library_paths": [],
+            "hip_attention_first_dispatches": []
+          },
+          "full_prefix_csa_note": "The profile confirms library and kernel dispatch. The data-dependent 512-valid-slot branch is not observable in the GSM8K request log.",
+          "full_prefix_csa_coverage": {
+            "complete_logged_prompts": 1319,
+            "scheduled_done_tokens_max": 256,
+            "context_max": 922,
+            "encoder_ratio_2_prefix_slots_upper_bound": 461,
+            "encoder_excluded_by_length": true,
+            "ratio_1_bounded_replay_layers_zero_based": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ],
+            "prompts_with_eligible_bounded_replay_rows": 810,
+            "prompts_with_all_128_bounded_replay_rows_eligible": 245,
+            "eligible_rows_per_ratio_1_layer": 65496,
+            "eligible_query_layer_pairs_per_rank": 1244424,
+            "basis": "Logged C1 schedule and ATOM CSR semantics. No device branch counter."
+          }
+        },
+        "evidence_sha256": {
+          "protocol": "7c45c057e3f63149dbd6df04549c986cc9a8715b297b116d5d1d829eff75cc5d",
+          "status": "2b63dc297a9837c920a388a92ed2caedf7ad0380eb47b26bf89ccf67e260aae0",
+          "aggregate": "23ba20462e04103c33d534a959b69a9993eb5ba752143ddeb9ad25c465bcaef7",
+          "samples": "dfad5310f5f31eac536e85eb0ba88d73747e563cb7be51fe101a13c020730f1f",
+          "log_range": "a8732b5b4b3b2639ca4e6676602cfb3c376b2fa6a98c9753a20f5ab5f131702f"
+        }
+      },
+      "text_comparison_to_archived_s8": {
+        "min_output_chars": 1,
+        "median_output_chars": 6,
+        "max_output_chars": 801,
+        "outputs_under_40_chars": 857,
+        "identical_text": 461,
+        "proper_prefixes_of_reference": 840,
+        "under_40_text_prefixes_of_reference": 839
+      },
+      "archived_s8_samples_sha256": "b842d5acfbb9633f2dc61ad00724ba6da04dff3f44c7aaf98433f94d942af5a7"
+    },
+    {
+      "run": "serving/results/PTL52ATTNNUMA1/prefill-csa/attempt-01",
+      "state": "completed with anomalously short output",
+      "source": "Same server used for 100K/1.5K timing and 100K/24 profiling before GSM8K",
+      "runtime_recipe": {
+        "arm": "prefill-csa",
+        "site": "PTL52ATTNNUMA1",
+        "machine": "hjbog-srdc-52",
+        "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+        "atom_commit": "5f6bdb75c19a0e4bc57512ef425973d53f0f54f4",
+        "aiter_commit": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+        "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+        "source_files_sha256": {
+          "atom/model_engine/model_runner.py": "233148280df4193015bc47a901d41651e9b338d6d2bf73036bb6bc33e5aa79e0",
+          "atom/model_ops/deepseek_v41/ballot_topk.py": "235bb4343e46f0bf7f61376cb2e8548e43a082281d20f7ad167e22ad25010e7b",
+          "atom/model_ops/deepseek_v41/hip_sparse_attention.py": "dd59b7a97bd105dcc2034a749e27c1e67796e2ac22d3ed8f65d2d1b701148c68",
+          "atom/model_ops/deepseek_v41/mhc_pre_delayed.py": "77a0af4082a1ea29e31d01eb6ad6ed81a6193286999a7dfbd62140022059ebb4",
+          "atom/model_ops/deepseek_v41/paged_scoring.py": "e85c352fab9b232c2971f3907fc461cef00c6f2d29ee74f565f2e3d6662b9958",
+          "atom/model_ops/deepseek_v41/qkv_quant_mhc.py": "5231b99e335f0ae63cc7536c7f38b1cfc42e13a8404bea5efbe829aeeff9fe41",
+          "atom/model_ops/deepseek_v41/qkv_quant_reducer.py": "2341832d20e00732ec14dba6ff3e5d4f32acd7f8150a696486ac63e6781595a8",
+          "atom/model_ops/deepseek_v41/woa_m1.py": "69b5ad79d706ce43f3f7f4e6fed5e0a2eda97d860c59f7d9d5bd425b3425ce71",
+          "atom/model_ops/fused_moe/dsv41_mega_tp_m2.py": "0240d4680c3a346d860c240d2606e6219fa6d3c41f6cbba26f2a039189c0a4ba",
+          "atom/model_ops/fused_moe/mxfp8_shared_into_mxfp4.py": "6e613654bea03a354e14342e18b9604e91fcd2671f863e77f31aa3627d0475e9",
+          "atom/model_ops/indexer/score.py": "374563832970488502687463f47fe1a2ababb12c0654fb83401cc8051fe89449",
+          "atom/model_ops/linear.py": "41a5cb471db09cecac402507a473f869aa591f6e67ecaca11b59aa3d4d8a057c",
+          "atom/model_ops/moe.py": "332a50f73695940cfcd6fae7e91eac2d4d389e9b4178cceb41a0a16d3bce93cf",
+          "atom/model_ops/topK.py": "d390ffd8abfc30afd617af1562195a04acfa3211668d1da05b6395394c57b1c9",
+          "atom/models/deepseek_v41/attention.py": "f91196f87da1075366f348e2ce8b6023896a63ab834cc5d3479befe8aa132142",
+          "atom/models/deepseek_v41/model.py": "7b9ef882746c26b7669e6bd5814fdfff9750267d0fa05867a5faa82d69b08886",
+          "atom/quant_spec.py": "cae727ee357e4074f0fb4cdae75251827beea4a86539e0467900ba27eed974e4",
+          "atom/utils/envs.py": "7336a958ed1e58d05d8a6ee6cf52bb818c516b110418b5984a5d48122b5bfaaa"
+        },
+        "dependencies": {
+          "m2_commit": "cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb",
+          "flydsl_wheel_sha256": "f728139772e82b69a08ee291bb751fb3abea741e07045d246aeb462dd1571104",
+          "runtime_loader_sha256": "af08f88006acb47d78d9afb7c04f31360c8924a1430559353e36a2fe0bf37c8b",
+          "operator_libraries": {
+            "ATOM_DSV41_BALLOT_TOPK_LIB": {
+              "file": "libballot_topk_gfx942.so",
+              "sha256": "8ffe36042da91cdad68062b800facd364a825556f30aaea107d10ecd757f6694"
+            },
+            "ATOM_DSV41_HIP_SPARSE_ATTN_LIB": {
+              "file": "libsparse_attn_v4_gfx942.so",
+              "sha256": "a0ef196c7d6655629d3c0105bb1b6224ac473352097bf2e3b3f9dbcbd8400273"
+            },
+            "ATOM_DSV41_HIP_PREFILL_CSA_LIB": {
+              "file": "libprefill_full_prefix.so",
+              "sha256": "e90e81eedb151e1b41e746fe9b3b7b7c501b7b55b4f7caf21ea8a9d2b9b2fb9b"
+            }
+          }
+        }
+      },
+      "gpu": {
+        "4": {
+          "bdf": "0001:0b:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "5": {
+          "bdf": "0001:81:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "6": {
+          "bdf": "0001:a5:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "7": {
+          "bdf": "0001:c9:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "evidence_sha256": {
+        "settings.json": "70fbd7205983599d0c70d64313da7291bfe032f0785efce8235f3c8b1bba5ff5",
+        "guard.jsonl": "29b38662f42139946b472cc22332721a849568727da19b3eb3d03a37cffbc3f9",
+        "cleanup.json": "b24533127ee7847cdb556fc4da3349af7a85847d4a88a0ab61283011cc8cdd84",
+        "container.json": "90193e38db172dbde0e22b5d64f1a81f1c92e0f0741834d1e43e149c847ee7c8",
+        "server.log": "a77fbc5d895eaa83daa2ae57bffed767f187d79719036cd132e2dbad9e4a24fc",
+        "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-after.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "gpu-before-server.txt": "ddf7d07dbf6e1c341deb8b5f975ac31ddbf11de18e4db48974835650266d3e5d",
+        "gpu-processes-before-server.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "client/c1/WORKLOAD.json": "7f08b96f8f174554bf2cc581c6288bb0f20d30de59134d6e1012ffae6a6bc525",
+        "client/c1/requests.jsonl": "9fd31b99bde6e71414732deab4a50122e38148d07cc6416cf9a5c280679cae62",
+        "client/c1/BENCHMARK.json": "d6767060fb3f34c7435a0c26e16cb2ea0ab3b9f4fa28f422a59538714c582a1b",
+        "trace/TRACE_CAPTURE.json": "ba5dc7e3056c7a830102d01faf21392c6112411043de03bdd1b38b1c8a32580e",
+        "mhc-launch-metadata.json": "6adaedf62489cd87621509d993f22ac6118f08f8f0092b4237db7ca210ebb5ed"
+      },
+      "accuracy": {
+        "started_utc": "2026-12-07T02:27:22.801141+00:00",
+        "finished_utc": "2026-12-07T03:04:09.276970+00:00",
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "protocol": {
+          "dataset": "openai/gsm8k",
+          "dataset_name": "main",
+          "revision": "740312add88f781978c0658806c59bc2815b9866",
+          "dataset_files": {
+            "train": {
+              "rows": 7473,
+              "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+            },
+            "test": {
+              "rows": 1319,
+              "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+            }
+          },
+          "dataset_access": "offline verified Parquet",
+          "stock_task_sha256": "82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833",
+          "task_sha256": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+          "lm_eval_version": "0.4.13",
+          "datasets_version": "5.2.0",
+          "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+          "tokenizer": "/models/DeepSeek-V4.1-Flash-1017-FP4PTPC",
+          "fewshot": 3,
+          "num_concurrent": 1,
+          "max_generated_tokens": 256,
+          "temperature": 0.0,
+          "do_sample": false,
+          "stop": [
+            "Question:",
+            "</s>",
+            "<|im_end|>"
+          ],
+          "expected_prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+          "seeds": [
+            0,
+            1234,
+            1234,
+            1234
+          ]
+        },
+        "metrics": {
+          "exact_match,strict-match": {
+            "correct": 250,
+            "total": 1319,
+            "accuracy": 0.18953752843062927
+          },
+          "exact_match,flexible-extract": {
+            "correct": 250,
+            "total": 1319,
+            "accuracy": 0.18953752843062927
+          }
+        },
+        "ptl_sample_count": 426,
+        "ptl_samples_inside_scoring_window": 421,
+        "foreign_gpu_sample_times_unix": [],
+        "dispatch": {
+          "log_boundary": "runner byte offsets",
+          "scored_log_sha256": "9aa3c83931e6605891a7ade2dae1a3cd0a2ff8b6643309f9dfef45a8d2b729ea",
+          "completion_http_200": 1319,
+          "completion_http_other": 0,
+          "logged_prefill_request_ids": 1319,
+          "full_prefill_log_coverage": true,
+          "max_scheduled_prefill_rows": 922,
+          "max_logged_context": 922,
+          "inferred_max_padded_prefill_rows": 1024,
+          "long_indexer_shape_batches": 0,
+          "long_indexer_excluded_by_shape": true,
+          "large_woa_excluded_by_shape": true,
+          "pre_evaluation_markers": {
+            "ballot_library_loads": 4,
+            "hip_attention_library_paths": [
+              "/bench/libprefill_csa.so",
+              "/bench/libsparse_attn_v4_gfx942.so"
+            ],
+            "hip_attention_first_dispatches": [
+              {
+                "phase": "Decode",
+                "fused_inverse_rope": true
+              },
+              {
+                "phase": "Prefill",
+                "fused_inverse_rope": true
+              }
+            ]
+          },
+          "scored_window_markers": {
+            "ballot_library_loads": 0,
+            "hip_attention_library_paths": [],
+            "hip_attention_first_dispatches": []
+          },
+          "full_prefix_csa_note": "The profile confirms library and kernel dispatch. The data-dependent 512-valid-slot branch is not observable in the GSM8K request log.",
+          "full_prefix_csa_coverage": {
+            "complete_logged_prompts": 1319,
+            "scheduled_done_tokens_max": 256,
+            "context_max": 922,
+            "encoder_ratio_2_prefix_slots_upper_bound": 461,
+            "encoder_excluded_by_length": true,
+            "ratio_1_bounded_replay_layers_zero_based": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ],
+            "prompts_with_eligible_bounded_replay_rows": 810,
+            "prompts_with_all_128_bounded_replay_rows_eligible": 245,
+            "eligible_rows_per_ratio_1_layer": 65496,
+            "eligible_query_layer_pairs_per_rank": 1244424,
+            "basis": "Logged C1 schedule and ATOM CSR semantics. No device branch counter."
+          }
+        },
+        "evidence_sha256": {
+          "protocol": "7c45c057e3f63149dbd6df04549c986cc9a8715b297b116d5d1d829eff75cc5d",
+          "status": "7fdf737109d20cc0600f95d2882c4398a815c81d93be1385dff56bc94ddb9b57",
+          "aggregate": "0e9d0f8dc9d7dc7e0e42c537bef2e710c6a9423fe9fbf077465e602303fbcac5",
+          "samples": "9b87379308548c2d0fe2bed2d7cb219f6539990daab1fbe9d0837f7996434e95",
+          "log_range": "6f8b35d89fdf88ad36c4788d00fb3c600e18d223e8ac0b2eaa21621a359821d9"
+        }
+      },
+      "text_comparison_to_archived_s8": {
+        "min_output_chars": 1,
+        "median_output_chars": 5,
+        "max_output_chars": 1287,
+        "outputs_under_40_chars": 976,
+        "identical_text": 275,
+        "proper_prefixes_of_reference": 952,
+        "under_40_text_prefixes_of_reference": 952
+      },
+      "archived_s8_samples_sha256": "b842d5acfbb9633f2dc61ad00724ba6da04dff3f44c7aaf98433f94d942af5a7"
+    }
+  ],
+  "fresh_scoring_node_52": {
+    "s8": {
+      "status": "verified",
+      "node": 52,
+      "started_utc": "2026-12-07T02:35:22.577185+00:00",
+      "finished_utc": "2026-12-07T03:02:18.051980+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 679,
+          "total": 1319,
+          "accuracy": 0.514783927217589
+        },
+        "exact_match,flexible-extract": {
+          "correct": 678,
+          "total": 1319,
+          "accuracy": 0.5140257771038665
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "5afa888d02a2773ac0b7c207a6e51ad384fb017f29d6842de5bcdb465f4827bb",
+      "evidence_sha256": {
+        "settings.json": "2f39145d9206a3c904f029b999aa73f52cf9390b0611f9d38f30e9cab875bfd0",
+        "admission-before.json": "741c3388e9eb10ce9c5042d94b113ba918f56b13c45573e2da7d1bd659a5f526",
+        "admission-before-server.json": "b91a25f3c577b382a361b16b2ecd1f050af78923621965fa4a6f6c97f684478a",
+        "guard.jsonl": "2f99d19914748afe52b663c1df9cc6d5c15bc02033f36cac4a7fe5a937360d9a",
+        "cleanup.json": "84988a525ab002d4b3e807f3f3a5a40907329c0ad0063469c50fc2da8555c955",
+        "server.log": "b4ca3a2d06a81926b82f14f89220092326b635d6863691a6a81b0ba158832ce6",
+        "accuracy/EVAL_PROTOCOL.json": "f8740a461c9a338342df7084176634526d098f4b4ebda405d6aecba9c5c32fe9",
+        "accuracy/EVAL_STATUS.json": "94333f5a9d2a4f95e6a613860f9c504514efb2f39cd896c8b357ee51fc3fe565",
+        "aggregate": "9210c09a069b92ff8923e88a55779277f8a96cb42496fe2deaceb7fc98684088",
+        "samples": "dbc92b17c67c39a9c062f40fe5f0f1c1f9be821ac58c0d0af6427d5bc7ed2a7e",
+        "container.json": "77146b8afeedc4a7543abf8f231c0c01e2223e7f20353d909b896904eeb3fa67",
+        "accuracy/task/gsm8k.yaml": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 408,
+        "inside_scoring_window": 308
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "dispatch_coverage": {
+        "complete_logged_prompts": 1319,
+        "scheduled_done_tokens_max": 256,
+        "context_max": 922,
+        "encoder_ratio_2_prefix_slots_upper_bound": 461,
+        "encoder_excluded_by_length": true,
+        "ratio_1_bounded_replay_layers_zero_based": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "prompts_with_eligible_bounded_replay_rows": 810,
+        "prompts_with_all_128_bounded_replay_rows_eligible": 245,
+        "eligible_rows_per_ratio_1_layer": 65496,
+        "eligible_query_layer_pairs_per_rank": 1244424,
+        "basis": "Logged C1 schedule and ATOM CSR semantics. No device branch counter.",
+        "scored_log_sha256": "07a8e95811f945300c6c8ab7a294869ac8db961aecc5a1ae9f57ae1cf8488f8d"
+      },
+      "serving_settings_sha256": "d42e2b2ee156efa7fbaa756cd1b74783cf3946fbd21d0fb74f5d5d86bc250bf6",
+      "prefill_csa_library_sha256": "74e73f689d3c9e36189226eed388211033d90f2a7b1a40d7285bb8622f16fbc3",
+      "text_lengths": {
+        "min_output_chars": 1,
+        "median_output_chars": 143,
+        "max_output_chars": 801,
+        "outputs_under_40_chars": 586
+      },
+      "vs_node34_fresh_s8": {
+        "min_output_chars": 1,
+        "median_output_chars": 143,
+        "max_output_chars": 801,
+        "outputs_under_40_chars": 586,
+        "identical_text": 732,
+        "proper_prefixes_of_reference": 530,
+        "under_40_text_prefixes_of_reference": 530
+      }
+    },
+    "prefill_csa": {
+      "status": "verified",
+      "node": 52,
+      "started_utc": "2026-12-07T03:06:48.409703+00:00",
+      "finished_utc": "2026-12-07T03:22:14.403618+00:00",
+      "metrics": {
+        "exact_match,strict-match": {
+          "correct": 1218,
+          "total": 1319,
+          "accuracy": 0.9234268385140257
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1217,
+          "total": 1319,
+          "accuracy": 0.9226686884003032
+        }
+      },
+      "coverage": {
+        "unique_questions": 1319,
+        "scored_rows": 2638,
+        "prompt_hashes_sha256": "8719d943ea963abc6c4c79a682989f04737a9c957082ffe0d2dc61e6cf6171ac",
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "stage_recipe_receipt_sha256": "5afa888d02a2773ac0b7c207a6e51ad384fb017f29d6842de5bcdb465f4827bb",
+      "evidence_sha256": {
+        "settings.json": "40701d187e88f0b6d9bc155ce5bb8b1850715395b856f3250ec5135d14635810",
+        "admission-before.json": "f7c9b407299f82ad6245a2975baab02665761cffddf045b95914d6e7b3942ce8",
+        "admission-before-server.json": "f8f188285160b8373c2de05e5a1214facfd169cf2c162c2d03e5bf5c538e02bc",
+        "guard.jsonl": "ae6aafe03f78e3cc2828ba26f960fd1b78c3155aa2f18c428872c5c3d0637edd",
+        "cleanup.json": "093df61db882fe64e84e4699aa8fbf3f3aa4e771bec6604194fc2cad77d6e999",
+        "server.log": "98c2cbd557aa2e0af543eacb58b7c38bebfed41d5cd3b71d3aed3aa9b9cdd9b6",
+        "accuracy/EVAL_PROTOCOL.json": "f8740a461c9a338342df7084176634526d098f4b4ebda405d6aecba9c5c32fe9",
+        "accuracy/EVAL_STATUS.json": "7da2141b9cbbc60571feb80adb8e6711fe32de1472569e09b814cb986cb24bef",
+        "aggregate": "8fc846e595e64dd7e4d46125c699ad89770a5088b29925e44f82e137f5f9250b",
+        "samples": "b842d5acfbb9633f2dc61ad00724ba6da04dff3f44c7aaf98433f94d942af5a7",
+        "container.json": "400b109966bf8f1e81bc4bc757776526ac767c7c8eed474a89f51d87ea335be9",
+        "accuracy/task/gsm8k.yaml": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533"
+      },
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 231,
+        "inside_scoring_window": 177
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "dispatch_coverage": {
+        "complete_logged_prompts": 1319,
+        "scheduled_done_tokens_max": 256,
+        "context_max": 922,
+        "encoder_ratio_2_prefix_slots_upper_bound": 461,
+        "encoder_excluded_by_length": true,
+        "ratio_1_bounded_replay_layers_zero_based": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "prompts_with_eligible_bounded_replay_rows": 810,
+        "prompts_with_all_128_bounded_replay_rows_eligible": 245,
+        "eligible_rows_per_ratio_1_layer": 65496,
+        "eligible_query_layer_pairs_per_rank": 1244424,
+        "basis": "Logged C1 schedule and ATOM CSR semantics. No device branch counter.",
+        "scored_log_sha256": "8259bae5a36f3ea8b7e62a1d1b6dc89985d0993782bc4a334a08aa351a2e4b81"
+      },
+      "serving_settings_sha256": "70fbd7205983599d0c70d64313da7291bfe032f0785efce8235f3c8b1bba5ff5",
+      "prefill_csa_library_sha256": "e90e81eedb151e1b41e746fe9b3b7b7c501b7b55b4f7caf21ea8a9d2b9b2fb9b",
+      "text_lengths": {
+        "min_output_chars": 56,
+        "median_output_chars": 238,
+        "max_output_chars": 875,
+        "outputs_under_40_chars": 0
+      },
+      "vs_node34_fresh_s8": {
+        "min_output_chars": 56,
+        "median_output_chars": 238,
+        "max_output_chars": 875,
+        "outputs_under_40_chars": 0,
+        "identical_text": 1319,
+        "proper_prefixes_of_reference": 0,
+        "under_40_text_prefixes_of_reference": 0
+      }
+    }
+  },
+  "fresh_s8_node_34_reference_status_sha256": "590cff8c8b16088417c13a7ab75ec367b166aad1f22890be648a65779ba992dd"
+}

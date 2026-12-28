@@ -1,0 +1,119 @@
+diff --git a/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+--- a/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
++++ b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+@@ -3,6 +3,7 @@
+
+ import logging
+ import os
++from functools import partial
+
+ import torch
+ import torch.distributed as dist
+@@ -11,6 +12,10 @@
+ from aiter.utility.fp4_utils import e8m0_shuffle
+
+ from atom.config import get_current_atom_config
++
++
++def _use_rank_local_mid_tier():
++    return os.getenv("ATOM_DSV41_M2_MID_RANK_LOCAL") == "1"
+
+
+ def prepare_m2(layer, routed_experts, shared):
+@@ -32,7 +37,7 @@
+         comm_mode="ar",
+     )
+     shared_w1, shared_s1, shared_w2, shared_s2 = shared
+-    return candidate.MegaMoeTPGfx942(
++    backend = candidate.MegaMoeTPGfx942(
+         cfg,
+         w1=shuffle_weight(layer.w13_weight[:routed_experts], layout=(16, 16)),
+         w1_scale=e8m0_shuffle(
+@@ -48,6 +53,26 @@
+         cpu_group=group.cpu_group,
+         device=layer.w13_weight.device,
+     )
++    if _use_rank_local_mid_tier():
++        # Preserve the TP version's local kernel choices and deterministic
++        # route sums. Omit the hooks that own peer communication.
++        moe = candidate.moe_a8w4
++        hooks = moe._TPHooks(
++            stream_routes=backend._stream_routes(),
++            decode_max_m=backend._decode_tier_max_m(),
++            stream_pipe=backend._stream_pipe(),
++            stream_slim=backend._stream_slim(),
++            shared_gemm=candidate._shared_gemm_cfg,
++            unpad=bool(candidate.UNPAD_I),
++        )
++        layer.mega_tp_m2_local_forward = partial(
++            moe._flydsl_moe_a8w4_ptpc_tp,
++            swiglu_limit=layer.swiglu_limit,
++            hooks=hooks,
++        )
++        if layer.tp_rank == 0:
++            logging.getLogger("atom").info("Mega MoE TP M2 mid tier uses ATOM TP all-reduce")
++    return backend
+
+
+ def m2_layers(model):
+@@ -68,7 +93,8 @@
+         dist.barrier(group=group.cpu_group)
+         # Decode M1 and the 128-row bounded-replay tail for one request.
+         # The implementation's AR prepare API takes ceil(M / TP).
+-        layers[0][1].prepare((1, 32))
++        buckets = (1,) if _use_rank_local_mid_tier() else (1, 32)
++        layers[0][1].prepare(buckets)
+     flags = torch.cat([backend.error_flag() for _, backend in layers]).tolist()
+     local = {name: bits for (name, _), bits in zip(layers, flags) if bits}
+     peers = [None] * group.world_size
+diff --git a/atom/model_ops/moe.py b/atom/model_ops/moe.py
+--- a/atom/model_ops/moe.py
++++ b/atom/model_ops/moe.py
+@@ -2229,7 +2229,16 @@
+         shared_ready: torch.cuda.Event | None = None,
+     ) -> torch.Tensor:
+         if self.use_mega_tp_m2:
+-            return layer.mega_tp_m2(x.contiguous(), topk_weights, topk_ids)
++            x = x.contiguous()
++            if layer._uses_m2_rank_local(x.shape[0]):
++                return layer.mega_tp_m2_local_forward(
++                    x,
++                    layer.mega_tp_m2._weights,
++                    topk_weights,
++                    topk_ids,
++                    output=torch.empty_like(x),
++                )
++            return layer.mega_tp_m2(x, topk_weights, topk_ids)
+         if self.use_luocheng_a8w4:
+             runtime_weights = {"runtime_a8w4_weights": layer.luocheng_a8w4_weights}
+             if self.use_luocheng_fused_shared:
+@@ -5545,6 +5554,16 @@
+
+         return isinstance(self.quant_method.fused_experts, MoriV2ModularKernel)
+
++    def _uses_m2_rank_local(self, rows: int) -> bool:
++        if not hasattr(self, "mega_tp_m2_local_forward"):
++            return False
++        backend = self.mega_tp_m2
++        return (
++            rows > backend._decode_tier_max_m()
++            and backend._mid_fuses(rows)
++            and not backend._fuses(rows)
++        )
++
+     def forward_maybe_comm_fused(
+         self,
+         hidden_states: torch.Tensor,
+@@ -5579,8 +5598,10 @@
+                 True,
+             )
+         if shared_ready is None:
+-            # M2 returns the entire TP result through the ordinary MoE op.
+-            return self(hidden_states, router_logits), hasattr(self, "mega_tp_m2")
++            complete = hasattr(self, "mega_tp_m2") and not self._uses_m2_rank_local(
++                hidden_states.shape[0]
++            )
++            return self(hidden_states, router_logits), complete
+         if shared_partial is None or not self.combine_accepts_shared(
+             hidden_states.shape[0]
+         ):

@@ -1,0 +1,87 @@
+{
+  "commit": "2a770f311cb4b1433236aee973d806efa76bf630",
+  "artifact_base_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/q-rope-serving",
+  "checksum_file_sha256": "65a2413783ab48c1ad459734b8a0b1c87170f92d368d5b4ae587f348095a2618",
+  "file_checks": {
+    "capture-manifest.json": {
+      "sha256": "65dc89e39e526d2ea61fe1c95d1868ee8b5332c6ca975f725756461f8debc883",
+      "bytes": 8357,
+      "http_status": 200
+    },
+    "decode-after.png": {
+      "sha256": "277201b3b3b0fee98fb84c9571d4bab21d2567b6b54e68fbbc0a4bae9b5a154e",
+      "bytes": 139239,
+      "http_status": 200
+    },
+    "decode-before.png": {
+      "sha256": "360a34d3cfbc076e9d29111b21e2703969ed58460f96a48058b7ecfdbfb51792",
+      "bytes": 139377,
+      "http_status": 200
+    },
+    "traces/after.rank0.trace.json.gz": {
+      "sha256": "ec37200974e5cb9183da9719febfa79de95792d258deee071d659a46368be5c7",
+      "bytes": 1280397,
+      "http_status": 200
+    },
+    "traces/before.rank0.trace.json.gz": {
+      "sha256": "f676174dfb43d1a8f7912f25867fbbd5ab8b0c778b7745c54a6ca4ebf13447c7",
+      "bytes": 1284140,
+      "http_status": 200
+    }
+  },
+  "screenshots_visible_width_ns": "90000",
+  "routes": {
+    "decode-before": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F2a770f311cb4b1433236aee973d806efa76bf630%2Fperfetto%2Fattention-next%2Fq-rope-serving%2Ftraces%2Fbefore.rank0.trace.json.gz&visStart=5759947642511832&visEnd=5759947642601832&table=slice&ts=5759947642551832&dur=5799",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/q-rope-serving/traces/before.rank0.trace.json.gz",
+      "trace_sha256": "f676174dfb43d1a8f7912f25867fbbd5ab8b0c778b7745c54a6ca4ebf13447c7",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/q-rope-serving/decode-before.png",
+      "png_sha256": "360a34d3cfbc076e9d29111b21e2703969ed58460f96a48058b7ecfdbfb51792",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "kernel_gemm_0",
+      "ts_ns": "5759947642551832",
+      "dur_ns": "5799",
+      "visible_viewport_ns": {
+        "start": "5759947112936503.34999999962747097",
+        "end": "5759947766899675.6499999761581421"
+      },
+      "native_slice_visible": true,
+      "complete_chain_visible": true,
+      "import_errors": [
+        {
+          "name": "slice_spill_overlapping_complete_event",
+          "value": 27
+        }
+      ]
+    },
+    "decode-after": {
+      "url": "https://ui.perfetto.dev/#!/?url=https%3A%2F%2Fraw.githubusercontent.com%2FTianHao65%2FATOM%2F2a770f311cb4b1433236aee973d806efa76bf630%2Fperfetto%2Fattention-next%2Fq-rope-serving%2Ftraces%2Fafter.rank0.trace.json.gz&visStart=5760320493880957&visEnd=5760320493970957&table=slice&ts=5760320493920957&dur=6119",
+      "trace_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/q-rope-serving/traces/after.rank0.trace.json.gz",
+      "trace_sha256": "ec37200974e5cb9183da9719febfa79de95792d258deee071d659a46368be5c7",
+      "png_url": "https://raw.githubusercontent.com/TianHao65/ATOM/2a770f311cb4b1433236aee973d806efa76bf630/perfetto/attention-next/q-rope-serving/decode-after.png",
+      "png_sha256": "277201b3b3b0fee98fb84c9571d4bab21d2567b6b54e68fbbc0a4bae9b5a154e",
+      "png_dimensions_px": [
+        2800,
+        1180
+      ],
+      "selected_kernel": "kernel_gemm_0",
+      "ts_ns": "5760320493920957",
+      "dur_ns": "6119",
+      "visible_viewport_ns": {
+        "start": "5760319961988878",
+        "end": "5760320607861691"
+      },
+      "native_slice_visible": true,
+      "complete_chain_visible": true,
+      "import_errors": [
+        {
+          "name": "slice_spill_overlapping_complete_event",
+          "value": 27
+        }
+      ]
+    }
+  }
+}

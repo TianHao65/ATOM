@@ -1,6 +1,6 @@
 # Fuse decode mHC, RMSNorm and FP8 quantization
 
-[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Ordered input projection](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/input-projection/wqkv-a-mi308x.md)
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Ordered input projection](../../operator-reports/operators/input-projection/wqkv-a-mi308x.md)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/input-projection/qkv-input-tp4.md) · [S6 → S7 validation](../validation/README.md)
 

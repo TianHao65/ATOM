@@ -1,0 +1,47 @@
+{
+  "container_id": "d99a8863f103d6175791cc54bb1e4bb049562560f1a30201396008cd9fad14de",
+  "port_free": true,
+  "ptl": {
+    "0": {
+      "bdf": "0000:0a:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "1": {
+      "bdf": "0000:80:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "2": {
+      "bdf": "0000:a4:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "3": {
+      "bdf": "0000:c8:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "4": {
+      "bdf": "0001:0b:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "5": {
+      "bdf": "0001:81:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "6": {
+      "bdf": "0001:a5:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    },
+    "7": {
+      "bdf": "0001:c9:00.0",
+      "ptl_state": "Enabled",
+      "ptl_format": "VECTOR,F8"
+    }
+  },
+  "owned_gpu_processes": []
+}

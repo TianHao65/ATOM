@@ -2,7 +2,7 @@
 
 # DeepSeek-V4.1-Flash-1017 · Three-operation query fusion
 
-[Ordered input and fused output projections](../../serving/integrated-20261223/README.md) · [Decode structure](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
+[Ordered input and fused output projections](../../serving/integrated-20261223/README.md) · [Decode structure](../../../operator-reports/operators/README.md)
 
 [Evaluation guide](../../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Workbook](integrated.xlsx) · [Performance JSON](performance.json) · [Per-start CSV](timings.csv) · [Requests](requests.csv) · [PTL samples](ptl.jsonl.gz)
 

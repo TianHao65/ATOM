@@ -2,7 +2,7 @@
 
 **Avoid replicated scoring.** Each TP4 rank scores one quarter of the Prefill query rows. An all-gather restores the K512 indices in query order. The split applies only to the two supported row and score-plane shapes.
 
-[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Prefill shapes and control](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#prefill)
+[Serving with both projection changes](../serving/integrated-20261223/README.md) · [Prefill shapes and control](../../operator-reports/serving/README.md#prefill)
 
 [Evaluation guide](../../deepseek-v4.1-flash-1017-evaluation-guide.md) · [Original study](https://github.com/TianHao65/ATOM/blob/1dab1e3737f7250910ffd08cc9210f61592eb042/operators/indexer-topk/indexer-topk-tp4.md) · [ROCm/ATOM #4384](https://github.com/ROCm/ATOM/pull/4384) · [S3 → S4 validation](../validation/README.md)
 

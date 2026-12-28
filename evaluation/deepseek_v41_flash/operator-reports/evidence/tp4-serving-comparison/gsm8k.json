@@ -1,0 +1,324 @@
+{
+  "status": "verified",
+  "test_questions": 1319,
+  "scored_rows_per_arm": 2638,
+  "identical_visible_completions": 270,
+  "historical_s8_source": "atom_v41_gsm8k_stages_20261204/results/PTL34A/S8/attempt-02",
+  "paired_correctness": {
+    "strict-match": {
+      "both_correct": 1187,
+      "both_wrong": 73,
+      "bobo_only": 28,
+      "s8_only": 31
+    },
+    "flexible-extract": {
+      "both_correct": 1188,
+      "both_wrong": 74,
+      "bobo_only": 28,
+      "s8_only": 29
+    }
+  },
+  "arms": {
+    "s8": {
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "atom_revision": "5f6bdb75c19a0e4bc57512ef425973d53f0f54f4",
+      "aiter_revision": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+      "serving_image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+      "host": "hjbog-srdc-34",
+      "TP": 4,
+      "C": 1,
+      "DSpark": false,
+      "cache": {
+        "KV": "BF16",
+        "index": "FP8"
+      },
+      "dates_utc": [
+        "2026-12-04T08:32:05.041117+00:00",
+        "2026-12-04T08:47:14.117151+00:00"
+      ],
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1218,
+          "total": 1319,
+          "accuracy": 0.9234268385140257
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1217,
+          "total": 1319,
+          "accuracy": 0.9226686884003032
+        }
+      },
+      "shape_coverage": {
+        "stage": "S8",
+        "server_log_sha256": "b01d58d46a1443d60e00d34e3df025ffef2d4fcc5b96a9a2ea4c03b9af2cae94",
+        "scored_examples": 1319,
+        "post_ready_http_200_completions": 1319,
+        "post_ready_logged_prefill_request_ids": 1319,
+        "full_evaluation_prefill_log_coverage": true,
+        "shapes": {
+          "scheduled_prefill_rows_max": 922,
+          "logged_prefill_context_max": 922,
+          "recorded_prefill_buckets": [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ],
+          "inferred_prefill_rows_upper_bound": 1024,
+          "long_prefill_indexer_candidate_batches": 0,
+          "long_prefill_indexer_excluded_by_shape": true,
+          "large_prefill_woa_excluded_by_shape": true
+        },
+        "decode_recorded_buckets": [
+          1
+        ],
+        "c1_m1_decode_shape_supported": true,
+        "startup_markers": {
+          "ballot_library_loads": 4,
+          "hip_attention_library_paths": [
+            "/bench/libprefill_csa.so",
+            "/bench/libsparse_attn_v4_gfx942.so"
+          ],
+          "hip_attention_first_dispatches": [
+            {
+              "phase": "Decode",
+              "fused_inverse_rope": true
+            },
+            {
+              "phase": "Prefill",
+              "fused_inverse_rope": true
+            }
+          ]
+        },
+        "post_ready_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        }
+      },
+      "http_completions": {
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "resolved_engine_settings": {
+        "tensor_parallel_size": 4,
+        "kv_cache_dtype": "bf16",
+        "index_cache_dtype": "fp8",
+        "speculative_config": null,
+        "enable_prefix_caching": true,
+        "max_model_len": 102400,
+        "max_num_batched_tokens": 8192,
+        "attn_prefill_chunk_size": 8192,
+        "max_num_seqs": 64,
+        "state_checkpoint_interval_tokens": 90000,
+        "state_checkpoint_demand": true,
+        "gpu_memory_utilization": 0.85,
+        "kv_cache_block_size": 16,
+        "cudagraph_capture_sizes": [
+          1
+        ],
+        "effective_page_tokens": [
+          128
+        ],
+        "recorded_prefill_buckets": [
+          [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ]
+        ]
+      },
+      "audit_sha256": {
+        "settings.json": "aa2c81f50b4684ed57083cfe4d52533db89a195c1f6025cd7bb4f15d3fdf640b",
+        "admission-before.json": "07c25e79d509b5d009a7c9ef049e39177f8c9d20317a5b7130f4980ab999efe4",
+        "admission-before-server.json": "09a0e25498c184e908329459b9cbedf19de0b806722f5a657930b9c9aa09ac8a",
+        "server.log": "b01d58d46a1443d60e00d34e3df025ffef2d4fcc5b96a9a2ea4c03b9af2cae94",
+        "guard.jsonl": "60bd60a7548c025bb8b30b62794429f7262a4fd71bdb81dc6b6f080631d62a5d",
+        "container.json": "692bd361b85c29fd30f3f23776f35c76af7f97db2ee2cd7924427169c255c76c",
+        "cleanup.json": "242ade640384f1bde651678e2590376ab1dd050faa0d9397746dbde6860fae49",
+        "accuracy/EVAL_PROTOCOL.json": "5784e553c2feec780fbfab30acf4327a32e7598865193dc2bc1cae0d40ccb44b",
+        "accuracy/EVAL_STATUS.json": "b2079d64e5ebf3927075a48968a5291e9d44a96fd855d2b9d711499bde620efc",
+        "accuracy/task/gsm8k.yaml": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+        "lm_eval_aggregate": "bea4afe378a6d2f4915af7c894b0303333421a49a08d0cc41bd344466322f8f3",
+        "lm_eval_raw_samples": "b842d5acfbb9633f2dc61ad00724ba6da04dff3f44c7aaf98433f94d942af5a7"
+      },
+      "total_visible_response_chars_by_filter": 339953,
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 225,
+        "inside_scoring_window": 174
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 0,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "source_coverage": {
+        "compared_to_current_ete": true,
+        "verified_overlay_files": 18,
+        "historical_serving_receipt_sha256": "5afa888d02a2773ac0b7c207a6e51ad384fb017f29d6842de5bcdb465f4827bb",
+        "validated_recipe": "matched image, ATOM/AITER, options, 18 overlay SHA256, FlyDSL wheel, AITER M2 subtree, model metadata and applied HIP libraries"
+      }
+    },
+    "bobo": {
+      "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+      "checkpoint": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+      "atom_revision": "9abc75ea907781493783e756a1513373bac7ed64",
+      "aiter_revision": "e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0",
+      "serving_image_id": "sha256:28c39fc68580be2ad4d6a2ebeac44b7a7be71e87f3d142dc9b137a9d116ae4af",
+      "host": "hjbog-srdc-34",
+      "TP": 4,
+      "C": 1,
+      "DSpark": false,
+      "cache": {
+        "KV": "BF16",
+        "index": "FP8"
+      },
+      "dates_utc": [
+        "2026-12-09T05:33:27.160123+00:00",
+        "2026-12-09T05:49:30.511424+00:00"
+      ],
+      "scores": {
+        "exact_match,strict-match": {
+          "correct": 1215,
+          "total": 1319,
+          "accuracy": 0.9211523881728583
+        },
+        "exact_match,flexible-extract": {
+          "correct": 1216,
+          "total": 1319,
+          "accuracy": 0.9219105382865808
+        }
+      },
+      "shape_coverage": {
+        "stage": "BOBO",
+        "server_log_sha256": "e50a88c826e781a38de1fa8aeda261e7982e223d1f700521c11e39603790a0ab",
+        "scored_examples": 1319,
+        "post_ready_http_200_completions": 1319,
+        "post_ready_logged_prefill_request_ids": 1319,
+        "full_evaluation_prefill_log_coverage": true,
+        "shapes": {
+          "scheduled_prefill_rows_max": 922,
+          "logged_prefill_context_max": 922,
+          "recorded_prefill_buckets": [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ],
+          "inferred_prefill_rows_upper_bound": 1024
+        },
+        "decode_recorded_buckets": [
+          1
+        ],
+        "c1_m1_decode_shape_supported": true,
+        "startup_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        },
+        "post_ready_markers": {
+          "ballot_library_loads": 0,
+          "hip_attention_library_paths": [],
+          "hip_attention_first_dispatches": []
+        },
+        "online_quantized_expert_layers": 40
+      },
+      "http_completions": {
+        "http_200": 1319,
+        "http_other": 0
+      },
+      "resolved_engine_settings": {
+        "tensor_parallel_size": 4,
+        "kv_cache_dtype": "bf16",
+        "index_cache_dtype": "fp8",
+        "speculative_config": null,
+        "enable_prefix_caching": true,
+        "max_model_len": 102400,
+        "max_num_batched_tokens": 8192,
+        "attn_prefill_chunk_size": 8192,
+        "max_num_seqs": 64,
+        "state_checkpoint_interval_tokens": 90000,
+        "state_checkpoint_demand": true,
+        "gpu_memory_utilization": 0.85,
+        "kv_cache_block_size": 16,
+        "cudagraph_capture_sizes": [
+          1
+        ],
+        "effective_page_tokens": [
+          128
+        ],
+        "recorded_prefill_buckets": [
+          [
+            256,
+            512,
+            1024,
+            2048,
+            3072
+          ]
+        ]
+      },
+      "audit_sha256": {
+        "settings.json": "5ee2d4578d033a231f86874fd2088777ac28a5bfea37ac42f45cef5b81bbfb99",
+        "admission-before.json": "47e0062332e7aa59d39157e292d0dbe634e61848fbdcc8000a2d9b163a05c353",
+        "admission-before-server.json": "99277435ed726808412a6107a01fbc2c31b988e776ff2f28dd11a9b3026d752d",
+        "server.log": "e50a88c826e781a38de1fa8aeda261e7982e223d1f700521c11e39603790a0ab",
+        "guard.jsonl": "ef4dba1093f7242142e8eb376ae3845a1ae434a605dc48a6c0b228fce25a247c",
+        "container.json": "aa69e27f17febfb4912f9a673fa3df243bf95e5c15c2b2a507f95b31abec9d29",
+        "cleanup.json": "1e3f5403b40942c74c1db4b53ffa2dd0bf3d1084d9cfea142a9b7e7e9a0789c7",
+        "accuracy/EVAL_PROTOCOL.json": "9a91f1bac41cc3c697e9855f4192b533d8583e389a7a8d74d995e676ca5ab0a0",
+        "accuracy/EVAL_STATUS.json": "3854aa5c817acd7ed551c91e203aa823580d1046b967c5692743b83478eee796",
+        "accuracy/task/gsm8k.yaml": "0d51d9341c21ebda8d3f559f75aa9de875021f0774c0340c90c5666089b4c533",
+        "lm_eval_aggregate": "e671516cbdaac04da8ce398a6401e5e0342785e9bb85503a346adccfe4891cc1",
+        "lm_eval_raw_samples": "c3fd7344b76a387e053ada710e1207b14195c19fc01e4240d0923a48cfae4b90",
+        "online_quantization_receipt": "f8585f64dc54c1261ef39c1f39486df1ccae6ca4873b0e3acb562255156d0b15"
+      },
+      "total_visible_response_chars_by_filter": 335506,
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ptl": {
+        "state": "Enabled",
+        "format": "VECTOR,F8",
+        "qualified_readbacks": 248,
+        "inside_scoring_window": 184
+      },
+      "foreign_gpu_overlap_samples": {
+        "loading": 10,
+        "evaluation": 0
+      },
+      "cleanup": {
+        "port_free": true,
+        "owned_gpu_contexts": 0
+      },
+      "tokenizer_files_sha256": {
+        "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+        "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+      },
+      "source_tree": "bc47ce4453dc1ceeecdd64310a6a16e79b280c0a"
+    }
+  },
+  "files_sha256": {
+    "gsm8k-protocol.json": "e9cc47301ac12d70c20d492eb23d0d5aa8ff8376c49400dc3669936e4a80c533",
+    "gsm8k-per-question.csv.gz": "190b92ef0bd0302ca74d6b94777f047c64c2658a534b4865d8119a365e3d0faa",
+    "gsm8k-ptl.jsonl.gz": "c7dd525e87e868017e4ddeef8047e8d7ef8669edc5d536d0f94d054dede12d41"
+  }
+}

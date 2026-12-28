@@ -4,7 +4,7 @@
 
 **S6 → S8** reduced median TPOT from 6.553 to 6.223 ms with the Decode and Prefill projection changes. The S6 run included a 2.24 s streaming gap.
 
-Separate study · [Ordered input and fused output projections](integrated-20261223/README.md) · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md)
+Separate study · [Ordered input and fused output projections](integrated-20261223/README.md) · 197.66 output tokens/s at TP4 C1 on 100K/1.5K. [Decode structure and per-layer timings](../../operator-reports/operators/README.md)
 
 **PTL was `Enabled / VECTOR,F8` on MI308X node 34, GPUs 0–3.**
 TianHao65/ATOM adapted the ROCm/AITER mHC

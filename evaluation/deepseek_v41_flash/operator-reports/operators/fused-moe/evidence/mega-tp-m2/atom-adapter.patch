@@ -1,0 +1,242 @@
+diff --git a/atom/model_engine/model_runner.py b/atom/model_engine/model_runner.py
+index c21c87e..7b6f1c2 100644
+--- a/atom/model_engine/model_runner.py
++++ b/atom/model_engine/model_runner.py
+@@ -1258,6 +1258,10 @@ class ModelRunner:
+         # and SP MegaMoE's runtime on the SP group; destroy_dist_env() destroys
+         # both. A close error propagates once the rest of the teardown has run.
+         try:
++            if envs.ATOM_DSV41_LUOCHENG_MOE == "mega_tp_m2" and hasattr(self, "model"):
++                from atom.model_ops.fused_moe.dsv41_mega_tp_m2 import close_m2_layers
++
++                close_m2_layers(self.model)
+             sp_mega_moe = getattr(self, "sp_mega_moe", None)
+             if sp_mega_moe is not None:
+                 sp_mega_moe.close()
+diff --git a/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+new file mode 100644
+index 0000000..1e36139
+--- /dev/null
++++ b/atom/model_ops/fused_moe/dsv41_mega_tp_m2.py
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: MIT
++"""Prepare the DeepSeek-V4.1 checkpoint shard for the experimental Mega MoE."""
++
++import os
++
++import torch
++from aiter.dist.parallel_state import get_tp_group
++from aiter.ops.shuffle import shuffle_weight
++from aiter.utility.fp4_utils import e8m0_shuffle
++
++from atom.config import get_current_atom_config
++
++
++def prepare_m2(layer, routed_experts, shared):
++    from m2_runtime import load_candidate
++
++    source = os.environ["DSV41_M2_SOURCE"]
++    candidate = load_candidate(source)
++    group = get_tp_group()
++    max_tokens = get_current_atom_config().max_num_batched_tokens
++    cfg = candidate.MegaMoeTPConfig(
++        rank=layer.tp_rank,
++        world_size=layer.tp_size,
++        model_dim=layer.hidden_size,
++        inter_dim=layer.intermediate_size_per_partition,
++        experts=routed_experts,
++        topk=layer.top_k,
++        max_local_tokens=(max_tokens + layer.tp_size - 1) // layer.tp_size,
++        swiglu_limit=layer.swiglu_limit,
++        comm_mode="ar",
++    )
++    shared_w1, shared_s1, shared_w2, shared_s2 = shared
++    return candidate.MegaMoeTPGfx942(
++        cfg,
++        w1=shuffle_weight(layer.w13_weight[:routed_experts], layout=(16, 16)),
++        w1_scale=e8m0_shuffle(
++            layer.w13_weight_scale[:routed_experts].flatten(0, 1)
++        ),
++        w2=shuffle_weight(layer.w2_weight[:routed_experts], layout=(16, 16)),
++        w2_scale=e8m0_shuffle(layer.w2_weight_scale[:routed_experts].flatten(0, 1)),
++        shared_w1=shared_w1,
++        shared_w1_scale=shared_s1,
++        shared_w2=shared_w2,
++        shared_w2_scale=shared_s2,
++        group=group.device_group,
++        cpu_group=group.cpu_group,
++        device=layer.w13_weight.device,
++    )
++
++
++def close_m2_layers(model):
++    """Close the symmetric workspace and report watchdog failures on this rank."""
++    layers = [
++        (name, module.mega_tp_m2)
++        for name, module in model.named_modules()
++        if hasattr(module, "mega_tp_m2")
++    ]
++    if not layers:
++        return
++    flags = torch.cat([backend.error_flag() for _, backend in layers]).tolist()
++    for _, backend in layers:
++        backend.close()
++    errors = {name: flag for (name, _), flag in zip(layers, flags) if flag}
++    if errors:
++        raise RuntimeError(f"Mega MoE TP M2 watchdog errors: {errors}")
+diff --git a/atom/model_ops/moe.py b/atom/model_ops/moe.py
+index 87663c2..f8c2a42 100644
+--- a/atom/model_ops/moe.py
++++ b/atom/model_ops/moe.py
+@@ -1466,10 +1466,14 @@ class Mxfp4MoEMethod(FusedMoEMethodBase):
+         model_type = getattr(hf_config, "model_type", None)
+         mode = envs.ATOM_DSV41_LUOCHENG_MOE
+         self.use_luocheng_a8w4 = (
+-            mode in {"a8w4", "a8w4_fused"}
++            mode in {"a8w4", "a8w4_fused", "mega_tp_m2"}
+             and model_type in {"deepseek_v41", "deepseek_v41_text"}
+         )
+-        self.use_luocheng_fused_shared = self.use_luocheng_a8w4 and mode == "a8w4_fused"
++        self.use_luocheng_fused_shared = self.use_luocheng_a8w4 and mode in {
++            "a8w4_fused",
++            "mega_tp_m2",
++        }
++        self.use_mega_tp_m2 = self.use_luocheng_a8w4 and mode == "mega_tp_m2"
+         if self.use_luocheng_a8w4 and (
+             gfx != "gfx942" or moe.use_ep or getattr(config, "eplb_enable", False)
+         ):
+@@ -1483,6 +1487,12 @@ class Mxfp4MoEMethod(FusedMoEMethodBase):
+             or moe.moe_parallel_config.pcp_merge
+         ):
+             raise ValueError("Mixed shared-expert A8W4 requires DeepSeek FP4PTPC TP4 DP1")
++        if self.use_mega_tp_m2 and (
++            moe.in_dtype != torch.bfloat16
++            or config.enable_tbo
++            or config.moe_backend != "standard"
++        ):
++            raise ValueError("Mega MoE TP M2 requires BF16, standard MoE and TBO off")
+         self.is_gfx1250 = gfx == "gfx1250"
+         # aiter's gfx1250 fused_moe rejects the separated gate/up layout for every
+         # G1U1 MoE, so on gfx1250 GU interleave is required, not opt-in.
+@@ -1740,8 +1750,6 @@ class Mxfp4MoEMethod(FusedMoEMethodBase):
+
+     def process_weights_after_loading(self, layer):
+         if self.use_luocheng_a8w4:
+-            from pyhip.ops.moe.flydsl.moe_a8w4 import prepare_a8w4_weights
+-
+             if (
+                 layer.num_fused_shared_experts != int(self.use_luocheng_fused_shared)
+                 or layer.w13_bias is not None
+@@ -1753,9 +1761,8 @@ class Mxfp4MoEMethod(FusedMoEMethodBase):
+                 raise ValueError(
+                     "Luocheng A8W4 expects SiLU routed experts with dynamic activations"
+                 )
++            routed = self.num_experts - layer.num_fused_shared_experts
+             if self.use_luocheng_fused_shared:
+-                from aiter.fused_moe import prepare_runtime_a8w4_shared_weights
+-
+                 if (
+                     layer.hidden_size,
+                     layer.intermediate_size_per_partition,
+@@ -1766,16 +1773,28 @@ class Mxfp4MoEMethod(FusedMoEMethodBase):
+                     raise ValueError(
+                         "Mixed shared-expert A8W4 requires H5120 I576 E385 K7 clamp10"
+                     )
+-                layer.luocheng_a8w4_shared_weights = prepare_runtime_a8w4_shared_weights(
+-                    *layer.shared_mxfp8_into_mxfp4.take_ptpc(layer)
++                shared = layer.shared_mxfp8_into_mxfp4.take_ptpc(layer)
++            if self.use_mega_tp_m2:
++                from atom.model_ops.fused_moe.dsv41_mega_tp_m2 import prepare_m2
++
++                if layer.reduce_results:
++                    raise ValueError("Mega MoE TP M2 owns the expert TP reduction")
++                layer.mega_tp_m2 = prepare_m2(layer, routed, shared)
++            else:
++                from pyhip.ops.moe.flydsl.moe_a8w4 import prepare_a8w4_weights
++
++                if self.use_luocheng_fused_shared:
++                    from aiter.fused_moe import prepare_runtime_a8w4_shared_weights
++
++                    layer.luocheng_a8w4_shared_weights = (
++                        prepare_runtime_a8w4_shared_weights(*shared)
++                    )
++                layer.luocheng_a8w4_weights = prepare_a8w4_weights(
++                    layer.w13_weight[:routed],
++                    layer.w13_weight_scale[:routed],
++                    layer.w2_weight[:routed],
++                    layer.w2_weight_scale[:routed],
+                 )
+-            routed = self.num_experts - layer.num_fused_shared_experts
+-            layer.luocheng_a8w4_weights = prepare_a8w4_weights(
+-                layer.w13_weight[:routed],
+-                layer.w13_weight_scale[:routed],
+-                layer.w2_weight[:routed],
+-                layer.w2_weight_scale[:routed],
+-            )
+             for parameter in (
+                 layer.w13_weight,
+                 layer.w2_weight,
+@@ -1784,7 +1803,8 @@ class Mxfp4MoEMethod(FusedMoEMethodBase):
+             ):
+                 parameter.data = parameter.new_empty(0)
+             logger.info(
+-                "Luocheng A8W4 %s: H=%d I=%d E=%d top-k=%d SwiGLU clamp=%g",
++                "%s %s: H=%d I=%d E=%d top-k=%d SwiGLU clamp=%g",
++                "Mega MoE TP M2" if self.use_mega_tp_m2 else "Luocheng A8W4",
+                 layer.layer_name,
+                 self.hidden_size,
+                 self.intermediate_size,
+@@ -2208,6 +2228,8 @@ class Mxfp4MoEMethod(FusedMoEMethodBase):
+         shared_add: torch.Tensor | None = None,
+         shared_ready: torch.cuda.Event | None = None,
+     ) -> torch.Tensor:
++        if self.use_mega_tp_m2:
++            return layer.mega_tp_m2(x.contiguous(), topk_weights, topk_ids)
+         if self.use_luocheng_a8w4:
+             runtime_weights = {"runtime_a8w4_weights": layer.luocheng_a8w4_weights}
+             if self.use_luocheng_fused_shared:
+@@ -3662,7 +3684,7 @@ class FusedMoE(torch.nn.Module):
+         # Attached by `initialize_sp_mega_moe` under -sp --moe-backend mega.
+         self.sp_mega_moe = None
+         self._comm_fused_moe = None
+-        if enable_comm_fused:
++        if enable_comm_fused and envs.ATOM_DSV41_LUOCHENG_MOE != "mega_tp_m2":
+             from atom.model_ops.fused_moe.comm_fused_moe import (
+                 create_comm_fused_moe_backend,
+             )
+@@ -5557,7 +5579,8 @@ class FusedMoE(torch.nn.Module):
+                 True,
+             )
+         if shared_ready is None:
+-            return self(hidden_states, router_logits), False
++            # M2 returns the entire TP result through the ordinary MoE op.
++            return self(hidden_states, router_logits), hasattr(self, "mega_tp_m2")
+         if shared_partial is None or not self.combine_accepts_shared(
+             hidden_states.shape[0]
+         ):
+diff --git a/atom/quant_spec.py b/atom/quant_spec.py
+index e20ee64..26eb685 100644
+--- a/atom/quant_spec.py
++++ b/atom/quant_spec.py
+@@ -291,7 +291,7 @@ def fuses_ptpc_shared_into_runtime_a8w4(
+     from atom.utils import envs
+
+     return (
+-        envs.ATOM_DSV41_LUOCHENG_MOE == "a8w4_fused"
++        envs.ATOM_DSV41_LUOCHENG_MOE in {"a8w4_fused", "mega_tp_m2"}
+         and getattr(hf_config, "model_type", None)
+         in {"deepseek_v41", "deepseek_v41_text"}
+         and getattr(hf_config, "fp4ptpc", False)
+diff --git a/atom/utils/envs.py b/atom/utils/envs.py
+index 2106a96..967b8c7 100644
+--- a/atom/utils/envs.py
++++ b/atom/utils/envs.py
+@@ -647,7 +647,7 @@ environment_variables: dict[str, Callable[[], Any]] = {
+     # periods and the noise floor under them are in the environment doc, and
+     # end-to-end throughput is too coarse to see an effect that size.
+     "ATOM_DSV41_SIDE_STREAMS": lambda: int(os.getenv("ATOM_DSV41_SIDE_STREAMS", "0")),
+-    # Experimental gfx942 MoE modes: off, ptpc_split, a8w4, or a8w4_fused.
++    # Experimental gfx942 MoE modes: off, ptpc_split, a8w4, a8w4_fused, mega_tp_m2.
+     "ATOM_DSV41_LUOCHENG_MOE": lambda: os.getenv("ATOM_DSV41_LUOCHENG_MOE", "off"),
+     # Direct NVFP4 CSA / MXFP8 SWA attention; off retains the BF16 adapter.
+     "ATOM_DSV41_A8W4_ATTN": lambda: os.getenv("ATOM_DSV41_A8W4_ATTN", "auto")

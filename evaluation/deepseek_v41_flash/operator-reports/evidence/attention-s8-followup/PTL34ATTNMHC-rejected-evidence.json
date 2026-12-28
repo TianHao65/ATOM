@@ -1,0 +1,249 @@
+{
+  "scope": "Prior matched start pair retained as excluded performance evidence. Candidate visible stream was incomplete and baseline profile had sampled foreign GPU activity.",
+  "attempts": [
+    {
+      "attempt_name": "serving/results/PTL34ATTNMHC/s8/attempt-01",
+      "machine": "hjbog-srdc-34",
+      "site": "PTL34ATTNMHC",
+      "arm": "s8",
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "observed_foreign_gpu_samples": {
+        "benchmarking": 4,
+        "profiling": 7
+      },
+      "captured_profile_trace_sha256": [
+        {
+          "rank": "rank_0",
+          "sha256": "09df8c7a623ab9b652295d5cdd3657e827f009b1780cf69485185180c2934c9a"
+        },
+        {
+          "rank": "rank_1",
+          "sha256": "bf0ba8edc2b138be29a2c07debf1e26c76e3132dbd5ae268c97f42ea99a1598c"
+        },
+        {
+          "rank": "rank_2",
+          "sha256": "8166095801e0599d3038f11e427b825e5fbfb25ded6de09a0e60422e1200e39f"
+        },
+        {
+          "rank": "rank_3",
+          "sha256": "582236350a5a1bb94fe83065d07c2b121b504bac88507f3870c24ba5373034fb"
+        }
+      ],
+      "completed_stage_ptl_sample_count": 63,
+      "p50_ms": {
+        "ttft_ms": 436.6086974623613,
+        "tpot_ms": 6.23050423349416,
+        "e2e_ms": 9775.657897989731
+      },
+      "entire_window_output_tok_s": 149.1642985374874,
+      "requests": [
+        {
+          "seed": 1000,
+          "visible_chunks": 1500,
+          "output_bytes": 2258,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9800.871061976068,
+          "output_sha256": "19cf8c2fb960f05ff326a5fa483561e40848af9f0682161231a985cb0b51f6c1"
+        },
+        {
+          "seed": 1001,
+          "visible_chunks": 1127,
+          "output_bytes": 5631,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9767.975421040319,
+          "output_sha256": "66bcb903b7123116b4aa3283029996a651fd5f6468c2bef18392c7149f75f4ff"
+        },
+        {
+          "seed": 1002,
+          "visible_chunks": 1126,
+          "output_bytes": 5628,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9766.466442961246,
+          "output_sha256": "d631d85ad6d790af3ec0f42729ee636f82d21f60b3fe433d7898dc4bc94f32f0"
+        },
+        {
+          "seed": 1003,
+          "visible_chunks": 1500,
+          "output_bytes": 3008,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9773.469393956475,
+          "output_sha256": "a1aaf6a8b1af535b36e4c5a12138b563c18b4f6f7dae1c2a678758e8a659aaf4"
+        },
+        {
+          "seed": 1004,
+          "visible_chunks": 1500,
+          "output_bytes": 3053,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9777.846402022988,
+          "output_sha256": "b3bfe88e607e34763930a28bde5a188615209223653913eaf410a4aa4ebaa396"
+        },
+        {
+          "seed": 1005,
+          "visible_chunks": 1500,
+          "output_bytes": 3008,
+          "reported_token_usage": 1500,
+          "e2e_ms": 11978.420559084043,
+          "output_sha256": "7df88ff146782be87fa29c010e2cb5c8547de1736dac58ebf8e100ee1f9b15f9"
+        },
+        {
+          "seed": 1006,
+          "visible_chunks": 1125,
+          "output_bytes": 5633,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9762.296091066673,
+          "output_sha256": "1b12cf3baac3c4e000df9c214f499a1df549ab1cfefdf771d53d4817f88dd216"
+        },
+        {
+          "seed": 1007,
+          "visible_chunks": 1500,
+          "output_bytes": 3008,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9785.389264929108,
+          "output_sha256": "3bae5de882c1cad1d181359a6a578932dc7186a840ac9eeae4b695024f684bb8"
+        }
+      ],
+      "evidence_sha256": {
+        "settings.json": "2c3ee2d46939e76dae3101972fc87358c52400bdf2eaf5fc98c775367d9d8814",
+        "container.json": "37fb7f7f8a28f2e0aa4d6f5d9966cc8b2e9c7844e7250bbbfd5fb1da1fb506b0",
+        "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "gpu-before-server.txt": "4396536057c272737da0ededfb126ab7c279ca7c77b8aa493612cea274687e5e",
+        "gpu-processes-before-server.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "client/c1/WORKLOAD.json": "7f08b96f8f174554bf2cc581c6288bb0f20d30de59134d6e1012ffae6a6bc525",
+        "client/c1/requests.jsonl": "16f34fa793c2cf48dadb7db8ddd6f294ab81fa4f49b98ca32bfd6cbc9a8eac48",
+        "client/c1/BENCHMARK.json": "77eca28ccbc78b58f905e615a7363e498c5bb770ecfcb96718e8662969e7cc28",
+        "trace/TRACE_CAPTURE.json": "72eb98adc8bac389564eb9a8a45fdf764f726f57ed3ffe3451383d2368b1acfc",
+        "mhc-launch-metadata.json": "6adaedf62489cd87621509d993f22ac6118f08f8f0092b4237db7ca210ebb5ed",
+        "cleanup.json": "6d683f3ac1dd2f740cb8fa8d6463e67929e52d0812cedfe988b155f1be4ddace",
+        "ptl-after.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "guard.jsonl": "a8d5d6ec6a9a669167c40bcf2329a40fb8b7761ae98dfd7a7e12c33f717bf827",
+        "server.log": "3f58ebf719672be879ebc971f825e9a9e23fe6f226b9394a2353be2bbc3b3f48"
+      }
+    },
+    {
+      "attempt_name": "serving/results/PTL34ATTNMHC/decode-mhc/attempt-01",
+      "machine": "hjbog-srdc-34",
+      "site": "PTL34ATTNMHC",
+      "arm": "decode-mhc",
+      "gpu_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "observed_foreign_gpu_samples": {
+        "benchmarking": 0,
+        "profiling": 0
+      },
+      "captured_profile_trace_sha256": [
+        {
+          "rank": "rank_0",
+          "sha256": "31783f31f1145ea89a115a79464e092154d5403ab88c09ab72d13569ae1eaac7"
+        },
+        {
+          "rank": "rank_1",
+          "sha256": "a7010913b44caa504673cbb05ddd0904b55bb43651f84e144ba21957bdea4937"
+        },
+        {
+          "rank": "rank_2",
+          "sha256": "1ab9e4590aa017357d07301f20e39c873bea9a09fd7052c7242ee37f8d817e21"
+        },
+        {
+          "rank": "rank_3",
+          "sha256": "8c0138bf5f8a9692c81f9b82c2c72f1100dadde1e960b205d7c56cf5955e44ec"
+        }
+      ],
+      "completed_stage_ptl_sample_count": 82,
+      "p50_ms": {
+        "ttft_ms": 436.16804253542796,
+        "tpot_ms": 6.45522165673383,
+        "e2e_ms": 10110.869016498327
+      },
+      "entire_window_output_tok_s": 97.02546277819819,
+      "requests": [
+        {
+          "seed": 1000,
+          "visible_chunks": 1500,
+          "output_bytes": 2258,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9951.81750098709,
+          "output_sha256": "19cf8c2fb960f05ff326a5fa483561e40848af9f0682161231a985cb0b51f6c1"
+        },
+        {
+          "seed": 1001,
+          "visible_chunks": 1127,
+          "output_bytes": 5631,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9978.658362990245,
+          "output_sha256": "66bcb903b7123116b4aa3283029996a651fd5f6468c2bef18392c7149f75f4ff"
+        },
+        {
+          "seed": 1002,
+          "visible_chunks": 180,
+          "output_bytes": 902,
+          "reported_token_usage": 1500,
+          "e2e_ms": 26488.959065056406,
+          "output_sha256": "9b905c1db652d48e9041509b35ba9e88a2c77ad7732c25efadfd63a36ebad5b8"
+        },
+        {
+          "seed": 1003,
+          "visible_chunks": 1,
+          "output_bytes": 9,
+          "reported_token_usage": 1500,
+          "e2e_ms": 31025.732143083587,
+          "output_sha256": "e5d6afb2f6d66b185606a5e26bac7b423d2c987590bc6777051ad252dde1fc92"
+        },
+        {
+          "seed": 1004,
+          "visible_chunks": 1,
+          "output_bytes": 9,
+          "reported_token_usage": 1500,
+          "e2e_ms": 10143.983689020388,
+          "output_sha256": "e5d6afb2f6d66b185606a5e26bac7b423d2c987590bc6777051ad252dde1fc92"
+        },
+        {
+          "seed": 1005,
+          "visible_chunks": 1,
+          "output_bytes": 9,
+          "reported_token_usage": 1500,
+          "e2e_ms": 16009.866624022834,
+          "output_sha256": "e5d6afb2f6d66b185606a5e26bac7b423d2c987590bc6777051ad252dde1fc92"
+        },
+        {
+          "seed": 1006,
+          "visible_chunks": 2,
+          "output_bytes": 16,
+          "reported_token_usage": 1500,
+          "e2e_ms": 10077.754343976267,
+          "output_sha256": "1dd5268faa96e277f64152bd9ca420758a6191c4fc2d9b16e8f7c9a62465f285"
+        },
+        {
+          "seed": 1007,
+          "visible_chunks": 1,
+          "output_bytes": 9,
+          "reported_token_usage": 1500,
+          "e2e_ms": 9969.98319402337,
+          "output_sha256": "e5d6afb2f6d66b185606a5e26bac7b423d2c987590bc6777051ad252dde1fc92"
+        }
+      ],
+      "evidence_sha256": {
+        "settings.json": "ccaaed96cba45b254a08e287f37a6f0307c7a282e02b92efbd05d8017e0f0cb0",
+        "container.json": "5693a882ccd5d71bfd515dfc0bc9cca6b1494fe284c3cd3c8d21f89ba9d75bb9",
+        "ptl-before.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "ptl-before-server.json": "c28e2a73393c8f434e88a76ce75a470a850ba8937dec26f46429a5ec82769826",
+        "gpu-before-server.txt": "4396536057c272737da0ededfb126ab7c279ca7c77b8aa493612cea274687e5e",
+        "gpu-processes-before-server.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "client/c1/WORKLOAD.json": "7f08b96f8f174554bf2cc581c6288bb0f20d30de59134d6e1012ffae6a6bc525",
+        "client/c1/requests.jsonl": "7c9d49c1a795c422bbe6db4db94cae9fe025df0c8bc93dae5b5a8e819f8e877c",
+        "client/c1/BENCHMARK.json": "802dfb3fa44f6a8693e27ee882af17ecee128c8aadedf484bc7d8275c5316be8",
+        "trace/TRACE_CAPTURE.json": "bb7d78efda990c0fcc072d19e85c80ed342e40c729f45a68c985618feef55409",
+        "mhc-launch-metadata.json": "06b3f52c9b0cd651dca56453f068c015f33d6e161791bb9013702664193b8aa2"
+      }
+    }
+  ]
+}

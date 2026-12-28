@@ -2,7 +2,7 @@
 
 # DeepSeek-V4.1-Flash-1017 · GSM8K validation by optimization stage
 
-[Ordered input and fused output projections](../serving/integrated-20261223/README.md) · [Matched validation and PTL receipts](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/serving/README.md#validation)
+[Ordered input and fused output projections](../serving/integrated-20261223/README.md) · [Matched validation and PTL receipts](../../operator-reports/serving/README.md#validation)
 
 The [S0–S8 study][history] evaluated nine cumulative configurations on four MI308X GPUs. S8 answered **1,218/1,319** questions correctly under strict-match and **1,217/1,319** under flexible-extract. These scores apply to the nine configurations below.
 

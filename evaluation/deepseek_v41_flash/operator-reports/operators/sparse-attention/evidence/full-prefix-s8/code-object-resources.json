@@ -1,0 +1,22 @@
+{
+  "S8": {
+    "sha256": "74e73f689d3c9e36189226eed388211033d90f2a7b1a40d7285bb8622f16fbc3",
+    "kernel": "sparse_attn_v4_unsplit_4w_kernel<true,true>",
+    "group_segment_fixed_size": 20480,
+    "private_segment_fixed_size": 0,
+    "sgpr_count": 68,
+    "vgpr_count": 156,
+    "sgpr_spill_count": 0,
+    "vgpr_spill_count": 0
+  },
+  "full-prefix": {
+    "sha256": "e90e81eedb151e1b41e746fe9b3b7b7c501b7b55b4f7caf21ea8a9d2b9b2fb9b",
+    "kernel": "sparse_attn_v4_unsplit_4w_kernel<true,true>",
+    "group_segment_fixed_size": 20496,
+    "private_segment_fixed_size": 0,
+    "sgpr_count": 68,
+    "vgpr_count": 156,
+    "sgpr_spill_count": 0,
+    "vgpr_spill_count": 0
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "run": "PTL52G47/candidate/attempt-01",
+  "accepted": false,
+  "reason": "Candidate failed the arithmetic smoke request before the prefix prime and timed requests.",
+  "requested_target": {
+    "input_tokens": 100000,
+    "output_tokens": 1500,
+    "concurrency": 1,
+    "requests": 8,
+    "timed_requests_completed": 0
+  },
+  "runtime": {
+    "model": "DeepSeek-V4.1-Flash-1017-FP4PTPC",
+    "model_revision": "97cc9b32c970864edce0f3fc186d3042b04e3a36",
+    "atom_commit": "5f6bdb75c19a0e4bc57512ef425973d53f0f54f4",
+    "aiter_commit": "ad0d5e208eb2d49ab658c3c161aa5c3502dfc2a1",
+    "flydsl": "0.5.3",
+    "image_id": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+    "source_files_sha256": {
+      "atom/model_engine/model_runner.py": "62b406480d44f42d77cbc6d6695ae11a7df044c3810c3176ecef76bc99f87a04",
+      "atom/model_ops/fused_moe/dsv41_mega_tp_m2.py": "8ad79b5ea2442e162329a9b8d70a39d5299fc1c7b3d12a74ad0d9de08a1226ea",
+      "atom/model_ops/fused_moe/mxfp8_shared_into_mxfp4.py": "6e613654bea03a354e14342e18b9604e91fcd2671f863e77f31aa3627d0475e9",
+      "atom/model_ops/linear.py": "41a5cb471db09cecac402507a473f869aa591f6e67ecaca11b59aa3d4d8a057c",
+      "atom/model_ops/moe.py": "267467ad3ece493d44f8a3c235ac310052b9ed82e5943380f203a3c0f599dd85",
+      "atom/model_ops/topK.py": "d390ffd8abfc30afd617af1562195a04acfa3211668d1da05b6395394c57b1c9",
+      "atom/quant_spec.py": "cae727ee357e4074f0fb4cdae75251827beea4a86539e0467900ba27eed974e4",
+      "atom/utils/envs.py": "616b6e546f181aa2e6cd9216c4243b559da22e6279fae43ef808a569287dcbc7"
+    },
+    "dependencies": {
+      "m2_commit": "cdf48a3bd9546780f3b8fac62d0a42ec8a4ad5fb",
+      "flydsl_wheel_sha256": "f728139772e82b69a08ee291bb751fb3abea741e07045d246aeb462dd1571104",
+      "runtime_loader_sha256": "af08f88006acb47d78d9afb7c04f31360c8924a1430559353e36a2fe0bf37c8b"
+    }
+  },
+  "ptl": {
+    "selected": {
+      "4": {
+        "bdf": "0001:0b:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "5": {
+        "bdf": "0001:81:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "6": {
+        "bdf": "0001:a5:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      },
+      "7": {
+        "bdf": "0001:c9:00.0",
+        "ptl_state": "Enabled",
+        "ptl_format": "VECTOR,F8"
+      }
+    },
+    "all_verified_snapshots": 11,
+    "foreign_gpu_process_samples": 0
+  },
+  "prepared_backbone_layers": 40,
+  "prepared_rank_layer_instances": 160,
+  "smoke": {
+    "expected_answer": "323",
+    "answer_found": false,
+    "prompt_tokens": 44,
+    "completion_tokens": 512,
+    "finish_reason": "length",
+    "empty_content": true,
+    "reasoning_sha256": "b35bdcbff59a7a6b02a40a0dbd551768265a1581b509732419248959a9acbd2a"
+  },
+  "sticky_errors": {
+    "rank_ids_reported_in_shutdown": [
+      0,
+      3
+    ],
+    "layer": "layers.20.ffn.experts",
+    "bitmask": 6,
+    "decode_tp_timeout": 2,
+    "sum_tp_timeout": 4
+  },
+  "weight_loading_peak_GB_by_rank": {
+    "2": 80.2,
+    "3": 80.2,
+    "1": 80.2,
+    "0": 80.2
+  },
+  "cleanup_verified": true,
+  "server_log_sha256": "af9d872f70b680f6bf4b5846dcd41e52da9cb9cfd54b62c2e68bbc0c390793ed"
+}

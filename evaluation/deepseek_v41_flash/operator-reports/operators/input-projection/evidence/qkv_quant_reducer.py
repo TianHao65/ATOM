@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: MIT
+# Derived from AITER ad0d5e20 csrc-independent Triton mHC reducer.
+import triton
+import triton.language as tl
+from triton.language.extra.hip import libdevice
+
+
+@triton.jit
+def _mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel(
+    partial_ptr,  # (T, NUM_KSPLIT, 32) fp32
+    scale_ptr,  # (3,) fp32
+    base_ptr,  # (24,) fp32
+    next_pre_ptr,  # (T, 4) fp32
+    post_out_ptr,  # (T, 4) fp32
+    comb_out_ptr,  # (T, 4, 4) fp32
+    layer_input_ptr,  # (T, H) bf16, rescaled in place
+    norm_w_ptr,  # (H,) norm weight
+    quant_ptr,
+    quant_scale_ptr,
+    rms_eps,
+    hc_pre_eps,
+    hc_sinkhorn_eps,
+    hc_post_mult,
+    norm_eps,
+    H: tl.constexpr,
+    NUM_KSPLIT: tl.constexpr,
+    NUM_SINKHORN_ITERS: tl.constexpr,
+    BLOCK_C: tl.constexpr,
+    FP8_MAX: tl.constexpr,
+    VECTOR: tl.constexpr,
+):
+    """Grid (T,): one program per token."""
+    tl.static_assert(H % BLOCK_C == 0, "the norm loop has no column mask")
+    KSPLIT_POW2: tl.constexpr = triton.next_power_of_2(NUM_KSPLIT)
+    t = tl.program_id(0).to(tl.int64)
+    ks = tl.arange(0, KSPLIT_POW2)
+    ks_mask = ks < NUM_KSPLIT
+    row = (t * NUM_KSPLIT + ks) * 32  # this token's partial rows are contiguous
+    r4 = tl.arange(0, 4)
+    r16 = tl.arange(0, 16)
+
+    pre_p = tl.sum(
+        tl.load(
+            partial_ptr + row[:, None] + r4[None, :], mask=ks_mask[:, None], other=0.0
+        ),
+        0,
+    )
+    post_p = tl.sum(
+        tl.load(
+            partial_ptr + row[:, None] + 4 + r4[None, :],
+            mask=ks_mask[:, None],
+            other=0.0,
+        ),
+        0,
+    )
+    comb_p = tl.sum(
+        tl.load(
+            partial_ptr + row[:, None] + 8 + r16[None, :],
+            mask=ks_mask[:, None],
+            other=0.0,
+        ),
+        0,
+    )
+    sq_r = tl.sum(tl.load(partial_ptr + row + 24, mask=ks_mask, other=0.0), 0)
+    sq_x = tl.sum(tl.load(partial_ptr + row + 25, mask=ks_mask, other=0.0), 0)
+
+    rstd = tl.math.rsqrt(sq_r * (1.0 / (4 * H)) + rms_eps)
+    s0 = tl.load(scale_ptr)
+    s1 = tl.load(scale_ptr + 1)
+    s2 = tl.load(scale_ptr + 2)
+    pre = tl.sigmoid(pre_p * rstd * s0 + tl.load(base_ptr + r4)) + hc_pre_eps
+    tl.store(next_pre_ptr + t * 4 + r4, pre)
+    post = tl.sigmoid(post_p * rstd * s1 + tl.load(base_ptr + 4 + r4)) * hc_post_mult
+    tl.store(post_out_ptr + t * 4 + r4, post)
+
+    # Sinkhorn in the reference's order: row softmax, + eps, / (colsum + eps), then
+    # NUM_SINKHORN_ITERS - 1 rounds of / (rowsum + eps), / (colsum + eps); fast_dividef is the
+    # hardware reciprocal (v_rcp_f32, 1 ulp) instead of the exact division sequence
+    A = tl.reshape(comb_p * rstd * s2 + tl.load(base_ptr + 8 + r16), (4, 4))
+    P = tl.exp(A - tl.max(A, axis=1)[:, None])
+    P = libdevice.fast_dividef(P, tl.sum(P, axis=1)[:, None]) + hc_sinkhorn_eps
+    P = libdevice.fast_dividef(P, tl.sum(P, axis=0)[None, :] + hc_sinkhorn_eps)
+    for _ in range(NUM_SINKHORN_ITERS - 1):
+        P = libdevice.fast_dividef(P, tl.sum(P, axis=1)[:, None] + hc_sinkhorn_eps)
+        P = libdevice.fast_dividef(P, tl.sum(P, axis=0)[None, :] + hc_sinkhorn_eps)
+    tl.store(comb_out_ptr + t * 16 + r16, tl.reshape(P, (16,)))
+
+    rstd_n = tl.math.rsqrt(sq_x * (1.0 / H) + norm_eps)
+    if VECTOR:
+        cols = tl.arange(0, triton.next_power_of_2(H))
+        live = cols < H
+        xp = layer_input_ptr + t * H + cols
+        xv = tl.load(xp, mask=live, other=0).to(tl.float32)
+        w = tl.load(norm_w_ptr + cols, mask=live, other=0).to(tl.float32)
+        rounded = ((xv * rstd_n) * w).to(tl.bfloat16)
+        tl.store(xp, rounded, mask=live)
+        values = rounded.to(tl.float32)
+        absmax = tl.max(tl.abs(values), axis=0)
+    else:
+        lane_max = tl.full((BLOCK_C,), 0.0, tl.float32)
+        for c0 in range(0, H, BLOCK_C):
+            cols = c0 + tl.arange(0, BLOCK_C)
+            xp = layer_input_ptr + t * H + cols
+            xv = tl.load(xp).to(tl.float32)
+            w = tl.load(norm_w_ptr + cols).to(tl.float32)
+            rounded = ((xv * rstd_n) * w).to(tl.bfloat16)
+            tl.store(xp, rounded)
+            lane_max = tl.maximum(lane_max, tl.abs(rounded.to(tl.float32)))
+        absmax = tl.max(lane_max, axis=0)
+
+    scale = absmax * (1.0 / FP8_MAX)
+    reciprocal = tl.inline_asm_elementwise(
+        "v_rcp_f32 $0, $1", constraints="=v,v", args=[scale],
+        dtype=tl.float32, is_pure=True, pack=1,
+    )
+    tl.store(quant_scale_ptr + t, scale)
+    # gfx942 AITER stores the negative finite limit (0xff) for an all-zero row.
+    if VECTOR:
+        scaled = values * reciprocal
+        clamped = tl.where(scale > 0, tl.minimum(tl.maximum(scaled, -FP8_MAX), FP8_MAX), -FP8_MAX)
+        tl.store(quant_ptr + t * H + cols, clamped, mask=live)
+    else:
+        for c0 in range(0, H, BLOCK_C):
+            cols = c0 + tl.arange(0, BLOCK_C)
+            values = tl.load(layer_input_ptr + t * H + cols).to(tl.float32)
+            scaled = values * reciprocal
+            clamped = tl.where(scale > 0, tl.minimum(tl.maximum(scaled, -FP8_MAX), FP8_MAX), -FP8_MAX)
+            tl.store(quant_ptr + t * H + cols, clamped)

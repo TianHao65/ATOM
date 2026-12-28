@@ -1,0 +1,1423 @@
+arm,rank,position,layer,module,kernel,median_us,steps
+before,0,1,start,outside,_masked_embedding_kernel,2.959,23
+before,0,2,start,outside,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",7.639,23
+before,0,3,start,outside,_engram_snapshot_kernel,7.319,23
+before,0,4,start,outside,_engram_cursor_kernel,4.559,23
+before,0,5,start,outside,_uva_lookup_kernel,6.479,23
+before,0,6,start,outside,"void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)",6.439,23
+before,0,7,start,outside,_stream_state_kernel,5.399,23
+before,0,8,0,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0,6.159,23
+before,0,9,0,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.999,23
+before,0,10,0,wqkv_a,kernel_gemm_0,8.079,23
+before,0,11,0,query_window,qknr_kernel_0,8.879,23
+before,0,12,0,window_metadata,_indptr_scan_all,4.799,23
+before,0,13,0,window_metadata,_window_rows,4.799,23
+before,0,14,0,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",6.119,23
+before,0,15,0,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 8, false>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,16,0,wo_a_b,_woa_m1_packed_gemv,6.479,23
+before,0,17,0,wo_a_b,_woa_m1_combine,4.359,23
+before,0,18,0,wo_a_b,kernel_gemm_0,5.119,23
+before,0,19,0,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.519,23
+before,0,20,0,moe_mhc,aiter::mhc_seam_v4s,4.839,23
+before,0,21,0,moe_mhc,_gates_norm_kernel,4.719,23
+before,0,22,0,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+before,0,23,0,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.599,23
+before,0,24,0,experts,a8w4_gateup_decode_swiglu,11.359,23
+before,0,25,0,experts,a8w4_down_decode_mixed_tp,9.999,23
+before,0,26,0,engram_transition,"void aiter::mhc_post_kernel<std::bfloat16_t, 4, 4, 512, false, 0>(std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, float*, float*, int, int, int, int, int, float*)",3.879,23
+before,0,27,0,engram_transition,_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii,5.039,23
+before,0,28,0,engram_transition,kernel_gemm_0,14.519,23
+before,0,29,0,engram_transition,"void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)",5.519,23
+before,0,30,0,engram_transition,_engram_post_wkv_kernel,4.759,23
+before,0,31,1,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0,5.999,23
+before,0,32,1,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.879,23
+before,0,33,1,wqkv_a,kernel_gemm_0,7.759,23
+before,0,34,1,query_window,qknr_kernel_0,8.799,23
+before,0,35,1,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",6.159,23
+before,0,36,1,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 8, false>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.720,23
+before,0,37,1,wo_a_b,_woa_m1_packed_gemv,6.319,23
+before,0,38,1,wo_a_b,_woa_m1_combine,4.399,23
+before,0,39,1,wo_a_b,kernel_gemm_0,5.039,23
+before,0,40,1,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.039,23
+before,0,41,1,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,42,1,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,43,1,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+before,0,44,1,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,45,1,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,46,1,experts,a8w4_down_decode_mixed_tp,10.039,23
+before,0,47,2,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.439,23
+before,0,48,2,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+before,0,49,2,compressor_indexer,Cijk_Alik_Bljk_BSS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,13.359,23
+before,0,50,2,compressor_indexer,_fused_compress_attn_kernel,4.799,23
+before,0,51,2,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.719,23
+before,0,52,2,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.759,23
+before,0,53,2,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.639,23
+before,0,54,2,compressor_indexer,_write_index_kernel,4.359,23
+before,0,55,2,wqkv_a,kernel_gemm_0,8.199,23
+before,0,56,2,query_window,qknr_kernel_0,8.919,23
+before,0,57,2,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.759,23
+before,0,58,2,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.719,23
+before,0,59,2,compressor_indexer,_unit_table_kernel,4.799,23
+before,0,60,2,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,6.119,23
+before,0,61,2,compressor_indexer,"void topk_ballot_kernel<1024, 13, false, 3072>(float const*, int const*, int*, float*, int, int, int)",34.479,23
+before,0,62,2,compressor_indexer,_indices,4.759,23
+before,0,63,2,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.199,23
+before,0,64,2,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,65,2,wo_a_b,_woa_m1_packed_gemv,6.639,23
+before,0,66,2,wo_a_b,_woa_m1_combine,4.359,23
+before,0,67,2,wo_a_b,kernel_gemm_0,5.039,23
+before,0,68,2,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.279,23
+before,0,69,2,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+before,0,70,2,moe_mhc,_gates_norm_kernel,4.400,23
+before,0,71,2,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.360,23
+before,0,72,2,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,73,2,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,74,2,experts,a8w4_down_decode_mixed_tp,9.519,23
+before,0,75,3,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.439,23
+before,0,76,3,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,77,3,wqkv_a,kernel_gemm_0,7.799,23
+before,0,78,3,query_window,qknr_kernel_0,8.919,23
+before,0,79,3,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.799,23
+before,0,80,3,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.919,23
+before,0,81,3,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,82,3,wo_a_b,_woa_m1_combine,4.359,23
+before,0,83,3,wo_a_b,kernel_gemm_0,4.999,23
+before,0,84,3,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.599,23
+before,0,85,3,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+before,0,86,3,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,87,3,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.359,23
+before,0,88,3,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,89,3,experts,a8w4_gateup_decode_swiglu,11.199,23
+before,0,90,3,experts,a8w4_down_decode_mixed_tp,9.640,23
+before,0,91,4,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.279,23
+before,0,92,4,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+before,0,93,4,wqkv_a,kernel_gemm_0,7.959,23
+before,0,94,4,query_window,qknr_kernel_0,8.639,23
+before,0,95,4,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,96,4,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,97,4,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,98,4,wo_a_b,_woa_m1_combine,4.359,23
+before,0,99,4,wo_a_b,kernel_gemm_0,5.039,23
+before,0,100,4,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.959,23
+before,0,101,4,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+before,0,102,4,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,103,4,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.439,23
+before,0,104,4,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,105,4,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,106,4,experts,a8w4_down_decode_mixed_tp,9.679,23
+before,0,107,5,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.199,23
+before,0,108,5,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+before,0,109,5,wqkv_a,kernel_gemm_0,7.879,23
+before,0,110,5,query_window,qknr_kernel_0,8.839,23
+before,0,111,5,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,112,5,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.879,23
+before,0,113,5,wo_a_b,_woa_m1_packed_gemv,6.519,23
+before,0,114,5,wo_a_b,_woa_m1_combine,4.399,23
+before,0,115,5,wo_a_b,kernel_gemm_0,5.119,23
+before,0,116,5,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.239,23
+before,0,117,5,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,118,5,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,119,5,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,120,5,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,121,5,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,122,5,experts,a8w4_down_decode_mixed_tp,9.799,23
+before,0,123,6,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.199,23
+before,0,124,6,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,125,6,wqkv_a,kernel_gemm_0,7.919,23
+before,0,126,6,query_window,qknr_kernel_0,8.679,23
+before,0,127,6,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.680,23
+before,0,128,6,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+before,0,129,6,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,130,6,wo_a_b,_woa_m1_combine,4.359,23
+before,0,131,6,wo_a_b,kernel_gemm_0,5.159,23
+before,0,132,6,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.079,23
+before,0,133,6,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+before,0,134,6,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,135,6,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,136,6,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,137,6,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,138,6,experts,a8w4_down_decode_mixed_tp,9.519,23
+before,0,139,7,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.199,23
+before,0,140,7,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+before,0,141,7,wqkv_a,kernel_gemm_0,7.719,23
+before,0,142,7,query_window,qknr_kernel_0,8.879,23
+before,0,143,7,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.679,23
+before,0,144,7,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,145,7,wo_a_b,_woa_m1_packed_gemv,6.439,23
+before,0,146,7,wo_a_b,_woa_m1_combine,4.359,23
+before,0,147,7,wo_a_b,kernel_gemm_0,5.159,23
+before,0,148,7,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.839,23
+before,0,149,7,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+before,0,150,7,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,151,7,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.279,23
+before,0,152,7,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,153,7,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,154,7,experts,a8w4_down_decode_mixed_tp,9.839,23
+before,0,155,8,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.159,23
+before,0,156,8,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+before,0,157,8,compressor_indexer,Cijk_Alik_Bljk_BSS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,12.879,23
+before,0,158,8,compressor_indexer,_fused_compress_attn_kernel,5.079,23
+before,0,159,8,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.719,23
+before,0,160,8,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.679,23
+before,0,161,8,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.839,23
+before,0,162,8,compressor_indexer,_write_index_kernel,4.359,23
+before,0,163,8,wqkv_a,kernel_gemm_0,8.199,23
+before,0,164,8,query_window,qknr_kernel_0,8.760,23
+before,0,165,8,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.799,23
+before,0,166,8,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.559,23
+before,0,167,8,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,6.119,23
+before,0,168,8,compressor_indexer,"void topk_ballot_kernel<1024, 13, false, 3072>(float const*, int const*, int*, float*, int, int, int)",35.639,23
+before,0,169,8,compressor_indexer,_indices,4.839,23
+before,0,170,8,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.159,23
+before,0,171,8,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,172,8,wo_a_b,_woa_m1_packed_gemv,6.559,23
+before,0,173,8,wo_a_b,_woa_m1_combine,4.359,23
+before,0,174,8,wo_a_b,kernel_gemm_0,5.039,23
+before,0,175,8,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.759,23
+before,0,176,8,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+before,0,177,8,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,178,8,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.359,23
+before,0,179,8,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,180,8,experts,a8w4_gateup_decode_swiglu,11.439,23
+before,0,181,8,experts,a8w4_down_decode_mixed_tp,9.559,23
+before,0,182,9,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.399,23
+before,0,183,9,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+before,0,184,9,wqkv_a,kernel_gemm_0,7.879,23
+before,0,185,9,query_window,qknr_kernel_0,8.759,23
+before,0,186,9,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+before,0,187,9,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,188,9,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,189,9,wo_a_b,_woa_m1_combine,4.320,23
+before,0,190,9,wo_a_b,kernel_gemm_0,5.239,23
+before,0,191,9,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.559,23
+before,0,192,9,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+before,0,193,9,moe_mhc,_gates_norm_kernel,4.359,23
+before,0,194,9,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,195,9,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,196,9,experts,a8w4_gateup_decode_swiglu,11.239,23
+before,0,197,9,experts,a8w4_down_decode_mixed_tp,9.719,23
+before,0,198,10,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.279,23
+before,0,199,10,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.599,23
+before,0,200,10,wqkv_a,kernel_gemm_0,7.799,23
+before,0,201,10,query_window,qknr_kernel_0,8.719,23
+before,0,202,10,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.719,23
+before,0,203,10,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,204,10,wo_a_b,_woa_m1_packed_gemv,6.440,23
+before,0,205,10,wo_a_b,_woa_m1_combine,4.399,23
+before,0,206,10,wo_a_b,kernel_gemm_0,4.999,23
+before,0,207,10,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.079,23
+before,0,208,10,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+before,0,209,10,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,210,10,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.319,23
+before,0,211,10,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,212,10,experts,a8w4_gateup_decode_swiglu,11.359,23
+before,0,213,10,experts,a8w4_down_decode_mixed_tp,9.839,23
+before,0,214,11,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.199,23
+before,0,215,11,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+before,0,216,11,wqkv_a,kernel_gemm_0,7.759,23
+before,0,217,11,query_window,qknr_kernel_0,8.719,23
+before,0,218,11,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,219,11,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,220,11,wo_a_b,_woa_m1_packed_gemv,6.359,23
+before,0,221,11,wo_a_b,_woa_m1_combine,4.359,23
+before,0,222,11,wo_a_b,kernel_gemm_0,4.959,23
+before,0,223,11,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.959,23
+before,0,224,11,moe_mhc,aiter::mhc_seam_v4s,4.799,23
+before,0,225,11,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,226,11,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,227,11,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,228,11,experts,a8w4_gateup_decode_swiglu,11.359,23
+before,0,229,11,experts,a8w4_down_decode_mixed_tp,9.879,23
+before,0,230,12,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.239,23
+before,0,231,12,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.639,23
+before,0,232,12,wqkv_a,kernel_gemm_0,7.879,23
+before,0,233,12,query_window,qknr_kernel_0,8.799,23
+before,0,234,12,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,235,12,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,236,12,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,237,12,wo_a_b,_woa_m1_combine,4.399,23
+before,0,238,12,wo_a_b,kernel_gemm_0,5.399,23
+before,0,239,12,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.759,23
+before,0,240,12,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,241,12,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,242,12,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.319,23
+before,0,243,12,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,244,12,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,245,12,experts,a8w4_down_decode_mixed_tp,9.719,23
+before,0,246,13,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.200,23
+before,0,247,13,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+before,0,248,13,wqkv_a,kernel_gemm_0,7.759,23
+before,0,249,13,query_window,qknr_kernel_0,8.919,23
+before,0,250,13,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.679,23
+before,0,251,13,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,252,13,wo_a_b,_woa_m1_packed_gemv,6.279,23
+before,0,253,13,wo_a_b,_woa_m1_combine,4.359,23
+before,0,254,13,wo_a_b,kernel_gemm_0,4.999,23
+before,0,255,13,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.839,23
+before,0,256,13,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+before,0,257,13,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,258,13,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.279,23
+before,0,259,13,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,260,13,experts,a8w4_gateup_decode_swiglu,11.439,23
+before,0,261,13,experts,a8w4_down_decode_mixed_tp,9.479,23
+before,0,262,13,engram_transition,"void aiter::mhc_post_kernel<std::bfloat16_t, 4, 4, 512, false, 0>(std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, float*, float*, int, int, int, int, int, float*)",3.879,23
+before,0,263,13,engram_transition,_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii,4.999,23
+before,0,264,13,engram_transition,kernel_gemm_0,14.599,23
+before,0,265,13,engram_transition,"void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)",5.679,23
+before,0,266,13,engram_transition,_engram_post_wkv_kernel,4.839,23
+before,0,267,14,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0,6.039,23
+before,0,268,14,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,269,14,compressor_indexer,Cijk_Alik_Bljk_BSS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,13.439,23
+before,0,270,14,compressor_indexer,_fused_compress_attn_kernel,4.879,23
+before,0,271,14,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.839,23
+before,0,272,14,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.759,23
+before,0,273,14,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.719,23
+before,0,274,14,compressor_indexer,_write_index_kernel,4.439,23
+before,0,275,14,wqkv_a,kernel_gemm_0,8.119,23
+before,0,276,14,query_window,qknr_kernel_0,8.719,23
+before,0,277,14,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.760,23
+before,0,278,14,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.599,23
+before,0,279,14,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,6.119,23
+before,0,280,14,compressor_indexer,"void topk_ballot_kernel<1024, 13, false, 3072>(float const*, int const*, int*, float*, int, int, int)",32.239,23
+before,0,281,14,compressor_indexer,_indices,4.799,23
+before,0,282,14,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.079,23
+before,0,283,14,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,284,14,wo_a_b,_woa_m1_packed_gemv,6.439,23
+before,0,285,14,wo_a_b,_woa_m1_combine,4.439,23
+before,0,286,14,wo_a_b,kernel_gemm_0,5.239,23
+before,0,287,14,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.159,23
+before,0,288,14,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+before,0,289,14,moe_mhc,_gates_norm_kernel,4.359,23
+before,0,290,14,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,291,14,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,292,14,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,293,14,experts,a8w4_down_decode_mixed_tp,9.559,23
+before,0,294,15,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+before,0,295,15,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+before,0,296,15,wqkv_a,kernel_gemm_0,7.839,23
+before,0,297,15,query_window,qknr_kernel_0,8.759,23
+before,0,298,15,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.920,23
+before,0,299,15,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,300,15,wo_a_b,_woa_m1_packed_gemv,6.359,23
+before,0,301,15,wo_a_b,_woa_m1_combine,4.359,23
+before,0,302,15,wo_a_b,kernel_gemm_0,5.039,23
+before,0,303,15,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.999,23
+before,0,304,15,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+before,0,305,15,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,306,15,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.479,23
+before,0,307,15,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,308,15,experts,a8w4_gateup_decode_swiglu,11.199,23
+before,0,309,15,experts,a8w4_down_decode_mixed_tp,9.639,23
+before,0,310,16,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.279,23
+before,0,311,16,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+before,0,312,16,wqkv_a,kernel_gemm_0,7.839,23
+before,0,313,16,query_window,qknr_kernel_0,8.679,23
+before,0,314,16,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,315,16,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,316,16,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,317,16,wo_a_b,_woa_m1_combine,4.359,23
+before,0,318,16,wo_a_b,kernel_gemm_0,5.319,23
+before,0,319,16,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.919,23
+before,0,320,16,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+before,0,321,16,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,322,16,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,323,16,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,324,16,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,325,16,experts,a8w4_down_decode_mixed_tp,9.719,23
+before,0,326,17,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+before,0,327,17,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.599,23
+before,0,328,17,wqkv_a,kernel_gemm_0,7.839,23
+before,0,329,17,query_window,qknr_kernel_0,8.639,23
+before,0,330,17,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.719,23
+before,0,331,17,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,332,17,wo_a_b,_woa_m1_packed_gemv,6.439,23
+before,0,333,17,wo_a_b,_woa_m1_combine,4.320,23
+before,0,334,17,wo_a_b,kernel_gemm_0,4.959,23
+before,0,335,17,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.919,23
+before,0,336,17,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,337,17,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,338,17,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.479,23
+before,0,339,17,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,340,17,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,341,17,experts,a8w4_down_decode_mixed_tp,9.719,23
+before,0,342,18,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.239,23
+before,0,343,18,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,344,18,wqkv_a,kernel_gemm_0,7.959,23
+before,0,345,18,query_window,qknr_kernel_0,8.759,23
+before,0,346,18,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.719,23
+before,0,347,18,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.879,23
+before,0,348,18,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,349,18,wo_a_b,_woa_m1_combine,4.359,23
+before,0,350,18,wo_a_b,kernel_gemm_0,5.439,23
+before,0,351,18,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.719,23
+before,0,352,18,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+before,0,353,18,moe_mhc,_gates_norm_kernel,4.519,23
+before,0,354,18,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.319,23
+before,0,355,18,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,356,18,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,357,18,experts,a8w4_down_decode_mixed_tp,9.759,23
+before,0,358,19,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.199,23
+before,0,359,19,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.559,23
+before,0,360,19,wqkv_a,kernel_gemm_0,7.719,23
+before,0,361,19,query_window,qknr_kernel_0,8.759,23
+before,0,362,19,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.679,23
+before,0,363,19,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,364,19,wo_a_b,_woa_m1_packed_gemv,6.479,23
+before,0,365,19,wo_a_b,_woa_m1_combine,4.359,23
+before,0,366,19,wo_a_b,kernel_gemm_0,5.239,23
+before,0,367,19,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.040,23
+before,0,368,19,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,369,19,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,370,19,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.479,23
+before,0,371,19,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,372,19,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,373,19,experts,a8w4_down_decode_mixed_tp,9.679,23
+before,0,374,20,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.239,23
+before,0,375,20,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.599,23
+before,0,376,20,compressor_indexer,Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,11.199,23
+before,0,377,20,compressor_indexer,_fused_compress_attn_kernel,4.679,23
+before,0,378,20,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.759,23
+before,0,379,20,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.679,23
+before,0,380,20,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.679,23
+before,0,381,20,compressor_indexer,_write_index_kernel,4.359,23
+before,0,382,20,wqkv_a,kernel_gemm_0,7.959,23
+before,0,383,20,query_window,qknr_kernel_0,8.679,23
+before,0,384,20,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.799,23
+before,0,385,20,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.679,23
+before,0,386,20,compressor_indexer,_unit_table_kernel,4.799,23
+before,0,387,20,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,7.599,23
+before,0,388,20,compressor_indexer,_block_maxima_kernel,4.559,23
+before,0,389,20,compressor_indexer,topk_per_row_decode_1wg_k2048_wave64_wv0,22.159,23
+before,0,390,20,compressor_indexer,"void at::native::vectorized_elementwise_kernel<16, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",4.759,23
+before,0,391,20,compressor_indexer,"void topk_ballot_split_kernel<512, 8, false>(float const*, int const*, int*, float*, int, int, int, int, RowState*, SliceHead*, HIP_vector_type<unsigned int, 2u>*)",48.479,23
+before,0,392,20,compressor_indexer,_indices,4.759,23
+before,0,393,20,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.199,23
+before,0,394,20,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,395,20,wo_a_b,_woa_m1_packed_gemv,6.679,23
+before,0,396,20,wo_a_b,_woa_m1_combine,4.359,23
+before,0,397,20,wo_a_b,kernel_gemm_0,5.200,23
+before,0,398,20,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.719,23
+before,0,399,20,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,400,20,moe_mhc,_gates_norm_kernel,4.519,23
+before,0,401,20,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.359,23
+before,0,402,20,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,403,20,experts,a8w4_gateup_decode_swiglu,11.439,23
+before,0,404,20,experts,a8w4_down_decode_mixed_tp,9.799,23
+before,0,405,21,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.239,23
+before,0,406,21,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.919,23
+before,0,407,21,wqkv_a,kernel_gemm_0,7.800,23
+before,0,408,21,query_window,qknr_kernel_0,8.919,23
+before,0,409,21,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.799,23
+before,0,410,21,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+before,0,411,21,wo_a_b,_woa_m1_packed_gemv,6.439,23
+before,0,412,21,wo_a_b,_woa_m1_combine,4.359,23
+before,0,413,21,wo_a_b,kernel_gemm_0,5.159,23
+before,0,414,21,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.759,23
+before,0,415,21,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+before,0,416,21,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,417,21,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.519,23
+before,0,418,21,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,419,21,experts,a8w4_gateup_decode_swiglu,11.479,23
+before,0,420,21,experts,a8w4_down_decode_mixed_tp,9.399,23
+before,0,421,22,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.239,23
+before,0,422,22,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.599,23
+before,0,423,22,wqkv_a,kernel_gemm_0,7.839,23
+before,0,424,22,query_window,qknr_kernel_0,8.839,23
+before,0,425,22,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.799,23
+before,0,426,22,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,427,22,wo_a_b,_woa_m1_packed_gemv,6.479,23
+before,0,428,22,wo_a_b,_woa_m1_combine,4.359,23
+before,0,429,22,wo_a_b,kernel_gemm_0,5.000,23
+before,0,430,22,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.919,23
+before,0,431,22,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+before,0,432,22,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,433,22,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.359,23
+before,0,434,22,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,435,22,experts,a8w4_gateup_decode_swiglu,11.359,23
+before,0,436,22,experts,a8w4_down_decode_mixed_tp,9.759,23
+before,0,437,23,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.159,23
+before,0,438,23,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,439,23,wqkv_a,kernel_gemm_0,7.839,23
+before,0,440,23,query_window,qknr_kernel_0,8.719,23
+before,0,441,23,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.679,23
+before,0,442,23,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.879,23
+before,0,443,23,wo_a_b,_woa_m1_packed_gemv,6.479,23
+before,0,444,23,wo_a_b,_woa_m1_combine,4.399,23
+before,0,445,23,wo_a_b,kernel_gemm_0,4.999,23
+before,0,446,23,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.719,23
+before,0,447,23,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+before,0,448,23,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,449,23,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,450,23,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.440,23
+before,0,451,23,experts,a8w4_gateup_decode_swiglu,11.439,23
+before,0,452,23,experts,a8w4_down_decode_mixed_tp,9.639,23
+before,0,453,24,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+before,0,454,24,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,455,24,wqkv_a,kernel_gemm_0,8.079,23
+before,0,456,24,query_window,qknr_kernel_0,8.679,23
+before,0,457,24,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.879,23
+before,0,458,24,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.519,23
+before,0,459,24,compressor_indexer,_candidate_table_kernel,4.759,23
+before,0,460,24,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,5.039,23
+before,0,461,24,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",18.199,23
+before,0,462,24,compressor_indexer,_lift_indices,4.759,23
+before,0,463,24,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.119,23
+before,0,464,24,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,465,24,wo_a_b,_woa_m1_packed_gemv,6.519,23
+before,0,466,24,wo_a_b,_woa_m1_combine,4.359,23
+before,0,467,24,wo_a_b,kernel_gemm_0,5.039,23
+before,0,468,24,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.479,23
+before,0,469,24,moe_mhc,aiter::mhc_seam_v4s,4.839,23
+before,0,470,24,moe_mhc,_gates_norm_kernel,4.359,23
+before,0,471,24,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,472,24,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,473,24,experts,a8w4_gateup_decode_swiglu,11.319,23
+before,0,474,24,experts,a8w4_down_decode_mixed_tp,9.759,23
+before,0,475,25,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.359,23
+before,0,476,25,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.839,23
+before,0,477,25,wqkv_a,kernel_gemm_0,7.879,23
+before,0,478,25,query_window,qknr_kernel_0,8.759,23
+before,0,479,25,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.759,23
+before,0,480,25,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,481,25,wo_a_b,_woa_m1_packed_gemv,6.479,23
+before,0,482,25,wo_a_b,_woa_m1_combine,4.359,23
+before,0,483,25,wo_a_b,kernel_gemm_0,4.959,23
+before,0,484,25,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.079,23
+before,0,485,25,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+before,0,486,25,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,487,25,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.479,23
+before,0,488,25,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,489,25,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,490,25,experts,a8w4_down_decode_mixed_tp,9.520,23
+before,0,491,26,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.359,23
+before,0,492,26,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+before,0,493,26,wqkv_a,kernel_gemm_0,7.879,23
+before,0,494,26,query_window,qknr_kernel_0,8.759,23
+before,0,495,26,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.719,23
+before,0,496,26,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,497,26,wo_a_b,_woa_m1_packed_gemv,6.319,23
+before,0,498,26,wo_a_b,_woa_m1_combine,4.399,23
+before,0,499,26,wo_a_b,kernel_gemm_0,5.159,23
+before,0,500,26,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.919,23
+before,0,501,26,moe_mhc,aiter::mhc_seam_v4s,4.840,23
+before,0,502,26,moe_mhc,_gates_norm_kernel,4.359,23
+before,0,503,26,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,504,26,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,505,26,experts,a8w4_gateup_decode_swiglu,11.199,23
+before,0,506,26,experts,a8w4_down_decode_mixed_tp,9.679,23
+before,0,507,27,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.359,23
+before,0,508,27,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+before,0,509,27,wqkv_a,kernel_gemm_0,7.799,23
+before,0,510,27,query_window,qknr_kernel_0,8.839,23
+before,0,511,27,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,512,27,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,513,27,wo_a_b,_woa_m1_packed_gemv,6.359,23
+before,0,514,27,wo_a_b,_woa_m1_combine,4.359,23
+before,0,515,27,wo_a_b,kernel_gemm_0,5.239,23
+before,0,516,27,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.639,23
+before,0,517,27,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+before,0,518,27,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,519,27,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.479,23
+before,0,520,27,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,521,27,experts,a8w4_gateup_decode_swiglu,11.279,23
+before,0,522,27,experts,a8w4_down_decode_mixed_tp,9.639,23
+before,0,523,28,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.399,23
+before,0,524,28,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.639,23
+before,0,525,28,wqkv_a,kernel_gemm_0,7.839,23
+before,0,526,28,query_window,qknr_kernel_0,8.799,23
+before,0,527,28,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.759,23
+before,0,528,28,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.439,23
+before,0,529,28,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,4.879,23
+before,0,530,28,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",16.159,23
+before,0,531,28,compressor_indexer,_lift_indices,4.839,23
+before,0,532,28,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.039,23
+before,0,533,28,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,534,28,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,535,28,wo_a_b,_woa_m1_combine,4.399,23
+before,0,536,28,wo_a_b,kernel_gemm_0,5.119,23
+before,0,537,28,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.519,23
+before,0,538,28,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+before,0,539,28,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,540,28,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,541,28,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.479,23
+before,0,542,28,experts,a8w4_gateup_decode_swiglu,11.439,23
+before,0,543,28,experts,a8w4_down_decode_mixed_tp,9.719,23
+before,0,544,29,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.359,23
+before,0,545,29,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,546,29,wqkv_a,kernel_gemm_0,7.839,23
+before,0,547,29,query_window,qknr_kernel_0,8.839,23
+before,0,548,29,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.760,23
+before,0,549,29,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,550,29,wo_a_b,_woa_m1_packed_gemv,6.359,23
+before,0,551,29,wo_a_b,_woa_m1_combine,4.399,23
+before,0,552,29,wo_a_b,kernel_gemm_0,5.159,23
+before,0,553,29,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.759,23
+before,0,554,29,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+before,0,555,29,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,556,29,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.359,23
+before,0,557,29,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,558,29,experts,a8w4_gateup_decode_swiglu,11.359,23
+before,0,559,29,experts,a8w4_down_decode_mixed_tp,9.679,23
+before,0,560,30,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.359,23
+before,0,561,30,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.559,23
+before,0,562,30,wqkv_a,kernel_gemm_0,7.799,23
+before,0,563,30,query_window,qknr_kernel_0,8.759,23
+before,0,564,30,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.759,23
+before,0,565,30,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,566,30,wo_a_b,_woa_m1_packed_gemv,6.359,23
+before,0,567,30,wo_a_b,_woa_m1_combine,4.359,23
+before,0,568,30,wo_a_b,kernel_gemm_0,5.079,23
+before,0,569,30,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.999,23
+before,0,570,30,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,571,30,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,572,30,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.400,23
+before,0,573,30,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,574,30,experts,a8w4_gateup_decode_swiglu,11.320,23
+before,0,575,30,experts,a8w4_down_decode_mixed_tp,9.679,23
+before,0,576,31,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.320,23
+before,0,577,31,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.639,23
+before,0,578,31,wqkv_a,kernel_gemm_0,7.799,23
+before,0,579,31,query_window,qknr_kernel_0,8.679,23
+before,0,580,31,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,581,31,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,582,31,wo_a_b,_woa_m1_packed_gemv,6.400,23
+before,0,583,31,wo_a_b,_woa_m1_combine,4.359,23
+before,0,584,31,wo_a_b,kernel_gemm_0,5.199,23
+before,0,585,31,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.839,23
+before,0,586,31,moe_mhc,aiter::mhc_seam_v4s,4.839,23
+before,0,587,31,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,588,31,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.439,23
+before,0,589,31,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,590,31,experts,a8w4_gateup_decode_swiglu,11.439,23
+before,0,591,31,experts,a8w4_down_decode_mixed_tp,9.519,23
+before,0,592,32,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.319,23
+before,0,593,32,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.519,23
+before,0,594,32,wqkv_a,kernel_gemm_0,7.839,23
+before,0,595,32,query_window,qknr_kernel_0,8.799,23
+before,0,596,32,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.719,23
+before,0,597,32,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.519,23
+before,0,598,32,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,4.879,23
+before,0,599,32,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",15.839,23
+before,0,600,32,compressor_indexer,_lift_indices,4.799,23
+before,0,601,32,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.119,23
+before,0,602,32,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,603,32,wo_a_b,_woa_m1_packed_gemv,6.479,23
+before,0,604,32,wo_a_b,_woa_m1_combine,4.360,23
+before,0,605,32,wo_a_b,kernel_gemm_0,5.159,23
+before,0,606,32,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.599,23
+before,0,607,32,moe_mhc,aiter::mhc_seam_v4s,4.839,23
+before,0,608,32,moe_mhc,_gates_norm_kernel,4.479,23
+before,0,609,32,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,610,32,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,611,32,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,612,32,experts,a8w4_down_decode_mixed_tp,9.399,23
+before,0,613,33,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.279,23
+before,0,614,33,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+before,0,615,33,wqkv_a,kernel_gemm_0,7.799,23
+before,0,616,33,query_window,qknr_kernel_0,8.919,23
+before,0,617,33,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.799,23
+before,0,618,33,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,619,33,wo_a_b,_woa_m1_packed_gemv,6.400,23
+before,0,620,33,wo_a_b,_woa_m1_combine,4.359,23
+before,0,621,33,wo_a_b,kernel_gemm_0,5.039,23
+before,0,622,33,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.719,23
+before,0,623,33,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+before,0,624,33,moe_mhc,_gates_norm_kernel,4.359,23
+before,0,625,33,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.479,23
+before,0,626,33,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,627,33,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,628,33,experts,a8w4_down_decode_mixed_tp,9.639,23
+before,0,629,34,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.279,23
+before,0,630,34,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.599,23
+before,0,631,34,wqkv_a,kernel_gemm_0,7.799,23
+before,0,632,34,query_window,qknr_kernel_0,8.799,23
+before,0,633,34,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.799,23
+before,0,634,34,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.879,23
+before,0,635,34,wo_a_b,_woa_m1_packed_gemv,6.439,23
+before,0,636,34,wo_a_b,_woa_m1_combine,4.359,23
+before,0,637,34,wo_a_b,kernel_gemm_0,5.199,23
+before,0,638,34,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.639,23
+before,0,639,34,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+before,0,640,34,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,641,34,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.319,23
+before,0,642,34,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,643,34,experts,a8w4_gateup_decode_swiglu,11.239,23
+before,0,644,34,experts,a8w4_down_decode_mixed_tp,9.559,23
+before,0,645,35,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.159,23
+before,0,646,35,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.639,23
+before,0,647,35,wqkv_a,kernel_gemm_0,7.799,23
+before,0,648,35,query_window,qknr_kernel_0,8.759,23
+before,0,649,35,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,650,35,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+before,0,651,35,wo_a_b,_woa_m1_packed_gemv,6.359,23
+before,0,652,35,wo_a_b,_woa_m1_combine,4.359,23
+before,0,653,35,wo_a_b,kernel_gemm_0,5.199,23
+before,0,654,35,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.119,23
+before,0,655,35,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,656,35,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,657,35,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.479,23
+before,0,658,35,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,659,35,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,660,35,experts,a8w4_down_decode_mixed_tp,9.680,23
+before,0,661,36,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.359,23
+before,0,662,36,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.599,23
+before,0,663,36,wqkv_a,kernel_gemm_0,7.759,23
+before,0,664,36,query_window,qknr_kernel_0,8.719,23
+before,0,665,36,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.799,23
+before,0,666,36,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.559,23
+before,0,667,36,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,4.799,23
+before,0,668,36,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",19.599,23
+before,0,669,36,compressor_indexer,_lift_indices,4.719,23
+before,0,670,36,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.039,23
+before,0,671,36,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,672,36,wo_a_b,_woa_m1_packed_gemv,6.479,23
+before,0,673,36,wo_a_b,_woa_m1_combine,4.320,23
+before,0,674,36,wo_a_b,kernel_gemm_0,5.239,23
+before,0,675,36,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.679,23
+before,0,676,36,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+before,0,677,36,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,678,36,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,679,36,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,680,36,experts,a8w4_gateup_decode_swiglu,11.399,23
+before,0,681,36,experts,a8w4_down_decode_mixed_tp,9.599,23
+before,0,682,37,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.199,23
+before,0,683,37,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+before,0,684,37,wqkv_a,kernel_gemm_0,7.839,23
+before,0,685,37,query_window,qknr_kernel_0,8.760,23
+before,0,686,37,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.719,23
+before,0,687,37,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+before,0,688,37,wo_a_b,_woa_m1_packed_gemv,6.359,23
+before,0,689,37,wo_a_b,_woa_m1_combine,4.359,23
+before,0,690,37,wo_a_b,kernel_gemm_0,4.959,23
+before,0,691,37,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.199,23
+before,0,692,37,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,693,37,moe_mhc,_gates_norm_kernel,4.399,23
+before,0,694,37,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,695,37,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.479,23
+before,0,696,37,experts,a8w4_gateup_decode_swiglu,11.359,23
+before,0,697,37,experts,a8w4_down_decode_mixed_tp,9.639,23
+before,0,698,38,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.359,23
+before,0,699,38,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.559,23
+before,0,700,38,wqkv_a,kernel_gemm_0,7.759,23
+before,0,701,38,query_window,qknr_kernel_0,8.759,23
+before,0,702,38,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.759,23
+before,0,703,38,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+before,0,704,38,wo_a_b,_woa_m1_packed_gemv,6.360,23
+before,0,705,38,wo_a_b,_woa_m1_combine,4.359,23
+before,0,706,38,wo_a_b,kernel_gemm_0,5.039,23
+before,0,707,38,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.839,23
+before,0,708,38,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+before,0,709,38,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,710,38,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.399,23
+before,0,711,38,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+before,0,712,38,experts,a8w4_gateup_decode_swiglu,11.359,23
+before,0,713,38,experts,a8w4_down_decode_mixed_tp,9.519,23
+before,0,714,39,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.199,23
+before,0,715,39,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+before,0,716,39,wqkv_a,kernel_gemm_0,7.799,23
+before,0,717,39,query_window,qknr_kernel_0,8.679,23
+before,0,718,39,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.639,23
+before,0,719,39,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.919,23
+before,0,720,39,wo_a_b,_woa_m1_packed_gemv,6.399,23
+before,0,721,39,wo_a_b,_woa_m1_combine,4.359,23
+before,0,722,39,wo_a_b,kernel_gemm_0,5.199,23
+before,0,723,39,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.039,23
+before,0,724,39,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+before,0,725,39,moe_mhc,_gates_norm_kernel,4.439,23
+before,0,726,39,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.319,23
+before,0,727,39,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+before,0,728,39,experts,a8w4_gateup_decode_swiglu,11.439,23
+before,0,729,39,experts,a8w4_down_decode_mixed_tp,9.639,23
+before,0,730,end,outside,"void aiter::mhc_post_kernel<std::bfloat16_t, 4, 4, 512, false, 1>(std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, float*, float*, int, int, int, int, int, float*)",4.799,23
+before,0,731,end,outside,__amd_rocclr_copyBuffer,3.719,23
+after,0,1,start,outside,_masked_embedding_kernel,2.919,23
+after,0,2,start,outside,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",9.159,23
+after,0,3,start,outside,_engram_snapshot_kernel,7.399,23
+after,0,4,start,outside,_engram_cursor_kernel,4.559,23
+after,0,5,start,outside,_uva_lookup_kernel,6.479,23
+after,0,6,start,outside,"void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)",6.719,23
+after,0,7,start,outside,_stream_state_kernel,5.359,23
+after,0,8,0,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0,6.079,23
+after,0,9,0,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,6.039,23
+after,0,10,0,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.319,23
+after,0,11,0,query_window,qknr_kernel_0,8.839,23
+after,0,12,0,window_metadata,_indptr_scan_all,4.919,23
+after,0,13,0,window_metadata,_window_rows,4.639,23
+after,0,14,0,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",6.359,23
+after,0,15,0,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 8, false>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,16,0,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,17,0,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.719,23
+after,0,18,0,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.359,23
+after,0,19,0,moe_mhc,aiter::mhc_seam_v4s,4.879,23
+after,0,20,0,moe_mhc,_gates_norm_kernel,4.679,23
+after,0,21,0,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,22,0,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,23,0,experts,a8w4_gateup_decode_swiglu,11.439,23
+after,0,24,0,experts,a8w4_down_decode_mixed_tp,10.079,23
+after,0,25,0,engram_transition,"void aiter::mhc_post_kernel<std::bfloat16_t, 4, 4, 512, false, 0>(std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, float*, float*, int, int, int, int, int, float*)",3.879,23
+after,0,26,0,engram_transition,_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii,4.999,23
+after,0,27,0,engram_transition,kernel_gemm_0,14.399,23
+after,0,28,0,engram_transition,"void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)",5.479,23
+after,0,29,0,engram_transition,_engram_post_wkv_kernel,4.839,23
+after,0,30,1,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0,6.039,23
+after,0,31,1,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+after,0,32,1,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,33,1,query_window,qknr_kernel_0,8.799,23
+after,0,34,1,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",6.159,23
+after,0,35,1,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 8, false>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,36,1,wo_a_b,_woa_m1_packed_gemv,6.439,23
+after,0,37,1,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.159,23
+after,0,38,1,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.079,23
+after,0,39,1,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,40,1,moe_mhc,_gates_norm_kernel,4.559,23
+after,0,41,1,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,42,1,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.519,23
+after,0,43,1,experts,a8w4_gateup_decode_swiglu,11.320,23
+after,0,44,1,experts,a8w4_down_decode_mixed_tp,10.119,23
+after,0,45,2,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.840,23
+after,0,46,2,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.559,23
+after,0,47,2,compressor_indexer,Cijk_Alik_Bljk_BSS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,13.319,23
+after,0,48,2,compressor_indexer,_fused_compress_attn_kernel,4.839,23
+after,0,49,2,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.919,23
+after,0,50,2,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.879,23
+after,0,51,2,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.759,23
+after,0,52,2,compressor_indexer,_write_index_kernel,4.359,23
+after,0,53,2,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.479,23
+after,0,54,2,query_window,qknr_kernel_0,8.839,23
+after,0,55,2,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.799,23
+after,0,56,2,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.679,23
+after,0,57,2,compressor_indexer,_unit_table_kernel,4.839,23
+after,0,58,2,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,6.119,23
+after,0,59,2,compressor_indexer,"void topk_ballot_kernel<1024, 13, false, 3072>(float const*, int const*, int*, float*, int, int, int)",34.199,23
+after,0,60,2,compressor_indexer,_indices,4.799,23
+after,0,61,2,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.239,23
+after,0,62,2,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+after,0,63,2,wo_a_b,_woa_m1_packed_gemv,6.679,23
+after,0,64,2,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.559,23
+after,0,65,2,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.199,23
+after,0,66,2,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+after,0,67,2,moe_mhc,_gates_norm_kernel,4.559,23
+after,0,68,2,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.319,23
+after,0,69,2,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,70,2,experts,a8w4_gateup_decode_swiglu,11.399,23
+after,0,71,2,experts,a8w4_down_decode_mixed_tp,9.639,23
+after,0,72,3,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.879,23
+after,0,73,3,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.919,23
+after,0,74,3,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,75,3,query_window,qknr_kernel_0,8.719,23
+after,0,76,3,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,77,3,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+after,0,78,3,wo_a_b,_woa_m1_packed_gemv,6.439,23
+after,0,79,3,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.639,23
+after,0,80,3,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.039,23
+after,0,81,3,moe_mhc,aiter::mhc_seam_v4s,4.920,23
+after,0,82,3,moe_mhc,_gates_norm_kernel,4.519,23
+after,0,83,3,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,84,3,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,85,3,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,86,3,experts,a8w4_down_decode_mixed_tp,9.959,23
+after,0,87,4,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,88,4,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.800,23
+after,0,89,4,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.279,23
+after,0,90,4,query_window,qknr_kernel_0,8.879,23
+after,0,91,4,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,92,4,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,93,4,wo_a_b,_woa_m1_packed_gemv,6.439,23
+after,0,94,4,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.359,23
+after,0,95,4,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.680,23
+after,0,96,4,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,97,4,moe_mhc,_gates_norm_kernel,4.439,23
+after,0,98,4,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,99,4,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,100,4,experts,a8w4_gateup_decode_swiglu,11.439,23
+after,0,101,4,experts,a8w4_down_decode_mixed_tp,9.519,23
+after,0,102,5,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,103,5,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,104,5,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.279,23
+after,0,105,5,query_window,qknr_kernel_0,8.759,23
+after,0,106,5,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,107,5,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,108,5,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,109,5,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.479,23
+after,0,110,5,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.559,23
+after,0,111,5,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+after,0,112,5,moe_mhc,_gates_norm_kernel,4.479,23
+after,0,113,5,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.319,23
+after,0,114,5,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,115,5,experts,a8w4_gateup_decode_swiglu,11.400,23
+after,0,116,5,experts,a8w4_down_decode_mixed_tp,9.639,23
+after,0,117,6,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.919,23
+after,0,118,6,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+after,0,119,6,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,120,6,query_window,qknr_kernel_0,8.799,23
+after,0,121,6,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,122,6,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,123,6,wo_a_b,_woa_m1_packed_gemv,6.599,23
+after,0,124,6,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.479,23
+after,0,125,6,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.719,23
+after,0,126,6,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,127,6,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,128,6,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.160,23
+after,0,129,6,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,130,6,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,131,6,experts,a8w4_down_decode_mixed_tp,10.039,23
+after,0,132,7,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,133,7,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,134,7,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,135,7,query_window,qknr_kernel_0,8.759,23
+after,0,136,7,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,137,7,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,138,7,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,139,7,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.439,23
+after,0,140,7,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.519,23
+after,0,141,7,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,142,7,moe_mhc,_gates_norm_kernel,4.519,23
+after,0,143,7,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.119,23
+after,0,144,7,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,145,7,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,146,7,experts,a8w4_down_decode_mixed_tp,9.799,23
+after,0,147,8,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,148,8,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,149,8,compressor_indexer,Cijk_Alik_Bljk_BSS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,12.439,23
+after,0,150,8,compressor_indexer,_fused_compress_attn_kernel,4.839,23
+after,0,151,8,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.839,23
+after,0,152,8,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.799,23
+after,0,153,8,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.679,23
+after,0,154,8,compressor_indexer,_write_index_kernel,4.399,23
+after,0,155,8,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.360,23
+after,0,156,8,query_window,qknr_kernel_0,8.759,23
+after,0,157,8,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.879,23
+after,0,158,8,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.599,23
+after,0,159,8,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,6.359,23
+after,0,160,8,compressor_indexer,"void topk_ballot_kernel<1024, 13, false, 3072>(float const*, int const*, int*, float*, int, int, int)",35.559,23
+after,0,161,8,compressor_indexer,_indices,4.759,23
+after,0,162,8,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.040,23
+after,0,163,8,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,164,8,wo_a_b,_woa_m1_packed_gemv,6.639,23
+after,0,165,8,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,166,8,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.399,23
+after,0,167,8,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+after,0,168,8,moe_mhc,_gates_norm_kernel,4.480,23
+after,0,169,8,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,170,8,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,171,8,experts,a8w4_gateup_decode_swiglu,11.479,23
+after,0,172,8,experts,a8w4_down_decode_mixed_tp,9.879,23
+after,0,173,9,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.879,23
+after,0,174,9,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.919,23
+after,0,175,9,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.159,23
+after,0,176,9,query_window,qknr_kernel_0,8.799,23
+after,0,177,9,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,178,9,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,179,9,wo_a_b,_woa_m1_packed_gemv,6.479,23
+after,0,180,9,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.559,23
+after,0,181,9,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.239,23
+after,0,182,9,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+after,0,183,9,moe_mhc,_gates_norm_kernel,4.479,23
+after,0,184,9,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,185,9,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.479,23
+after,0,186,9,experts,a8w4_gateup_decode_swiglu,11.399,23
+after,0,187,9,experts,a8w4_down_decode_mixed_tp,9.759,23
+after,0,188,10,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,189,10,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+after,0,190,10,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,191,10,query_window,qknr_kernel_0,8.839,23
+after,0,192,10,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,193,10,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,194,10,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,195,10,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.399,23
+after,0,196,10,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.519,23
+after,0,197,10,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,198,10,moe_mhc,_gates_norm_kernel,4.519,23
+after,0,199,10,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,200,10,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,201,10,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,202,10,experts,a8w4_down_decode_mixed_tp,9.479,23
+after,0,203,11,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,204,11,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.839,23
+after,0,205,11,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.159,23
+after,0,206,11,query_window,qknr_kernel_0,8.759,23
+after,0,207,11,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,208,11,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,209,11,wo_a_b,_woa_m1_packed_gemv,6.479,23
+after,0,210,11,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,211,11,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.679,23
+after,0,212,11,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,213,11,moe_mhc,_gates_norm_kernel,4.519,23
+after,0,214,11,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,215,11,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,216,11,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,217,11,experts,a8w4_down_decode_mixed_tp,9.879,23
+after,0,218,12,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,219,12,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.760,23
+after,0,220,12,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.319,23
+after,0,221,12,query_window,qknr_kernel_0,8.919,23
+after,0,222,12,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,223,12,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,224,12,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,225,12,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.359,23
+after,0,226,12,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.599,23
+after,0,227,12,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+after,0,228,12,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,229,12,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,230,12,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,231,12,experts,a8w4_gateup_decode_swiglu,11.599,23
+after,0,232,12,experts,a8w4_down_decode_mixed_tp,9.359,23
+after,0,233,13,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,234,13,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+after,0,235,13,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.160,23
+after,0,236,13,query_window,qknr_kernel_0,8.839,23
+after,0,237,13,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,238,13,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,239,13,wo_a_b,_woa_m1_packed_gemv,6.479,23
+after,0,240,13,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.359,23
+after,0,241,13,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.559,23
+after,0,242,13,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+after,0,243,13,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,244,13,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+after,0,245,13,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,246,13,experts,a8w4_gateup_decode_swiglu,11.399,23
+after,0,247,13,experts,a8w4_down_decode_mixed_tp,9.799,23
+after,0,248,13,engram_transition,"void aiter::mhc_post_kernel<std::bfloat16_t, 4, 4, 512, false, 0>(std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, float*, float*, int, int, int, int, int, float*)",3.839,23
+after,0,249,13,engram_transition,_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii,5.039,23
+after,0,250,13,engram_transition,kernel_gemm_0,14.359,23
+after,0,251,13,engram_transition,"void aiter::allgather_lastdim<std::bfloat16_t, 4>(aiter::RankData*, aiter::RankSignals, aiter::Signal*, std::bfloat16_t*, int, int, int)",5.919,23
+after,0,252,13,engram_transition,_engram_post_wkv_kernel,4.839,23
+after,0,253,14,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_0,6.239,23
+after,0,254,14,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.639,23
+after,0,255,14,compressor_indexer,Cijk_Alik_Bljk_BSS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,12.479,23
+after,0,256,14,compressor_indexer,_fused_compress_attn_kernel,4.799,23
+after,0,257,14,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.799,23
+after,0,258,14,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.839,23
+after,0,259,14,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.679,23
+after,0,260,14,compressor_indexer,_write_index_kernel,4.479,23
+after,0,261,14,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.439,23
+after,0,262,14,query_window,qknr_kernel_0,8.839,23
+after,0,263,14,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.839,23
+after,0,264,14,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.639,23
+after,0,265,14,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,6.159,23
+after,0,266,14,compressor_indexer,"void topk_ballot_kernel<1024, 13, false, 3072>(float const*, int const*, int*, float*, int, int, int)",32.080,23
+after,0,267,14,compressor_indexer,_indices,4.719,23
+after,0,268,14,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.119,23
+after,0,269,14,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,270,14,wo_a_b,_woa_m1_packed_gemv,6.479,23
+after,0,271,14,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.639,23
+after,0,272,14,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",6.319,23
+after,0,273,14,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+after,0,274,14,moe_mhc,_gates_norm_kernel,4.479,23
+after,0,275,14,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,276,14,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,277,14,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,278,14,experts,a8w4_down_decode_mixed_tp,10.039,23
+after,0,279,15,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.799,23
+after,0,280,15,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.879,23
+after,0,281,15,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,282,15,query_window,qknr_kernel_0,8.839,23
+after,0,283,15,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.880,23
+after,0,284,15,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,285,15,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,286,15,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.679,23
+after,0,287,15,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.799,23
+after,0,288,15,moe_mhc,aiter::mhc_seam_v4s,4.880,23
+after,0,289,15,moe_mhc,_gates_norm_kernel,4.559,23
+after,0,290,15,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.279,23
+after,0,291,15,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,292,15,experts,a8w4_gateup_decode_swiglu,11.399,23
+after,0,293,15,experts,a8w4_down_decode_mixed_tp,9.639,23
+after,0,294,16,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.959,23
+after,0,295,16,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.879,23
+after,0,296,16,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,297,16,query_window,qknr_kernel_0,8.839,23
+after,0,298,16,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.919,23
+after,0,299,16,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,300,16,wo_a_b,_woa_m1_packed_gemv,6.479,23
+after,0,301,16,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.639,23
+after,0,302,16,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.599,23
+after,0,303,16,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+after,0,304,16,moe_mhc,_gates_norm_kernel,4.599,23
+after,0,305,16,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,306,16,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,307,16,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,308,16,experts,a8w4_down_decode_mixed_tp,9.439,23
+after,0,309,17,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,310,17,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+after,0,311,17,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.159,23
+after,0,312,17,query_window,qknr_kernel_0,8.839,23
+after,0,313,17,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,314,17,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,315,17,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,316,17,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.279,23
+after,0,317,17,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.840,23
+after,0,318,17,moe_mhc,aiter::mhc_seam_v4s,5.079,23
+after,0,319,17,moe_mhc,_gates_norm_kernel,4.479,23
+after,0,320,17,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,321,17,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,322,17,experts,a8w4_gateup_decode_swiglu,11.239,23
+after,0,323,17,experts,a8w4_down_decode_mixed_tp,9.839,23
+after,0,324,18,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,325,18,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+after,0,326,18,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.119,23
+after,0,327,18,query_window,qknr_kernel_0,8.959,23
+after,0,328,18,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,329,18,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,330,18,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,331,18,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.439,23
+after,0,332,18,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.680,23
+after,0,333,18,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,334,18,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,335,18,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.200,23
+after,0,336,18,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,337,18,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,338,18,experts,a8w4_down_decode_mixed_tp,9.559,23
+after,0,339,19,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.159,23
+after,0,340,19,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+after,0,341,19,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.279,23
+after,0,342,19,query_window,qknr_kernel_0,8.719,23
+after,0,343,19,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,344,19,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,345,19,wo_a_b,_woa_m1_packed_gemv,6.479,23
+after,0,346,19,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,347,19,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.679,23
+after,0,348,19,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,349,19,moe_mhc,_gates_norm_kernel,4.519,23
+after,0,350,19,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,351,19,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,352,19,experts,a8w4_gateup_decode_swiglu,11.479,23
+after,0,353,19,experts,a8w4_down_decode_mixed_tp,9.359,23
+after,0,354,20,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,355,20,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+after,0,356,20,compressor_indexer,Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT32x16x256_MI16x16x1_SN_LDSB1_AFC1_AFEM1_AFEM1_ASEM1_CLR1_CADS0_DTLA0_DTLB0_DTVA0_DTVB0_EPS0_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMBSK_GLS0_ISA942_IU1_K1_LDSTI0_LBSPPA512_LBSPPB512_LBSPPM0_LPA16_LPB16_LPM0_LRVW8_LWPMn1_MIAV0_MIWT1_1_MO40_NTn1_NTA0_NTB0_NTC0_NTD4_NTM0_NEPBS8_NLCA1_NLCB1_ONLL1_PGR2_PLR1_PKA1_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKXCCM0_TLDS1_ULSGRO0_USL1_UIOFGRO0_USFGROn1_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_4_1,11.119,23
+after,0,357,20,compressor_indexer,_fused_compress_attn_kernel,4.719,23
+after,0,358,20,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.839,23
+after,0,359,20,compressor_indexer,"void aiter::add_rmsnorm_quant_kernel<std::bfloat16_t, std::bfloat16_t, 64, 8, false, false, true, 1, false>(std::bfloat16_t*, std::bfloat16_t*, float*, std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, double, bool, int, int, int, int, int, int, int, bool, bool)",4.839,23
+after,0,360,20,compressor_indexer,"void aiter::kn_entry_1c_sbhd_cached_indirect_inplace<aiter::OpCachedFwd, 1, true, false, true, 1, hip_bfloat16, hip_bfloat16, long>(hip_bfloat16*, hip_bfloat16 const*, hip_bfloat16 const*, long const*, int, int, int, int, int, int, int, int, int, int, int)",4.719,23
+after,0,361,20,compressor_indexer,_write_index_kernel,4.439,23
+after,0,362,20,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.399,23
+after,0,363,20,query_window,qknr_kernel_0,8.879,23
+after,0,364,20,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.720,23
+after,0,365,20,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.679,23
+after,0,366,20,compressor_indexer,_unit_table_kernel,4.799,23
+after,0,367,20,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,7.719,23
+after,0,368,20,compressor_indexer,_block_maxima_kernel,4.599,23
+after,0,369,20,compressor_indexer,topk_per_row_decode_1wg_k2048_wave64_wv0,22.079,23
+after,0,370,20,compressor_indexer,"void at::native::vectorized_elementwise_kernel<16, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned char>, std::array<char*, 1ul>)",4.879,23
+after,0,371,20,compressor_indexer,"void topk_ballot_split_kernel<512, 8, false>(float const*, int const*, int*, float*, int, int, int, int, RowState*, SliceHead*, HIP_vector_type<unsigned int, 2u>*)",48.399,23
+after,0,372,20,compressor_indexer,_indices,4.639,23
+after,0,373,20,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.359,23
+after,0,374,20,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,375,20,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,376,20,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,377,20,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",6.079,23
+after,0,378,20,moe_mhc,aiter::mhc_seam_v4s,4.839,23
+after,0,379,20,moe_mhc,_gates_norm_kernel,4.559,23
+after,0,380,20,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,381,20,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.479,23
+after,0,382,20,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,383,20,experts,a8w4_down_decode_mixed_tp,10.159,23
+after,0,384,21,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,385,21,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+after,0,386,21,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,387,21,query_window,qknr_kernel_0,8.879,23
+after,0,388,21,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.959,23
+after,0,389,21,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,390,21,wo_a_b,_woa_m1_packed_gemv,6.639,23
+after,0,391,21,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,392,21,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.679,23
+after,0,393,21,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,394,21,moe_mhc,_gates_norm_kernel,4.359,23
+after,0,395,21,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,396,21,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,397,21,experts,a8w4_gateup_decode_swiglu,11.439,23
+after,0,398,21,experts,a8w4_down_decode_mixed_tp,9.999,23
+after,0,399,22,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,400,22,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+after,0,401,22,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,402,22,query_window,qknr_kernel_0,8.839,23
+after,0,403,22,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.840,23
+after,0,404,22,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,405,22,wo_a_b,_woa_m1_packed_gemv,6.599,23
+after,0,406,22,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,407,22,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.519,23
+after,0,408,22,moe_mhc,aiter::mhc_seam_v4s,5.079,23
+after,0,409,22,moe_mhc,_gates_norm_kernel,4.439,23
+after,0,410,22,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+after,0,411,22,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,412,22,experts,a8w4_gateup_decode_swiglu,11.279,23
+after,0,413,22,experts,a8w4_down_decode_mixed_tp,10.039,23
+after,0,414,23,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.959,23
+after,0,415,23,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.839,23
+after,0,416,23,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.159,23
+after,0,417,23,query_window,qknr_kernel_0,8.959,23
+after,0,418,23,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,419,23,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+after,0,420,23,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,421,23,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.399,23
+after,0,422,23,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.519,23
+after,0,423,23,moe_mhc,aiter::mhc_seam_v4s,5.079,23
+after,0,424,23,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,425,23,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,426,23,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,427,23,experts,a8w4_gateup_decode_swiglu,11.279,23
+after,0,428,23,experts,a8w4_down_decode_mixed_tp,10.159,23
+after,0,429,24,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,430,24,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,431,24,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,432,24,query_window,qknr_kernel_0,8.839,23
+after,0,433,24,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.799,23
+after,0,434,24,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.559,23
+after,0,435,24,compressor_indexer,_candidate_table_kernel,4.679,23
+after,0,436,24,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,4.879,23
+after,0,437,24,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",18.279,23
+after,0,438,24,compressor_indexer,_lift_indices,4.679,23
+after,0,439,24,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.999,23
+after,0,440,24,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,441,24,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,442,24,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.559,23
+after,0,443,24,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.319,23
+after,0,444,24,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,445,24,moe_mhc,_gates_norm_kernel,4.559,23
+after,0,446,24,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,447,24,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,448,24,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,449,24,experts,a8w4_down_decode_mixed_tp,10.239,23
+after,0,450,25,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.279,23
+after,0,451,25,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,452,25,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.279,23
+after,0,453,25,query_window,qknr_kernel_0,8.839,23
+after,0,454,25,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,455,25,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,456,25,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,457,25,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.359,23
+after,0,458,25,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.639,23
+after,0,459,25,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,460,25,moe_mhc,_gates_norm_kernel,4.519,23
+after,0,461,25,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,462,25,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,463,25,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,464,25,experts,a8w4_down_decode_mixed_tp,10.159,23
+after,0,465,26,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,466,26,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,467,26,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.279,23
+after,0,468,26,query_window,qknr_kernel_0,8.759,23
+after,0,469,26,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,470,26,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.679,23
+after,0,471,26,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,472,26,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.359,23
+after,0,473,26,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.559,23
+after,0,474,26,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,475,26,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,476,26,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.359,23
+after,0,477,26,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,478,26,experts,a8w4_gateup_decode_swiglu,11.279,23
+after,0,479,26,experts,a8w4_down_decode_mixed_tp,9.759,23
+after,0,480,27,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,481,27,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+after,0,482,27,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.279,23
+after,0,483,27,query_window,qknr_kernel_0,8.879,23
+after,0,484,27,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,485,27,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,486,27,wo_a_b,_woa_m1_packed_gemv,6.599,23
+after,0,487,27,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,488,27,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.559,23
+after,0,489,27,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,490,27,moe_mhc,_gates_norm_kernel,4.439,23
+after,0,491,27,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,492,27,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,493,27,experts,a8w4_gateup_decode_swiglu,11.279,23
+after,0,494,27,experts,a8w4_down_decode_mixed_tp,9.279,23
+after,0,495,28,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,496,28,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+after,0,497,28,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,498,28,query_window,qknr_kernel_0,8.799,23
+after,0,499,28,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.839,23
+after,0,500,28,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.559,23
+after,0,501,28,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,4.919,23
+after,0,502,28,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",16.359,23
+after,0,503,28,compressor_indexer,_lift_indices,4.759,23
+after,0,504,28,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.079,23
+after,0,505,28,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.760,23
+after,0,506,28,wo_a_b,_woa_m1_packed_gemv,6.599,23
+after,0,507,28,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.279,23
+after,0,508,28,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",5.039,23
+after,0,509,28,moe_mhc,aiter::mhc_seam_v4s,5.039,23
+after,0,510,28,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,511,28,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.359,23
+after,0,512,28,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,513,28,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,514,28,experts,a8w4_down_decode_mixed_tp,9.999,23
+after,0,515,29,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,8.999,23
+after,0,516,29,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.879,23
+after,0,517,29,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,518,29,query_window,qknr_kernel_0,8.799,23
+after,0,519,29,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,520,29,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+after,0,521,29,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,522,29,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.399,23
+after,0,523,29,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.719,23
+after,0,524,29,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+after,0,525,29,moe_mhc,_gates_norm_kernel,4.440,23
+after,0,526,29,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.199,23
+after,0,527,29,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,528,29,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,529,29,experts,a8w4_down_decode_mixed_tp,9.879,23
+after,0,530,30,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,531,30,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+after,0,532,30,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,533,30,query_window,qknr_kernel_0,8.879,23
+after,0,534,30,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,535,30,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,536,30,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,537,30,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.559,23
+after,0,538,30,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.479,23
+after,0,539,30,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,540,30,moe_mhc,_gates_norm_kernel,4.359,23
+after,0,541,30,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.279,23
+after,0,542,30,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,543,30,experts,a8w4_gateup_decode_swiglu,11.280,23
+after,0,544,30,experts,a8w4_down_decode_mixed_tp,10.079,23
+after,0,545,31,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,546,31,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,547,31,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.359,23
+after,0,548,31,query_window,qknr_kernel_0,8.879,23
+after,0,549,31,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,550,31,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,551,31,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,552,31,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.519,23
+after,0,553,31,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.479,23
+after,0,554,31,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,555,31,moe_mhc,_gates_norm_kernel,4.439,23
+after,0,556,31,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+after,0,557,31,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,558,31,experts,a8w4_gateup_decode_swiglu,11.279,23
+after,0,559,31,experts,a8w4_down_decode_mixed_tp,9.439,23
+after,0,560,32,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,561,32,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,562,32,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.319,23
+after,0,563,32,query_window,qknr_kernel_0,8.839,23
+after,0,564,32,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.719,23
+after,0,565,32,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.519,23
+after,0,566,32,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,4.840,23
+after,0,567,32,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",15.439,23
+after,0,568,32,compressor_indexer,_lift_indices,4.679,23
+after,0,569,32,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",8.039,23
+after,0,570,32,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,571,32,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,572,32,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.359,23
+after,0,573,32,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.599,23
+after,0,574,32,moe_mhc,aiter::mhc_seam_v4s,4.959,23
+after,0,575,32,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,576,32,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.279,23
+after,0,577,32,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,578,32,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,579,32,experts,a8w4_down_decode_mixed_tp,10.079,23
+after,0,580,33,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.119,23
+after,0,581,33,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,582,33,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.159,23
+after,0,583,33,query_window,qknr_kernel_0,8.839,23
+after,0,584,33,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.919,23
+after,0,585,33,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,586,33,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,587,33,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.639,23
+after,0,588,33,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.559,23
+after,0,589,33,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,590,33,moe_mhc,_gates_norm_kernel,4.519,23
+after,0,591,33,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+after,0,592,33,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,593,33,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,594,33,experts,a8w4_down_decode_mixed_tp,9.359,23
+after,0,595,34,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.159,23
+after,0,596,34,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.719,23
+after,0,597,34,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,598,34,query_window,qknr_kernel_0,8.879,23
+after,0,599,34,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.839,23
+after,0,600,34,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.839,23
+after,0,601,34,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,602,34,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.599,23
+after,0,603,34,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.479,23
+after,0,604,34,moe_mhc,aiter::mhc_seam_v4s,5.079,23
+after,0,605,34,moe_mhc,_gates_norm_kernel,4.479,23
+after,0,606,34,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+after,0,607,34,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,608,34,experts,a8w4_gateup_decode_swiglu,11.439,23
+after,0,609,34,experts,a8w4_down_decode_mixed_tp,9.319,23
+after,0,610,35,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.120,23
+after,0,611,35,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.679,23
+after,0,612,35,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,613,35,query_window,qknr_kernel_0,8.879,23
+after,0,614,35,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,615,35,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,616,35,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,617,35,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.439,23
+after,0,618,35,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.599,23
+after,0,619,35,moe_mhc,aiter::mhc_seam_v4s,5.079,23
+after,0,620,35,moe_mhc,_gates_norm_kernel,4.439,23
+after,0,621,35,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+after,0,622,35,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.439,23
+after,0,623,35,experts,a8w4_gateup_decode_swiglu,11.319,23
+after,0,624,35,experts,a8w4_down_decode_mixed_tp,9.839,23
+after,0,625,36,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.039,23
+after,0,626,36,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,627,36,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,628,36,query_window,qknr_kernel_0,8.839,23
+after,0,629,36,compressor_indexer,"void aiter::wv_splitk_small_fp16_bf16_kernel<__hip_bfloat16, 64, 1, 1, 8, 4, 1>(int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",4.799,23
+after,0,630,36,compressor_indexer,"void aiter::(anonymous namespace)::dsv41_indexer_query_kernel<long>(unsigned char const*, float const*, unsigned char const*, float const*, unsigned short const*, float, unsigned short const*, unsigned short const*, long const*, unsigned char*, float*, float*)",5.599,23
+after,0,631,36,compressor_indexer,_gluon_deepgemm_fp8_paged_mqa_logits_preshuffle,4.879,23
+after,0,632,36,compressor_indexer,"void topk_ballot_kernel<512, 8, false, 4096>(float const*, int const*, int*, float*, int, int, int)",20.239,23
+after,0,633,36,compressor_indexer,_lift_indices,4.679,23
+after,0,634,36,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.999,23
+after,0,635,36,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.679,23
+after,0,636,36,wo_a_b,_woa_m1_packed_gemv,6.519,23
+after,0,637,36,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.599,23
+after,0,638,36,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.639,23
+after,0,639,36,moe_mhc,aiter::mhc_seam_v4s,4.839,23
+after,0,640,36,moe_mhc,_gates_norm_kernel,4.639,23
+after,0,641,36,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.159,23
+after,0,642,36,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.400,23
+after,0,643,36,experts,a8w4_gateup_decode_swiglu,11.399,23
+after,0,644,36,experts,a8w4_down_decode_mixed_tp,9.800,23
+after,0,645,37,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.159,23
+after,0,646,37,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.759,23
+after,0,647,37,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,648,37,query_window,qknr_kernel_0,8.799,23
+after,0,649,37,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,650,37,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.759,23
+after,0,651,37,wo_a_b,_woa_m1_packed_gemv,6.480,23
+after,0,652,37,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.720,23
+after,0,653,37,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.639,23
+after,0,654,37,moe_mhc,aiter::mhc_seam_v4s,4.919,23
+after,0,655,37,moe_mhc,_gates_norm_kernel,4.439,23
+after,0,656,37,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.279,23
+after,0,657,37,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,658,37,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,659,37,experts,a8w4_down_decode_mixed_tp,9.679,23
+after,0,660,38,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,661,38,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.799,23
+after,0,662,38,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.199,23
+after,0,663,38,query_window,qknr_kernel_0,8.839,23
+after,0,664,38,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,665,38,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.719,23
+after,0,666,38,wo_a_b,_woa_m1_packed_gemv,6.599,23
+after,0,667,38,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.399,23
+after,0,668,38,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.519,23
+after,0,669,38,moe_mhc,aiter::mhc_seam_v4s,4.999,23
+after,0,670,38,moe_mhc,_gates_norm_kernel,4.399,23
+after,0,671,38,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.239,23
+after,0,672,38,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,673,38,experts,a8w4_gateup_decode_swiglu,11.199,23
+after,0,674,38,experts,a8w4_down_decode_mixed_tp,9.880,23
+after,0,675,39,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_main_kernel_H_5120_BLOCK_M_16_TILE_K_32_NUM_KSPLIT_160_HAS_POST_1,9.079,23
+after,0,676,39,input_mhc,_mhc_fused_post_pre_delayed_rmsnorm_reduce_kernel,5.639,23
+after,0,677,39,wqkv_a,"void (anonymous namespace)::wqkv_a_mi308x<1, 40>(long __vector(2) const*, long __vector(2) const*, float const*, float const*, unsigned short*)",6.239,23
+after,0,678,39,query_window,qknr_kernel_0,8.879,23
+after,0,679,39,sparse_attention,"(anonymous namespace)::sparse_attn_v4_split_stage_4w_kernel(unsigned short const*, unsigned short const*, int const*, int const*, unsigned short const*, int const*, int const*, long, long, long, long, int, int, int, float, HIP_vector_type<float, 2u>*, float __vector(4)*)",7.879,23
+after,0,680,39,sparse_attention,"void (anonymous namespace)::sparse_attn_v4_combine_32wg_kernel<true, 20, true>(HIP_vector_type<float, 2u> const*, float __vector(4) const*, float const*, unsigned short*, long, long, int, int, int, unsigned short const*, unsigned short const*, long const*, long)",4.799,23
+after,0,681,39,wo_a_b,_woa_m1_packed_gemv,6.559,23
+after,0,682,39,wo_a_b,"(anonymous namespace)::wo_b_mi308x(float __vector(4) const*, long __vector(2) const*, float const*, unsigned short*)",5.239,23
+after,0,683,39,attention_tp,"void aiter::lamportAllReduceWaveSplit<std::bfloat16_t, 4, false>(std::bfloat16_t const*, std::bfloat16_t const*, std::bfloat16_t*, aiter::LamportPeers, unsigned int*, int, int)",4.559,23
+after,0,684,39,moe_mhc,aiter::mhc_seam_v4s,5.000,23
+after,0,685,39,moe_mhc,_gates_norm_kernel,4.439,23
+after,0,686,39,router,"gate_mi308x_six_way(unsigned short const*, unsigned short const*, unsigned short*)",6.160,23
+after,0,687,39,router,"void aiter::topk_gating_kernel_opt_vwave<hip_bfloat16, float, 384, 1, true, 0, false>(hip_bfloat16 const*, float const*, float*, int*, unsigned long, int, int, float, int, int, int const*)",4.399,23
+after,0,688,39,experts,a8w4_gateup_decode_swiglu,11.359,23
+after,0,689,39,experts,a8w4_down_decode_mixed_tp,9.679,23
+after,0,690,end,outside,"void aiter::mhc_post_kernel<std::bfloat16_t, 4, 4, 512, false, 1>(std::bfloat16_t*, std::bfloat16_t*, std::bfloat16_t*, float*, float*, int, int, int, int, int, float*)",4.879,23
+after,0,691,end,outside,__amd_rocclr_copyBuffer,3.719,23

@@ -1,0 +1,147 @@
+--- a/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu
++++ b/csrc/kernels/sparse_attn_v4_gfx942_kernels.cu
+@@ -398,6 +398,10 @@
+     *reinterpret_cast<uint2*>(dst) = pack_bf16x4(f0, f1, f2, f3);
+ }
+ 
++#if CSA_DECODE_COMBINE_VARIANT
++#include "decode_combine_candidates.h"
++#endif
++
+ inline int64_t align256(int64_t n) { return (n + 255) & ~int64_t(255); }
+ }  // namespace
+ 
+@@ -488,6 +492,20 @@
+         static_cast<const int*>(kv_indptr_extend),
+         q_stride_t, q_stride_h, pkv_stride_n, ekv_stride_n,
+         num_heads, h_blocks, num_splits, softmax_scale, part_ml, part_acc);
++
++#if CSA_DECODE_COMBINE_VARIANT
++    if (num_tokens == 1 && num_heads == kHeadTile && (num_splits == 8 || num_splits == 20)) {
++        constexpr bool Narrow = CSA_DECODE_COMBINE_VARIANT == 2;
++        if (num_splits == 8) {
++            launch_decode_combine<8, Narrow>(fuse_irope, stream, part_ml, part_acc, attn_sink,
++                out_ptr, out_stride_h, cos_cache, sin_cache, positions, cos_stride_s);
++        } else {
++            launch_decode_combine<20, Narrow>(fuse_irope, stream, part_ml, part_acc, attn_sink,
++                out_ptr, out_stride_h, cos_cache, sin_cache, positions, cos_stride_s);
++        }
++        return static_cast<int>(hipGetLastError());
++    }
++#endif
+ 
+     dim3 grid2(static_cast<unsigned>(num_tokens), static_cast<unsigned>(h_blocks), 32);
+     #define LAUNCH_COMB(NS) \
+--- /dev/null
++++ b/csrc/kernels/decode_combine_candidates.h
+@@ -0,0 +1,110 @@
++// SPDX-License-Identifier: MIT
++// Kept local to the gfx942 kernel's anonymous namespace.
++
++template <bool FuseInvRope>
++__device__ __forceinline__ void store_decode_pair(
++    uint16_t* dst, float even, float odd, int dim, const uint16_t* cos_row,
++    const uint16_t* sin_row) {
++    if constexpr (FuseInvRope) {
++        if (dim >= kHeadDim - kRopeDim) {
++            const int pair = (dim - (kHeadDim - kRopeDim)) / 2;
++            const float c = bf16_to_f32(cos_row[pair]);
++            const float s = bf16_to_f32(sin_row[pair]);
++            even = bf16_to_f32(f32_to_bf16_rne(even));
++            odd = bf16_to_f32(f32_to_bf16_rne(odd));
++            const float rotated_even = even * c + odd * s;
++            odd = -even * s + odd * c;
++            even = rotated_even;
++        }
++    }
++    *reinterpret_cast<uint32_t*>(dst + dim) =
++        static_cast<uint32_t>(f32_to_bf16_rne(even)) |
++        (static_cast<uint32_t>(f32_to_bf16_rne(odd)) << 16);
++}
++
++template <bool FuseInvRope, int NS, bool Narrow>
++__global__ void __launch_bounds__(kWave, 4)
++sparse_attn_v4_decode_combine_kernel(
++    const float2* __restrict__ part_ml, const fp32x4_t* __restrict__ part_acc,
++    const float* __restrict__ attn_sink, uint16_t* __restrict__ out_ptr,
++    int64_t out_stride_h, const uint16_t* __restrict__ cos_cache,
++    const uint16_t* __restrict__ sin_cache, const int64_t* __restrict__ positions,
++    int64_t cos_stride_s) {
++    const int lane = threadIdx.x;
++    const int head = lane & 15;
++    const int dim_group = lane >> 4;
++    const int block = blockIdx.z;
++    const int tile = Narrow ? block / 2 : 2 * block;
++    const int half = block % 2;
++    const int64_t acc_base = static_cast<int64_t>(tile) * NS;
++    const float sink = attn_sink[head] * kLog2E;
++
++    float2 stats[NS];
++    #pragma unroll
++    for (int k = 0; k < NS; ++k) stats[k] = part_ml[k * kHeadTile + head];
++    float max_score = sink;
++    #pragma unroll
++    for (int k = 0; k < NS; ++k) max_score = fmaxf(max_score, stats[k].x);
++
++    float denominator = sink == kNegLarge ? 0.0f : exp2f(sink - max_score);
++    fp32x4_t acc_first = {0.f, 0.f, 0.f, 0.f};
++    fp32x4_t acc_second = {0.f, 0.f, 0.f, 0.f};
++    float acc_even = 0.f;
++    float acc_odd = 0.f;
++    #pragma unroll
++    for (int k = 0; k < NS; ++k) {
++        const float weight = stats[k].x == kNegLarge ? 0.0f : exp2f(stats[k].x - max_score);
++        denominator += stats[k].y * weight;
++        const int64_t offset = (acc_base + k) * kWave + lane;
++        if constexpr (Narrow) {
++            const auto* pairs = reinterpret_cast<const float2*>(part_acc);
++            const float2 acc = pairs[2 * offset + half];
++            acc_even += acc.x * weight;
++            acc_odd += acc.y * weight;
++        } else {
++            acc_first += part_acc[offset] * weight;
++            acc_second += part_acc[offset + NS * kWave] * weight;
++        }
++    }
++    const float scale = denominator > 0.0f ? 1.0f / fmaxf(denominator, 1.0e-30f) : 0.0f;
++    const uint16_t* cos_row = nullptr;
++    const uint16_t* sin_row = nullptr;
++    if constexpr (FuseInvRope) {
++        if (tile >= 28) {
++            const int64_t offset = positions[0] * cos_stride_s;
++            cos_row = cos_cache + offset;
++            sin_row = sin_cache + offset;
++        }
++    }
++    uint16_t* dst = out_ptr + static_cast<int64_t>(head) * out_stride_h;
++    const int dim = tile * 16 + 4 * dim_group;
++    if constexpr (Narrow) {
++        store_decode_pair<FuseInvRope>(dst, acc_even * scale, acc_odd * scale,
++                                       dim + 2 * half, cos_row, sin_row);
++    } else {
++        store_decode_pair<FuseInvRope>(dst, acc_first[0] * scale, acc_first[1] * scale,
++                                       dim, cos_row, sin_row);
++        store_decode_pair<FuseInvRope>(dst, acc_first[2] * scale, acc_first[3] * scale,
++                                       dim + 2, cos_row, sin_row);
++        store_decode_pair<FuseInvRope>(dst, acc_second[0] * scale, acc_second[1] * scale,
++                                       dim + 16, cos_row, sin_row);
++        store_decode_pair<FuseInvRope>(dst, acc_second[2] * scale, acc_second[3] * scale,
++                                       dim + 18, cos_row, sin_row);
++    }
++}
++
++template <int NS, bool Narrow>
++void launch_decode_combine(
++    bool fuse_irope, hipStream_t stream, const float2* part_ml,
++    const fp32x4_t* part_acc, const void* sink, void* out, int64_t out_stride_h,
++    const void* cos_cache, const void* sin_cache, const void* positions,
++    int64_t cos_stride_s) {
++    auto fn = fuse_irope ? sparse_attn_v4_decode_combine_kernel<true, NS, Narrow>
++                         : sparse_attn_v4_decode_combine_kernel<false, NS, Narrow>;
++    hipLaunchKernelGGL(
++        fn, dim3(1, 1, Narrow ? 64 : 16), dim3(kWave, 1, 1), 0, stream,
++        part_ml, part_acc, static_cast<const float*>(sink), static_cast<uint16_t*>(out),
++        out_stride_h, static_cast<const uint16_t*>(cos_cache),
++        static_cast<const uint16_t*>(sin_cache), static_cast<const int64_t*>(positions),
++        cos_stride_s);
++}

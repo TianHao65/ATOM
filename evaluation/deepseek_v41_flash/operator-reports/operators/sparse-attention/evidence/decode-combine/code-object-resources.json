@@ -1,0 +1,208 @@
+{
+  "libcombine-0": {
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi8EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi20EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    }
+  },
+  "libcombine-1": {
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi8ELb0EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 21,
+      "vgpr_count": 95,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi20ELb0EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 26,
+      "vgpr_count": 128,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 344,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi8EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi20EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    }
+  },
+  "libcombine-2": {
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi8ELb1EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 30,
+      "vgpr_count": 48,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi20ELb1EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 34,
+      "vgpr_count": 72,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi8EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi20EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    }
+  },
+  "libsparse_attn_v4_gfx942": {
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi8EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi20EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    }
+  },
+  "libcombine-3": {
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi8ELi3EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi20ELi3EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 23,
+      "vgpr_count": 120,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi8EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi20EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    }
+  },
+  "libcombine-4": {
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi8ELi4EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 37,
+      "vgpr_count": 45,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi20ELi4EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 35,
+      "vgpr_count": 46,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi8EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi20EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    }
+  },
+  "libcombine-5": {
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi8ELi5EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 21,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_136sparse_attn_v4_decode_combine_kernelILb1ELi20ELi5EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlPKtSC_PKll": {
+      "sgpr_count": 23,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi8EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 61,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    },
+    "_ZN12_GLOBAL__N_134sparse_attn_v4_combine_32wg_kernelILb1ELi20EEEvPK15HIP_vector_typeIfLj2EEPKDv4_fPKfPtlliiiPKtSC_PKll": {
+      "sgpr_count": 22,
+      "vgpr_count": 118,
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "wavefront_size": 64,
+      "max_flat_workgroup_size": 64
+    }
+  }
+}

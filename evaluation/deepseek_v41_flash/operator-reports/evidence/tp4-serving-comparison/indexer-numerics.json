@@ -1,0 +1,644 @@
+{
+  "pass": true,
+  "seed": 5713,
+  "heads": 32,
+  "head_dim": 128,
+  "topk": 512,
+  "model_page_tokens": 128,
+  "compressed_rows_per_unit": 8,
+  "units_per_page": 8,
+  "ranks": [
+    [
+      {
+        "rank": 0,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "3158dc51bf967f90d5d41d9f6dea5daaf4089cbe7220f5f61b01ab1fd19bf56c"
+      },
+      {
+        "rank": 0,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1c0dbbb5a52bb06a2db577538f9bf97962d32a588ef9c1e03f3915ad17dd363d"
+      }
+    ],
+    [
+      {
+        "rank": 1,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "3158dc51bf967f90d5d41d9f6dea5daaf4089cbe7220f5f61b01ab1fd19bf56c"
+      },
+      {
+        "rank": 1,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1c0dbbb5a52bb06a2db577538f9bf97962d32a588ef9c1e03f3915ad17dd363d"
+      }
+    ],
+    [
+      {
+        "rank": 2,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "3158dc51bf967f90d5d41d9f6dea5daaf4089cbe7220f5f61b01ab1fd19bf56c"
+      },
+      {
+        "rank": 2,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1c0dbbb5a52bb06a2db577538f9bf97962d32a588ef9c1e03f3915ad17dd363d"
+      }
+    ],
+    [
+      {
+        "rank": 3,
+        "rows": 8192,
+        "live": 8192,
+        "context": 98048,
+        "width": 49024,
+        "local_rows": 2048,
+        "ids_compared": 4194304,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "3158dc51bf967f90d5d41d9f6dea5daaf4089cbe7220f5f61b01ab1fd19bf56c"
+      },
+      {
+        "rank": 3,
+        "rows": 2048,
+        "live": 1952,
+        "context": 100000,
+        "width": 50048,
+        "local_rows": 512,
+        "ids_compared": 1048576,
+        "mismatches": 0,
+        "out_of_range": 0,
+        "unordered": 0,
+        "invalid_padding": 0,
+        "global_id_sha256": "1c0dbbb5a52bb06a2db577538f9bf97962d32a588ef9c1e03f3915ad17dd363d"
+      }
+    ]
+  ],
+  "decode_ballot_per_rank": [
+    [
+      {
+        "width": 16384,
+        "graph_replays": [
+          {
+            "live": 16384,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 16383,
+            "mismatches": 0
+          },
+          {
+            "live": 16384,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 51200,
+        "graph_replays": [
+          {
+            "live": 50000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 49999,
+            "mismatches": 0
+          },
+          {
+            "live": 50000,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 102400,
+        "graph_replays": [
+          {
+            "live": 100000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 99999,
+            "mismatches": 0
+          },
+          {
+            "live": 100000,
+            "mismatches": 0
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "width": 16384,
+        "graph_replays": [
+          {
+            "live": 16384,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 16383,
+            "mismatches": 0
+          },
+          {
+            "live": 16384,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 51200,
+        "graph_replays": [
+          {
+            "live": 50000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 49999,
+            "mismatches": 0
+          },
+          {
+            "live": 50000,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 102400,
+        "graph_replays": [
+          {
+            "live": 100000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 99999,
+            "mismatches": 0
+          },
+          {
+            "live": 100000,
+            "mismatches": 0
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "width": 16384,
+        "graph_replays": [
+          {
+            "live": 16384,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 16383,
+            "mismatches": 0
+          },
+          {
+            "live": 16384,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 51200,
+        "graph_replays": [
+          {
+            "live": 50000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 49999,
+            "mismatches": 0
+          },
+          {
+            "live": 50000,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 102400,
+        "graph_replays": [
+          {
+            "live": 100000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 99999,
+            "mismatches": 0
+          },
+          {
+            "live": 100000,
+            "mismatches": 0
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "width": 16384,
+        "graph_replays": [
+          {
+            "live": 16384,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 16383,
+            "mismatches": 0
+          },
+          {
+            "live": 16384,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 51200,
+        "graph_replays": [
+          {
+            "live": 50000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 49999,
+            "mismatches": 0
+          },
+          {
+            "live": 50000,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "width": 102400,
+        "graph_replays": [
+          {
+            "live": 100000,
+            "mismatches": 0
+          },
+          {
+            "live": 1,
+            "mismatches": 0
+          },
+          {
+            "live": 511,
+            "mismatches": 0
+          },
+          {
+            "live": 512,
+            "mismatches": 0
+          },
+          {
+            "live": 513,
+            "mismatches": 0
+          },
+          {
+            "live": 99999,
+            "mismatches": 0
+          },
+          {
+            "live": 100000,
+            "mismatches": 0
+          }
+        ]
+      }
+    ]
+  ],
+  "operator_test": "TP4 Prefill replicated vs partitioned score/select/gather; M1 Decode AITER stable selector vs Ballot graph replay",
+  "host": "hjbog-srdc-52.amd.com",
+  "image": "sha256:cfd987217fc428c50a2d11eddcd23952f926a77bbbe5532bccdf43636c4361dc",
+  "ptl": {
+    "boundary_readbacks": {
+      "before": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "before-exec": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      },
+      "after": {
+        "0": {
+          "bdf": "0000:0a:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "1": {
+          "bdf": "0000:80:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "2": {
+          "bdf": "0000:a4:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        },
+        "3": {
+          "bdf": "0000:c8:00.0",
+          "ptl_state": "Enabled",
+          "ptl_format": "VECTOR,F8"
+        }
+      }
+    },
+    "qualified_monitor_samples": 160,
+    "first_sample_unix": 1796795448.452201,
+    "last_sample_unix": 1796795566.4160075,
+    "foreign_sample_times": [
+      1796795565.6396656
+    ],
+    "external_records": [
+      {
+        "seconds_after_result_write": 1.9698455333709717,
+        "had_selected_queue": false,
+        "selected_vram_bytes": [
+          {
+            "60224": 3706384384
+          }
+        ]
+      }
+    ]
+  },
+  "cleanup": {
+    "container_removed": true,
+    "owned_gpu_processes": []
+  },
+  "test_sha256": "0432154da5a5fbd4db42784ca32b9d4c8a6c5cff4b72def60abf528b5b07dc8b",
+  "source_receipts_sha256": {
+    "run.json": "8464762b64101d4d0fe05f20a9bcafe974c828b66277e9d54b0ddf0e6e21c0dc",
+    "before-gpu.txt": "5f2ac165f63d67be1fae9ffffc2a886552bf4601689a49ac4eae8ee6cea660f1",
+    "before-exec-gpu.txt": "5f2ac165f63d67be1fae9ffffc2a886552bf4601689a49ac4eae8ee6cea660f1",
+    "before-owners.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before-exec-owners.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "guard.jsonl": "006750a7c5d09d0fa2f626c974f3b7f860f484e5fe5dc5cea6fa1a1b3922df35",
+    "stable-ids.json": "384c97a2f8d809cc7181e6cfb049aa23f3f9c583847006162ec5f8118ea47390",
+    "cleanup.json": "1b69a894331416e3c827ddb168f3df1c8f4bff808d3b5be325d1f166396bfc5a"
+  },
+  "numerical_result_written_unix": 1796795563.66982
+}

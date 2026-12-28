@@ -1,0 +1,89 @@
+From c9a883cd515e33498e59929664f4141b6904481c Mon Sep 17 00:00:00 2001
+From: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 17:00:53 +0800
+Subject: [PATCH] perf(attention): prefetch four Wq_b tiles before the
+ single-row Q reduction
+
+Issue independent FP8 weight loads while the four waves reduce the Q peak. Preserve the MFMA order and the KV path. Over 40 MI308X layers, replay time fell from 349.50 to 273.16 us across 48 interleaved samples. Query, latent, scale and KV bytes matched for nine probes.
+
+Signed-off-by: TianHao65 <283868507+TianHao65@users.noreply.github.com>
+---
+ .../deepseek_v41/decode_query_window.py       | 34 +++++++++++++------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
+
+diff --git a/atom/model_ops/deepseek_v41/decode_query_window.py b/atom/model_ops/deepseek_v41/decode_query_window.py
+index 4dae7b2..7532630 100644
+--- a/atom/model_ops/deepseek_v41/decode_query_window.py
++++ b/atom/model_ops/deepseek_v41/decode_query_window.py
+@@ -13,7 +13,7 @@ from aiter.ops.flydsl.kernels.dpp_utils import update_dpp_i32
+ from aiter.ops.flydsl.kernels.tensor_shim import _run_compiled, current_stream_arg
+ from flydsl._mlir import ir
+ from flydsl.compiler.ast_rewriter import ASTRewriter
+-from flydsl.expr import T, gpu, range_constexpr
++from flydsl.expr import T, const_expr, gpu, range_constexpr
+ from flydsl.expr import math as fmath
+ 
+ _Q_LATENT_DIM = 1280
+@@ -21,6 +21,7 @@ _HEAD_DIM = 512
+ _LOCAL_HEADS = 16
+ _ROPE_PAIRS = 32
+ _THREADS = 256
++_WQB_PREFETCH = 4
+ _QUERY_CTAS = _LOCAL_HEADS * _HEAD_DIM // 64
+ 
+ # RMSNorm and amax each store four FP32 wave partials before the latent row.
+@@ -139,6 +140,22 @@ def _build_query_window():
+             # A CTA owns 64 output channels. Replicate the short input
+             # reduction to keep the MFMA independent of other workgroups.
+             values = norm(q, qnorm, _Q_LATENT_DIM, tid, lds)
++
++            # Start the first Wq_b loads while the Q scale is being reduced.
++            # Keep the original K64 order for both MFMA operations per block.
++            wave = tid // 64
++            lane = tid % 64
++            nlane = lane % 16
++            klane = lane // 16
++            n16 = bid * 4 + wave
++            n = n16 * 16 + nlane
++            pack = fx.make_copy_atom(fx.rocdl.BufferCopy128b(), fx.Int64)
++            prefetched = []
++            for block64 in range_constexpr(_WQB_PREFETCH):
++                k16 = block64 * 4 + klane
++                offset = n16 * _Q_LATENT_DIM + k16 * 16 + nlane
++                prefetched.append(read(weight, offset, fx.Int64, pack, 2))
++
+             amax_q = fx.Float32(1.0e-10)
+             for i in range_constexpr(8):
+                 amax_q = fx.maximumf(
+@@ -176,13 +193,6 @@ def _build_query_window():
+                         )
+                         fx.copy(f32, scl, fx.slice(tiles(qscale, 1), (None, 0)))
+             gpu.barrier()
+-            wave = tid // 64
+-            lane = tid % 64
+-            nlane = lane % 16
+-            klane = lane // 16
+-            n16 = bid * 4 + wave
+-            n = n16 * 16 + nlane
+-            pack = fx.make_copy_atom(fx.rocdl.BufferCopy128b(), fx.Int64)
+             acc = fx.Vector.filled(4, 0.0, fx.Float32)
+             # Each K64 is four K16 lane groups. The two 8-byte elements in
+             # a lane's pack feed consecutive MFMA instructions in AITER's order.
+@@ -191,9 +201,11 @@ def _build_query_window():
+                 a = fx.Vector(
+                     _lds_load(lds, _LATENT_LDS_OFFSET + k16 * 16, T.vec(2, T.i64), 16)
+                 )
+-                b = read(
+-                    weight, n16 * _Q_LATENT_DIM + k16 * 16 + nlane, fx.Int64, pack, 2
+-                )
++                if const_expr(block64 < _WQB_PREFETCH):
++                    b = prefetched[block64]
++                else:
++                    offset = n16 * _Q_LATENT_DIM + k16 * 16 + nlane
++                    b = read(weight, offset, fx.Int64, pack, 2)
+                 acc = fx.rocdl.mfma_f32_16x16x32_fp8_fp8(
+                     T.f32x4, [a[0], b[0], acc, 0, 0, 0]
+                 )
+-- 
+2.43.5
+

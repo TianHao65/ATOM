@@ -1,0 +1,6 @@
+{
+  "gpu": 5,
+  "bdf": "0001:81:00.0",
+  "state": "Enabled",
+  "format": "VECTOR,F8"
+}

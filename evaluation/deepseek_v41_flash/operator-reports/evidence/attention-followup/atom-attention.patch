@@ -1,0 +1,221 @@
+--- a/atom/model_ops/deepseek_v41/paged_scoring.py
++++ b/atom/model_ops/deepseek_v41/paged_scoring.py
+@@ -25,6 +25,7 @@
+
+ from atom.model_ops.indexer import (
+     IndexCache,
++    RowSplit,
+     fold_query_scale,
+     fp4_rows,
+     fp8_rows,
+@@ -76,6 +77,7 @@
+     candidate_count=0,
+     workspace=None,
+     decode_topk=None,
++    row_split: RowSplit | None = None,
+ ):
+     """`(selected, candidate blocks)` for a whole forward's FP8 query rows:
+     `query` rotated, quantized here, its scale folded into the head weights.
+@@ -100,6 +102,7 @@
+         candidate_count=candidate_count,
+         workspace=workspace,
+         decode_topk=decode_topk,
++        row_split=row_split,
+     )
+
+
+@@ -119,6 +122,7 @@
+     ragged=None,
+     packed=None,
+     decode_topk=None,
++    row_split: RowSplit | None = None,
+ ):
+     """`score_topk_paged` past its query quantization, in `units`' format.
+     FP8: `query` [rows, heads, dim] e4m3 and `scaled` [rows, heads] fp32, the
+@@ -167,6 +171,17 @@
+         assert ragged is not None and workspace is not None and workspace.packed
+         bound = packed.visible
+     rows = _index_rows(cache, scaled, table, bound, width, ragged, packed, workspace)
++    if row_split is not None:
++        if cache.fp4 or candidates is not None or candidate_count or row_split.stripe:
++            raise ValueError("The prefill row split requires contiguous FP8 rows")
++        rows = rows._replace(
++            bands=tuple(
++                (max(first, row_split.first), min(end, row_split.end))
++                for first, end in rows.bands
++                if first < row_split.end and row_split.first < end
++            ),
++            split=row_split,
++        )
+     count = scaled.shape[0]
+     chosen = (
+         torch.empty(count, candidate_count, dtype=torch.int32, device=scaled.device)
+--- /dev/null
++++ b/atom/model_ops/deepseek_v41/woa_m1.py
+@@ -0,0 +1,69 @@
++"""Grouped BF16 output projection candidates for gfx942 Decode M=1."""
++
++import torch
++import triton
++import triton.language as tl
++
++
++GROUPS, INPUT, OUTPUT = 2, 4096, 1024
++
++
++@triton.jit
++def _woa_m1_gemv(
++    X, W, Output, K: tl.constexpr, N: tl.constexpr,
++    BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr,
++):
++    group = tl.program_id(1)
++    split = tl.program_id(2)
++    col = tl.program_id(0) * BLOCK_N + tl.arange(0, BLOCK_N)
++    k = split * BLOCK_K + tl.arange(0, BLOCK_K)
++    x = tl.load(X + group * K + k).to(tl.float32)
++    w = tl.load(W + (group * N + col[:, None]) * K + k[None, :]).to(tl.float32)
++    total = tl.sum(w * x[None, :], axis=1)
++    tl.store(Output + (split * 2 + group) * N + col, total)
++
++
++@triton.jit
++def _woa_m1_combine(
++    Partial, Output, SCALE, SPLITS: tl.constexpr, N: tl.constexpr,
++    BLOCK_N: tl.constexpr, QUANT: tl.constexpr, FP8_LIMIT: tl.constexpr,
++):
++    n = tl.program_id(0) * BLOCK_N + tl.arange(0, BLOCK_N)
++    s = tl.arange(0, SPLITS)
++    partials = tl.load(Partial + s[:, None] * N + n[None, :])
++    result = tl.sum(partials, axis=0).to(tl.bfloat16)
++    if QUANT:
++        value = result.to(tl.float32)
++        absmax = tl.max(tl.abs(value), axis=0)
++        scale = absmax * (1.0 / FP8_LIMIT)
++        # Match AITER's scale arithmetic and saturating FP8 conversion.
++        inv_scale = tl.inline_asm_elementwise(
++            "v_rcp_f32 $0, $1", constraints="=v,v", args=[scale],
++            dtype=tl.float32, is_pure=True, pack=1,
++        )
++        value = tl.where(absmax > 0.0, value * inv_scale, 0.0)
++        tl.store(Output + n, tl.minimum(tl.maximum(value, -FP8_LIMIT), FP8_LIMIT))
++        tl.store(SCALE, scale)
++    else:
++        tl.store(Output + n, result)
++
++
++def woa_m1(x, weight, out, block_n, block_k, warps, *, scale=None, partial=None):
++    """Write [1,2,1024] contiguous BF16, or the same row with one FP8 scale."""
++    splits = INPUT // block_k
++    if splits > 1 and partial is None:
++        partial = torch.empty((splits, GROUPS * OUTPUT), dtype=torch.float32, device=x.device)
++    if scale is not None and splits == 1:
++        raise ValueError("Fused per-token quantization requires a split combine")
++    _woa_m1_gemv[(OUTPUT // block_n, GROUPS, splits)](
++        x, weight, out if splits == 1 else partial, INPUT, OUTPUT, block_n, block_k,
++        num_warps=warps,
++    )
++    if splits > 1:
++        block_n = GROUPS * OUTPUT if scale is not None else 128
++        _woa_m1_combine[(GROUPS * OUTPUT // block_n,)](
++            partial, out, scale, splits, GROUPS * OUTPUT, block_n,
++            scale is not None, torch.finfo(out.dtype).max if scale is not None else 0.0,
++            num_warps=8 if scale is not None else 4,
++        )
++    return out
+--- a/atom/models/deepseek_v41/attention.py
++++ b/atom/models/deepseek_v41/attention.py
+@@ -4,7 +4,7 @@
+ import logging
+
+ import torch
+-from aiter import QuantType
++from aiter import QuantType, dtypes
+ from aiter.dist.parallel_state import get_tp_group
+ from aiter.ops.batched_gemm_op_a8w8 import batched_gemm_a8w8_mxscale_bpreshuffle
+
+@@ -45,7 +45,9 @@
+     score_topk_paged,
+     score_topk_quantized,
+ )
++from atom.model_ops.deepseek_v41.woa_m1 import woa_m1
+ from atom.model_ops.fp4_mqa_ragged_metadata import Fp4MqaRaggedMetadata
++from atom.model_ops.indexer import RowSplit
+ from atom.model_ops.layernorm import (
+     DualRMSNormBF16,
+     DualRMSNormMXFP8,
+@@ -201,10 +203,33 @@
+                 weights_scale=self.weights_scale,
+                 workspace=cache.workspace,
+                 decode_topk=ballot_topk,
++                row_split=self._prefill_row_split(step),
+                 **self._bounds(cache, step),
+             ),
+             step,
+         )
++
++    def _prefill_row_split(self, step) -> RowSplit | None:
++        # The Indexer query and key cache are replicated in the measured C1
++        # TP4 encoder, so each rank can score one contiguous slice. Match
++        # both the real and padded sizes of the two measured prefill steps.
++        if (
++            not step.is_prefill
++            or step.tentative
++            or self.spec.layer_id not in (2, 8, 14)
++            or self.spec.ratio != 2
++            or self.spec.candidate_source is not None
++            or self.spec.produces_candidates
++            or self.topk != 512
++            or len(step.requests) != 1
++            or (step.running_tokens, step.scheduled_tokens, step.requests[0].end)
++            not in ((8192, 8192, 98048), (2048, 1952, 100000))
++        ):
++            return None
++        tp = get_tp_group()
++        if tp.world_size != 4:
++            return None
++        return RowSplit.of(step.running_tokens, tp.rank_in_group, 4, group="tp")
+
+     def score_quantized(self, query, scaled, cache, step, weight_scale=1.0):
+         """`score` from the query already quantized (`score_topk_quantized`):
+@@ -436,7 +461,9 @@
+             "mxfp8 epilogue" if self._fuse_woa_quant else "shape unsupported",
+         )
+
+-    def _project_out(self, output, rope, positions, *, inverse_rope_fused=False):
++    def _project_out(
++        self, output, rope, positions, *, inverse_rope_fused=False, decode=False
++    ):
+         """Inverse RoPE fused into the MXFP8 group quant, then the grouped FP8
+         `wo_a` GEMM and `wo_b`. `positions` are the rows' positions, in the
+         order of `output`'s leading dims.
+@@ -461,6 +488,22 @@
+             # Written through a [G, M, N] view: wo_b needs no transpose copy.
+             w = self.wo_a.weight.view(self.groups, self.o_rank, -1)
+             x = x.view(rows, self.groups, -1)
++            if (
++                decode
++                and inverse_rope_fused
++                and x.shape == (1, 2, 4096)
++                and w.shape == (2, 1024, 4096)
++                and w.is_contiguous()
++                and self.wo_b.quant_type.value == QuantType.per_Token.value
++                and self.wo_b.params_dtype == dtypes.fp8
++            ):
++                q = torch.empty((1, 2048), dtype=dtypes.fp8, device=x.device)
++                s = torch.empty((1, 1), dtype=torch.float32, device=x.device)
++                woa_m1(x, w, q, 4, 2048, 4, scale=s)
++                return self.wo_b(
++                    q.view(*output.shape[:-2], -1),
++                    x_scale=s.view(*output.shape[:-2], 1),
++                )
+             y = torch.empty(
+                 rows, self.groups, self.o_rank, dtype=output.dtype, device=output.device
+             )
+@@ -592,6 +635,7 @@
+             rope,
+             cache.rope_positions(step) if queries is None else queries.positions,
+             inverse_rope_fused=hip_rope is not None,
++            decode=step.decode,
+         )
+
+     def _prepare_attention(self, query, kv_normed, cache, step, rope, queries):

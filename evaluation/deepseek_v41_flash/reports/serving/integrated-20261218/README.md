@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash-1017 integrated five-operation query fusion
 
-[Ordered input and fused output projections](../../serving/integrated-20261223/README.md) · [Query and KV window in the current stack](https://github.com/TianHao65/ATOM/blob/dsv41-gfx942-ballot-topk-report/operators/README.md#query-and-kv-window)
+[Ordered input and fused output projections](../../serving/integrated-20261223/README.md) · [Query and KV window in the current stack](../../../operator-reports/operators/README.md#query-and-kv-window)
 
 On PTL52, extending the query kernel from three operations to five reduced median end-to-end latency by **2.75%** and increased output throughput by **3.02%**. Five operations finished faster in both comparison rounds and in 15 of 16 matched requests. [Performance JSON](performance.json) · [Excel](integrated.xlsx) · [Requests](requests.csv)
 
