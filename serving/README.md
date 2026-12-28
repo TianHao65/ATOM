@@ -1,18 +1,27 @@
 # DeepSeek-V4.1-Flash-1017 serving on MI308X
 
-**Original ATOM (S0) vs. latest integration** · Dec 1 → Dec 24, 2026
+**Original ATOM (S0)** · Dec 1 · **Official main and latest build** · Dec 24, 2026
 
 MI308X × 4 · TP4 · C1 · 100,000 input · 89,984 cached · 1,500 output · DSpark off · P50 latencies
 
-| Metric | [S0](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [Latest](integrated-20261224.md) | Change |
+| Metric | [S0](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) | [main](pr-main-20261224.md#stable-starts) | [Latest](integrated-20261224.md) |
 |---|---:|---:|---:|
-| Output<br>tok/s | 126.67 | **200.55** | **+58.33%** |
-| TTFT ms | 613.67 | **398.80** | **−35.01%** |
-| TPOT ms | 7.411 | **4.726** | **−36.24%** |
-| QPS | 0.08445 | **0.13370** | **+58.33%** |
-| E2E (s) | 11.727 | **7.486** | **−36.16%** |
+| Output<br>tok/s | 126.67 | 138.70 | **200.55** |
+| TTFT ms | 613.67 | 581.52 | **398.80** |
+| TPOT ms | 7.411 | 6.817 | **4.726** |
+| QPS | 0.08445 | 0.09247 | **0.13370** |
+| E2E (s) | 11.727 | 10.802 | **7.486** |
 
-Median end-to-end latency fell by **4.241 s** on the same eight inputs. This cumulative comparison spans different GPU sets, software versions, expert precision and warmup. S0 includes the slow first request (1.46 s TTFT). [What changed since S0](#original-atom-and-latest-build)
+| Change | Latest vs. S0 | Latest vs. main |
+|---|---:|---:|
+| tok/s & QPS | **+58.33%** | **+44.59%** |
+| TTFT | −35.01% | −31.42% |
+| TPOT | −36.24% | −30.68% |
+| E2E | −36.16% | −30.69% |
+
+**Official main** · ROCm/ATOM [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522), measured Dec 24. Both starts passed the stability checks. The latest integration saved **3.315 s** per request vs. main and **4.241 s** vs. S0 at the median.
+
+All runs used the same eight inputs. GPU sets, software versions, expert precision and warmup differed. S0 includes the slow first request (1.46 s TTFT). [Compare the three configurations](#original-atom-and-latest-build)
 
 <details>
 <summary>Same-day comparisons for the Dec 23 projections and Dec 24 integration</summary>
@@ -35,28 +44,35 @@ Each column shows the same-day baseline → optimized result. Dec 23 averages tw
 
 ## Original ATOM and latest build
 
-The first table compares the original ATOM run on December 1 with the December 24 integrated repeat. The **58.33% throughput increase** covers the full stack across those dates. The same-day comparisons isolate the individual groups of changes.
+The integrated build reached **200.55 tok/s**. That is **44.59% above the Dec 24 official main** and **58.33% above the original S0 build**. These figures compare complete serving configurations. The same-day tests in the expandable table above measure smaller groups of optimizations.
 
-| Serving configuration | Dec 1 · Original ATOM (S0) | Dec 24 · Latest (`all-r2`) |
-|---|---|---|
-| ATOM / AITER | `5f6bdb75` / `ad0d5e20` | `ca1512a` / `620b037` |
-| Routed experts | Online PTPC FP8 | MXFP4 with FP8 activations |
-| MI308X on node 52 | GPUs 0–3 | GPUs 2–5 |
-| Warmup | Smoke request and prefix prime | Smoke request, prefix prime and full 100K/1.5K warmup |
+| Serving configuration | Dec 1 · S0 | Dec 24 · Official main | Dec 24 · Latest |
+|---|---|---|---|
+| ATOM | `5f6bdb75` | [`918343dc`](https://github.com/ROCm/ATOM/commit/918343dc8d8b42e779a1684bd43fe82fce3d6522) | `ca1512a` |
+| AITER | `ad0d5e20` | [`130008b1`](https://github.com/ROCm/aiter/commit/130008b1c226477b97acdcf0a54c7e162444ceb5) | `620b037` |
+| Routed experts | Online PTPC FP8 | Online PTPC FP8 | MXFP4 with FP8 activations |
+| MI308X on node 52 | GPUs 0–3 | GPUs 4–7 | GPUs 2–5 |
+| Warmup after smoke check | Prefix prime | Prefix prime and full 100K/1.5K request | Prefix prime and full 100K/1.5K request |
+| Timed starts | One | Two | One stable repeat (`all-r2`) |
 
-Both runs used checkpoint `97cc9b32`, TP4, C1, DSpark off, BF16 KV and an FP8 Indexer cache. PTL readbacks showed `Enabled / VECTOR,F8`. All eight input hashes matched in order. Each request had 100,000 input tokens, 89,984 cache hits and 1,500 output tokens.
+All three builds used checkpoint `97cc9b32`, TP4, C1, DSpark off, BF16 KV and an FP8 Indexer cache. PTL readbacks showed `Enabled / VECTOR,F8`. The same eight input hashes matched in order on every start. Each request had 100,000 input tokens, 89,984 cache hits and 1,500 output tokens.
 
-The latency rows use the median of all eight requests. QPS and output throughput cover the full eight-request interval. The first S0 request took 1,464.13 ms to return its first token. Its inclusion brings the TTFT coefficient of variation to 39.12%, above the later 5% stability limit. The table retains that request to preserve the original measurement.
+**Official main** ran without the PR switches or integration patches. The two starts, `updated-one` and `updated-two`, reached 138.44 and 138.97 tok/s. The main column averages their per-start median latencies and full-window rates with equal weight. For each start, QPS is eight requests divided by the elapsed time, including TTFT. The output rate is QPS × 1,500. Changes use unrounded values.
+
+[Official main report](pr-main-20261224.md#stable-starts) · [Source and settings](../evidence/pr-main-20261224/summary.json) · [Runs](../evidence/pr-main-20261224/runs.csv) · [Requests](../evidence/pr-main-20261224/requests.csv) · [PTL samples](../evidence/pr-main-20261224/ptl.csv)
+
+The first S0 request took 1,464.13 ms to return its first token. Its inclusion brings the TTFT coefficient of variation to 39.12%, above the later 5% stability limit. The table retains that request to preserve the original measurement.
 
 [Original S0 timings and PTL](../operators/fused-moe/evidence/mega-tp-m2/ptl52-m2-ete-paired.json) · [S0–S8 progression](../README.md#attention-follow-up-100k-serving) · [Latest eight requests](../evidence/integrated-20261224/requests.csv) · [Latest measurements](../evidence/integrated-20261224/performance.json) · [Latest PTL](../evidence/integrated-20261224/serving-ptl.jsonl.gz)
 
 ### Validation across builds
 
-The historical S0 and latest evaluations used all 1,319 GSM8K questions with the same prompt hashes, 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The scores come from separate evaluations of the two stacks.
+The historical S0 and latest evaluations used all 1,319 GSM8K questions with the same prompt hashes, 3-shot prompts, greedy decoding at temperature 0, C1 and a 256-token cap. The scores come from separate evaluations of the two stacks. Full GSM8K scores for the official main snapshot are pending.
 
 | Build | Strict match | Flexible extract |
 |---|---:|---:|
 | Original ATOM (S0) | 1,213/1,319 (91.96%) | 1,212/1,319 (91.89%) |
+| Official main (`918343dc`) | Pending | Pending |
 | Latest integration | 1,220/1,319 (92.49%) | 1,220/1,319 (92.49%) |
 
 - S0 · [Protocol, scores and dispatch](../evidence/gsm8k/stage-accuracy.json) · [Per-question results](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-per-question.csv.gz) · [PTL](https://github.com/TianHao65/ATOM/blob/dsv41-flash-mi308x-opt/evaluation/deepseek_v41_flash/reports/validation/gsm8k-ptl.csv.gz)
